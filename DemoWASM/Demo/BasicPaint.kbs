@@ -114,6 +114,8 @@ dim circslice$(32) fill 0		# stores slices with outline points during circle siz
 dim bezierslice$(300) fill 0	# stores slices with points through which the bezier curve has to go
 dim setsin(32) fill 0		# precalculated sin values
 dim setcos(32) fill 0		# precalculated cos values
+dim circpx(32) fill 0		# whole-pixel x of each outline marker during circle sizing
+dim circpy(32) fill 0		# whole-pixel y of each outline marker during circle sizing
 
 # initialize arrays
 # standard colors
@@ -1480,8 +1482,12 @@ while circleactive=1
 			while mouseb=1
 				curmousex=mousex
 				rad=sqr( abs(origx-mousex)^2 + abs(origy-mousey)^2)
+				# markers sit on whole pixels and each 6x6 slice fully covers its
+				# anti-aliased dot, so putting the slices back leaves no traces
 				for i = 0 to 31
-					circslice$[i]=getslice(setsin[i]*rad+origx-2, setcos[i]*rad+origy-2, 4, 4)
+					circpx[i]=int(setsin[i]*rad+origx+0.5)
+					circpy[i]=int(setcos[i]*rad+origy+0.5)
+					circslice$[i]=getslice(circpx[i]-3, circpy[i]-3, 6, 6)
 				next i
 				for i = 0 to 31
 					#               if (setsin[i]*rad+origx)< 77 or (setsin[i]*rad+origx) > size_x-6 or (setcos[i]*rad+origy)<109 or (setcos[i]*rad+origy) > size_y-69 then
@@ -1491,17 +1497,17 @@ while circleactive=1
 					#                  color rgb(rand*255,rand*255,rand*255)
 					#                  circle setsin[i]*rad+origx,setcos[i]*rad+origy,1
 					#               endif
-					if (setsin[i]*rad+origx-1) < 78 or (setsin[i]*rad+origx+1) > size_x-7 or (setcos[i]*rad+origy-1) < 110 or (setcos[i]*rad+origy+1) > size_y-70 then
+					if circpx[i]-2 < 78 or circpx[i]+2 > size_x-7 or circpy[i]-2 < 110 or circpy[i]+2 > size_y-70 then
 						sw_circborder=1
 					else
 						color rgb(rand*255,rand*255,rand*255)
-						circle setsin[i]*rad+origx,setcos[i]*rad+origy,1
+						circle circpx[i],circpy[i],1
 					endif
 				next i
 				refresh
 				#            pause 0.05
-				for i = 0 to 31
-					putslice setsin[i]*rad+origx-2,setcos[i]*rad+origy-2,circslice$[i]
+				for i = 31 to 0 step -1
+					putslice circpx[i]-3,circpy[i]-3,circslice$[i]
 				next i
 				refresh
 			end while
