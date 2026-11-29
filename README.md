@@ -25,7 +25,9 @@ BASIC256 is a free, open-source BASIC programming environment for beginners and 
 - Simple BASIC syntax
 - Immediate graphics and sound
 - Cross-platform desktop and Web versions
+- Free 600+ page ebook on Homepage - start as beginner and end as expert 
 - Many example programs to learn from and experiment with
+- Multilingual IDE and Documentation site
 - Free and open source under GPLv3+
 
 ## Try it in your browser
