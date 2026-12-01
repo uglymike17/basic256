@@ -701,11 +701,9 @@ void RunController::showOnlineDocumentation() {
 // localecode is what the translator was loaded with (-l, or the system
 // locale); like QTranslator, a code with a region ("nl_BE") falls back to
 // its language part. Only languages that have a documentation section with
-// a page for every keyword are used -- Italian and Portuguese have a
-// translated IDE but no documentation yet, so they, and any other language,
-// get English.
+// a page for every keyword are used; any other language gets English.
 QString RunController::documentationLanguage() {
-	static const QStringList documented = {"de", "es", "fr", "hi", "nl", "ru"};
+	static const QStringList documented = {"de", "es", "fr", "hi", "it", "nl", "pt", "ru"};
 	QString lang = mainwin->localecode.section('_', 0, 0).section('-', 0, 0).toLower();
 	return documented.contains(lang) ? lang : QString("en");
 }
