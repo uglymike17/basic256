@@ -41,6 +41,7 @@ public:
     QIcon runIcon;
     QIcon debugIcon;
     QIcon stepIcon;
+    QIcon pauseIcon;
     QIcon breakIcon;
     QIcon stopIcon;
     QIcon fontIcon;

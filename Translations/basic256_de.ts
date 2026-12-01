@@ -1371,7 +1371,7 @@
         <location filename="../MainWindow.cpp" line="120"/>
         <location filename="../MainWindow.cpp" line="126"/>
         <source>Variable Watch</source>
-        <translation type="unfinished">Variablen-Beobachtung</translation>
+        <translation>Variablen-Beobachtung</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="136"/>
@@ -1851,6 +1851,10 @@ Bitte die Drucker-Einstellungen überprüfen.</translation>
         <translation>&amp;Alle Haltepunkte entfernen</translation>
     </message>
     <message>
+        <source>&amp;Pause</source>
+        <translation>&amp;Pause</translation>
+    </message>
+    <message>
         <source>&amp;Online help...</source>
         <translation>&amp;Online-Hilfe...</translation>
     </message>
@@ -1996,37 +2000,48 @@ Bitte die Drucker-Einstellungen überprüfen.</translation>
 <context>
     <name>VariableWin</name>
     <message>
-        <source>Variable Watch</source>
-        <translation type="obsolete">Variablen-Beobachtung</translation>
+        <source>Level - Name</source>
+        <translation>Ebene - Name</translation>
     </message>
     <message>
-        <source>Name</source>
-        <translation type="obsolete">Name</translation>
+        <source>Ty</source>
+        <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="36"/>
         <source>Value</source>
         <translation>Wert</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="36"/>
-        <source>Level - Name</source>
-        <translation type="unfinished"></translation>
+        <source>Type: String</source>
+        <translation>Typ: Zeichenkette</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="73"/>
-        <source>&lt;array </source>
-        <translation>&lt;Feld </translation>
+        <source>Type: Integer</source>
+        <translation>Typ: Ganzzahl</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="102"/>
-        <source>&lt;unassigned&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Float</source>
+        <translation>Typ: Gleitkommazahl</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="111"/>
-        <source>&lt;&gt;unassigned&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Array</source>
+        <translation>Typ: Array</translation>
+    </message>
+    <message>
+        <source>Type: Reference</source>
+        <translation>Typ: Referenz</translation>
+    </message>
+    <message>
+        <source>Type: Map</source>
+        <translation>Typ: Map</translation>
+    </message>
+    <message>
+        <source>?</source>
+        <translation>?</translation>
+    </message>
+    <message>
+        <source>... %1 more not shown</source>
+        <translation>... %1 weitere nicht angezeigt</translation>
     </message>
 </context>
 <context>

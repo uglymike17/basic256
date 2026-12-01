@@ -31,6 +31,7 @@
 #include <QFileDialog>
 #include <QClipboard>
 #include <QTimer>
+#include <QPointer>
 #include <QEventLoop>
 #include <QDebug>
 
@@ -242,6 +243,7 @@ RunController::RunController() {
 
 	//signals for the Interperter (i)
 	QObject::connect(i, SIGNAL(debugNextStep()), this, SLOT(debugNextStep()));
+	QObject::connect(i, SIGNAL(debugStoppedOnError()), this, SLOT(debugStoppedOnError()));
 	QObject::connect(i, SIGNAL(dialogAlert(QString)), this, SLOT(dialogAlert(QString)));
 	QObject::connect(i, SIGNAL(dialogConfirm(QString, int)), this, SLOT(dialogConfirm(QString, int)));
 	QObject::connect(i, SIGNAL(dialogPrompt(QString, QString)), this, SLOT(dialogPrompt(QString, QString)));
@@ -295,8 +297,14 @@ RunController::RunController() {
 		SLOT(varWinAssign(Variables**, int, int)), Qt::BlockingQueuedConnection);
 	QObject::connect(i, SIGNAL(varWinAssign(Variables**, int, int, int, int)), varwin,
 		SLOT(varWinAssign(Variables**, int, int, int, int)), Qt::BlockingQueuedConnection);
+	QObject::connect(i, SIGNAL(varWinAssign(Variables**, int, int, QString)), varwin,
+		SLOT(varWinAssign(Variables**, int, int, QString)), Qt::BlockingQueuedConnection);
 	QObject::connect(i, SIGNAL(varWinDropLevel(int)), varwin,
 		SLOT(varWinDropLevel(int)), Qt::BlockingQueuedConnection);
+	QObject::connect(i, SIGNAL(varWinRebuildBegin()), varwin,
+		SLOT(varWinRebuildBegin()), Qt::BlockingQueuedConnection);
+	QObject::connect(i, SIGNAL(varWinRebuildEnd()), varwin,
+		SLOT(varWinRebuildEnd()), Qt::BlockingQueuedConnection);
 
 	QObject::connect(this, SIGNAL(runHalted()), i, SLOT(runHalted()));
 
@@ -442,6 +450,7 @@ RunController::startDebug() {
 		QObject::connect(i, SIGNAL(seekLine(int)), currentEditor, SLOT(seekLine(int)), Qt::BlockingQueuedConnection);
 
 		i->debugMode = 1;
+		i->debugShowAllVariables = false;
 		outwin->resetOutputFormat();
 		outputClear();
 		QDir::setCurrent(currentEditor->path);
@@ -477,6 +486,52 @@ void
 RunController::debugNextStep() {
 	// show step buttons for next debug step
 	mainwin->setRunState(RUNSTATEDEBUG);
+	showEditorForDebug();
+}
+
+void
+RunController::debugStoppedOnError() {
+	// a Debug run hit a fatal error: the interpreter waits on the error line
+	// with its variables intact until the user presses Stop
+	mainwin->setRunState(RUNSTATEDEBUGERROR);
+	showEditorForDebug();
+}
+
+void
+RunController::showEditorForDebug() {
+	// A program that hides the Edit window (EDITVISIBLE 0, common in games and
+	// GUI programs) left the user at a breakpoint with no way to see which
+	// line it stopped on. Whenever the debugger stops, bring the editor back
+	// and scroll the stopped line into view; the program can hide it again.
+	if (guiState != GUISTATENORMAL || !currentEditor) return;
+	const bool wasHidden = !mainwin->editwin_visible_act->isChecked();
+	if (wasHidden) mainWindowsVisible(0, true);
+	// the editor may have just been shown: size and scroll once its layout is done
+	QPointer<BasicEdit> e = currentEditor;
+	QTimer::singleShot(0, this, [this, e, wasHidden]() {
+		if (wasHidden) mainwin->makeRoomForEditor();
+		if (e) e->ensureCursorVisible();
+	});
+}
+
+void
+RunController::pauseRun() {
+	// Pause a Run, or a Debug run going to a breakpoint, at the next line of
+	// the main program. Pausing a normal Run turns it into a Debug run from
+	// there on: the variable window is filled in at the stop and kept up to
+	// date afterwards, and breakpoints work.
+	if (i->isStopping() || i->debugMode == 1) return;
+	mydebugmutex->lock();
+	if (i->debugMode == 0) {
+		if (currentEditor) {
+			currentEditor->updateBreakPointsList();
+			i->debugBreakPoints = currentEditor->breakPoints;
+		}
+		i->debugShowAllVariables = true;
+	}
+	i->debugMode = 1;
+	mydebugmutex->unlock();
+	mainwin->statusBar()->showMessage(tr("Pausing..."));
 }
 
 
@@ -496,6 +551,7 @@ RunController::startRun() {
 		QObject::connect(i, SIGNAL(seekLine(int)), currentEditor, SLOT(seekLine(int)), Qt::BlockingQueuedConnection);
 
 		i->debugMode = 0;
+		i->debugShowAllVariables = false;
 		outwin->resetOutputFormat();
 		outputClear();
 		if (!currentEditor->path.isEmpty())

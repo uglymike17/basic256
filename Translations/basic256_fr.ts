@@ -1171,7 +1171,7 @@ Please check your printer settings.</source>
         <location filename="../MainWindow.cpp" line="120"/>
         <location filename="../MainWindow.cpp" line="126"/>
         <source>Variable Watch</source>
-        <translation type="unfinished">Suivi de variables</translation>
+        <translation>Suivi de variables</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="136"/>
@@ -1574,6 +1574,10 @@ Please check your printer settings.</source>
         <translation>Supprimer tous les points d&apos;&amp;arrêt</translation>
     </message>
     <message>
+        <source>&amp;Pause</source>
+        <translation>Pa&amp;use</translation>
+    </message>
+    <message>
         <source>&amp;Online help...</source>
         <translation>Aide en &amp;ligne...</translation>
     </message>
@@ -1719,33 +1723,48 @@ Please check your printer settings.</source>
 <context>
     <name>VariableWin</name>
     <message>
-        <source>Variable Watch</source>
-        <translation type="obsolete">Suivi de variables</translation>
-    </message>
-    <message>
-        <location filename="../VariableWin.cpp" line="36"/>
         <source>Level - Name</source>
         <translation>Niveau - Nom</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="36"/>
+        <source>Ty</source>
+        <translation>Ty</translation>
+    </message>
+    <message>
         <source>Value</source>
         <translation>Valeur</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="73"/>
-        <source>&lt;array </source>
-        <translation>&lt;tableau </translation>
+        <source>Type: String</source>
+        <translation>Type : chaîne</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="102"/>
-        <source>&lt;unassigned&gt;</source>
-        <translation>&lt;non définie&gt;</translation>
+        <source>Type: Integer</source>
+        <translation>Type : entier</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="111"/>
-        <source>&lt;&gt;unassigned&gt;</source>
-        <translation>&lt;&gt;non définie&gt;</translation>
+        <source>Type: Float</source>
+        <translation>Type : flottant</translation>
+    </message>
+    <message>
+        <source>Type: Array</source>
+        <translation>Type : tableau</translation>
+    </message>
+    <message>
+        <source>Type: Reference</source>
+        <translation>Type : référence</translation>
+    </message>
+    <message>
+        <source>Type: Map</source>
+        <translation>Type : map</translation>
+    </message>
+    <message>
+        <source>?</source>
+        <translation>?</translation>
+    </message>
+    <message>
+        <source>... %1 more not shown</source>
+        <translation>... %1 de plus non affichés</translation>
     </message>
 </context>
 <context>

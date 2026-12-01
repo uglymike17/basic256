@@ -139,6 +139,20 @@ Variable* Variables::getAt(int varnum) {
 	return getAt(varnum, recurselevel);
 }
 
+int Variables::count() {
+	return numsyms;
+}
+
+bool Variables::isAssignedAt(int varnum, int level) {
+	// used to fill the variable window when a running program is paused:
+	// unlike getAt() it must not create empty variables, and a global is
+	// only reported at level 0, where it really lives
+	if (level < 0 || level > recurselevel || varnum < 0 || varnum >= numsyms) return false;
+	if (level > 0 && isglobal[varnum]) return false;
+	Variable *v = varmap[level][varnum];
+	return v && DataElement::getType(v->data) != T_UNASSIGNED;
+}
+
 DataElement* Variables::getData(int varnum) {
 	// get data from variable - return varnum's data
 	// DO NOT DELETE ****** COPY OF THE VARIABLE's INTERNAL STORAGE

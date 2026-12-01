@@ -21,7 +21,12 @@
 #define COLUMNTYPE          1
 #define COLUMNVALUE         2
 
+#define MAXSHOWNELEMENTS    1000    // rows shown under one array or map
+#define MAXSHOWNSTRING      1000    // characters shown of one string value
+
 #include <QtWidgets/QTreeWidget>
+#include <QHash>
+#include <QSet>
 
 #include "ViewWidgetIFace.h"
 #include "DataElement.h"
@@ -43,10 +48,18 @@ public slots:
     void varWinAssign(Variables **, int, int, int, int);
     void varWinAssign(Variables **, int, int, QString);
     void varWinDropLevel(int);
+    void varWinRebuildBegin();
+    void varWinRebuildEnd();
 
 private:
 	Convert *convert;
 	void setTypeAndValue(QTreeWidgetItem *, DataElement *);
+	void forgetChildren(QTreeWidgetItem *);
+	bool roomForElement(QTreeWidgetItem *, qint64);
+	// every row by its "level - name[...]" text: findItems() walked the whole
+	// tree for each assignment, which crawled once arrays had thousands of rows
+	QHash<QString, QTreeWidgetItem *> rows;
+	QSet<QString> expandedBeforeRebuild;
 	QString tr_stringType;
 	QString tr_integerType;
 	QString tr_floatType;

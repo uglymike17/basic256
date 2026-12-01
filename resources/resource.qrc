@@ -38,6 +38,8 @@
         <file>icons/24x24/break.png</file>
         <file>icons/16x16/stop.png</file>
         <file>icons/24x24/stop.png</file>
+        <file>icons/16x16/pause.png</file>
+        <file>icons/24x24/pause.png</file>
         <file>icons/16x16/font.png</file>
         <file>icons/22x22/font.png</file>
         <file>icons/16x16/help.png</file>

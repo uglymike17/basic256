@@ -1164,7 +1164,7 @@ Por favor, veja a configuração da impressora.</translation>
         <location filename="../MainWindow.cpp" line="120"/>
         <location filename="../MainWindow.cpp" line="126"/>
         <source>Variable Watch</source>
-        <translation type="unfinished">Visualização de variaveis</translation>
+        <translation>Visualização de variáveis</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="136"/>
@@ -1279,7 +1279,7 @@ Por favor, veja a configuração da impressora.</translation>
     <message>
         <location filename="../MainWindow.cpp" line="260"/>
         <source>&amp;Variable Watch Window</source>
-        <translation>Janela de &amp;visualização de variaveis</translation>
+        <translation>Janela de &amp;visualização de variáveis</translation>
     </message>
     <message>
         <location filename="../MainWindow.cpp" line="285"/>
@@ -1572,6 +1572,10 @@ Por favor, veja a configuração da impressora.</translation>
         <translation>&amp;Remover todos os pontos de paragem</translation>
     </message>
     <message>
+        <source>&amp;Pause</source>
+        <translation>Pa&amp;usa</translation>
+    </message>
+    <message>
         <source>&amp;Online help...</source>
         <translation>Ajuda &amp;online...</translation>
     </message>
@@ -1717,37 +1721,48 @@ Por favor, veja a configuração da impressora.</translation>
 <context>
     <name>VariableWin</name>
     <message>
-        <source>Variable Watch</source>
-        <translation type="obsolete">Visualização de variaveis</translation>
+        <source>Level - Name</source>
+        <translation>Nível - Nome</translation>
     </message>
     <message>
-        <source>Name</source>
-        <translation type="obsolete">Nome</translation>
+        <source>Ty</source>
+        <translation>Ti</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="36"/>
         <source>Value</source>
         <translation>Valor</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="36"/>
-        <source>Level - Name</source>
-        <translation type="unfinished"></translation>
+        <source>Type: String</source>
+        <translation>Tipo: string</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="73"/>
-        <source>&lt;array </source>
-        <translation>&lt;array</translation>
+        <source>Type: Integer</source>
+        <translation>Tipo: inteiro</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="102"/>
-        <source>&lt;unassigned&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Float</source>
+        <translation>Tipo: decimal</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="111"/>
-        <source>&lt;&gt;unassigned&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Array</source>
+        <translation>Tipo: array</translation>
+    </message>
+    <message>
+        <source>Type: Reference</source>
+        <translation>Tipo: referência</translation>
+    </message>
+    <message>
+        <source>Type: Map</source>
+        <translation>Tipo: map</translation>
+    </message>
+    <message>
+        <source>?</source>
+        <translation>?</translation>
+    </message>
+    <message>
+        <source>... %1 more not shown</source>
+        <translation>... mais %1 não mostrados</translation>
     </message>
 </context>
 <context>

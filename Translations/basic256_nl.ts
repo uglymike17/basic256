@@ -1457,7 +1457,7 @@ Check uw printer instelling.</translation>
     </message>
     <message>
         <source>Variable Watch</source>
-        <translation type="unfinished">Variabele:Opvolgen</translation>
+        <translation>Variabelen Verklikker</translation>
     </message>
     <message>
         <source>&amp;Font</source>
@@ -1636,6 +1636,10 @@ Check uw printer instelling.</translation>
         <translation>&amp;Alle onderbrekingspunten wissen</translation>
     </message>
     <message>
+        <source>&amp;Pause</source>
+        <translation>&amp;Pauzeren</translation>
+    </message>
+    <message>
         <source>&amp;Window</source>
         <translation>V&amp;enster</translation>
     </message>
@@ -1781,32 +1785,48 @@ Check uw printer instelling.</translation>
 <context>
     <name>VariableWin</name>
     <message>
-        <source>Variable Watch</source>
-        <translation type="obsolete">Variabele:Opvolgen</translation>
+        <source>Level - Name</source>
+        <translation>Niveau - Naam</translation>
     </message>
     <message>
-        <source>Name</source>
-        <translation type="obsolete">Naam</translation>
+        <source>Ty</source>
+        <translation>Ty</translation>
     </message>
     <message>
         <source>Value</source>
         <translation>Waarde</translation>
     </message>
     <message>
-        <source>&lt;array </source>
-        <translation>&lt;array </translation>
+        <source>Type: String</source>
+        <translation>Type: tekenreeks</translation>
     </message>
     <message>
-        <source>Level - Name</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Integer</source>
+        <translation>Type: geheel getal</translation>
     </message>
     <message>
-        <source>&lt;unassigned&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Float</source>
+        <translation>Type: kommagetal</translation>
     </message>
     <message>
-        <source>&lt;&gt;unassigned&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Array</source>
+        <translation>Type: array</translation>
+    </message>
+    <message>
+        <source>Type: Reference</source>
+        <translation>Type: referentie</translation>
+    </message>
+    <message>
+        <source>Type: Map</source>
+        <translation>Type: map</translation>
+    </message>
+    <message>
+        <source>?</source>
+        <translation>?</translation>
+    </message>
+    <message>
+        <source>... %1 more not shown</source>
+        <translation>... %1 meer niet getoond</translation>
     </message>
 </context>
 <context>

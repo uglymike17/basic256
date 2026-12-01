@@ -1788,6 +1788,10 @@ Controllare le impostazione della stampante.</translation>
         <translation>&amp;Rimuovi tutti i punti di interruzione</translation>
     </message>
     <message>
+        <source>&amp;Pause</source>
+        <translation>Pa&amp;usa</translation>
+    </message>
+    <message>
         <source>&amp;Online help...</source>
         <translation>Guida &amp;online...</translation>
     </message>
@@ -1911,29 +1915,48 @@ Controllare le impostazione della stampante.</translation>
 <context>
     <name>VariableWin</name>
     <message>
-        <location filename="../VariableWin.cpp" line="33"/>
         <source>Level - Name</source>
         <translation>Livello - Nome</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="33"/>
+        <source>Ty</source>
+        <translation>Ti</translation>
+    </message>
+    <message>
         <source>Value</source>
         <translation>Valore</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="66"/>
-        <source>&lt;array </source>
-        <translation>&lt;array </translation>
+        <source>Type: String</source>
+        <translation>Tipo: stringa</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="94"/>
-        <source>&lt;unassigned&gt;</source>
-        <translation>&lt;non assegnato&gt;</translation>
+        <source>Type: Integer</source>
+        <translation>Tipo: intero</translation>
     </message>
     <message>
-        <location filename="../VariableWin.cpp" line="103"/>
-        <source>&lt;&gt;unassigned&gt;</source>
-        <translation>&lt;&gt;non assegnato&gt;</translation>
+        <source>Type: Float</source>
+        <translation>Tipo: decimale</translation>
+    </message>
+    <message>
+        <source>Type: Array</source>
+        <translation>Tipo: array</translation>
+    </message>
+    <message>
+        <source>Type: Reference</source>
+        <translation>Tipo: riferimento</translation>
+    </message>
+    <message>
+        <source>Type: Map</source>
+        <translation>Tipo: map</translation>
+    </message>
+    <message>
+        <source>?</source>
+        <translation>?</translation>
+    </message>
+    <message>
+        <source>... %1 more not shown</source>
+        <translation>... altri %1 non mostrati</translation>
     </message>
 </context>
 <context>

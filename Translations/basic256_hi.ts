@@ -973,6 +973,10 @@ Please check your printer settings.</source>
         <translation>डीबग में चल रहा है</translation>
     </message>
     <message>
+        <source>Stopped on error - press Stop to end the run</source>
+        <translation>त्रुटि पर रुका - रन समाप्त करने के लिए रोकें दबाएँ</translation>
+    </message>
+    <message>
         <source>Program modifications have not been saved.</source>
         <translation>प्रोग्राम में किए गए बदलाव सहेजे नहीं गए हैं।</translation>
     </message>
@@ -1729,6 +1733,10 @@ Please check your printer settings.</source>
         <translation>सभी ब्रेकपॉइंट हटाएँ(&amp;C)</translation>
     </message>
     <message>
+        <source>&amp;Pause</source>
+        <translation>विराम(&amp;P)</translation>
+    </message>
+    <message>
         <source>&amp;Window</source>
         <translation>विंडो(&amp;W)</translation>
     </message>
@@ -1927,6 +1935,10 @@ Please check your printer settings.</source>
 <context>
     <name>RunController</name>
     <message>
+        <source>Pausing...</source>
+        <translation>रोका जा रहा है...</translation>
+    </message>
+    <message>
         <source>BASIC-256 Advanced Preferences and Settings</source>
         <translation>BASIC-256 उन्नत वरीयताएँ और सेटिंग</translation>
     </message>
@@ -2023,6 +2035,10 @@ Please check your printer settings.</source>
     <message>
         <source>Type: Array</source>
         <translation>प्रकार: ऐरे</translation>
+    </message>
+    <message>
+        <source>... %1 more not shown</source>
+        <translation>... %1 और नहीं दिखाए गए</translation>
     </message>
     <message>
         <source>Type: Reference</source>

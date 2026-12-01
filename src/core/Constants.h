@@ -52,6 +52,7 @@
 	#define RUNSTATEDEBUG 2
 	#define RUNSTATESTOPPING 3
 	#define RUNSTATERUNDEBUG 4
+	#define RUNSTATEDEBUGERROR 5	// a Debug run hit a fatal error and waits on the error line for Stop
 
 	// imagesave valid image types
 	#define IMAGETYPE_BMP "BMP"
