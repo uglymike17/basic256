@@ -75,6 +75,7 @@ class RunController : public QObject
   void stepBreakPoint();
   void showOnlineDocumentation();
   void showOnlineContextDocumentation();
+  QString documentationLanguage();
   void showPreferences();
   void showReplace();
   void showFind();
