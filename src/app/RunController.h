@@ -68,6 +68,9 @@ class RunController : public QObject
   void resizeGraphWindow(int, int, qreal);
   void startDebug();
   void debugNextStep();
+  void debugStoppedOnError();
+  void showEditorForDebug();
+  void pauseRun();
   void startRun();
   void stopRun();				// user pressed the stop button
   void stopRunFinalized(bool ok);		// called when interperter finally finished stoprun and pass if there was an error or not

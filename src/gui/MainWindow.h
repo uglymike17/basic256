@@ -152,6 +152,7 @@ public:
 	QAction * debugact;
 	QAction * stepact;
 	QAction * bpact;
+	QAction * pauseact;
     QAction * stopact;
     QAction * clearbreakpointsact;
 
@@ -186,6 +187,7 @@ public slots:
   void newProgram();
   void updateEditorButtons();
   void showReleasesPage(void);
+  void makeRoomForEditor();
 
 private:
 	BasicDock * outwin_dock;

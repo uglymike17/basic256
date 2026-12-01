@@ -39,6 +39,8 @@ class Variables: public QObject
 		Variable* getAt(int, int);
 		Variable* getAt(int);
 		DataElement *getData(int);
+		int count();				// size of the symbol table (one slot per symbol)
+		bool isAssignedAt(int, int);	// does this level hold a value for the variable (never creates one)
 
 		void setData(int, DataElement *);
 		void setData(int, qint64);

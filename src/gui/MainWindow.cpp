@@ -391,6 +391,9 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     bpact = runmenu->addAction(basicIcons->breakIcon, QObject::tr("Run &to"));
     bpact->setShortcut(Qt::Key_F11 + Qt::CTRL);
     bpact->setEnabled(false);
+    pauseact = runmenu->addAction(basicIcons->pauseIcon, QObject::tr("&Pause"));
+    pauseact->setShortcut(Qt::Key_F6);
+    pauseact->setEnabled(false);
     stopact = runmenu->addAction(basicIcons->stopIcon, QObject::tr("&Stop"));
     stopact->setShortcut(Qt::Key_F5 + Qt::SHIFT);
     stopact->setEnabled(false);
@@ -428,6 +431,7 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     main_toolbar->addAction(debugact);
     main_toolbar->addAction(stepact);
     main_toolbar->addAction(bpact);
+    main_toolbar->addAction(pauseact);
     main_toolbar->addAction(stopact);
     main_toolbar->addSeparator();
     main_toolbar->addAction(undoact);
@@ -526,6 +530,7 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     QObject::connect(debugact, SIGNAL(triggered()), rc, SLOT(startDebug()));
     QObject::connect(stepact, SIGNAL(triggered()), rc, SLOT(stepThrough()));
     QObject::connect(bpact, SIGNAL(triggered()), rc, SLOT(stepBreakPoint()));
+    QObject::connect(pauseact, SIGNAL(triggered()), rc, SLOT(pauseRun()));
     QObject::connect(stopact, SIGNAL(triggered()), rc, SLOT(stopRun()));
     QObject::connect(runmenu, SIGNAL(aboutToShow()), this, SLOT(updateBreakPointsAction()));
 
@@ -754,6 +759,13 @@ void MainWindow::clampEditorWidth() {
     resizeDocks(docks, sizes, Qt::Horizontal);
 }
 
+void MainWindow::makeRoomForEditor() {
+    // The debugger brought back an editor the program had hidden; while it was
+    // gone the graphics pane grew into its space and would leave it a sliver.
+    // The same sizing as re-docking: the canvas, at most half the window.
+    clampGraphDock();
+}
+
 void MainWindow::graphDockMoved() {
     // Qt has only just re-parented the dock: its area is set but the layout
     // that gives it a size runs after this returns, and would overwrite
@@ -910,6 +922,7 @@ void MainWindow::configureGuiState() {
         debugact->setVisible(false);
         stepact->setVisible(false);
         bpact->setVisible(false);
+        pauseact->setVisible(false);
         edit_whitespace_act->setVisible(false);
         clearbreakpointsact->setVisible(false);
         windowmenu->menuAction()->setVisible(false);
@@ -1108,7 +1121,7 @@ void MainWindow::setRunState(int state) {
         QWidget *w = tabBar->tabButton(i, QTabBar::RightSide);
         if(w) w->setEnabled(userCanInteractWithGUI);
         if(i==editwintabs->currentIndex()){
-            if(state==RUNSTATEDEBUG || state==RUNSTATERUNDEBUG){
+            if(state==RUNSTATEDEBUG || state==RUNSTATERUNDEBUG || state==RUNSTATEDEBUGERROR){
                 editwintabs->setTabIcon(i, basicIcons->debugIcon);
             }else if(state==RUNSTATERUN){
                 editwintabs->setTabIcon(i, basicIcons->runIcon);
@@ -1147,6 +1160,9 @@ void MainWindow::setRunState(int state) {
     debugact->setEnabled(userCanInteractWithGUI && isEditorWindowActive);
     stepact->setEnabled(state==RUNSTATEDEBUG || state==RUNSTATERUNDEBUG);
     bpact->setEnabled(state==RUNSTATEDEBUG);
+    // Pause stops a Run, or a Debug run heading for a breakpoint, at the next
+    // line; the IDE's -r/-a modes run without the editor and cannot pause
+    pauseact->setEnabled((state==RUNSTATERUN || state==RUNSTATERUNDEBUG) && guiState==GUISTATENORMAL);
     stopact->setEnabled(state!=RUNSTATESTOP && state!=RUNSTATESTOPPING);
     clearbreakpointsact->setEnabled(state!=RUNSTATERUN && isEditorWindowActive);
 
@@ -1160,6 +1176,7 @@ void MainWindow::setRunState(int state) {
 	if (runState==RUNSTATEDEBUG) statusBar()->showMessage(tr("Debug"));
 	if (runState==RUNSTATESTOPPING) statusBar()->showMessage(tr("Stopping"));
 	if (runState==RUNSTATERUNDEBUG) statusBar()->showMessage(tr("Running in Debug"));
+	if (runState==RUNSTATEDEBUGERROR) statusBar()->showMessage(tr("Stopped on error - press Stop to end the run"));
 	
 
     updateRecent();

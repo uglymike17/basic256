@@ -23,6 +23,10 @@ Interpreter::Interpreter(QLocale *applocale, GraphicsBuffer *appgraphics, BasicK
 	  sprites(appgraphics),
 	  fileSecurity([this](const QString &what, const QString &resolved) { return askAllowFile(what, resolved); }) {
 	//yydebug = 1;
+	debugMode = 0;
+	debugBreakPoints = NULL;
+	debugShowAllVariables = false;
+	debugVariablesStale = false;
 	fastgraphics = false;
 	frameRateSet = false;
 	graphicsPending = false;
@@ -516,6 +520,7 @@ void Interpreter::setStatus(run_status s) {
 }
 
 void Interpreter::watchvariable(bool doit, int i) {
+	if (doit && skipWatch()) return;
 	// send an event to the variable watch window to display a variable/array content
 	if (doit) {
 		int level = variables->getrecurse();
@@ -531,6 +536,7 @@ void Interpreter::watchvariable(bool doit, int i) {
 	}
 }
 void Interpreter::watchvariable(bool doit, int i, int x, int y) {
+	if (doit && skipWatch()) return;
 	// send an event to the variable watch window to display aan array element's value
 	if (doit) {
 		int level = variables->getrecurse();
@@ -546,6 +552,7 @@ void Interpreter::watchvariable(bool doit, int i, int x, int y) {
 	}
 }
 void Interpreter::watchvariable(bool doit, int i, QString k) {
+	if (doit && skipWatch()) return;
 	// send an event to the variable watch window to display a map element's value
 	if (doit) {
 		int level = variables->getrecurse();
@@ -562,10 +569,70 @@ void Interpreter::watchvariable(bool doit, int i, QString k) {
 }
 
 void Interpreter::watchdecurse(bool doit) {
+	if (doit && skipWatch()) return;
 	// send an event to the variable watch window to remove a function's variables
 	if (doit) {
 		emit(varWinDropLevel(variables->getrecurse()));
 	}
+}
+
+bool Interpreter::skipWatch() {
+	// Running to a breakpoint at full speed: a blocking round trip to the
+	// variable window for every assignment would cost more than the program
+	// itself, so the window is left alone and rebuilt when the run stops
+	if (debugMode == 2 && settingsDebugSpeed <= SETTINGSDEBUGSPEEDMIN) {
+		debugVariablesStale = true;
+		return true;
+	}
+	return false;
+}
+
+void Interpreter::watchallvariables() {
+	// A normal Run does not report assignments to the variable window, so when
+	// the user pauses it the window is empty. Send every variable that has a
+	// value, at every call level, once; from then on debugMode is set and
+	// watchvariable() keeps the window up to date.
+	const int levels = variables->getrecurse();
+	const int n = variables->count();
+	for (int level = 0; level <= levels; level++) {
+		for (int varnum = 0; varnum < n; varnum++) {
+			if (variables->isAssignedAt(varnum, level)) {
+				emit(varWinAssign(&variables, varnum, level));
+			}
+		}
+	}
+}
+
+void Interpreter::debugWait(bool onError) {
+	// Park the interpreter thread until the user presses Step, Run to or Stop
+	// (or only Stop, after an error). The mutex is taken before the signal is
+	// sent so the GUI cannot wake us before we are waiting.
+	flushGraphics();
+	if (debugVariablesStale) {
+		// rows may belong to calls that have since returned - start afresh
+		debugVariablesStale = false;
+		debugShowAllVariables = false;
+		emit(varWinRebuildBegin());
+		watchallvariables();
+		emit(varWinRebuildEnd());
+	} else if (debugShowAllVariables) {
+		debugShowAllVariables = false;
+		watchallvariables();
+	}
+	mydebugmutex->lock();
+	// Stop clears debugMode under this mutex, so if it came first there is
+	// nobody left to wake us - do not wait
+	if (debugMode == 0 || status == R_STOPPING) {
+		mydebugmutex->unlock();
+		return;
+	}
+	if (onError) {
+		emit(debugStoppedOnError());
+	} else {
+		emit(debugNextStep());
+	}
+	waitDebugCond->wait(mydebugmutex);
+	mydebugmutex->unlock();
 }
 
 // ---------------------------------------------------------------------------
@@ -1470,7 +1537,15 @@ Interpreter::run() {
 	// code or a fatal error). Not after Stop: the GUI thread may be blocked in
 	// i->wait() (closing the IDE) and would never answer the update.
 	if (status != R_STOPPING) flushGraphics();
+	if (debugVariablesStale && status != R_STOPPING) {
+		// a fast Run to ended without a stop: show the final values
+		emit(varWinRebuildBegin());
+		watchallvariables();
+		emit(varWinRebuildEnd());
+	}
 	debugMode = 0;
+	debugShowAllVariables = false;
+	debugVariablesStale = false;
 	//qDebug() << "run - before cleanup()";
 	cleanup(); // cleanup the variables, databases, files, stack and everything
 	emit(stopRunFinalized(!isError));
@@ -1657,6 +1732,9 @@ nextop:
 			// highlight the current line AND die
 			if (error->isFatal()) {
 				if (includeFileNumber==0) emit(goToLine(error->line));
+				// In a Debug run, stay on the error line so the variables can
+				// be inspected; Stop ends the run as before
+				if (debugMode != 0 && status != R_STOPPING) debugWait(true);
 				return -1;
 			}
 		}
@@ -2368,19 +2446,29 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 							// do debug for the main program not included parts
 							// edit needs to eventually have tabs for includes and tracing and debugging
 							// would go three dimensional - but not right now
-							emit(seekLine(currentLine));
-							flushGraphics();
-							if ((debugMode==1) || (debugMode==2 && debugBreakPoints->contains(currentLine-1))) {
-								// show step and runto options
-								mydebugmutex->lock();
-								emit(debugNextStep());
-								// wait for button if we are stepping or if we are at a break point
-								waitDebugCond->wait(mydebugmutex);
-								mydebugmutex->unlock();
-							} else {
+							if ((debugMode==1) || (debugMode==2 && debugBreakPoints && debugBreakPoints->contains(currentLine-1))) {
+								// show step and runto options and wait for a button
+								// if we are stepping, at a break point or paused
+								emit(seekLine(currentLine));
+								debugWait(false);
+							} else if (settingsDebugSpeed > SETTINGSDEBUGSPEEDMIN) {
 								// when debugging to breakpoint slow execution down so that the
 								// trace on the screen keeps caught up
+								emit(seekLine(currentLine));
+								flushGraphics();
 								sleeper->sleepMS(settingsDebugSpeed);
+							} else {
+								// Debug speed at its Fast end: run to the breakpoint at full
+								// speed. Moving the editor's line costs a round trip to the GUI
+								// thread, so do it once a frame rather than on every line -
+								// with a sleep and a move per line a program that computes
+								// before reaching its breakpoint (a fractal, a sort) crawled
+								// at a few hundred lines a second and looked frozen.
+								const auto now = std::chrono::steady_clock::now();
+								if (now - lastDebugTrace >= std::chrono::milliseconds(16)) {
+									lastDebugTrace = now;
+									emit(seekLine(currentLine));
+								}
 							}
 						}
 					}

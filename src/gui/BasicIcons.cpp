@@ -76,6 +76,9 @@ BasicIcons::BasicIcons()
     stepIcon.addFile(":icons/16x16/step.png",QSize(16, 16));
     stepIcon.addFile(":icons/24x24/step.png",QSize(24, 24));
 
+    pauseIcon.addFile(":icons/16x16/pause.png",QSize(16, 16));
+    pauseIcon.addFile(":icons/24x24/pause.png",QSize(24, 24));
+
     breakIcon.addFile(":icons/16x16/break.png",QSize(16, 16));
     breakIcon.addFile(":icons/24x24/break.png",QSize(24, 24));
 

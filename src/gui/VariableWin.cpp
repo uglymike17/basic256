@@ -68,13 +68,20 @@ void VariableWin::setTypeAndValue(QTreeWidgetItem *r, DataElement *d) {
 	// set thr type and value columns (2 and 3)
 	QString var;
 	if (r) {
-		r->takeChildren();
+		// a new value replaces the old elements (they are sent again below)
+		forgetChildren(r);
+		qDeleteAll(r->takeChildren());
 		switch(DataElement::getType(d)) {
 			case T_STRING:{
 				r->setText(COLUMNTYPE, QStringLiteral("S"));
 				r->setData(COLUMNTYPE, Qt::ToolTipRole, tr_stringType);
-				r->setData(COLUMNVALUE, Qt::UserRole + 1, d->stringval);
-				r->setText(COLUMNVALUE, d->stringval);
+				// a cell cannot usefully show megabytes, and laying them out
+				// on every repaint makes the IDE crawl
+				var = d->stringval.length() > MAXSHOWNSTRING
+					? d->stringval.left(MAXSHOWNSTRING) + QStringLiteral("…")
+					: d->stringval;
+				r->setData(COLUMNVALUE, Qt::UserRole + 1, var);
+				r->setText(COLUMNVALUE, var);
 				break;
 			}
 			case T_INT:{
@@ -132,38 +139,56 @@ void VariableWin::setTypeAndValue(QTreeWidgetItem *r, DataElement *d) {
 	}
 }
 
+void VariableWin::forgetChildren(QTreeWidgetItem *r) {
+	for (int n = 0; n < r->childCount(); n++) {
+		rows.remove(r->child(n)->text(COLUMNNAME));
+	}
+}
+
+bool VariableWin::roomForElement(QTreeWidgetItem *parent, qint64 total) {
+	// An array or map shows its first MAXSHOWNELEMENTS elements and then one
+	// "more" row. GETSLICE alone returns hundreds of thousands of elements, and
+	// a row for each froze the IDE (and the program, which waits for it).
+	if (parent->childCount() < MAXSHOWNELEMENTS) return true;
+	QTreeWidgetItem *last = parent->child(parent->childCount() - 1);
+	if (!last->data(COLUMNNAME, Qt::UserRole + 2).toBool()) {
+		last = new TreeWidgetItem();
+		last->setData(COLUMNNAME, Qt::UserRole + 2, true);
+		last->setData(COLUMNNAME, Qt::UserRole + 1, QStringLiteral("￿"));	// sorts last
+		parent->addChild(last);
+	}
+	last->setText(COLUMNNAME, tr("... %1 more not shown").arg(qMax<qint64>(1, total - MAXSHOWNELEMENTS)));
+	return false;
+}
+
 void VariableWin::varWinAssign(Variables **variables, int varnum, int level, int x, int y) {
 	// refresh an array's element
 	QTreeWidgetItem *parentItem = NULL;
 	QTreeWidgetItem *childItem = NULL;
 	QString parentname, childname;
-	//DataElement *d;
-	QList<QTreeWidgetItem *> list;
 
 	if(*variables){
 		Variable *v = (*variables)->getAt(varnum, level);
 		parentname = QString::number(level) + QStringLiteral(" - ") + symtable[varnum];
 		// see if v is on the list and change value or add
-		list = findItems(parentname, Qt::MatchExactly | Qt::MatchRecursive, COLUMNNAME);
+		parentItem = rows.value(parentname);
 
-		if (list.size() > 0) {
-			parentItem = (TreeWidgetItem *)list[0];
+		if (parentItem) {
 			// now find child or add
 			if (v->data->arrayRows()==1) {
 				childname = parentname + QStringLiteral("[") + QString::number(y) + QStringLiteral("]");
 			} else {
 				childname = parentname + QStringLiteral("[") + QString::number(x) + QStringLiteral(",") + QString::number(y) + QStringLiteral("]");
 			}
-			list = findItems(childname, Qt::MatchExactly | Qt::MatchRecursive, COLUMNNAME);
-			if (list.size() > 0) {
-				// get existing element
-				childItem = (TreeWidgetItem *)list[0];
-			} else {
+			childItem = rows.value(childname);
+			if (!childItem) {
+				if (!roomForElement(parentItem, (qint64)v->data->arrayRows() * v->data->arrayCols())) return;
 				// create a new one
 				childItem = new TreeWidgetItem();
 				childItem->setText(COLUMNNAME, childname);
 				childItem->setData(COLUMNNAME, Qt::UserRole + 1, childname);
 				parentItem->addChild(childItem);
+				rows.insert(childname, childItem);
 			}
 			setTypeAndValue(childItem, v->data->arrayGetData(x,y));
 		}
@@ -175,29 +200,29 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level, QSt
 	QTreeWidgetItem *parentItem = NULL;
 	QTreeWidgetItem *childItem = NULL;
 	QString parentname, childname;
-	//DataElement *d;
-	QList<QTreeWidgetItem *> list;
 
 	if(*variables){
 		Variable *v = (*variables)->getAt(varnum, level);
 		parentname = QString::number(level) + QStringLiteral(" - ") + symtable[varnum];
 		// see if v is on the list and change value or add
-		list = findItems(parentname, Qt::MatchExactly | Qt::MatchRecursive, COLUMNNAME);
+		parentItem = rows.value(parentname);
 
-		if (list.size() > 0) {
-			parentItem = (TreeWidgetItem *)list[0];
+		if (parentItem) {
 			// now find child or add
 			childname = parentname + QStringLiteral("[") + key + QStringLiteral("]");
-			list = findItems(childname, Qt::MatchExactly | Qt::MatchRecursive, COLUMNNAME);
-			if (list.size() > 0) {
-				// get existing element
-				childItem = (TreeWidgetItem *)list[0];
-			} else {
+			childItem = rows.value(childname);
+			if (!childItem) {
+				// a new key changes the map's size shown on the parent row
+				QString size = QStringLiteral("[") + QString::number(v->data->mapLength()) + QStringLiteral("]");
+				parentItem->setText(COLUMNVALUE, size);
+				parentItem->setData(COLUMNVALUE, Qt::UserRole + 1, size);
+				if (!roomForElement(parentItem, v->data->mapLength())) return;
 				// create a new one
 				childItem = new TreeWidgetItem();
 				childItem->setText(COLUMNNAME, childname);
 				childItem->setData(COLUMNNAME, Qt::UserRole + 1, childname);
 				parentItem->addChild(childItem);
+				rows.insert(childname, childItem);
 			}
 			setTypeAndValue(childItem, v->data->mapGetData(key));
 		}
@@ -214,38 +239,41 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level) {
 		name = QString::number(level) + QStringLiteral(" - ") + symtable[varnum];
 
 		// see if v is on the list and change value or add
-		QList<QTreeWidgetItem *> list = findItems(name, Qt::MatchExactly | Qt::MatchRecursive, COLUMNNAME);
+		rowItem = (TreeWidgetItem *)rows.value(name);
 
-		if (list.size() > 0) {
-			// get existing element
-			rowItem = (TreeWidgetItem *)list[0];
-		} else {
+		if (!rowItem) {
 			// create a new one
 			rowItem = new TreeWidgetItem();
 			rowItem->setText(COLUMNNAME, name);
 			QString id = QString("%1").arg(v->data->level, 7, 10, QChar('0')) + symtable[varnum];
 			rowItem->setData(COLUMNNAME, Qt::UserRole + 1, id);
 			addTopLevelItem(rowItem);
+			rows.insert(name, rowItem);
 		}
 		setTypeAndValue(rowItem, v->data);
 		//
 		// if an array set initial values if any
 		if (v->data->type==T_ARRAY) {
-			for(int x = 0; x<v->data->arr->xdim;x++) {
-				for(int y = 0; y<v->data->arr->ydim;y++) {
+			for(int x = 0; x<v->data->arr->xdim && rowItem->childCount() < MAXSHOWNELEMENTS;x++) {
+				for(int y = 0; y<v->data->arr->ydim && rowItem->childCount() < MAXSHOWNELEMENTS;y++) {
 					DataElement *q = v->data->arrayGetData(x,y);
 					DataElement::getError(true);
 					if (q && q->type!=T_UNASSIGNED) {
 						varWinAssign(variables, varnum, level, x, y);
 					}
-				}  
-			}  
+				}
+			}
+			const qint64 total = (qint64)v->data->arrayRows() * v->data->arrayCols();
+			if (rowItem->childCount() >= MAXSHOWNELEMENTS && total > MAXSHOWNELEMENTS) {
+				roomForElement(rowItem, total);
+			}
 		}
 		//
 		// if a map set initial values if any
 		if (v->data->type==T_MAP) {
 			for (std::map<std::string, DataElement*>::iterator it = v->data->map->data.begin(); it != v->data->map->data.end(); it++ ) {
 				varWinAssign(variables, varnum, level, QString::fromStdString(it->first));
+				if (rowItem->childCount() > MAXSHOWNELEMENTS) break;	// the "more" row is in
 			}
 		}
 	}
@@ -256,8 +284,30 @@ void VariableWin::varWinDropLevel(int level) {
     QString name = QString::number(level) + QStringLiteral(" ");
     QList<QTreeWidgetItem *> items = findItems(name, Qt::MatchStartsWith, COLUMNNAME);
     for (int n=items.size()-1; n>=0; n--) {
+        forgetChildren(items[n]);
+        rows.remove(items[n]->text(COLUMNNAME));
         delete items[n];
     }
+}
+
+void VariableWin::varWinRebuildBegin() {
+    // A Debug run going to a breakpoint at full speed does not report each
+    // assignment; at the stop the window is emptied and every variable is
+    // sent again. Remember which rows were open so the user's view survives.
+    expandedBeforeRebuild.clear();
+    for (auto it = rows.constBegin(); it != rows.constEnd(); ++it) {
+        if (it.value()->isExpanded()) expandedBeforeRebuild.insert(it.key());
+    }
+    rows.clear();
+    QTreeWidget::clear();
+}
+
+void VariableWin::varWinRebuildEnd() {
+    for (const QString &name : std::as_const(expandedBeforeRebuild)) {
+        QTreeWidgetItem *item = rows.value(name);
+        if (item) item->setExpanded(true);
+    }
+    expandedBeforeRebuild.clear();
 }
 
 void VariableWin::clear() {
@@ -265,5 +315,6 @@ void VariableWin::clear() {
     // to make sure that convert will reflect the current settings (user may change those any time)
     delete (convert);
     convert = new Convert(mainwin->locale);
+    rows.clear();
     QTreeWidget::clear();
 }

@@ -683,7 +683,7 @@ void BasicEdit::highlightCurrentLine() {
         // editor is in readOnly mode so line will be red (forbidden)
         lineColor = EditorTheme::current().readOnlyLine;
         blockColor = EditorTheme::current().readOnlyBlock;
-    }else if (runState==RUNSTATERUNDEBUG || runState==RUNSTATEDEBUG) {
+    }else if (runState==RUNSTATERUNDEBUG || runState==RUNSTATEDEBUG || runState==RUNSTATEDEBUGERROR) {
         // if we are executing in debug mode
         lineColor = EditorTheme::current().debugLine;
         blockColor = lineColor;

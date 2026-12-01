@@ -198,6 +198,8 @@ class Interpreter : public QThread
 		void run();
 		int debugMode;					// 0=normal run, 1=step execution, 2=run to breakpoint
 		QList<int> *debugBreakPoints;	// map of line numbers where break points ( pointer to breakpoint list in basicedit)
+		bool debugShowAllVariables;		// set by Pause during a normal Run: fill the variable window at the next stop
+		bool debugVariablesStale;		// assignments went unreported (fast Run to): rebuild the variable window at the next stop
 		int returnInt;					// return value from runcontroller emit
 		QString returnString;			// string return value, for TEXTCHAR
 		QImage returnImage;				// return value from runcontroller emit
@@ -212,6 +214,7 @@ class Interpreter : public QThread
 
 	signals:
 		void debugNextStep();
+		void debugStoppedOnError();
 		void fastGraphics();
 		//void stopRun();
 		void stopRunFinalized(bool);
@@ -238,6 +241,8 @@ class Interpreter : public QThread
 		void varWinAssign(Variables**, int, int, int, int);
 		void varWinAssign(Variables**, int, int, QString);
 		void varWinDropLevel(int);
+		void varWinRebuildBegin();
+		void varWinRebuildEnd();
 		void varWinDimArray(Variables**, int, int, int);
 		void resizeGraphWindow(int, int, qreal);
 		void mainWindowsVisible(int, bool);
@@ -321,6 +326,7 @@ class Interpreter : public QThread
 		// made drawing several times slower than the screen could show it.
 		bool graphicsPending;
 		std::chrono::steady_clock::time_point lastGraphicsUpdate;
+		std::chrono::steady_clock::time_point lastDebugTrace;	// last editor line move while running to a breakpoint at full speed
 		QString inputString;       // input string from user
 		int inputType;				// data type to convert the input into
 		double double_random_max;
@@ -333,6 +339,9 @@ class Interpreter : public QThread
 		void watchvariable(bool, int, int, int);
 		void watchvariable(bool, int, QString);
 		void watchdecurse(bool);
+		void watchallvariables();
+		bool skipWatch();
+		void debugWait(bool);
 
 		// MAT ADD/SUB/MUL/TRN/INV - matrix arithmetic straight over the array
 		// storage.  See the block comment above it in Interpreter.cpp for how

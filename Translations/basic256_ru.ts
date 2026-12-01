@@ -1477,7 +1477,7 @@ Please check your printer settings.</source>
     </message>
     <message>
         <source>Variable Watch</source>
-        <translation type="unfinished">Наблюдение за переменными</translation>
+        <translation>Наблюдение за переменными</translation>
     </message>
     <message>
         <source>&amp;Font</source>
@@ -1660,6 +1660,10 @@ Please check your printer settings.</source>
         <translation>&amp;Удалить все точки останова</translation>
     </message>
     <message>
+        <source>&amp;Pause</source>
+        <translation>&amp;Пауза</translation>
+    </message>
+    <message>
         <source>&amp;Online help...</source>
         <translation>Онлайн-&amp;справка...</translation>
     </message>
@@ -1801,32 +1805,48 @@ Please check your printer settings.</source>
 <context>
     <name>VariableWin</name>
     <message>
-        <source>Variable Watch</source>
-        <translation type="obsolete">Наблюдение за переменными</translation>
+        <source>Level - Name</source>
+        <translation>Уровень - Имя</translation>
     </message>
     <message>
-        <source>Name</source>
-        <translation type="obsolete">Имя переменной</translation>
+        <source>Ty</source>
+        <translation>Т</translation>
     </message>
     <message>
         <source>Value</source>
         <translation>Значение</translation>
     </message>
     <message>
-        <source>&lt;array </source>
-        <translation>&lt;массив </translation>
+        <source>Type: String</source>
+        <translation>Тип: строка</translation>
     </message>
     <message>
-        <source>Level - Name</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Integer</source>
+        <translation>Тип: целое</translation>
     </message>
     <message>
-        <source>&lt;unassigned&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Float</source>
+        <translation>Тип: вещественное</translation>
     </message>
     <message>
-        <source>&lt;&gt;unassigned&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>Type: Array</source>
+        <translation>Тип: массив</translation>
+    </message>
+    <message>
+        <source>Type: Reference</source>
+        <translation>Тип: ссылка</translation>
+    </message>
+    <message>
+        <source>Type: Map</source>
+        <translation>Тип: словарь</translation>
+    </message>
+    <message>
+        <source>?</source>
+        <translation>?</translation>
+    </message>
+    <message>
+        <source>... %1 more not shown</source>
+        <translation>... ещё %1 не показано</translation>
     </message>
 </context>
 <context>
