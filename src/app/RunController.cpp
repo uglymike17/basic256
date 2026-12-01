@@ -697,17 +697,30 @@ void RunController::showOnlineDocumentation() {
 	QDesktopServices::openUrl(QUrl("https://doc.basic256.org"));
 }
 
+// The documentation language that matches the IDE's interface language.
+// localecode is what the translator was loaded with (-l, or the system
+// locale); like QTranslator, a code with a region ("nl_BE") falls back to
+// its language part. Only languages that have a documentation section with
+// a page for every keyword are used -- Italian and Portuguese have a
+// translated IDE but no documentation yet, so they, and any other language,
+// get English.
+QString RunController::documentationLanguage() {
+	static const QStringList documented = {"de", "es", "fr", "hi", "nl", "ru"};
+	QString lang = mainwin->localecode.section('_', 0, 0).section('-', 0, 0).toLower();
+	return documented.contains(lang) ? lang : QString("en");
+}
+
 void RunController::showOnlineContextDocumentation() {
 	if(editwin){
 		QString w = editwin->getCurrentWord();
 		// doc.basic256.org fronts the Basic256-Docs Docusaurus site, serving the
 		// same pages at the root (no /Basic256-Docs/ base path). Per-keyword
-		// pages live at /docs/en/<keyword> with case-sensitive, lowercase file
-		// names, so lower-case the word under the cursor. Empty word -> home.
+		// pages live at /docs/<language>/<keyword> with case-sensitive, lowercase
+		// file names, so lower-case the word under the cursor. Empty word -> home.
 		if(w.isEmpty()){
 			QDesktopServices::openUrl(QUrl("https://doc.basic256.org"));
 		}else{
-			QDesktopServices::openUrl(QUrl("https://doc.basic256.org/docs/en/" + w.toLower()));
+			QDesktopServices::openUrl(QUrl("https://doc.basic256.org/docs/" + documentationLanguage() + "/" + w.toLower()));
 		}
 	}
 }
