@@ -3510,7 +3510,9 @@ foreachstmt:	B256FOREACH variable B256IN expr_dataelement {
 nextstmt:	B256NEXT variable {
 				if (numifs>0) {
 					if (iftabletype[numifs-1]==IFTABLETYPEFOR) {
-						if (iftablevariable[numifs-1]==varnumber[nvarnumber-1]) {
+						// pop the variable: leaving it on the stack let every FOR...NEXT
+						// grow varnumber[] by one until it ran past its end
+						if (iftablevariable[numifs-1]==varnumber[--nvarnumber]) {
 							symtableaddress[getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLCONTINUE)] = wordOffset;
 							addOp(OP_NEXT);
 							symtableaddress[getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLEXIT)] = wordOffset;
