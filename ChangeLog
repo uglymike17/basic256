@@ -6,6 +6,9 @@
 	* The editor checks the program while you type and underlines errors in red and warnings in orange, with the message in the status bar and under the mouse. It finds the compile errors a Run would report, and also a GOTO, GOSUB or CALL to something that does not exist, a call of an unknown function, a module function whose module is not included, and the wrong number of values for your own functions and subroutines. The line being typed is checked once the cursor leaves it.
 	* Preferences/User has three switches under Editor to turn the completion list, the hints and the checking off. The descriptions in the list and hints are in the IDE's language where the help pages are translated.
 	* Running programs with FOR loops many times in one IDE session no longer leads, in the end, to compile errors in programs that have none.
+	* New Run/Step Over (F10) and Run/Step Out (Shift+F11) for a Debug run. Step Over runs the current line, including any GOSUB, subroutine or function it calls, and stops at the next line. Step Out runs on until the current GOSUB, subroutine or function has returned and stops back on the line that called it. Both still stop at a breakpoint on the way. They are translated into all eight languages.
+	* Run to no longer stops a second time at a breakpoint on a line that makes a GOSUB, CALL or function call, when the call returns.
+	* An error caught by TRY/CATCH from inside a GOSUB, subroutine or function ends those calls, so a RETURN after the CATCH is reported as unexpected instead of going back into the TRY.
 
 2026-12-01 M. Vilain <uglymike17@gmail.com>
 	* F1 opens the help page for the word under the cursor in the language the IDE is shown in, for Dutch, French, German, Hindi, Italian, Portuguese, Russian and Spanish, as doc.basic256.org now has every keyword page in each of them. Any other language still opens the English page.

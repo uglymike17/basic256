@@ -63,3 +63,28 @@ catch
 end try
 offerror
 call n("a=3805 try/catch",a,3805)
+
+# An error inside a GOSUB caught by a TRY around it drops the GOSUB's return
+# address, so a later RETURN has nothing to go back to (it used to jump back
+# into the TRY and run the code after it a second time)
+goto trycatchgosubjump
+
+trycatchgosub:
+   throwerror 9999
+return
+
+trycatchgosubjump: ###
+tcgpass = 0
+tcgerror = 0
+try
+   gosub trycatchgosub
+catch
+end try
+tcgpass = tcgpass + 1
+try
+   return
+catch
+   tcgerror = lasterror
+end try
+call n("try/catch out of a gosub runs on once", tcgpass, 1)
+call n("try/catch out of a gosub leaves no return", tcgerror, 114)

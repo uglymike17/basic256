@@ -1417,6 +1417,14 @@ Por favor, veja a configuração da impressora.</translation>
         <translation>&amp;Passo</translation>
     </message>
     <message>
+        <source>Step &amp;Over</source>
+        <translation>Passo por &amp;cima</translation>
+    </message>
+    <message>
+        <source>Step O&amp;ut</source>
+        <translation>Passo para &amp;fora</translation>
+    </message>
+    <message>
         <location filename="../MainWindow.cpp" line="335"/>
         <source>&amp;Stop</source>
         <translation>&amp;Stop</translation>

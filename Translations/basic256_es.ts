@@ -1417,6 +1417,14 @@ Por favor, comprueba la configuración de la impresora.</translation>
         <translation>&amp;Paso</translation>
     </message>
     <message>
+        <source>Step &amp;Over</source>
+        <translation>Paso a paso por p&amp;rocedimientos</translation>
+    </message>
+    <message>
+        <source>Step O&amp;ut</source>
+        <translation>Paso a paso para sa&amp;lir</translation>
+    </message>
+    <message>
         <location filename="../MainWindow.cpp" line="335"/>
         <source>&amp;Stop</source>
         <translation>&amp;Stop</translation>

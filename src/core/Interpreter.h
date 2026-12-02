@@ -156,6 +156,7 @@ struct trycatchframe {
     int *catchAddr;
     int recurseLevel;
     int stackSize;
+    int callstackSize;	// return addresses to drop when the trap is sprung
 };
 
 // structure for the nested for statements
@@ -199,7 +200,10 @@ class Interpreter : public QThread
 		void setInputString(QString);	// used to return string vlues from runcontroller (into inputString)
 		void cleanup();
 		void run();
-		int debugMode;					// 0=normal run, 1=step execution, 2=run to breakpoint
+		int debugMode;					// 0=normal run, 1=step execution, 2=run to breakpoint,
+										// 3=step over (stop at a line no deeper than the last stop),
+										// 4=step out (stop at a line shallower than the last stop)
+		int debugCallDepth();			// GOSUB/CALL/function depth at the last debugger stop
 		QList<int> *debugBreakPoints;	// map of line numbers where break points ( pointer to breakpoint list in basicedit)
 		bool debugShowAllVariables;		// set by Pause during a normal Run: fill the variable window at the next stop
 		bool debugVariablesStale;		// assignments went unreported (fast Run to): rebuild the variable window at the next stop
@@ -345,6 +349,11 @@ class Interpreter : public QThread
 		void watchallvariables();
 		bool skipWatch();
 		void debugWait(bool);
+		bool debugStopHere();
+		// call depth (callstack->count(): GOSUB, CALL, functions, error
+		// handlers) when the debugger last stopped - Step Over and Step Out
+		// measure against it
+		int debugStopDepth;
 
 		// MAT ADD/SUB/MUL/TRN/INV - matrix arithmetic straight over the array
 		// storage.  See the block comment above it in Interpreter.cpp for how

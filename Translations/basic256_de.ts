@@ -1629,6 +1629,14 @@
         <translation>&amp;Einzelschritt</translation>
     </message>
     <message>
+        <source>Step &amp;Over</source>
+        <translation>Pro&amp;zedurschritt</translation>
+    </message>
+    <message>
+        <source>Step O&amp;ut</source>
+        <translation>Ausführen bis &amp;Rücksprung</translation>
+    </message>
+    <message>
         <location filename="../MainWindow.cpp" line="335"/>
         <source>&amp;Stop</source>
         <translation>&amp;Stopp</translation>

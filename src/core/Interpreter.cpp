@@ -24,6 +24,7 @@ Interpreter::Interpreter(QLocale *applocale, GraphicsBuffer *appgraphics, BasicK
 	  fileSecurity([this](const QString &what, const QString &resolved) { return askAllowFile(what, resolved); }) {
 	//yydebug = 1;
 	debugMode = 0;
+	debugStopDepth = 0;
 	debugBreakPoints = NULL;
 	debugShowAllVariables = false;
 	debugVariablesStale = false;
@@ -134,6 +135,7 @@ QString Interpreter::opname(int op) {
 	case OP_COUNTX : return QString("OP_COUNTX");
 	case OP_CURRENTDIR : return QString("OP_CURRENTDIR");
 	case OP_CURRLINE : return QString("OP_CURRLINE");
+	case OP_RESTORELINE : return QString("OP_RESTORELINE");
 	case OP_DAY : return QString("OP_DAY");
 	case OP_DBCLOSE : return QString("OP_DBCLOSE");
 	case OP_DBCLOSESET : return QString("OP_DBCLOSESET");
@@ -577,10 +579,11 @@ void Interpreter::watchdecurse(bool doit) {
 }
 
 bool Interpreter::skipWatch() {
-	// Running to a breakpoint at full speed: a blocking round trip to the
-	// variable window for every assignment would cost more than the program
-	// itself, so the window is left alone and rebuilt when the run stops
-	if (debugMode == 2 && settingsDebugSpeed <= SETTINGSDEBUGSPEEDMIN) {
+	// Running to a breakpoint (or stepping over or out of a call) at full
+	// speed: a blocking round trip to the variable window for every
+	// assignment would cost more than the program itself, so the window is
+	// left alone and rebuilt when the run stops
+	if (debugMode >= 2 && settingsDebugSpeed <= SETTINGSDEBUGSPEEDMIN) {
 		debugVariablesStale = true;
 		return true;
 	}
@@ -603,10 +606,29 @@ void Interpreter::watchallvariables() {
 	}
 }
 
+int Interpreter::debugCallDepth() {
+	return debugStopDepth;
+}
+
+bool Interpreter::debugStopHere() {
+	// Should a Debug run stop on the line about to run? Called on each line
+	// of the main program while debugMode is set.
+	if (debugMode == 1) return true;	// stepping, or Pause was pressed
+	if (debugBreakPoints && debugBreakPoints->contains(currentLine-1)) return true;
+	// Step Over runs whole calls, so it stops once the program is back at
+	// the depth it stopped at, or has returned out of it. Step Out runs
+	// until the current GOSUB, subroutine or function has returned.
+	const int depth = callstack->count();
+	if (debugMode == 3) return depth <= debugStopDepth;
+	if (debugMode == 4) return depth < debugStopDepth;
+	return false;
+}
+
 void Interpreter::debugWait(bool onError) {
 	// Park the interpreter thread until the user presses Step, Run to or Stop
 	// (or only Stop, after an error). The mutex is taken before the signal is
 	// sent so the GUI cannot wake us before we are waiting.
+	debugStopDepth = callstack->count();
 	flushGraphics();
 	if (debugVariablesStale) {
 		// rows may belong to calls that have since returned - start afresh
@@ -1261,6 +1283,7 @@ Interpreter::initialize() {
 	imageSmooth = false;
 	op = wordCode;
 	callstack = new addrStack();
+	debugStopDepth = 0;
 	onerrorstack = new addrStack();
 	onstopaddr = NULL;
 	trycatchstack = NULL;
@@ -1727,6 +1750,12 @@ nextop:
 			if(stack->height()>trycatchstack->stackSize){
 				stack->drop(stack->height()-trycatchstack->stackSize);
 			}
+			// and drop the return addresses of the calls the error came out of,
+			// or a later RETURN would go back into one of them (and Step Over
+			// would count them as still running)
+			while(callstack->count()>trycatchstack->callstackSize){
+				callstack->drop();
+			}
 			//delete trap
 			trycatchframe *temp_trycatchstack = trycatchstack;
 			trycatchstack=trycatchstack->next;
@@ -1763,7 +1792,7 @@ nextop:
                 .arg(opname(*op));
 
     if (optype(*op) == OPTYPE_INT) {
-        if ((*op) == OP_CURRLINE) {
+        if ((*op) == OP_CURRLINE || (*op) == OP_RESTORELINE) {
             int includeFileNumber = (long) *(op+1) >> 24;
             int currentLine       = (long) *(op+1) & 0xffffff;
             qDebug() << includeFileNumber << currentLine;
@@ -2460,9 +2489,10 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 							// do debug for the main program not included parts
 							// edit needs to eventually have tabs for includes and tracing and debugging
 							// would go three dimensional - but not right now
-							if ((debugMode==1) || (debugMode==2 && debugBreakPoints && debugBreakPoints->contains(currentLine-1))) {
+							if (debugStopHere()) {
 								// show step and runto options and wait for a button
-								// if we are stepping, at a break point or paused
+								// if we are stepping, at a break point, paused, or
+								// a Step Over / Step Out has finished
 								emit(seekLine(currentLine));
 								debugWait(false);
 							} else if (settingsDebugSpeed > SETTINGSDEBUGSPEEDMIN) {
@@ -2484,6 +2514,24 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 									emit(seekLine(currentLine));
 								}
 							}
+						}
+					}
+				}
+				break;
+
+				case OP_RESTORELINE: {
+					// Back on the calling line after a GOSUB, CALL or function
+					// call returned: the line number is put back for error
+					// messages, but no new line starts, so breakpoints and
+					// Step Over do not stop here. Step does (it shows the call
+					// finishing), and so do Step Over and Step Out once they
+					// have come out of the call they started in.
+					includeFileNumber = i >> 24;
+					currentLine = i & 0xffffff;
+					if (debugMode != 0 && includeFileNumber == 0) {
+						if (debugMode == 1 || (debugMode >= 3 && callstack->count() < debugStopDepth)) {
+							emit(seekLine(currentLine));
+							debugWait(false);
 						}
 					}
 				}
@@ -2674,6 +2722,7 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 					temp->catchAddr = wordCode + i;
 					temp->recurseLevel = variables->getrecurse();
 					temp->stackSize = stack->height();
+					temp->callstackSize = callstack->count();
 					temp->next = trycatchstack;
 					trycatchstack = temp;
 				}

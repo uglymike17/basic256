@@ -712,6 +712,14 @@ Please check your printer settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Step &amp;Over</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Step O&amp;ut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>&amp;Stop</source>
         <translation type="unfinished"></translation>
     </message>

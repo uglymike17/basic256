@@ -63,6 +63,7 @@ public:
 	void closeEvent(QCloseEvent *);
     void changeEvent(QEvent *);
     void setRunState(int);
+    void setDebugInCall(bool);	// the debugger stopped inside a GOSUB/CALL/function (enables Step Out)
     void dropEvent(QDropEvent *event);
     void dragEnterEvent(QDragEnterEvent *event);
     bool loadFile(QString);
@@ -151,6 +152,9 @@ public:
 	QAction * runact;
 	QAction * debugact;
 	QAction * stepact;
+	QAction * stepoveract;
+	QAction * stepoutact;
+	bool debugInCall = false;
 	QAction * bpact;
 	QAction * pauseact;
     QAction * stopact;

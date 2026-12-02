@@ -1400,6 +1400,14 @@ Check uw printer instelling.</translation>
         <translation>S&amp;tap vooruit</translation>
     </message>
     <message>
+        <source>Step &amp;Over</source>
+        <translation>Stap ov&amp;er</translation>
+    </message>
+    <message>
+        <source>Step O&amp;ut</source>
+        <translation>Stap &amp;uit</translation>
+    </message>
+    <message>
         <source>&amp;Stop</source>
         <translation>&amp;Stoppen</translation>
     </message>

@@ -1420,6 +1420,14 @@ Please check your printer settings.</source>
         <translation>&amp;Шаг</translation>
     </message>
     <message>
+        <source>Step &amp;Over</source>
+        <translation>Шаг с о&amp;бходом</translation>
+    </message>
+    <message>
+        <source>Step O&amp;ut</source>
+        <translation>Шаг с &amp;выходом</translation>
+    </message>
+    <message>
         <source>&amp;Stop</source>
         <translation>&amp;Стоп</translation>
     </message>
