@@ -766,15 +766,17 @@ QString RunController::documentationLanguage() {
 
 void RunController::showOnlineContextDocumentation() {
 	if(editwin){
-		QString w = editwin->getCurrentWord();
 		// doc.basic256.org fronts the Basic256-Docs Docusaurus site, serving the
-		// same pages at the root (no /Basic256-Docs/ base path). Per-keyword
-		// pages live at /docs/<language>/<keyword> with case-sensitive, lowercase
-		// file names, so lower-case the word under the cursor. Empty word -> home.
-		if(w.isEmpty()){
+		// same pages at the root (no /Basic256-Docs/ base path). Pages live at
+		// /docs/<language>/<page>; which page belongs to the word under the
+		// cursor comes from the language metadata (so "colour" opens color,
+		// "end case" opens case and "red" the colour constants). A variable,
+		// a label or a blank opens the home page rather than a missing one.
+		QString page = editwin->getCurrentDocPage();
+		if(page.isEmpty()){
 			QDesktopServices::openUrl(QUrl("https://doc.basic256.org"));
 		}else{
-			QDesktopServices::openUrl(QUrl("https://doc.basic256.org/docs/" + documentationLanguage() + "/" + w.toLower()));
+			QDesktopServices::openUrl(QUrl("https://doc.basic256.org/docs/" + documentationLanguage() + "/" + page));
 		}
 	}
 }

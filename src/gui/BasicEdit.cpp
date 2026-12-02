@@ -41,6 +41,8 @@
 #include "Constants.h"
 #include "EditorTheme.h"
 #include "EditSyntaxHighlighter.h"
+#include "CodeTokenizer.h"
+#include "LanguageMetadata.h"
 
 extern int guiState;
 
@@ -618,16 +620,14 @@ void BasicEdit::replaceString(QString from, QString to, bool reverse, bool cases
 	}
 }
 
-QString BasicEdit::getCurrentWord() {
-    // get the cursor and find the current word on this line
-    // anything but letters delimits
-    QString w;
+QString BasicEdit::getCurrentDocPage() {
+    // the same tokens the highlighter colours, so "end if", "colour",
+    // "darkgrey" or "tk_button" find their own page, not one named after the
+    // letters around the cursor
     QTextCursor t(textCursor());
-    QTextBlock b(t.block());
-    w = b.text();
-    w = w.left(w.indexOf(QRegularExpression("[^a-zA-Z0-9]"),t.positionInBlock()));
-    w = w.mid(w.lastIndexOf(QRegularExpression("[^a-zA-Z0-9]"))+1);
-    return w;
+    CodeToken tok = CodeTokenizer::tokenAt(t.block().text(), t.positionInBlock());
+    if (!tok.entry || tok.entry->hidden) return QString();
+    return tok.entry->doc;
 }
 
 int BasicEdit::lineNumberAreaWidth() {

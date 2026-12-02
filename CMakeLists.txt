@@ -129,8 +129,10 @@ set(SOURCES_GUI
     src/gui/BasicOutputPane.cpp
     src/gui/BasicOutputGrid.cpp
     src/gui/BasicWidget.cpp
+    src/gui/CodeTokenizer.cpp
     src/gui/EditSyntaxHighlighter.cpp
     src/gui/EditorTheme.cpp
+    src/gui/LanguageMetadata.cpp
     src/gui/LineNumberArea.cpp
     src/gui/MainWindow.cpp
     src/gui/MenuIndicatorStyle.cpp
@@ -149,8 +151,10 @@ set(HEADERS_GUI
     src/gui/BasicOutputPane.h
     src/gui/BasicOutputGrid.h
     src/gui/BasicWidget.h
+    src/gui/CodeTokenizer.h
     src/gui/EditSyntaxHighlighter.h
     src/gui/EditorTheme.h
+    src/gui/LanguageMetadata.h
     src/gui/LineNumberArea.h
     src/gui/MainWindow.h
     src/gui/MenuIndicatorStyle.h

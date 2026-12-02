@@ -12,16 +12,18 @@
  **  You should have received a copy of the GNU General Public License
  **  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  **/
- 
+
 #ifndef __EDITSYNTAXHIGHLIGHTER_H
 #define __EDITSYNTAXHIGHLIGHTER_H
 
 #include <QSyntaxHighlighter>
 #include <QTextCharFormat>
-#include <QRegularExpression>
 
 class QTextDocument;
 
+// Colours a program line by line. What counts as a keyword, a constant or a
+// module function comes from the language metadata (LanguageMetadata) and
+// the splitting of the line from CodeTokenizer, which F1 help uses too.
 class EditSyntaxHighlighter : public QSyntaxHighlighter
 {
     Q_OBJECT
@@ -29,32 +31,18 @@ class EditSyntaxHighlighter : public QSyntaxHighlighter
 public:
     EditSyntaxHighlighter(QTextDocument *parent = 0);
 
-    // Rebuild every rule from the current EditorTheme and repaint.
+    // Take the colours from the current EditorTheme and repaint.
     void applyTheme();
 
 protected:
     virtual void highlightBlock(const QString &text);
 
 private:
-    struct HighlightRule
-    {
-      QRegularExpression pattern;
-      QTextCharFormat format;
-    };
-    
-    typedef QVector< HighlightRule > VecHighlightRules;
-    
-    VecHighlightRules m_standardRules;
-    
-    void initKeywords();
-    void initConstants();
-    void initQuotes();
-    void initLabels();
-    void initNumbers();
-    void initComments();
-    
+    void initFormats();
+
     QTextCharFormat m_keywordFmt;
     QTextCharFormat m_constantFmt;
+    QTextCharFormat m_moduleFmt;
     QTextCharFormat m_quoteFmt;
     QTextCharFormat m_labelFmt;
     QTextCharFormat m_numberFmt;

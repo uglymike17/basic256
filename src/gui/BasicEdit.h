@@ -46,7 +46,10 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 		static bool isInExamples(const QString &file);
 		void findString(QString, bool, bool, bool);
         void replaceString(QString, QString, bool, bool, bool, bool);
-		QString getCurrentWord();
+		// docs page for the keyword, constant or module function under the
+		// cursor ("case", "colorconstants", "modules#the-math-module"), or ""
+		// when the cursor is on anything else
+		QString getCurrentDocPage();
 		void lineNumberAreaPaintEvent(QPaintEvent *event);
         void lineNumberAreaMouseClickEvent(QMouseEvent *event);
         void lineNumberAreaMouseWheelEvent(QWheelEvent *event);

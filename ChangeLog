@@ -1,3 +1,7 @@
+2026-12-02 M. Vilain <uglymike17@gmail.com>
+	* F1 opens the right help page for every keyword, however it is written: colour opens Color, end case and begin case open Case, input integer opens Input, red or error_divzero opens its list of constants, and a toolkit, turtle or math module function opens its module's page. On a variable or a label F1 opens the help home page.
+	* The Edit window colours keywords from the same list F1 uses. A variable such as mid$ is no longer coloured as the MID function, a label with _ in its name is coloured as a label, EOF is coloured as a constant, and functions from the toolkit, turtle and math modules are shown in italics.
+
 2026-12-01 M. Vilain <uglymike17@gmail.com>
 	* F1 opens the help page for the word under the cursor in the language the IDE is shown in, for Dutch, French, German, Hindi, Italian, Portuguese, Russian and Spanish, as doc.basic256.org now has every keyword page in each of them. Any other language still opens the English page.
 	* New Run/Pause (F6) stops a running program at its next line, so it can be looked at and then stepped, run on or stopped like a Debug run. The Variable Watch window fills in with every variable as the program pauses. A program looping inside an included file pauses when it is back in the main program.

@@ -79,6 +79,8 @@
         <file>../Translations/basic256_pt.qm</file>
         <file>../Translations/basic256_ru.qm</file>
         <file>../Translations/basic256_hi.qm</file>
+        <!-- the language metadata: keywords for the highlighter, F1 help, completion and hints -->
+        <file alias="language/basic256.json">language/basic256.json</file>
     </qresource>
 
 </RCC>
