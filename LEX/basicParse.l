@@ -80,6 +80,7 @@ extern int numparsewarnings;
 extern void clearRefArguments();
 extern void resolveRefArguments();
 extern int numargs; //need to be set to 0 when basicParse() start otherwise after a COMPILER_ERROR, the next rul will use the last value
+extern int nvarnumber; // the same: a compile that stops inside a statement leaves variables on that stack
 
 int linenumber;
 int column;
@@ -1572,6 +1573,7 @@ void count() {
 int basicParse(char *code) {
 	BEGIN(INITIAL);
 	numargs=0;
+	nvarnumber=0;
 	YY_BUFFER_STATE bp;
 	
 	numparsewarnings=0;
