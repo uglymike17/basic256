@@ -36,6 +36,13 @@ Usage:
 The output is meant to be committed and then maintained by hand, so the script
 will not overwrite an existing basic256.json unless --force is given. It always
 prints a report of everything it could not work out.
+
+Adding a command later: once its lexer and grammar rules exist,
+
+  python utility_maintenance_programs/build_language_metadata.py --entry WORD
+
+prints its entry, ready to paste into basic256.json (and what still needs
+doing by hand); check_language_metadata.py then confirms it fits.
 """
 
 import argparse
@@ -1243,6 +1250,42 @@ def write_json(path, data):
         f.write("\n")
 
 
+def print_entry(word, docs_root):
+    """--entry: the generated entry for one new (or changed) keyword, for
+    pasting into the hand-maintained basic256.json. Works without the docs
+    checkout too - a brand-new command has no page yet - but then has no
+    parameter names, summary or example."""
+    have_docs = os.path.isdir(os.path.join(docs_root, "docs", "en"))
+    if not have_docs:
+        print("(docs not found at %s: no parameter names, summary or example)\n" % docs_root)
+        docs_root = os.path.join(REPO, "no-docs")      # parse_docs finds no pages
+    meta, _ = build(docs_root)
+    w = word.strip().lower()
+    w = re.sub(r"\s+", " ", w)
+    found = [e for e in meta["keywords"] + meta["moduleEntries"]
+             if w in (e["name"].lower(), e.get("token", "").lower())
+             or w in [s.lower() for s in e.get("spellings", [])]]
+    if not found:
+        print("'%s' is neither a keyword in LEX/basicParse.l nor a function in Modules/*.kbs.\n"
+              "Add the lexer definition and its rule (returning a B256 token) first." % word)
+        return 1
+    for e in found:
+        where = "moduleEntries" if e.get("module") else "keywords"
+        print("// for the \"%s\" list in resources/language/basic256.json, in alphabetical order by name"
+              % where)
+        print(json.dumps(e, ensure_ascii=False, indent=1))
+        notes = [(k, v) for k, vs in sorted(report.items()) for v in vs
+                 if re.match(r"^%s\b" % re.escape(e["name"]), v) and (have_docs or "doc" not in k)]
+        if notes:
+            print("\nto finish by hand:")
+            for k, v in notes:
+                print("   %s: %s" % (k, v))
+        print()
+    print("Then check it: python utility_maintenance_programs/check_language_metadata.py --docs %s"
+          % (docs_root if have_docs else "<Basic-Doc2 checkout>"))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--docs", default=os.environ.get("BASIC256_DOCS",
@@ -1251,7 +1294,13 @@ def main():
     ap.add_argument("--out", default=os.path.join(REPO, "resources", "language"))
     ap.add_argument("--force", action="store_true", help="overwrite an existing basic256.json")
     ap.add_argument("--dry-run", action="store_true", help="only print the report")
+    ap.add_argument("--entry", metavar="WORD",
+                    help="print the entry for one keyword (any spelling, or its B256 token) or module "
+                         "function, ready to paste into basic256.json; writes nothing")
     args = ap.parse_args()
+
+    if args.entry:
+        return print_entry(args.entry, args.docs)
 
     if not os.path.isdir(os.path.join(args.docs, "docs", "en")):
         sys.exit("docs not found at %s (use --docs)" % args.docs)
@@ -1284,4 +1333,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
