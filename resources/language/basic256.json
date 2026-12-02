@@ -1017,7 +1017,7 @@
     "ascending"
    ],
    "match": "ascending",
-   "kind": "statement",
+   "kind": "keyword",
    "category": "arrays",
    "module": null,
    "forms": [
@@ -1028,6 +1028,9 @@
      "params": [],
      "grammar": "B256ASCENDING"
     }
+   ],
+   "partOf": [
+    "sort"
    ],
    "noArgsColonRule": false,
    "doc": "sort",
@@ -3493,7 +3496,7 @@
     "descending"
    ],
    "match": "descending",
-   "kind": "statement",
+   "kind": "keyword",
    "category": "arrays",
    "module": null,
    "forms": [
@@ -3504,6 +3507,9 @@
      "params": [],
      "grammar": "B256DESCENDING"
     }
+   ],
+   "partOf": [
+    "sort"
    ],
    "noArgsColonRule": false,
    "doc": "sort",
@@ -8126,7 +8132,7 @@
     "ignorecase"
    ],
    "match": "ignorecase",
-   "kind": "statement",
+   "kind": "keyword",
    "category": "arrays",
    "module": null,
    "forms": [
@@ -8137,6 +8143,9 @@
      "params": [],
      "grammar": "B256IGNORECASE"
     }
+   ],
+   "partOf": [
+    "sort"
    ],
    "noArgsColonRule": false,
    "doc": "sort",
@@ -10791,7 +10800,7 @@
     }
    ],
    "noArgsColonRule": false,
-   "doc": null,
+   "doc": "variables",
    "hidden": false
   },
   {

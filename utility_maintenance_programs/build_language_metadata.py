@@ -130,8 +130,12 @@ DOC_BY_TOKEN = {
     "B256INPUTINT": "input", "B256INPUTFLOAT": "input", "B256INPUTSTRING": "input",
     "B256OPENB": "open", "B256OPENFILEDIALOG": "opensavefiledialog",
     "B256SAVEFILEDIALOG": "opensavefiledialog", "B256GETARRAYBASE": "arraybase",
-    "B256IGNORECASE": "sort", "B256REGEXMINIMAL": "regexminimal",
+    "B256IGNORECASE": "sort", "B256REGEXMINIMAL": "regexminimal", "B256LET": "variables",
 }
+
+# Words that only appear inside another statement (SORT a ASCENDING), whose
+# grammar rules nevertheless look like little statements of their own
+KEYWORD_PARTS = {"B256ASCENDING": "B256SORT", "B256DESCENDING": "B256SORT", "B256IGNORECASE": "B256SORT"}
 
 # Keywords that exist on purpose without documentation or completion
 HIDDEN_TOKENS = {"B256DEBUGINFO"}
@@ -1005,6 +1009,9 @@ def build(docs_root):
                            for f in forms):
             kind = "operator"         # NOT expr
             u["secondary"].add("prefix")
+        elif tok in KEYWORD_PARTS:
+            kind = "keyword"
+            u["secondary"].add("part:" + KEYWORD_PARTS[tok])
         elif any(f["context"] == "statement" for f in forms):
             kind = "statement"
         elif forms:

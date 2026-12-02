@@ -4,3 +4,7 @@ build/
 # Left behind by TestSuite/testsuite_filegate_include.kbs: the gate test has to
 # make a folder inside the program folder, and there is no RMDIR to remove it.
 TestSuite/filegatesub/
+
+# Python bytecode left by utility_maintenance_programs/check_language_metadata.py,
+# which imports build_language_metadata.py
+__pycache__/

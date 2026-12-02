@@ -336,6 +336,28 @@ jobs:
         if-no-files-found: error
         path: ${{ github.workspace }}/BASIC256-*.exe
 
+  language-metadata:
+    # resources/language/basic256.json describes every keyword for the
+    # highlighter, completion, hints and F1 help, and is maintained by hand.
+    # This fails when it no longer matches the lexer, the grammar or
+    # Modules/*.kbs -- e.g. a new keyword without an entry, a new form
+    # without its parameters, or a no-argument statement missing its
+    # {stmt}":" lexer rule. Seconds to run, no build needed.
+    name: Language metadata check
+    runs-on: ubuntu-22.04
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Install Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.x'
+
+    - name: Check language metadata against lexer, grammar and modules
+      run: |
+        python utility_maintenance_programs/check_language_metadata.py
+
   flagsoff-dress-rehearsal:
     # Phase 3 gate: a desktop build with all six BASIC256_ENABLE_*
     # flags OFF is a cheap simulation of the WASM feature surface. Must
