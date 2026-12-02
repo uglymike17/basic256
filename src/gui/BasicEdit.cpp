@@ -45,6 +45,7 @@
 #include "LanguageMetadata.h"
 #include "ProgramSymbols.h"
 #include "CodeCompleter.h"
+#include "CodeHinter.h"
 
 extern int guiState;
 
@@ -105,6 +106,9 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
     if (guiState != GUISTATEAPP) {
         completer = new CodeCompleter(this, symbols);
         connect(completer, &CodeCompleter::hint, this, &BasicEdit::changeStatusBar);
+        // parameter hints and hover tips; "abs(|)" from the list shows its hint at once
+        hinter = new CodeHinter(this, symbols);
+        connect(completer, &CodeCompleter::inserted, hinter, &CodeHinter::trigger);
     }
 }
 
@@ -191,6 +195,7 @@ void
 BasicEdit::keyPressEvent(QKeyEvent *e) {
 	e->accept();
 	if (completer && completer->keyPressBefore(e)) return;
+	if (hinter && hinter->keyPressBefore(e)) return;
     //Autoindent new line as previous one
 	if (e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter){
 		QPlainTextEdit::keyPressEvent(e);
@@ -212,6 +217,7 @@ BasicEdit::keyPressEvent(QKeyEvent *e) {
 		QPlainTextEdit::keyPressEvent(e);
 	}
 	if (completer) completer->keyPressAfter(e);
+	if (hinter) hinter->keyPressAfter(e);
 }
 
 

@@ -131,6 +131,8 @@ set(SOURCES_GUI
     src/gui/BasicWidget.cpp
     src/gui/CodeCompleter.cpp
     src/gui/CodeCompletion.cpp
+    src/gui/CodeHinter.cpp
+    src/gui/CodeHints.cpp
     src/gui/CodeTokenizer.cpp
     src/gui/EditSyntaxHighlighter.cpp
     src/gui/EditorTheme.cpp
@@ -156,6 +158,8 @@ set(HEADERS_GUI
     src/gui/BasicWidget.h
     src/gui/CodeCompleter.h
     src/gui/CodeCompletion.h
+    src/gui/CodeHinter.h
+    src/gui/CodeHints.h
     src/gui/CodeTokenizer.h
     src/gui/EditSyntaxHighlighter.h
     src/gui/EditorTheme.h

@@ -54,6 +54,8 @@ public:
 signals:
 	// one line about the highlighted entry, for the status bar
 	void hint(const QString &text);
+	// an entry has just been written into the editor
+	void inserted();
 
 private slots:
 	void insert(const QModelIndex &index);

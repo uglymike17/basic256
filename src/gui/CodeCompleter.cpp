@@ -241,6 +241,7 @@ void CodeCompleter::insert(const QModelIndex &index) {
 	c.setPosition(start + x.selStart);
 	if (x.selLength) c.setPosition(start + x.selStart + x.selLength, QTextCursor::KeepAnchor);
 	m_editor->setTextCursor(c);
+	emit inserted();
 }
 
 void CodeCompleter::highlighted(const QModelIndex &index) {
