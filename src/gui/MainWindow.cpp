@@ -388,6 +388,13 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     stepact = runmenu->addAction(basicIcons->stepIcon, QObject::tr("S&tep"));
     stepact->setShortcut(Qt::Key_F11);
     stepact->setEnabled(false);
+    // F10 / Shift+F11 as in most IDEs; Ctrl+F11 is already Run to
+    stepoveract = runmenu->addAction(QObject::tr("Step &Over"));
+    stepoveract->setShortcut(Qt::Key_F10);
+    stepoveract->setEnabled(false);
+    stepoutact = runmenu->addAction(QObject::tr("Step O&ut"));
+    stepoutact->setShortcut(Qt::Key_F11 + Qt::SHIFT);
+    stepoutact->setEnabled(false);
     bpact = runmenu->addAction(basicIcons->breakIcon, QObject::tr("Run &to"));
     bpact->setShortcut(Qt::Key_F11 + Qt::CTRL);
     bpact->setEnabled(false);
@@ -530,6 +537,8 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     QObject::connect(debugact, SIGNAL(triggered()), rc, SLOT(startDebug()));
     QObject::connect(stepact, SIGNAL(triggered()), rc, SLOT(stepThrough()));
     QObject::connect(bpact, SIGNAL(triggered()), rc, SLOT(stepBreakPoint()));
+    QObject::connect(stepoveract, SIGNAL(triggered()), rc, SLOT(stepOver()));
+    QObject::connect(stepoutact, SIGNAL(triggered()), rc, SLOT(stepOut()));
     QObject::connect(pauseact, SIGNAL(triggered()), rc, SLOT(pauseRun()));
     QObject::connect(stopact, SIGNAL(triggered()), rc, SLOT(stopRun()));
     QObject::connect(runmenu, SIGNAL(aboutToShow()), this, SLOT(updateBreakPointsAction()));
@@ -921,6 +930,8 @@ void MainWindow::configureGuiState() {
         pasteact->setVisible(false);
         debugact->setVisible(false);
         stepact->setVisible(false);
+        stepoveract->setVisible(false);
+        stepoutact->setVisible(false);
         bpact->setVisible(false);
         pauseact->setVisible(false);
         edit_whitespace_act->setVisible(false);
@@ -1101,6 +1112,13 @@ void MainWindow::updateEditorButtons(){
     }
 }
 
+void MainWindow::setDebugInCall(bool inCall) {
+    // set at every debugger stop - setRunState() returns early when the state
+    // (Debug) has not changed, so Step Out is updated here as well
+    debugInCall = inCall;
+    stepoutact->setEnabled(runState==RUNSTATEDEBUG && debugInCall);
+}
+
 void MainWindow::setRunState(int state) {
     // set the menus, menu options, and tool bar items to
     // correct state based on the stop/run/debug status
@@ -1160,6 +1178,10 @@ void MainWindow::setRunState(int state) {
     debugact->setEnabled(userCanInteractWithGUI && isEditorWindowActive);
     stepact->setEnabled(state==RUNSTATEDEBUG || state==RUNSTATERUNDEBUG);
     bpact->setEnabled(state==RUNSTATEDEBUG);
+    // Step Over / Step Out only from a stop: while running they would just
+    // change where it stops next, which Pause and Step already cover
+    stepoveract->setEnabled(state==RUNSTATEDEBUG);
+    stepoutact->setEnabled(state==RUNSTATEDEBUG && debugInCall);
     // Pause stops a Run, or a Debug run heading for a breakpoint, at the next
     // line; the IDE's -r/-a modes run without the editor and cannot pause
     pauseact->setEnabled((state==RUNSTATERUN || state==RUNSTATERUNDEBUG) && guiState==GUISTATENORMAL);
