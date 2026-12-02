@@ -137,6 +137,7 @@ set(SOURCES_GUI
     src/gui/CodeHints.cpp
     src/gui/CodeTokenizer.cpp
     src/gui/EditSyntaxHighlighter.cpp
+    src/gui/EditorAssist.cpp
     src/gui/EditorTheme.cpp
     src/gui/LanguageMetadata.cpp
     src/gui/LineNumberArea.cpp
@@ -165,6 +166,7 @@ set(HEADERS_GUI
     src/gui/CodeHints.h
     src/gui/CodeTokenizer.h
     src/gui/EditSyntaxHighlighter.h
+    src/gui/EditorAssist.h
     src/gui/EditorTheme.h
     src/gui/LanguageMetadata.h
     src/gui/LineNumberArea.h

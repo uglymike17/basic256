@@ -83,6 +83,14 @@
         <source>Replace completed.</source>
         <translation>Vervanging uitgevoerd.</translation>
     </message>
+    <message>
+        <source>Error: </source>
+        <translation>Fout: </translation>
+    </message>
+    <message>
+        <source>Warning: </source>
+        <translation>Waarschuwing: </translation>
+    </message>
 </context>
 <context>
     <name>DocumentationWin</name>
@@ -1126,6 +1134,22 @@
         <source>Tabloid (279.4 x 431.8 mm)</source>
         <translation>Tabloid (279,4 x 431,8 mm)</translation>
     </message>
+    <message>
+        <source>Editor</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Show the completion list while typing (Ctrl+Space shows it any time)</source>
+        <translation>Toon de aanvullijst tijdens het typen (Ctrl+Spatie toont die altijd)</translation>
+    </message>
+    <message>
+        <source>Show parameter hints and tips under the mouse (Ctrl+Shift+Space shows a hint any time)</source>
+        <translation>Toon parameterhints en tips onder de muis (Ctrl+Shift+Spatie toont altijd een hint)</translation>
+    </message>
+    <message>
+        <source>Check the program while typing and underline its errors</source>
+        <translation>Controleer het programma tijdens het typen en onderstreep de fouten</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -1854,6 +1878,170 @@ Check uw printer instelling.</translation>
     <message>
         <source>Do you really want to delete selected persistent settings?</source>
         <translation>Wilt u de geselecteerde blijvende instellingen echt wissen?</translation>
+    </message>
+</context>
+<context>
+    <name>CodeCompletion</name>
+    <message>
+        <source>statement</source>
+        <translation>opdracht</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>functie</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>constante</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>operator</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>sleutelwoord</translation>
+    </message>
+    <message>
+        <source>template</source>
+        <translation>sjabloon</translation>
+    </message>
+    <message>
+        <source>label</source>
+        <translation>label</translation>
+    </message>
+    <message>
+        <source>subroutine</source>
+        <translation>subroutine</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>variabele</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>array</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (globaal)</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHints</name>
+    <message>
+        <source>statement</source>
+        <translation>opdracht</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>functie</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>constante</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>operator</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>sleutelwoord</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>variabele</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>array</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (globaal)</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 van %2</translation>
+    </message>
+    <message>
+        <source>%1, line %2</source>
+        <translation>%1, regel %2</translation>
+    </message>
+    <message>
+        <source>line %1</source>
+        <translation>regel %1</translation>
+    </message>
+    <message>
+        <source>function, %1</source>
+        <translation>functie, %1</translation>
+    </message>
+    <message>
+        <source>subroutine, %1</source>
+        <translation>subroutine, %1</translation>
+    </message>
+    <message>
+        <source>label, %1</source>
+        <translation>label, %1</translation>
+    </message>
+    <message>
+        <source>first used on %1</source>
+        <translation>voor het eerst gebruikt op %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeDiagnostics</name>
+    <message>
+        <source>%1 arguments</source>
+        <translation>%1 argumenten</translation>
+    </message>
+    <message>
+        <source>1 argument</source>
+        <translation>1 argument</translation>
+    </message>
+    <message>
+        <source>%1 takes %2, not %3</source>
+        <translation>%1 verwacht %2, niet %3</translation>
+    </message>
+    <message>
+        <source>%1 is a function: use its value in an expression instead of CALL</source>
+        <translation>%1 is een functie: gebruik de waarde in een expressie in plaats van CALL</translation>
+    </message>
+    <message>
+        <source>%1 is a subroutine: run it with CALL %1(...)</source>
+        <translation>%1 is een subroutine: start die met CALL %1(...)</translation>
+    </message>
+    <message>
+        <source>In included file &apos;%1&apos;, line %2: %3</source>
+        <translation>In ingevoegd bestand &apos;%1&apos;, regel %2: %3</translation>
+    </message>
+    <message>
+        <source>There is no function called %1</source>
+        <translation>Er is geen functie met de naam %1</translation>
+    </message>
+    <message>
+        <source>There is no label called %1</source>
+        <translation>Er is geen label met de naam %1</translation>
+    </message>
+    <message>
+        <source>There is no label or subroutine called %1</source>
+        <translation>Er is geen label of subroutine met de naam %1</translation>
+    </message>
+    <message>
+        <source>There is no subroutine called %1</source>
+        <translation>Er is geen subroutine met de naam %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHinter</name>
+    <message>
+        <source>Error:</source>
+        <translation>Fout:</translation>
+    </message>
+    <message>
+        <source>Warning:</source>
+        <translation>Waarschuwing:</translation>
     </message>
 </context>
 </TS>

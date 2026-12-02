@@ -24,6 +24,7 @@
 #include <QTextBlock>
 
 #include "CodeCompleter.h"
+#include "EditorAssist.h"
 #include "ProgramSymbols.h"
 
 namespace {
@@ -123,6 +124,7 @@ void CodeCompleter::keyPressAfter(QKeyEvent *e) {
 		narrow();
 		return;
 	}
+	if (!EditorAssist::instance().autoComplete()) return;		// Ctrl+Space only
 	if (e->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) return;
 	const QString t = e->text();
 	if (t.size() == 1 && (isWordChar(t.at(0)) || t.at(0) == QLatin1Char(' '))) open(false);

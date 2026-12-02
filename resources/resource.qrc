@@ -81,6 +81,15 @@
         <file>../Translations/basic256_hi.qm</file>
         <!-- the language metadata: keywords for the highlighter, F1 help, completion and hints -->
         <file alias="language/basic256.json">language/basic256.json</file>
+        <!-- summaries in the IDE languages, from the translated docs -->
+        <file alias="language/basic256_de.json">language/basic256_de.json</file>
+        <file alias="language/basic256_es.json">language/basic256_es.json</file>
+        <file alias="language/basic256_fr.json">language/basic256_fr.json</file>
+        <file alias="language/basic256_hi.json">language/basic256_hi.json</file>
+        <file alias="language/basic256_it.json">language/basic256_it.json</file>
+        <file alias="language/basic256_nl.json">language/basic256_nl.json</file>
+        <file alias="language/basic256_pt.json">language/basic256_pt.json</file>
+        <file alias="language/basic256_ru.json">language/basic256_ru.json</file>
     </qresource>
 
 </RCC>

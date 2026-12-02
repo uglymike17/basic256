@@ -98,6 +98,14 @@
         <source>Replace completed.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Error: </source>
+        <translation>Error: </translation>
+    </message>
+    <message>
+        <source>Warning: </source>
+        <translation>Aviso: </translation>
+    </message>
 </context>
 <context>
     <name>DocumentationWin</name>
@@ -1087,6 +1095,22 @@
         <source>Tabloid (279.4 x 431.8 mm)</source>
         <translation>Tabloid (279,4 x 431,8 mm)</translation>
     </message>
+    <message>
+        <source>Editor</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Show the completion list while typing (Ctrl+Space shows it any time)</source>
+        <translation>Mostrar la lista de autocompletado al escribir (Ctrl+Espacio la muestra en cualquier momento)</translation>
+    </message>
+    <message>
+        <source>Show parameter hints and tips under the mouse (Ctrl+Shift+Space shows a hint any time)</source>
+        <translation>Mostrar ayudas de parámetros y consejos bajo el ratón (Ctrl+Mayús+Espacio muestra una ayuda en cualquier momento)</translation>
+    </message>
+    <message>
+        <source>Check the program while typing and underline its errors</source>
+        <translation>Comprobar el programa al escribir y subrayar sus errores</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -1790,6 +1814,170 @@ Por favor, comprueba la configuración de la impresora.</translation>
     <message>
         <source>Do you really want to delete selected persistent settings?</source>
         <translation>¿Seguro que quiere borrar los ajustes persistentes seleccionados?</translation>
+    </message>
+</context>
+<context>
+    <name>CodeCompletion</name>
+    <message>
+        <source>statement</source>
+        <translation>instrucción</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>función</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>constante</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>operador</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>palabra clave</translation>
+    </message>
+    <message>
+        <source>template</source>
+        <translation>plantilla</translation>
+    </message>
+    <message>
+        <source>label</source>
+        <translation>etiqueta</translation>
+    </message>
+    <message>
+        <source>subroutine</source>
+        <translation>subrutina</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>variable</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>array</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (global)</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHints</name>
+    <message>
+        <source>statement</source>
+        <translation>instrucción</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>función</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>constante</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>operador</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>palabra clave</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>variable</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>array</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (global)</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message>
+        <source>%1, line %2</source>
+        <translation>%1, línea %2</translation>
+    </message>
+    <message>
+        <source>line %1</source>
+        <translation>línea %1</translation>
+    </message>
+    <message>
+        <source>function, %1</source>
+        <translation>función, %1</translation>
+    </message>
+    <message>
+        <source>subroutine, %1</source>
+        <translation>subrutina, %1</translation>
+    </message>
+    <message>
+        <source>label, %1</source>
+        <translation>etiqueta, %1</translation>
+    </message>
+    <message>
+        <source>first used on %1</source>
+        <translation>usada por primera vez en %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeDiagnostics</name>
+    <message>
+        <source>%1 arguments</source>
+        <translation>%1 argumentos</translation>
+    </message>
+    <message>
+        <source>1 argument</source>
+        <translation>1 argumento</translation>
+    </message>
+    <message>
+        <source>%1 takes %2, not %3</source>
+        <translation>%1 recibe %2, no %3</translation>
+    </message>
+    <message>
+        <source>%1 is a function: use its value in an expression instead of CALL</source>
+        <translation>%1 es una función: usa su valor en una expresión en lugar de CALL</translation>
+    </message>
+    <message>
+        <source>%1 is a subroutine: run it with CALL %1(...)</source>
+        <translation>%1 es una subrutina: ejecútala con CALL %1(...)</translation>
+    </message>
+    <message>
+        <source>In included file &apos;%1&apos;, line %2: %3</source>
+        <translation>En el archivo incluido &apos;%1&apos;, línea %2: %3</translation>
+    </message>
+    <message>
+        <source>There is no function called %1</source>
+        <translation>No hay ninguna función llamada %1</translation>
+    </message>
+    <message>
+        <source>There is no label called %1</source>
+        <translation>No hay ninguna etiqueta llamada %1</translation>
+    </message>
+    <message>
+        <source>There is no label or subroutine called %1</source>
+        <translation>No hay ninguna etiqueta ni subrutina llamada %1</translation>
+    </message>
+    <message>
+        <source>There is no subroutine called %1</source>
+        <translation>No hay ninguna subrutina llamada %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHinter</name>
+    <message>
+        <source>Error:</source>
+        <translation>Error:</translation>
+    </message>
+    <message>
+        <source>Warning:</source>
+        <translation>Aviso:</translation>
     </message>
 </context>
 </TS>

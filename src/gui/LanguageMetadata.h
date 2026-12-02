@@ -52,6 +52,11 @@ public:
 	// every lookup simply finds nothing.
 	static const LanguageMetadata &instance();
 
+	// Use the summaries of resources/language/basic256_<lang>.json ("de",
+	// "pt_PT" -> "pt"); entries it does not cover, and English, keep the
+	// English ones. Pointers into entries() stay valid.
+	static void setLanguage(const QString &localeCode);
+
 	bool isLoaded() const { return m_loaded; }
 	const QVector<LanguageEntry> &entries() const { return m_entries; }
 
@@ -78,6 +83,8 @@ public:
 private:
 	LanguageMetadata();
 	void load();
+	static LanguageMetadata &mutableInstance();
+	void applyLanguage(const QString &lang);
 	void addEntry(const QJsonObject &o, bool module);
 
 	bool m_loaded = false;
@@ -85,6 +92,7 @@ private:
 	QHash<QString, int> m_byWord;					// spelling -> index in m_entries
 	QHash<QString, QVector<MultiWord>> m_multi;		// first word -> candidates
 	QVector<Snippet> m_snippets;
+	QStringList m_englishSummaries;		// per entry, to go back to English
 };
 
 #endif	// __LANGUAGEMETADATA_H

@@ -44,6 +44,7 @@
 
 #include "Settings.h"
 #include "Version.h"
+#include "LanguageMetadata.h"
 #include "MainWindow.h"
 #include "MenuIndicatorStyle.h"
 #include "BasicEdit.h"
@@ -353,6 +354,9 @@ int main(int argc, char *argv[]) {
     if (!ok) ok = kbTranslator.load("basic256_" + localecode, "/usr/local/share/basic256/");  // alternative location
 #endif
     qapp.installTranslator(&kbTranslator);
+    // the keyword summaries in completion and hints follow the IDE's language,
+    // but only where the IDE itself is translated (WASM stays English)
+    if (!kbTranslator.isEmpty()) LanguageMetadata::setLanguage(localecode);
 
     MainWindow mainwin(nullptr, Qt::WindowFlags(), localecode, guimode, fullScreen);
     mainwin.setObjectName( "mainwin" );

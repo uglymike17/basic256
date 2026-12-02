@@ -55,6 +55,9 @@ public:
 public slots:
 	// show the parameter hint if the cursor is in a call's arguments
 	void trigger();
+	// the same, unless hints are switched off in Preferences (after an
+	// entry was taken from the completion list)
+	void autoTrigger();
 
 protected:
 	bool eventFilter(QObject *watched, QEvent *event) override;

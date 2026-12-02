@@ -109,7 +109,7 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
         connect(completer, &CodeCompleter::hint, this, &BasicEdit::changeStatusBar);
         // parameter hints and hover tips; "abs(|)" from the list shows its hint at once
         hinter = new CodeHinter(this, symbols);
-        connect(completer, &CodeCompleter::inserted, hinter, &CodeHinter::trigger);
+        connect(completer, &CodeCompleter::inserted, hinter, &CodeHinter::autoTrigger);
     }
 
     // the live check: underlines what the parser and the name checks find
@@ -120,15 +120,28 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
         diagnostics->setFolderProvider([this]() {
             return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
         });
+        // a line is not marked while it is being typed - "circle 10," is
+        // not finished yet - only once the cursor has left it
+        connect(this, &QPlainTextEdit::cursorPositionChanged, this, [this]() {
+            if (editingLine >= 0 && textCursor().blockNumber() != editingLine) {
+                editingLine = -1;
+                highlightCurrentLine();
+            }
+        });
+        connect(completer, &CodeCompleter::inserted, this, [this]() { editingLine = textCursor().blockNumber(); });
         connect(diagnostics, &ProgramDiagnostics::updated, this, &BasicEdit::highlightCurrentLine);
         connect(diagnostics, &ProgramDiagnostics::updated, this, &BasicEdit::cursorMove);
         hinter->setDiagnosticProvider([this](int line, int column) {
-            const Diagnostic *d = diagnostics->at(line, column);
+            const Diagnostic *d = hideDiagnostic(line) ? nullptr : diagnostics->at(line, column);
             return d ? QPair<bool, QString>(d->error, d->text) : QPair<bool, QString>(false, QString());
         });
     }
 }
 
+
+bool BasicEdit::hideDiagnostic(int line) const {
+    return editingLine >= 0 && line - 1 == editingLine && textCursor().blockNumber() == editingLine;
+}
 
 BasicEdit::~BasicEdit() {
     if (breakPoints) {
@@ -155,7 +168,7 @@ BasicEdit::cursorMove() {
 	QString status = tr("Line: ") + QString::number(t.blockNumber()+1)
 		+ tr(" Character: ") + QString::number(t.positionInBlock());
 	// what the live check found on this line, if anything
-	const Diagnostic *d = diagnostics ? diagnostics->onLine(t.blockNumber() + 1) : nullptr;
+	const Diagnostic *d = diagnostics && !hideDiagnostic(t.blockNumber() + 1) ? diagnostics->onLine(t.blockNumber() + 1) : nullptr;
 	if (d) status += QStringLiteral("   ") + QChar(0x2014) + QStringLiteral("   ") + (d->error ? tr("Error: ") : tr("Warning: ")) + d->text;
 	emit(changeStatusBar(status));
 }
@@ -215,6 +228,7 @@ BasicEdit::goToLine(int newLine) {
 void
 BasicEdit::keyPressEvent(QKeyEvent *e) {
 	e->accept();
+	const int revision = document()->revision();
 	if (completer && completer->keyPressBefore(e)) return;
 	if (hinter && hinter->keyPressBefore(e)) return;
     //Autoindent new line as previous one
@@ -239,6 +253,9 @@ BasicEdit::keyPressEvent(QKeyEvent *e) {
 	}
 	if (completer) completer->keyPressAfter(e);
 	if (hinter) hinter->keyPressAfter(e);
+	// typing in a line: its problems wait until the cursor leaves it
+	if (diagnostics && document()->revision() != revision)
+		editingLine = textCursor().blockNumber();
 }
 
 
@@ -880,6 +897,7 @@ void BasicEdit::highlightCurrentLine() {
     // wavy underlines under what the live check found
     if (diagnostics) {
         for (const Diagnostic &d : diagnostics->diagnostics()) {
+            if (hideDiagnostic(d.line)) continue;
             const QTextBlock b = document()->findBlockByNumber(d.line - 1);
             if (!b.isValid()) continue;
             QTextEdit::ExtraSelection mark;

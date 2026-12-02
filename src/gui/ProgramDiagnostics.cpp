@@ -21,6 +21,7 @@
 #include <QTextDocument>
 
 #include "CodeTokenizer.h"
+#include "EditorAssist.h"
 #include "LanguageMetadata.h"
 #include "ProgramDiagnostics.h"
 
@@ -221,6 +222,8 @@ ProgramDiagnostics::ProgramDiagnostics(QTextDocument *doc, ProgramSymbols *symbo
 	m_timer.setInterval(CHECK_DELAY_MS);
 	connect(&m_timer, &QTimer::timeout, this, &ProgramDiagnostics::refresh);
 	connect(doc, &QTextDocument::contentsChanged, this, &ProgramDiagnostics::schedule);
+	// switched on or off in Preferences
+	connect(&EditorAssist::instance(), &EditorAssist::changed, this, &ProgramDiagnostics::refresh);
 	schedule();
 }
 
@@ -230,6 +233,13 @@ void ProgramDiagnostics::schedule() {
 
 void ProgramDiagnostics::refresh() {
 	m_timer.stop();
+	if (!EditorAssist::instance().liveCheck()) {
+		if (!m_diagnostics.isEmpty()) {
+			m_diagnostics.clear();
+			emit updated();
+		}
+		return;
+	}
 	const QString text = m_doc->toPlainText();
 	const QStringList lines = text.split(QLatin1Char('\n'));
 	m_symbols->refresh();

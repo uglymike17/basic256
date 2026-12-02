@@ -95,6 +95,14 @@
         <source>Replace completed.</source>
         <translation>Замена выполнена.</translation>
     </message>
+    <message>
+        <source>Error: </source>
+        <translation>Ошибка: </translation>
+    </message>
+    <message>
+        <source>Warning: </source>
+        <translation>Предупреждение: </translation>
+    </message>
 </context>
 <context>
     <name>DocumentationWin</name>
@@ -1158,6 +1166,22 @@
         <source>Tabloid (279.4 x 431.8 mm)</source>
         <translation>Tabloid (279,4 x 431,8 мм)</translation>
     </message>
+    <message>
+        <source>Editor</source>
+        <translation>Редактор</translation>
+    </message>
+    <message>
+        <source>Show the completion list while typing (Ctrl+Space shows it any time)</source>
+        <translation>Показывать список автодополнения при вводе (Ctrl+Пробел показывает его в любой момент)</translation>
+    </message>
+    <message>
+        <source>Show parameter hints and tips under the mouse (Ctrl+Shift+Space shows a hint any time)</source>
+        <translation>Показывать подсказки к параметрам и подсказки под мышью (Ctrl+Shift+Пробел показывает подсказку в любой момент)</translation>
+    </message>
+    <message>
+        <source>Check the program while typing and underline its errors</source>
+        <translation>Проверять программу при вводе и подчёркивать ошибки</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -1874,6 +1898,170 @@ Please check your printer settings.</source>
     <message>
         <source>Do you really want to delete selected persistent settings?</source>
         <translation>Удалить выбранные сохранённые параметры?</translation>
+    </message>
+</context>
+<context>
+    <name>CodeCompletion</name>
+    <message>
+        <source>statement</source>
+        <translation>оператор</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>функция</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>константа</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>операция</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>ключевое слово</translation>
+    </message>
+    <message>
+        <source>template</source>
+        <translation>шаблон</translation>
+    </message>
+    <message>
+        <source>label</source>
+        <translation>метка</translation>
+    </message>
+    <message>
+        <source>subroutine</source>
+        <translation>подпрограмма</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>переменная</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>массив</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (глоб.)</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHints</name>
+    <message>
+        <source>statement</source>
+        <translation>оператор</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>функция</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>константа</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>операция</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>ключевое слово</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>переменная</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>массив</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (глоб.)</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 в %2</translation>
+    </message>
+    <message>
+        <source>%1, line %2</source>
+        <translation>%1, строка %2</translation>
+    </message>
+    <message>
+        <source>line %1</source>
+        <translation>строка %1</translation>
+    </message>
+    <message>
+        <source>function, %1</source>
+        <translation>функция, %1</translation>
+    </message>
+    <message>
+        <source>subroutine, %1</source>
+        <translation>подпрограмма, %1</translation>
+    </message>
+    <message>
+        <source>label, %1</source>
+        <translation>метка, %1</translation>
+    </message>
+    <message>
+        <source>first used on %1</source>
+        <translation>впервые используется: %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeDiagnostics</name>
+    <message>
+        <source>%1 arguments</source>
+        <translation>аргументов: %1</translation>
+    </message>
+    <message>
+        <source>1 argument</source>
+        <translation>1 аргумент</translation>
+    </message>
+    <message>
+        <source>%1 takes %2, not %3</source>
+        <translation>%1 принимает %2, а не %3</translation>
+    </message>
+    <message>
+        <source>%1 is a function: use its value in an expression instead of CALL</source>
+        <translation>%1 — функция: используйте её значение в выражении вместо CALL</translation>
+    </message>
+    <message>
+        <source>%1 is a subroutine: run it with CALL %1(...)</source>
+        <translation>%1 — подпрограмма: вызывайте её через CALL %1(...)</translation>
+    </message>
+    <message>
+        <source>In included file &apos;%1&apos;, line %2: %3</source>
+        <translation>Во включённом файле &apos;%1&apos;, строка %2: %3</translation>
+    </message>
+    <message>
+        <source>There is no function called %1</source>
+        <translation>Нет функции с именем %1</translation>
+    </message>
+    <message>
+        <source>There is no label called %1</source>
+        <translation>Нет метки с именем %1</translation>
+    </message>
+    <message>
+        <source>There is no label or subroutine called %1</source>
+        <translation>Нет метки или подпрограммы с именем %1</translation>
+    </message>
+    <message>
+        <source>There is no subroutine called %1</source>
+        <translation>Нет подпрограммы с именем %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHinter</name>
+    <message>
+        <source>Error:</source>
+        <translation>Ошибка:</translation>
+    </message>
+    <message>
+        <source>Warning:</source>
+        <translation>Предупреждение:</translation>
     </message>
 </context>
 </TS>

@@ -113,6 +113,10 @@ private:
 	QGridLayout * usertablayout;
 #ifndef Q_OS_WASM
 	QCheckBox *warnoverwritecheckbox;
+	QLabel *editorassistlabel;
+	QCheckBox *autocompletecheckbox;
+	QCheckBox *hintscheckbox;
+	QCheckBox *livecheckcheckbox;
 #endif
 	QLabel *typeconvlabel;
 	QComboBox *typeconvcombo;

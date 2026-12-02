@@ -21,9 +21,37 @@
 
 #include "LanguageMetadata.h"
 
-const LanguageMetadata &LanguageMetadata::instance() {
-	static const LanguageMetadata metadata;
+LanguageMetadata &LanguageMetadata::mutableInstance() {
+	static LanguageMetadata metadata;
 	return metadata;
+}
+
+const LanguageMetadata &LanguageMetadata::instance() {
+	return mutableInstance();
+}
+
+void LanguageMetadata::setLanguage(const QString &localeCode) {
+	mutableInstance().applyLanguage(localeCode.left(2).toLower());
+}
+
+void LanguageMetadata::applyLanguage(const QString &lang) {
+	if (m_englishSummaries.size() != m_entries.size()) {
+		m_englishSummaries.clear();
+		for (const LanguageEntry &e : m_entries) m_englishSummaries << e.summary;
+	}
+	for (int i = 0; i < m_entries.size(); i++) m_entries[i].summary = m_englishSummaries.at(i);
+	if (lang.isEmpty() || lang == QLatin1String("en")) return;
+
+	QFile f(QStringLiteral(":/language/basic256_%1.json").arg(lang));
+	if (!f.open(QIODevice::ReadOnly)) return;		// no docs in that language
+	const QJsonObject translated = QJsonDocument::fromJson(f.readAll()).object()
+		.value(QStringLiteral("keywords")).toObject();
+	for (int i = 0; i < m_entries.size(); i++) {
+		if (m_entries.at(i).isModule()) continue;
+		const QString s = translated.value(m_entries.at(i).name).toObject()
+			.value(QStringLiteral("summary")).toString();
+		if (!s.isEmpty()) m_entries[i].summary = s;
+	}
 }
 
 LanguageMetadata::LanguageMetadata() {

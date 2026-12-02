@@ -220,7 +220,7 @@ void addSymbols(QVector<CompletionItem> &out, const QVector<ProgramSymbol> &visi
 			item.kind = CompletionItem::Variable;
 			item.insert = s.name;
 			item.detail = s.array ? tr("array") : tr("variable");
-			if (s.global) item.detail = tr("global") + QLatin1Char(' ') + item.detail;
+			if (s.global) item.detail = tr("global %1").arg(item.detail);
 			item.tooltip = s.name + (s.array ? QStringLiteral("[]") : QString());
 			break;
 		}

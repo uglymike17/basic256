@@ -127,6 +127,10 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 		CodeCompleter *completer = nullptr;
 		CodeHinter *hinter = nullptr;
 		ProgramDiagnostics *diagnostics = nullptr;
+		// line being typed in (0-based block), whose problems wait until the
+		// cursor leaves it; -1 = none
+		int editingLine = -1;
+		bool hideDiagnostic(int line) const;
 		const int STATECLEAR = -1;
 		const int STATEBREAKPOINT = 1;
 		int currentLine;

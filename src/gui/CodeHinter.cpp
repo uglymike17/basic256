@@ -25,6 +25,7 @@
 
 #include "CodeHinter.h"
 #include "CodeHints.h"
+#include "EditorAssist.h"
 #include "ProgramSymbols.h"
 
 namespace {
@@ -81,7 +82,11 @@ bool CodeHinter::keyPressBefore(QKeyEvent *e) {
 
 void CodeHinter::keyPressAfter(QKeyEvent *e) {
 	const QString t = e->text();
-	if (t == QLatin1String("(") || t == QLatin1String(",") || t == QLatin1String(" ")) trigger();
+	if (t == QLatin1String("(") || t == QLatin1String(",") || t == QLatin1String(" ")) autoTrigger();
+}
+
+void CodeHinter::autoTrigger() {
+	if (EditorAssist::instance().hints()) trigger();
 }
 
 void CodeHinter::trigger() {
@@ -138,6 +143,8 @@ bool CodeHinter::eventFilter(QObject *watched, QEvent *event) {
 	if (watched == m_editor && event->type() == QEvent::FocusOut) {
 		hide();
 	} else if (watched == m_editor->viewport() && event->type() == QEvent::ToolTip) {
+		// hover tips belong to the hints switch, but a problem is always explained
+		const bool tips = EditorAssist::instance().hints();
 		QHelpEvent *he = static_cast<QHelpEvent *>(event);
 		const QTextCursor c = m_editor->cursorForPosition(he->pos());
 		const QTextBlock block = c.block();
@@ -145,8 +152,8 @@ bool CodeHinter::eventFilter(QObject *watched, QEvent *event) {
 		const QVector<ProgramSymbol> visible = m_symbols->visibleAt(line);
 		int start = 0, length = 0;
 		// the cursor lands on the nearer edge of a letter: try the one after it, then before
-		QString html = CodeHints::hoverHtml(block.text(), c.positionInBlock(), line, visible, &start, &length);
-		if (html.isEmpty() && c.positionInBlock() > 0)
+		QString html = tips ? CodeHints::hoverHtml(block.text(), c.positionInBlock(), line, visible, &start, &length) : QString();
+		if (tips && html.isEmpty() && c.positionInBlock() > 0)
 			html = CodeHints::hoverHtml(block.text(), c.positionInBlock() - 1, line, visible, &start, &length);
 		QRect word;
 		if (!html.isEmpty()) {

@@ -125,6 +125,14 @@ Please check your printer settings.</source>
         <source>File permissions problem or file open by another process.</source>
         <translation>फ़ाइल अनुमति की समस्या है या फ़ाइल किसी दूसरी प्रक्रिया ने खोल रखी है।</translation>
     </message>
+    <message>
+        <source>Error: </source>
+        <translation>त्रुटि: </translation>
+    </message>
+    <message>
+        <source>Warning: </source>
+        <translation>चेतावनी: </translation>
+    </message>
 </context>
 <context>
     <name>Error</name>
@@ -1391,6 +1399,22 @@ Please check your printer settings.</source>
         <source>Do you really want to delete persistent settings for all programs?</source>
         <translation>क्या आप सच में सभी प्रोग्रामों की स्थायी सेटिंग हटाना चाहते हैं?</translation>
     </message>
+    <message>
+        <source>Editor</source>
+        <translation>संपादक</translation>
+    </message>
+    <message>
+        <source>Show the completion list while typing (Ctrl+Space shows it any time)</source>
+        <translation>टाइप करते समय पूर्णता सूची दिखाएँ (Ctrl+Space इसे कभी भी दिखाता है)</translation>
+    </message>
+    <message>
+        <source>Show parameter hints and tips under the mouse (Ctrl+Shift+Space shows a hint any time)</source>
+        <translation>पैरामीटर संकेत और माउस के नीचे सुझाव दिखाएँ (Ctrl+Shift+Space कभी भी संकेत दिखाता है)</translation>
+    </message>
+    <message>
+        <source>Check the program while typing and underline its errors</source>
+        <translation>टाइप करते समय प्रोग्राम जाँचें और उसकी त्रुटियों को रेखांकित करें</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -2051,6 +2075,170 @@ Please check your printer settings.</source>
     <message>
         <source>?</source>
         <translation>?</translation>
+    </message>
+</context>
+<context>
+    <name>CodeCompletion</name>
+    <message>
+        <source>statement</source>
+        <translation>स्टेटमेंट</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>फ़ंक्शन</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>स्थिरांक</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>ऑपरेटर</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>कीवर्ड</translation>
+    </message>
+    <message>
+        <source>template</source>
+        <translation>टेम्पलेट</translation>
+    </message>
+    <message>
+        <source>label</source>
+        <translation>लेबल</translation>
+    </message>
+    <message>
+        <source>subroutine</source>
+        <translation>सबरूटीन</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>चर</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>ऐरे</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>ग्लोबल %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHints</name>
+    <message>
+        <source>statement</source>
+        <translation>स्टेटमेंट</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>फ़ंक्शन</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>स्थिरांक</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>ऑपरेटर</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>कीवर्ड</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>चर</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>ऐरे</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>ग्लोबल %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%2 का %1</translation>
+    </message>
+    <message>
+        <source>%1, line %2</source>
+        <translation>%1, पंक्ति %2</translation>
+    </message>
+    <message>
+        <source>line %1</source>
+        <translation>पंक्ति %1</translation>
+    </message>
+    <message>
+        <source>function, %1</source>
+        <translation>फ़ंक्शन, %1</translation>
+    </message>
+    <message>
+        <source>subroutine, %1</source>
+        <translation>सबरूटीन, %1</translation>
+    </message>
+    <message>
+        <source>label, %1</source>
+        <translation>लेबल, %1</translation>
+    </message>
+    <message>
+        <source>first used on %1</source>
+        <translation>पहली बार उपयोग: %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeDiagnostics</name>
+    <message>
+        <source>%1 arguments</source>
+        <translation>%1 आर्ग्युमेंट</translation>
+    </message>
+    <message>
+        <source>1 argument</source>
+        <translation>1 आर्ग्युमेंट</translation>
+    </message>
+    <message>
+        <source>%1 takes %2, not %3</source>
+        <translation>%1 को %2 चाहिए, %3 नहीं</translation>
+    </message>
+    <message>
+        <source>%1 is a function: use its value in an expression instead of CALL</source>
+        <translation>%1 एक फ़ंक्शन है: CALL के बजाय इसके मान को किसी एक्सप्रेशन में उपयोग करें</translation>
+    </message>
+    <message>
+        <source>%1 is a subroutine: run it with CALL %1(...)</source>
+        <translation>%1 एक सबरूटीन है: इसे CALL %1(...) से चलाएँ</translation>
+    </message>
+    <message>
+        <source>In included file &apos;%1&apos;, line %2: %3</source>
+        <translation>शामिल की गई फ़ाइल &apos;%1&apos;, पंक्ति %2: %3</translation>
+    </message>
+    <message>
+        <source>There is no function called %1</source>
+        <translation>%1 नाम का कोई फ़ंक्शन नहीं है</translation>
+    </message>
+    <message>
+        <source>There is no label called %1</source>
+        <translation>%1 नाम का कोई लेबल नहीं है</translation>
+    </message>
+    <message>
+        <source>There is no label or subroutine called %1</source>
+        <translation>%1 नाम का कोई लेबल या सबरूटीन नहीं है</translation>
+    </message>
+    <message>
+        <source>There is no subroutine called %1</source>
+        <translation>%1 नाम का कोई सबरूटीन नहीं है</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHinter</name>
+    <message>
+        <source>Error:</source>
+        <translation>त्रुटि:</translation>
+    </message>
+    <message>
+        <source>Warning:</source>
+        <translation>चेतावनी:</translation>
     </message>
 </context>
 </TS>

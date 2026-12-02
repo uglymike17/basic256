@@ -23,6 +23,7 @@
 #include <QtPrintSupport/QPrinterInfo>
 #endif
 
+#include "EditorAssist.h"
 #include "PreferencesWin.h"
 #include "Settings.h"
 #include "MainWindow.h"
@@ -208,6 +209,22 @@ PreferencesWin::PreferencesWin (QWidget * parent, bool showAdvanced)
 	warnoverwritecheckbox->setChecked(settings.value(SETTINGSIDEWARNOVERWRITE, SETTINGSIDEWARNOVERWRITEDEFAULT).toBool());
 	usertablayout->addWidget(warnoverwritecheckbox,r,2,1,2);
 #endif
+	//
+	// help while typing in the editor
+	r++;
+	editorassistlabel = new QLabel(tr("Editor"),this);
+	usertablayout->addWidget(editorassistlabel,r,1,1,1);
+	autocompletecheckbox = new QCheckBox(tr("Show the completion list while typing (Ctrl+Space shows it any time)"),this);
+	autocompletecheckbox->setChecked(settings.value(SETTINGSIDEAUTOCOMPLETE, SETTINGSIDEAUTOCOMPLETEDEFAULT).toBool());
+	usertablayout->addWidget(autocompletecheckbox,r,2,1,2);
+	r++;
+	hintscheckbox = new QCheckBox(tr("Show parameter hints and tips under the mouse (Ctrl+Shift+Space shows a hint any time)"),this);
+	hintscheckbox->setChecked(settings.value(SETTINGSIDEHINTS, SETTINGSIDEHINTSDEFAULT).toBool());
+	usertablayout->addWidget(hintscheckbox,r,2,1,2);
+	r++;
+	livecheckcheckbox = new QCheckBox(tr("Check the program while typing and underline its errors"),this);
+	livecheckcheckbox->setChecked(settings.value(SETTINGSIDELIVECHECK, SETTINGSIDELIVECHECKDEFAULT).toBool());
+	usertablayout->addWidget(livecheckcheckbox,r,2,1,2);
 	//
 	// decimal digits slider
 	r++;
@@ -605,6 +622,9 @@ void PreferencesWin::clickSaveButton() {
 #ifndef Q_OS_WASM
 		settings.setValue(SETTINGSIDEWARNOVERWRITE, warnoverwritecheckbox->isChecked());
 #endif
+		settings.setValue(SETTINGSIDEAUTOCOMPLETE, autocompletecheckbox->isChecked());
+		settings.setValue(SETTINGSIDEHINTS, hintscheckbox->isChecked());
+		settings.setValue(SETTINGSIDELIVECHECK, livecheckcheckbox->isChecked());
 		if (typeconvcombo->currentIndex()!=-1) {
 			settings.setValue(SETTINGSTYPECONV, typeconvcombo->itemData(typeconvcombo->currentIndex()));
 		}
@@ -653,6 +673,9 @@ void PreferencesWin::clickSaveButton() {
 		settings.sync();
 		WasmSettings::persistNow();
 #endif
+
+		// the open editors pick up the editor switches at once
+		EditorAssist::instance().reload();
 
 		// *******************************************************************************************
 		// all done
