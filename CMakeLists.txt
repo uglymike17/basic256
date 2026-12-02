@@ -137,6 +137,7 @@ set(SOURCES_GUI
     src/gui/MainWindow.cpp
     src/gui/MenuIndicatorStyle.cpp
     src/gui/PreferencesWin.cpp
+    src/gui/ProgramSymbols.cpp
     src/gui/ReplaceWin.cpp
     src/gui/VariableWin.cpp
     src/gui/ViewWidgetIFace.cpp
@@ -159,6 +160,7 @@ set(HEADERS_GUI
     src/gui/MainWindow.h
     src/gui/MenuIndicatorStyle.h
     src/gui/PreferencesWin.h
+    src/gui/ProgramSymbols.h
     src/gui/ReplaceWin.h
     src/gui/Settings.h
     src/gui/VariableWin.h

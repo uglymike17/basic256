@@ -31,6 +31,7 @@
 // check_language_metadata.py).
 struct LanguageEntry {
 	QString name;			// preferred spelling, e.g. "begin case"
+	QString token;			// the lexer's token, e.g. "B256BEGINCASE"; empty for module functions
 	QString kind;			// statement function constant operator keyword (subroutine for modules)
 	QString category;
 	QString module;			// "toolkit.kbs" etc., empty for the language itself

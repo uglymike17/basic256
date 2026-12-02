@@ -85,6 +85,7 @@ void LanguageMetadata::load() {
 void LanguageMetadata::addEntry(const QJsonObject &o, bool module) {
 	LanguageEntry e;
 	e.name = o.value(QStringLiteral("name")).toString();
+	e.token = o.value(QStringLiteral("token")).toString();
 	e.kind = o.value(QStringLiteral("kind")).toString();
 	e.category = o.value(QStringLiteral("category")).toString();
 	e.module = module ? o.value(QStringLiteral("module")).toString() : QString();

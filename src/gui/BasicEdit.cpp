@@ -43,6 +43,7 @@
 #include "EditSyntaxHighlighter.h"
 #include "CodeTokenizer.h"
 #include "LanguageMetadata.h"
+#include "ProgramSymbols.h"
 
 extern int guiState;
 
@@ -91,6 +92,13 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
         connect(action, SIGNAL(triggered()), this, SLOT(actionWasTriggered()));
         highlightCurrentLine();
     }
+
+    // what the program defines, for completion and hints; INCLUDEs are
+    // looked for in the folder of the saved file
+    symbols = new ProgramSymbols(document(), this);
+    symbols->setFolderProvider([this]() {
+        return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
+    });
 }
 
 

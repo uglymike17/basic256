@@ -31,6 +31,8 @@
 
 #include "ViewWidgetIFace.h"
 
+class ProgramSymbols;
+
 class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 {
 	Q_OBJECT
@@ -63,6 +65,9 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         QString filename;
         QString path;
         QAction *action;
+        // labels, functions, subroutines and variables the program defines
+        // (and the files it includes), kept up to date as it is edited
+        ProgramSymbols *programSymbols() const { return symbols; }
         void setTitle(QString newTitle);
         void dropEvent(QDropEvent *event);
         void dragEnterEvent(QDragEnterEvent *event);
@@ -115,6 +120,7 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         void resizeEvent(QResizeEvent *event);
 
 	private:
+		ProgramSymbols *symbols;
 		const int STATECLEAR = -1;
 		const int STATEBREAKPOINT = 1;
 		int currentLine;
