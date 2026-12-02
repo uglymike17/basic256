@@ -1721,6 +1721,14 @@ Please check your printer settings.</source>
         <translation>एक कदम(&amp;T)</translation>
     </message>
     <message>
+        <source>Step &amp;Over</source>
+        <translation>स्टेप ओवर(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Step O&amp;ut</source>
+        <translation>स्टेप आउट(&amp;U)</translation>
+    </message>
+    <message>
         <source>Run &amp;to</source>
         <translation>यहाँ तक चलाएँ(&amp;T)</translation>
     </message>

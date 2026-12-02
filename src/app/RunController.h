@@ -76,6 +76,8 @@ class RunController : public QObject
   void stopRunFinalized(bool ok);		// called when interperter finally finished stoprun and pass if there was an error or not
   void stepThrough();
   void stepBreakPoint();
+  void stepOver();
+  void stepOut();
   void showOnlineDocumentation();
   void showOnlineContextDocumentation();
   QString documentationLanguage();

@@ -1458,13 +1458,13 @@ expr_function:
 		addIntOp(OP_PUSHINT, listlen); //push number of arguments passed to compare with FUNCTION definition
 		addIntOp(OP_CALLFUNCTION, varnumber[--nvarnumber]);
 		callArguments(varnumber[nvarnumber], listlen);
-		addIntOp(OP_CURRLINE, filenumber * 0x1000000 + linenumber);
+		addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
 	}
 	| variable '(' ')' {
 		// function call without arguments
 		addIntOp(OP_PUSHINT, 0); //push number of arguments passed to compare with FUNCTION definition
 		addIntOp(OP_CALLFUNCTION, varnumber[--nvarnumber]);
-		addIntOp(OP_CURRLINE, filenumber * 0x1000000 + linenumber);
+		addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
 	}
 
 	;
@@ -3564,20 +3564,20 @@ gosubstmt:	B256GOSUB variable {
 					return -1;
 				}
 				addIntOp(OP_GOSUB, varnumber[--nvarnumber]);
-				addIntOp(OP_CURRLINE, filenumber * 0x1000000 + linenumber);
+				addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
 			}
 			;
 
 callstmt:	B256CALL variable '(' ')' {
 				addIntOp(OP_PUSHINT, 0); //push number of arguments passed to compare with SUBROUTINE definition
 				addIntOp(OP_CALLSUBROUTINE, varnumber[--nvarnumber]);
-				addIntOp(OP_CURRLINE, filenumber * 0x1000000 + linenumber);
+				addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
 			}
 			| B256CALL variable '(' callexprlist ')' {
 					addIntOp(OP_PUSHINT, listlen); //push number of arguments passed to compare with SUBROUTINE definition
 					addIntOp(OP_CALLSUBROUTINE, varnumber[--nvarnumber]);
 					callArguments(varnumber[nvarnumber], listlen);
-					addIntOp(OP_CURRLINE, filenumber * 0x1000000 + linenumber);
+					addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
 			}
 			;
 

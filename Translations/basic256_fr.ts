@@ -1400,6 +1400,14 @@ Please check your printer settings.</source>
         <translation>&amp;Pas à pas</translation>
     </message>
     <message>
+        <source>Step &amp;Over</source>
+        <translation>Pas à pas pri&amp;ncipal</translation>
+    </message>
+    <message>
+        <source>Step O&amp;ut</source>
+        <translation>Pas à pas s&amp;ortant</translation>
+    </message>
+    <message>
         <location filename="../MainWindow.cpp" line="335"/>
         <source>&amp;Stop</source>
         <translation>&amp;Stop</translation>

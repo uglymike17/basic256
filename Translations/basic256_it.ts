@@ -1574,6 +1574,14 @@ Controllare le impostazione della stampante.</translation>
         <translation>&amp;Passo</translation>
     </message>
     <message>
+        <source>Step &amp;Over</source>
+        <translation>Esegui &amp;istruzione/routine</translation>
+    </message>
+    <message>
+        <source>Step O&amp;ut</source>
+        <translation>Es&amp;ci da istruzione/routine</translation>
+    </message>
+    <message>
         <location filename="../MainWindow.cpp" line="328"/>
         <source>Run &amp;to</source>
         <translation>Esegui &amp;fino a</translation>

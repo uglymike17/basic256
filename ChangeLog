@@ -1,3 +1,8 @@
+2026-12-02 M. Vilain <uglymike17@gmail.com>
+	* New Run/Step Over (F10) and Run/Step Out (Shift+F11) for a Debug run. Step Over runs the current line, including any GOSUB, subroutine or function it calls, and stops at the next line. Step Out runs on until the current GOSUB, subroutine or function has returned and stops back on the line that called it. Both still stop at a breakpoint on the way. They are translated into all eight languages.
+	* Run to no longer stops a second time at a breakpoint on a line that makes a GOSUB, CALL or function call, when the call returns.
+	* An error caught by TRY/CATCH from inside a GOSUB, subroutine or function ends those calls, so a RETURN after the CATCH is reported as unexpected instead of going back into the TRY.
+
 2026-12-01 M. Vilain <uglymike17@gmail.com>
 	* F1 opens the help page for the word under the cursor in the language the IDE is shown in, for Dutch, French, German, Hindi, Italian, Portuguese, Russian and Spanish, as doc.basic256.org now has every keyword page in each of them. Any other language still opens the English page.
 	* New Run/Pause (F6) stops a running program at its next line, so it can be looked at and then stepped, run on or stopped like a Debug run. The Variable Watch window fills in with every variable as the program pauses. A program looping inside an included file pauses when it is back in the main program.

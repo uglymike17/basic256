@@ -438,6 +438,7 @@ void
 RunController::startDebug() {
 	if (i->isStopped()) {
 		mainwin->setRunState(RUNSTATEDEBUG);
+		mainwin->setDebugInCall(false);
 		// ensure that there is a valid editor selected
 		// and use currentEditor to avoid accidental change of current editor by a lazy signal/slot mechanism
 		currentEditor = editwin;
@@ -484,8 +485,11 @@ RunController::startDebug() {
 
 void
 RunController::debugNextStep() {
-	// show step buttons for next debug step
+	// show step buttons for next debug step; Step Out only means something
+	// inside a GOSUB, subroutine or function. The interpreter is parked, so
+	// the depth it recorded is safe to read.
 	mainwin->setRunState(RUNSTATEDEBUG);
+	mainwin->setDebugInCall(i->debugCallDepth() > 0);
 	showEditorForDebug();
 }
 
@@ -675,6 +679,29 @@ void
 
 RunController::stepBreakPoint() {
 	i->debugMode = 2; // run to break point debugging
+	mainwin->setRunState(RUNSTATERUNDEBUG);
+	mydebugmutex->lock();
+	waitDebugCond->wakeAll();
+	mydebugmutex->unlock();
+}
+
+void
+RunController::stepOver() {
+	// run the current line, including any GOSUB, subroutine or function it
+	// calls, and stop at the next line at this call depth or shallower (or
+	// at a breakpoint on the way)
+	i->debugMode = 3;
+	mainwin->setRunState(RUNSTATERUNDEBUG);
+	mydebugmutex->lock();
+	waitDebugCond->wakeAll();
+	mydebugmutex->unlock();
+}
+
+void
+RunController::stepOut() {
+	// run until the current GOSUB, subroutine or function has returned and
+	// stop at the next line of its caller (or at a breakpoint on the way)
+	i->debugMode = 4;
 	mainwin->setRunState(RUNSTATERUNDEBUG);
 	mydebugmutex->lock();
 	waitDebugCond->wakeAll();
