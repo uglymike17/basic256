@@ -48,6 +48,11 @@ void LanguageMetadata::load() {
 	m_entries.reserve(keywords.size() + modules.size());
 	for (const QJsonValue &v : keywords) addEntry(v.toObject(), false);
 	for (const QJsonValue &v : modules) addEntry(v.toObject(), true);
+	for (const QJsonValue &v : root.value(QStringLiteral("snippets")).toArray()) {
+		const QJsonObject o = v.toObject();
+		m_snippets.append({o.value(QStringLiteral("trigger")).toString(),
+			o.value(QStringLiteral("label")).toString(), o.value(QStringLiteral("body")).toString()});
+	}
 
 	// Index only once every entry is in place: m_entries must not grow after
 	// pointers into it have been handed out to m_multi.

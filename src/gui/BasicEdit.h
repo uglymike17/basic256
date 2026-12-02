@@ -31,6 +31,7 @@
 
 #include "ViewWidgetIFace.h"
 
+class CodeCompleter;
 class ProgramSymbols;
 
 class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
@@ -121,6 +122,7 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 
 	private:
 		ProgramSymbols *symbols;
+		CodeCompleter *completer = nullptr;
 		const int STATECLEAR = -1;
 		const int STATEBREAKPOINT = 1;
 		int currentLine;

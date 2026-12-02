@@ -44,6 +44,7 @@
 #include "CodeTokenizer.h"
 #include "LanguageMetadata.h"
 #include "ProgramSymbols.h"
+#include "CodeCompleter.h"
 
 extern int guiState;
 
@@ -99,6 +100,12 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
     symbols->setFolderProvider([this]() {
         return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
     });
+
+    // the completion list, only where the program can be edited
+    if (guiState != GUISTATEAPP) {
+        completer = new CodeCompleter(this, symbols);
+        connect(completer, &CodeCompleter::hint, this, &BasicEdit::changeStatusBar);
+    }
 }
 
 
@@ -183,6 +190,7 @@ BasicEdit::goToLine(int newLine) {
 void
 BasicEdit::keyPressEvent(QKeyEvent *e) {
 	e->accept();
+	if (completer && completer->keyPressBefore(e)) return;
     //Autoindent new line as previous one
 	if (e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter){
 		QPlainTextEdit::keyPressEvent(e);
@@ -203,6 +211,7 @@ BasicEdit::keyPressEvent(QKeyEvent *e) {
 	}else{
 		QPlainTextEdit::keyPressEvent(e);
 	}
+	if (completer) completer->keyPressAfter(e);
 }
 
 

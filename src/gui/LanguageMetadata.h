@@ -66,6 +66,15 @@ public:
 	};
 	const QVector<MultiWord> multiWords(const QString &lowerWord) const { return m_multi.value(lowerWord); }
 
+	// Code templates offered by completion ("for" -> for ... next). The body
+	// marks places to fill in as ${1:default} and where the cursor ends as $0.
+	struct Snippet {
+		QString trigger;
+		QString label;
+		QString body;
+	};
+	const QVector<Snippet> &snippets() const { return m_snippets; }
+
 private:
 	LanguageMetadata();
 	void load();
@@ -75,6 +84,7 @@ private:
 	QVector<LanguageEntry> m_entries;
 	QHash<QString, int> m_byWord;					// spelling -> index in m_entries
 	QHash<QString, QVector<MultiWord>> m_multi;		// first word -> candidates
+	QVector<Snippet> m_snippets;
 };
 
 #endif	// __LANGUAGEMETADATA_H
