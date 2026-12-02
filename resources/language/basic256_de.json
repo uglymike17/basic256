@@ -1,0 +1,2361 @@
+{
+ "schema": 1,
+ "language": "de",
+ "keywords": {
+  "abs": {
+   "summary": "Gibt den Absolutwert (Betrag) eines numerischen Ausdrucks zurück.",
+   "formats": [
+    "abs ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck oder Ganzzahl_Ausdruck zurück, je nach Typ des übergebenen Ausdrucks."
+   ]
+  },
+  "acos": {
+   "summary": "Berechnet den Arkuskosinus des Ausdrucks.",
+   "formats": [
+    "acos ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "alert": {
+   "summary": "Zeigt ein Meldungsfenster mit dem Text der Eingabeaufforderung und einer „OK“-Schaltfläche an.",
+   "formats": [
+    "alert Eingabeaufforderung",
+    "alert ( Eingabeaufforderung )"
+   ]
+  },
+  "arc": {
+   "summary": "Zeichnet einen Bogen (einen Teil eines Kreises oder einer Ellipse) innerhalb eines umschließenden Rechtecks (festgelegt durch x_Position, y_Position, Breite und Höhe) oder innerhalb eines Quadrats, das einen Kreis umschließt (festgelegt durch Mittelpunkt_x_Position, Mittelpunkt_y_Position und Radius).",
+   "formats": [
+    "arc x_Position, y_Position, Breite, Höhe, Startwinkel, Öffnungswinkel",
+    "arc ( x_Position, y_Position, Breite, Höhe, Startwinkel, Öffnungswinkel )",
+    "arc Mittelpunkt_x_Position, Mittelpunkt_y_Position, Radius, Startwinkel, Öffnungswinkel",
+    "arc ( Mittelpunkt_x_Position, Mittelpunkt_y_Position, Radius, Startwinkel, Öffnungswinkel )"
+   ]
+  },
+  "array base": {
+   "summary": "Gibt die aktuell gültige Array-Basis zurück – 0 oder 1 –, wie sie mit der Anweisung ArrayBase festgelegt wurde.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "arrayadd": {
+   "summary": "Hängt Werte an das Ende eines Arrays an und macht es dadurch größer.",
+   "formats": [
+    "arrayadd Variable , Ausdruck",
+    "arrayadd Variable , Ausdruck , Ausdruck ...",
+    "arrayadd Variable , Array",
+    "Das Array kann auch als Variable[] geschrieben werden."
+   ]
+  },
+  "asc": {
+   "summary": "Wandelt das erste Zeichen eines Zeichenketten-Ausdrucks in eine ganze Zahl um, die seinen UNICODE-Wert darstellt.",
+   "formats": [
+    "asc ( Zeichenketten_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "asin": {
+   "summary": "Berechnet den Arkussinus; der Winkel wird im Bogenmaß angegeben (0 bis 2pi).",
+   "formats": [
+    "asin ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "assigned": {
+   "summary": "Gibt wahr zurück, wenn dieser Variable, diesem Array-Element oder diesem Map-Element ein Wert zugewiesen wurde, und falsch, wenn nicht oder wenn Unassign den Wert gelöscht hat.",
+   "formats": [
+    "assigned(Variable)",
+    "assigned(Array_Variable[i])",
+    "assigned(Array_Variable[Zeile, Spalte])",
+    "assigned(Map_Variable[Schlüssel])",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
+  "atan": {
+   "summary": "Berechnet den Arkustangens; der Winkel wird im Bogenmaß angegeben (0 bis 2pi).",
+   "formats": [
+    "atan ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "call": {
+   "summary": "Ruft ein mit Subroutine definiertes Unterprogramm auf.",
+   "formats": [
+    "call Unterprogrammname ( Ausdrucksliste )",
+    "call Unterprogrammname"
+   ]
+  },
+  "case": {
+   "summary": "Mit der case-Struktur kann man mehrere Bedingungen nacheinander prüfen.",
+   "formats": [
+    "begin case",
+    "(Tab)case boolescher_Ausdruck",
+    "(Tab)case boolescher_Ausdruck",
+    "(Tab)else",
+    "end case"
+   ]
+  },
+  "ceil": {
+   "summary": "Gibt die kleinste ganze Zahl zurück, die größer oder gleich dem Ausdruck ist.",
+   "formats": [
+    "ceil ( numerischer_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "changedir": {
+   "summary": "Wechselt das aktuelle Arbeitsverzeichnis zu dem im Ausdruck angegebenen Pfad.",
+   "formats": [
+    "changedir Zeichenketten_Ausdruck",
+    "changedir ( Zeichenketten_Ausdruck )"
+   ]
+  },
+  "chord": {
+   "summary": "Zeichnet eine Fläche, die von einem Bogen und einer Sehne (einem Kreisabschnitt) eines Kreises oder einer Ellipse begrenzt wird, innerhalb eines umschließenden Rechtecks (festgelegt durch x_Position, y_Position, Breite und Höhe) oder innerhalb eines Quadrats, das einen Kreis umschließt (festgelegt durch Mittelpunkt_x_Position, Mittelpunkt_y_Position und Radius).",
+   "formats": [
+    "chord x_Position, y_Position, Breite, Höhe, Startwinkel, Öffnungswinkel",
+    "chord ( x_Position, y_Position, Breite, Höhe, Startwinkel, Öffnungswinkel )",
+    "chord Mittelpunkt_x_Position, Mittelpunkt_y_Position, Radius, Startwinkel, Öffnungswinkel",
+    "chord ( Mittelpunkt_x_Position, Mittelpunkt_y_Position, Radius, Startwinkel, Öffnungswinkel )"
+   ]
+  },
+  "chr": {
+   "summary": "Wandelt den ganzzahligen Ausdruck in eine Zeichenkette aus einem einzigen Zeichen um, das diesen UNICODE-Wert hat.",
+   "formats": [
+    "chr ( numerischer_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "circle": {
+   "summary": "Zeichnet mit den aktuellen Stift- und Pinselfarben einen Kreis mit dem Mittelpunkt x,y und dem Radius r.",
+   "formats": [
+    "circle x_Position, y_Position, Radius_Ausdruck",
+    "circle ( x_Position, y_Position, Radius_Ausdruck )"
+   ]
+  },
+  "clg": {
+   "summary": "Löscht das Grafikausgabefenster oder füllt es mit der angegebenen Farbe.",
+   "formats": [
+    "clg",
+    "clg Farbname",
+    "clg ( Farbname )",
+    "clg RGB_Ausdruck",
+    "clg ( RGB_Ausdruck )"
+   ]
+  },
+  "clickb": {
+   "summary": "Gibt die Maustasten zurück, die der Benutzer zuletzt geklickt hat (wenn der Mauszeiger über der Grafikausgabe war).",
+   "formats": [
+    "clickb",
+    "clickb ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "clickclear": {
+   "summary": "Setzt ClickB, Clickx und Clicky auf null, damit man leicht erkennen kann, wann der nächste Mausklick erfasst wird.",
+   "formats": [
+    "clickclear",
+    "clickclear ( )"
+   ]
+  },
+  "clickx": {
+   "summary": "Gibt die x-Position des Mauszeigers über der Grafikausgabe zurück, als der Benutzer zuletzt eine Maustaste geklickt hat.",
+   "formats": [
+    "clickx",
+    "clickx ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "clicky": {
+   "summary": "Gibt die y-Position des Mauszeigers über der Grafikausgabe zurück, als der Benutzer zuletzt eine Maustaste geklickt hat.",
+   "formats": [
+    "clicky",
+    "clicky ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "close": {
+   "summary": "Schließt eine offene Datei.",
+   "formats": [
+    "close",
+    "close ( )",
+    "close offene_Dateinummer",
+    "close ( offene_Dateinummer )"
+   ]
+  },
+  "cls": {
+   "summary": "Löscht das Textausgabefenster.",
+   "formats": [
+    "cls"
+   ]
+  },
+  "color": {
+   "summary": "Setzt die aktuelle Zeichenfarbe auf Farbname oder auf einen ARGB-Wert mit ((a * 256 + r) * 256 + g) * 256 + b.",
+   "formats": [
+    "color Farbe",
+    "color ( Farbe )",
+    "color Stiftfarbe, Pinselfarbe",
+    "color ( Stiftfarbe, Pinselfarbe )"
+   ]
+  },
+  "confirm": {
+   "summary": "Diese Funktion zeigt ein Meldungsfenster mit den Schaltflächen „Ja“ und „Nein“ an.",
+   "formats": [
+    "confirm ( Eingabeaufforderung )",
+    "confirm ( Eingabeaufforderung, boolescher_Ausdruck)",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
+  "continue do": {
+   "summary": "Lässt eine do-Schleife den restlichen Code überspringen und direkt zur until-Prüfung gehen.",
+   "formats": [
+    "(Tab)continue do"
+   ]
+  },
+  "continue for": {
+   "summary": "Lässt eine for-Schleife den restlichen Code überspringen und direkt zum next gehen.",
+   "formats": [
+    "(Tab)continue for"
+   ]
+  },
+  "continue while": {
+   "summary": "Lässt eine while-Schleife den restlichen Code überspringen und zum Anfang der Schleife zurückkehren.",
+   "formats": [
+    "(Tab)continue while"
+   ]
+  },
+  "cos": {
+   "summary": "Berechnet den Kosinus eines Winkels, der im Bogenmaß angegeben ist.",
+   "formats": [
+    "cos ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "count": {
+   "summary": "Gibt zurück, wie oft die Zeichenkette Nadel in der Zeichenkette Heuhaufen vorkommt.",
+   "formats": [
+    "count ( Heuhaufen_Zeichenketten_Ausdruck , Nadel_Zeichenketten_Ausdruck )",
+    "count ( Heuhaufen_Zeichenketten_Ausdruck , Nadel_Zeichenketten_Ausdruck , boolescher_Ausdruck)",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "countx": {
+   "summary": "Gibt zurück, wie oft der reguläre Ausdruck regex in der Zeichenkette Heuhaufen passt.",
+   "formats": [
+    "countx ( Heuhaufen_Zeichenketten_Ausdruck , regulärer_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "currentdir": {
+   "summary": "Gibt den vollständigen Pfad des aktuellen Verzeichnisses von BASIC-256 zurück.",
+   "formats": [
+    "currentdir",
+    "currentdir ( )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "day": {
+   "summary": "Gibt den aktuellen Tag des Monats (1–31) laut Systemuhr zurück.",
+   "formats": [
+    "day",
+    "day ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "dbclose": {
+   "summary": "Schließt eine offene SQLite-Datenbankdatei.",
+   "formats": [
+    "dbclose",
+    "dbclose ( )",
+    "dbclose Datenbanknummer",
+    "dbclose ( Datenbanknummer )"
+   ]
+  },
+  "dbcloseset": {
+   "summary": "Schließt die aktuell offene Datensatzgruppe, die mit DBOpenSet geöffnet wurde.",
+   "formats": [
+    "dbcloseset",
+    "dbcloseset ( )",
+    "dbcloseset Datenbanknummer",
+    "dbcloseset ( Datenbanknummer )",
+    "dbcloseset Datenbanknummer , Datensatzgruppennummer",
+    "dbcloseset ( Datenbanknummer, Datensatzgruppennummer )"
+   ]
+  },
+  "dbexecute": {
+   "summary": "Führt die SQL-Anweisung aus dem Zeichenketten-Ausdruck auf der geöffneten SQLite-Datenbankdatei aus.",
+   "formats": [
+    "dbexecute SQL_Anweisung",
+    "dbexecute ( SQL_Anweisung )",
+    "dbexecute Datenbanknummer , SQL_Anweisung",
+    "dbexecute ( Datenbanknummer , SQL_Anweisung )"
+   ]
+  },
+  "dbfloat": {
+   "summary": "Gibt eine Gleitkommazahl (einen Dezimalwert) aus der angegebenen Spaltennummer oder dem angegebenen Spaltennamen der aktuellen Zeile der offenen Datensatzgruppe zurück.",
+   "formats": [
+    "dbfloat ( numerischer_Ausdruck )",
+    "dbfloat ( Datenbanknummer , numerischer_Ausdruck )",
+    "dbfloat ( Datenbanknummer , Datensatzgruppennummer , numerischer_Ausdruck )",
+    "dbfloat ( Zeichenketten_Ausdruck )",
+    "dbfloat ( Datenbanknummer , Zeichenketten_Ausdruck )",
+    "dbfloat ( Datenbanknummer , Datensatzgruppennummer , Zeichenketten_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "dbint": {
+   "summary": "Gibt einen ganzzahligen Wert aus der angegebenen Spaltennummer oder dem angegebenen Spaltennamen der aktuellen Zeile der offenen Datensatzgruppe zurück.",
+   "formats": [
+    "dbint ( numerischer_Ausdruck )",
+    "dbint ( Datenbanknummer , numerischer_Ausdruck )",
+    "dbint ( Datenbanknummer , Datensatzgruppennummer , numerischer_Ausdruck )",
+    "dbint ( Zeichenketten_Ausdruck )",
+    "dbint ( Datenbanknummer , Zeichenketten_Ausdruck )",
+    "dbint ( Datenbanknummer , Datensatzgruppennummer , Zeichenketten_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "dbnull": {
+   "summary": "Gibt wahr zurück, wenn die angegebene Spalte (Nummer oder Name) der aktuellen Zeile der offenen Datensatzgruppe den Wert NULL hat.",
+   "formats": [
+    "dbnull ( numerischer_Ausdruck )",
+    "dbnull ( Datenbanknummer , numerischer_Ausdruck )",
+    "dbnull ( Datenbanknummer , Datensatzgruppennummer , numerischer_Ausdruck )",
+    "dbnull ( Zeichenketten_Ausdruck )",
+    "dbnull ( Datenbanknummer , Zeichenketten_Ausdruck )",
+    "dbnull ( Datenbanknummer , Datensatzgruppennummer , Zeichenketten_Ausdruck )",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
+  "dbopen": {
+   "summary": "Öffnet eine SQLite-Datenbankdatei.",
+   "formats": [
+    "dbopen Dateiname",
+    "dbopen ( Dateiname )",
+    "dbopen Datenbanknummer , Dateiname",
+    "dbopen ( Datenbanknummer , Dateiname )"
+   ]
+  },
+  "dbopenset": {
+   "summary": "Führt eine SQL-Anweisung aus und erzeugt eine Datensatzgruppe, die das Programm durchlaufen und deren Ergebnisse es verwenden kann.",
+   "formats": [
+    "dbopenset SQL_Anweisung",
+    "dbopenset ( SQL_Anweisung )",
+    "dbopenset Datenbanknummer , SQL_Anweisung",
+    "dbopenset ( Datenbanknummer , SQL_Anweisung )",
+    "dbopenset Datenbanknummer , Datensatzgruppennummer , SQL_Anweisung",
+    "dbopenset ( Datenbanknummer , Datensatzgruppennummer , SQL_Anweisung )"
+   ]
+  },
+  "dbrow": {
+   "summary": "Funktion, die die Datensatzgruppe zur nächsten Zeile weiterschaltet.",
+   "formats": [
+    "dbrow",
+    "dbrow ( )",
+    "dbrow ( Datenbanknummer )",
+    "dbrow ( Datenbanknummer , Datensatzgruppennummer )",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
+  "dbstring": {
+   "summary": "Gibt eine Zeichenkette aus der angegebenen Spaltennummer oder dem angegebenen Spaltennamen der aktuellen Zeile der offenen Datensatzgruppe zurück.",
+   "formats": [
+    "dbstring ( numerischer_Ausdruck )",
+    "dbstring ( Datenbanknummer , numerischer_Ausdruck )",
+    "dbstring ( Datenbanknummer , Datensatzgruppennummer , numerischer_Ausdruck )",
+    "dbstring ( Zeichenketten_Ausdruck )",
+    "dbstring ( Datenbanknummer , Zeichenketten_Ausdruck )",
+    "dbstring ( Datenbanknummer , Datensatzgruppennummer , Zeichenketten_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "degrees": {
+   "summary": "<img src=\"/en/radians.png\" class=\"align-right\" alt=\"radians.png\" /> Rechnet einen Winkel vom Bogenmaß in Grad um.",
+   "formats": [
+    "degrees ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "dim": {
+   "summary": "Legt ein neues eindimensionales Array der Länge Ganzzahl an oder ein zweidimensionales Array, das über Zeile und Spalte angesprochen wird.",
+   "formats": [
+    "dim Variable ( Arraygröße )",
+    "dim Variable ( Arraygröße ) fill Ausdruck",
+    "dim Variable \\ [Arraygröße ]",
+    "dim Variable \\ [Arraygröße ] fill Ausdruck",
+    "dim Variable ( Anzahl_Zeilen , Anzahl_Spalten)",
+    "dim Variable ( Anzahl_Zeilen , Anzahl_Spalten) fill Ausdruck",
+    "dim Variable \\ [Anzahl_Zeilen , Anzahl_Spalten]",
+    "dim Variable \\ [Anzahl_Zeilen , Anzahl_Spalten] fill Ausdruck",
+    "dim Variable = { Liste ... }",
+    "dim Variable[] = { Liste ... }",
+    "dim Variable = { { Liste ... }, { Liste ... } ... }",
+    "dim Variable[] = { { Liste ... }, { Liste ... } ... }",
+    "dim Variable = Variable[]",
+    "dim Variable[] = Variable[]",
+    "dim Variable fill Ausdruck",
+    "dim Variable[] fill Ausdruck"
+   ]
+  },
+  "dir": {
+   "summary": "Öffnet einen Ordner, um die Namen der Dateien und Ordner darin abzurufen.",
+   "formats": [
+    "dir ( )",
+    "dir ( Ordnername )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "do": {
+   "summary": "Führt die Anweisung(en) in der do-Schleife so lange aus, bis der boolesche Ausdruck wahr ist.",
+   "formats": [
+    "do",
+    "until boolescher_Ausdruck"
+   ]
+  },
+  "editvisible": {
+   "summary": "Legt fest, ob der Bereich „Editor“ des Hauptfensters angezeigt wird; dort wird das Programm angezeigt und bearbeitet.",
+   "formats": [
+    "editvisible ( boolescher_Ausdruck )",
+    "editvisible boolescher_Ausdruck"
+   ]
+  },
+  "ellipse": {
+   "summary": "Zeichnet eine Ellipse mit den aktuellen Stift- und Pinselfarben.",
+   "formats": [
+    "ellipse x_Position, y_Position, Breite, Höhe",
+    "ellipse ( x_Position, y_Position, Breite, Höhe )"
+   ]
+  },
+  "end": {
+   "summary": "Beendet die Ausführung des Programms.",
+   "formats": [
+    "end"
+   ]
+  },
+  "exists": {
+   "summary": "Gibt ein Flag (wahr/falsch) zurück, das anzeigt, ob der im Ausdruck angegebene Dateipfad oder Ordner existiert.",
+   "formats": [
+    "exists ( Dateiname )",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
+  "exit do": {
+   "summary": "Lässt die Programmausführung zur ersten Anweisung nach der until-Anweisung springen.",
+   "formats": [
+    "(Tab)exit do"
+   ]
+  },
+  "exit for": {
+   "summary": "Lässt die Programmausführung zur ersten Anweisung nach der for-Schleife (nach dem next) springen.",
+   "formats": [
+    "(Tab)exit for"
+   ]
+  },
+  "exit while": {
+   "summary": "Lässt die Programmausführung zur ersten Anweisung nach der end-while-Anweisung springen.",
+   "formats": [
+    "exit while"
+   ]
+  },
+  "exp": {
+   "summary": "Gibt die Basis des natürlichen Logarithmus e (etwa 2.718282) hoch der angegebenen Zahl zurück.",
+   "formats": [
+    "exp ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "explode": {
+   "summary": "Zerlegt den Zeichenketten_Ausdruck überall dort in Teilzeichenketten, wo der Trennzeichen_Ausdruck vorkommt.",
+   "formats": [
+    "Variable = explode ( Zeichenketten_Ausdruck , Trennzeichen_Ausdruck )",
+    "Variable = explode ( Zeichenketten_Ausdruck , Trennzeichen_Ausdruck , boolescher_Ausdruck )",
+    "gibt eine Liste von Zeichenketten zurück. Meist wird diese Funktion verwendet, um ein Array anzulegen."
+   ]
+  },
+  "explodex": {
+   "summary": "Zerlegt den Zeichenketten_Ausdruck überall dort in Teilzeichenketten, wo der reguläre Ausdruck regulärer_Ausdruck passt.",
+   "formats": [
+    "Variable = explodex ( Zeichenketten_Ausdruck , regulärer_Ausdruck )",
+    "gibt eine Liste von Zeichenketten zurück, die einer Variable zugewiesen oder überall dort verwendet werden muss, wo eine Liste stehen darf."
+   ]
+  },
+  "fastgraphics": {
+   "summary": "Schaltet den Fastgraphics-Modus ein, bis das Programm angehalten wird.",
+   "formats": [
+    "fastgraphics"
+   ]
+  },
+  "fill": {
+   "summary": "Füllt ein neu angelegtes oder bereits vorhandenes Array mit einem einzigen Wert.",
+   "formats": [
+    "dim Variable ( Arraygröße ) fill Ausdruck",
+    "dim Variable \\ [Arraygröße ] fill Ausdruck",
+    "dim Variable ( Anzahl_Zeilen , Anzahl_Spalten) fill Ausdruck",
+    "dim Variable \\ [Anzahl_Zeilen , Anzahl_Spalten] fill Ausdruck",
+    "dim Variable fill Ausdruck",
+    "dim Variable[] fill Ausdruck",
+    "Variable fill Ausdruck",
+    "Variable[] fill Ausdruck"
+   ]
+  },
+  "float": {
+   "summary": "Wandelt den Ausdruck in eine Gleitkommazahl (Dezimalzahl) um.",
+   "formats": [
+    "float ( Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "floor": {
+   "summary": "Gibt die größte ganze Zahl zurück, die kleiner oder gleich dem Ausdruck ist.",
+   "formats": [
+    "floor ( numerischer_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "font": {
+   "summary": "Legt die Schrift, die der Befehl text verwendet, auf Schriftname fest.",
+   "formats": [
+    "font Schriftname, Schriftgröße_in_Punkt, Schriftstärke",
+    "font ( Schriftname, Schriftgröße_in_Punkt, Schriftstärke )"
+   ]
+  },
+  "for": {
+   "summary": "Die Befehle FOR und NEXT werden zusammen verwendet, um einen Befehl oder eine Gruppe von Befehlen eine bestimmte Anzahl von Malen auszuführen.",
+   "formats": [
+    "for Variable = Start_Ausdruck to End_Ausdruck \\ step [Schrittweite_Ausdruck ]",
+    "next Variable"
+   ]
+  },
+  "for each": {
+   "summary": "Mit den Befehlen FOREACH und NEXT durchläuft man die Elemente einer Liste, eines Arrays oder einer Map.",
+   "formats": [
+    "for each Variable in Array",
+    "next Variable",
+    "for each Schlüssel in Map",
+    "next Variable",
+    "for each Schlüssel -> Wert in Map",
+    "next Variable"
+   ]
+  },
+  "framerate": {
+   "summary": "Hält die Schleife, in der es steht, auf einer gleichmäßigen Anzahl von Bildern pro Sekunde.",
+   "formats": [
+    "framerate numerischer_Ausdruck",
+    "framerate ( numerischer_Ausdruck )"
+   ]
+  },
+  "freedb": {
+   "summary": "In BASIC256 können mehrere Datenbanken gleichzeitig geöffnet sein.",
+   "formats": [
+    "freedb",
+    "freedb ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "freedbset": {
+   "summary": "In BASIC256 können mehrere Datenbanken mit mehreren Ergebnismengen gleichzeitig geöffnet sein.",
+   "formats": [
+    "freedbset ( Datenbanknummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "freefile": {
+   "summary": "In BASIC256 können mehrere Dateien gleichzeitig geöffnet sein.",
+   "formats": [
+    "freefile",
+    "freefile ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "freenet": {
+   "summary": "In BASIC256 können mehrere Netzwerkverbindungen gleichzeitig geöffnet sein.",
+   "formats": [
+    "freenet",
+    "freenet ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "frombinary": {
+   "summary": "Diese Funktion gibt die ganze Zahl zurück, die durch die binäre Zeichenkette (Basis 2) dargestellt wird.",
+   "formats": [
+    "frombinary ( Zeichenketten_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "fromhex": {
+   "summary": "Diese Funktion gibt die ganze Zahl zurück, die durch die hexadezimale Zeichenkette (Basis 16) dargestellt wird.",
+   "formats": [
+    "fromhex ( Zeichenketten_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "fromoctal": {
+   "summary": "Diese Funktion gibt die ganze Zahl zurück, die durch die oktale Zeichenkette (Basis 8) dargestellt wird.",
+   "formats": [
+    "FromOctal ( Zeichenketten_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "fromradix": {
+   "summary": "Wandelt eine Zeichenkette in einer beliebigen Basis von 2 bis 36 in eine ganze Zahl um.",
+   "formats": [
+    "fromradix ( Zeichenketten_Ausdruck, Zahlenbasis )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "function": {
+   "summary": "Legt eine Funktion an, die null oder mehr Werte empfängt, sie verarbeitet und einen Wert zurückgibt.",
+   "formats": [
+    "function Funktionsname ( Funktionsvariablenliste )",
+    "end function"
+   ]
+  },
+  "getbrushcolor": {
+   "summary": "Gibt den ARGB-Wert der aktuellen Pinselfarbe zurück (zuletzt mit der Anweisung color gesetzt).",
+   "formats": [
+    "getbrushcolor",
+    "getbrushcolor()",
+    "gibt RGB_Ausdruck zurück"
+   ]
+  },
+  "getclipboardimage": {
+   "summary": "Holt die Bilddaten aus der Zwischenablage des Systems und legt daraus ein neues Bild im Speicher an.",
+   "formats": [
+    "GetClipboardImage ( )",
+    "gibt interne_Bildkennung zurück"
+   ]
+  },
+  "getclipboardstring": {
+   "summary": "Gibt die Zeichenkette in der Zwischenablage des Systems zurück.",
+   "formats": [
+    "GetClipboardString ( )",
+    "gibt Zeichenkette zurück"
+   ]
+  },
+  "getcolor": {
+   "summary": "Gibt den ARGB-Wert der aktuellen Stiftfarbe zurück (zuletzt mit der Anweisung color gesetzt).",
+   "formats": [
+    "getcolor",
+    "getcolor()",
+    "gibt RGB_Ausdruck zurück"
+   ]
+  },
+  "getpenwidth": {
+   "summary": "Gibt die Breite des aktuellen Zeichenstifts zurück.",
+   "formats": [
+    "getpenwidth",
+    "getpenwidth()",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "getsetting": {
+   "summary": "Liest eine Einstellung aus der Registrierung des Systems (oder einem anderen dauerhaften Speicher).",
+   "formats": [
+    "getsetting ( Programmname, Einstellungsschlüssel )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "getslice": {
+   "summary": "Gibt ein zweidimensionales Array mit den Pixeln des Rechtecks zurück, das durch die Parameter festgelegt ist.",
+   "formats": [
+    "getslice ( x_Position, y_Position, Breite, Höhe )",
+    "getslice ( x_Position, y_Position, Breite, Höhe, Ebene )",
+    "gibt Werteliste zurück"
+   ]
+  },
+  "global": {
+   "summary": "Global legt eine Liste aus einer oder mehreren (durch Kommas getrennten) Variablen fest, die in Subroutines und Functions sichtbar sind und dort geändert werden können.",
+   "formats": [
+    "global globale_Variablenliste"
+   ]
+  },
+  "gosub": {
+   "summary": "Springt zur angegebenen Sprungmarke.",
+   "formats": [
+    "gosub Sprungmarke",
+    "return"
+   ]
+  },
+  "goto": {
+   "summary": "Springt zur angegebenen Sprungmarke.",
+   "formats": [
+    "goto Sprungmarke"
+   ]
+  },
+  "graphheight": {
+   "summary": "Gibt die Höhe (y-Ausdehnung) des aktuellen Grafikfensters zurück.",
+   "formats": [
+    "graphheight",
+    "graphheight()",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "graphsize": {
+   "summary": "Ändert die Größe des Grafikfensters und zeichnet die BASIC256-Anwendung neu.",
+   "formats": [
+    "graphsize Grafikbreite, Grafikhöhe",
+    "graphsize ( Grafikbreite, Grafikhöhe )",
+    "graphsize Grafikbreite, Grafikhöhe, Skalierung",
+    "graphsize ( Grafikbreite, Grafikhöhe, Skalierung )"
+   ]
+  },
+  "graphtoolbarvisible": {
+   "summary": "Legt fest, ob die Werkzeugleiste im Grafikbereich des Fensters angezeigt wird.",
+   "formats": [
+    "graphtoolbarvisible ( boolescher_Ausdruck )",
+    "graphtoolbarvisible boolescher_Ausdruck"
+   ]
+  },
+  "graphvisible": {
+   "summary": "Legt fest, ob das „Grafikfenster“ angezeigt wird.",
+   "formats": [
+    "graphvisible ( boolescher_Ausdruck )",
+    "graphvisible boolescher_Ausdruck"
+   ]
+  },
+  "graphwidth": {
+   "summary": "Gibt die Breite (x-Ausdehnung) des aktuellen Grafikfensters zurück.",
+   "formats": [
+    "graphwidth",
+    "graphwidth()",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "hour": {
+   "summary": "Gibt die aktuelle Stunde des Tages (0–23) laut Systemuhr zurück.",
+   "formats": [
+    "hour",
+    "hour()",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "hsv": {
+   "summary": "Gibt den ARGB-Wert einer Farbe zurück, die durch Farbton, Sättigung und Hellwert beschrieben wird statt dadurch, wie viel Rot, Grün und Blau sie enthält.",
+   "formats": [
+    "hsv ( Farbton, Sättigung, Wert )",
+    "hsv ( Farbton, Sättigung, Wert, Alpha )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "if": {
+   "summary": "Ein einzeiliges IF wertet den booleschen Ausdruck aus; ist er wahr, werden die Anweisung(en) nach dem then ausgeführt, sonst geht es mit der nächsten Zeile weiter.",
+   "formats": [
+    "if boolescher_Ausdruck then Anweisung",
+    "if boolescher_Ausdruck then Anweisung else Anweisung",
+    "if boolescher_Ausdruck then zusammengesetzte_Anweisung",
+    "if boolescher_Ausdruck then zusammengesetzte_Anweisung else zusammengesetzte_Anweisung",
+    "if boolescher_Ausdruck then",
+    "end if",
+    "if boolescher_Ausdruck then",
+    "else",
+    "end if"
+   ]
+  },
+  "imageautocrop": {
+   "summary": "Schneidet einen einheitlichen Rand von einem Bild im Speicher ab und verkleinert es auf das kleinste Rechteck, das den interessanten Inhalt enthält.",
+   "formats": [
+    "imageautocrop Bild",
+    "imageautocrop Bild, Farbe"
+   ]
+  },
+  "imagecentered": {
+   "summary": "Zeichnet ein Bild aus dem Speicher so in die Grafikausgabe, dass sein Mittelpunkt bei (x, y) liegt, wahlweise skaliert, gedreht und teilweise durchsichtig.",
+   "formats": [
+    "imagecentered Bild, x, y",
+    "imagecentered Bild, x, y, Skalierung",
+    "imagecentered Bild, x, y, Skalierung, Bogenmaß",
+    "imagecentered Bild, x, y, Skalierung, Bogenmaß, Deckkraft"
+   ]
+  },
+  "imagecopy": {
+   "summary": "Kopiert einen Bereich der Grafikausgabe in den Speicher und gibt eine Zeichenkette mit einer Kennung zurück, die mit den anderen Image*-Funktionen und -Anweisungen verwendet wird.",
+   "formats": [
+    "imagecopy ( x, y, w, h )",
+    "gibt interne_Bildkennung zurück"
+   ]
+  },
+  "imagecrop": {
+   "summary": "Schneidet ein Bild im Speicher auf das Rechteck zu, das bei (x, y) beginnt und die angegebene Breite und Höhe in Pixeln hat.",
+   "formats": [
+    "imagecrop Bild, x, y, Breite, Höhe"
+   ]
+  },
+  "imagedraw": {
+   "summary": "Zeichnet ein Bild aus dem Speicher an einer bestimmten Stelle in die Grafikausgabe.",
+   "formats": [
+    "imagedraw interne_Bildkennung, x, y"
+   ]
+  },
+  "imageflip": {
+   "summary": "Spiegelt ein Bild im Speicher, direkt am Bild selbst.",
+   "formats": [
+    "imageflip Bild, horizontal",
+    "imageflip Bild, horizontal, vertikal"
+   ]
+  },
+  "imageheight": {
+   "summary": "Gibt die Höhe eines Bildes im Speicher zurück.",
+   "formats": [
+    "imageheight ( interne_Bildkennung)",
+    "gibt Höhe zurück"
+   ]
+  },
+  "imageload": {
+   "summary": "Lädt eine Bilddatei in den Speicher und gibt eine Zeichenkette mit einer Kennung zurück, die mit den anderen Image*-Funktionen und -Anweisungen verwendet wird.",
+   "formats": [
+    "imageload ( Dateiname)",
+    "gibt interne_Bildkennung zurück"
+   ]
+  },
+  "imagenew": {
+   "summary": "Legt ein neues, leeres Bild der angegebenen Breite und Höhe (in Pixeln) im Speicher an und gibt eine Zeichenkette mit seiner Kennung zurück, die mit den anderen Image*-Funktionen und -Anweisungen verwendet wird.",
+   "formats": [
+    "imagenew ( Breite, Höhe )",
+    "imagenew ( Breite, Höhe, Farbe )",
+    "gibt interne_Bildkennung zurück"
+   ]
+  },
+  "imagepixel": {
+   "summary": "Gibt die Farbe des Pixels bei (x, y) in einem Bild im Speicher als ganze Zahl zurück, einschließlich des Alpha-Kanals (Transparenz).",
+   "formats": [
+    "imagepixel ( Bild, x, y )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "imageresize": {
+   "summary": "Ändert die Größe eines Bildes im Speicher.",
+   "formats": [
+    "imageresize interne_Bildkennung, Skalierung",
+    "imageresize interne_Bildkennung, Breite, Höhe"
+   ]
+  },
+  "imagerotate": {
+   "summary": "Dreht ein Bild im Speicher um Bogenmaß (zur Umrechnung von Grad siehe Radians), direkt am Bild selbst.",
+   "formats": [
+    "imagerotate Bild, Bogenmaß"
+   ]
+  },
+  "imagesetpixel": {
+   "summary": "Setzt das einzelne Pixel bei (x, y) in einem Bild im Speicher auf Farbe (siehe Rgb).",
+   "formats": [
+    "imagesetpixel Bild, x, y, Farbe",
+    "imagesetpixel Bild, x, y"
+   ]
+  },
+  "imagesmooth": {
+   "summary": "Schaltet die Glättung für alle danach ausgeführten Bildumwandlungen ein oder aus.",
+   "formats": [
+    "imagesmooth ein"
+   ]
+  },
+  "imagetransformed": {
+   "summary": "Zeichnet ein Bild aus dem Speicher verzerrt in die Grafikausgabe, sodass seine vier Ecken auf die vier angegebenen Punkte fallen.",
+   "formats": [
+    "imagetransformed Bild, x1, y1, x2, y2, x3, y3, x4, y4",
+    "imagetransformed Bild, x1, y1, x2, y2, x3, y3, x4, y4, Deckkraft"
+   ]
+  },
+  "imagewidth": {
+   "summary": "Gibt die Breite eines Bildes im Speicher zurück.",
+   "formats": [
+    "imagewidth ( interne_Bildkennung)",
+    "gibt Breite zurück"
+   ]
+  },
+  "imgload": {
+   "summary": "Lädt ein Bild oder Foto aus einer Datei und malt es in das Grafikfenster.\\ Die Parameter x_Position und y_Position geben die Stelle auf dem Bildschirm an, an der der MITTELPUNKT des geladenen Bildes liegt.",
+   "formats": [
+    "imgload x_Position, y_Position, Dateiname",
+    "imgload ( x_Position, y_Position, Dateiname )",
+    "imgload x_Position, y_Position, Skalierungs_Ausdruck, Dateiname",
+    "imgload ( x_Position, y_Position, Skalierungs_Ausdruck, Dateiname )",
+    "imgload x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck, Dateiname",
+    "imgload ( x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck, Dateiname )"
+   ]
+  },
+  "imgsave": {
+   "summary": "Speichert den aktuellen Inhalt des Grafikfensters in einer Bilddatei.\\ Standardmäßig wird das Bild als PNG-Datei (Portable Network Graphics) gespeichert.",
+   "formats": [
+    "imgsave Dateiname",
+    "imgsave ( Dateiname )",
+    "imgsave Dateiname, Bildtyp",
+    "imgsave ( Dateiname, Bildtyp )"
+   ]
+  },
+  "implode": {
+   "summary": "Hängt die Elemente eines Arrays zu einer Zeichenkette zusammen, wahlweise mit dem Trennzeichen_Ausdruck zwischen den Elementen.",
+   "formats": [
+    "implode ( Variable[] )",
+    "implode ( Variable[] , Trennzeichen_Ausdruck )",
+    "implode ( Variable[] , Zeilentrenner_Ausdruck, Spaltentrenner_Ausdruck )",
+    "implode ( { x1, y1, x2, y2, x3, y3 ... } )",
+    "implode ( { x1, y1, x2, y2, x3, y3 ... } , Trennzeichen_Ausdruck )",
+    "implode ( { x1, y1, x2, y2, x3, y3 ... } , Zeilentrenner_Ausdruck, Spaltentrenner_Ausdruck )",
+    "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } )",
+    "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , Trennzeichen_Ausdruck )",
+    "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , Zeilentrenner_Ausdruck, Spaltentrenner_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "input": {
+   "summary": "Wartet, bis der Benutzer eine Textzeile in das Textfenster eingibt.",
+   "formats": [
+    "input Eingabeaufforderung, Variable",
+    "input Variable",
+    "input Eingabeaufforderung, Array_Variable \\ [Index ]",
+    "input Array_Variable \\ [Index ]",
+    "input Eingabeaufforderung, Array_Variable \\ [Zeilenindex, Spaltenindex ]",
+    "input Array_Variable \\ [Zeilenindex, Spaltenindex ]",
+    "input float Eingabeaufforderung, Variable",
+    "input float Variable",
+    "input float Eingabeaufforderung, Array_Variable \\ [Index ]",
+    "input float Array_Variable \\ [Index ]",
+    "input float Eingabeaufforderung, Array_Variable \\ [Zeilenindex, Spaltenindex ]",
+    "input float Array_Variable \\ [Zeilenindex, Spaltenindex ]",
+    "input integer Eingabeaufforderung, Variable",
+    "input integer Variable",
+    "input integer Eingabeaufforderung, Array_Variable \\ [Index ]",
+    "input integer Array_Variable \\ [Index ]",
+    "input integer Eingabeaufforderung, Array_Variable \\ [Zeilenindex, Spaltenindex ]",
+    "input integer Array_Variable \\ [Zeilenindex, Spaltenindex ]",
+    "input string Eingabeaufforderung, Variable",
+    "input string Variable",
+    "input string Eingabeaufforderung, Array_Variable \\ [Index ]",
+    "input string Array_Variable \\ [Index ]",
+    "input string Eingabeaufforderung, Array_Variable \\ [Zeilenindex, Spaltenindex ]",
+    "input string Array_Variable \\ [Zeilenindex, Spaltenindex ]"
+   ]
+  },
+  "instr": {
+   "summary": "Prüft, ob die Zeichenkette Nadel_Zeichenketten_Ausdruck in der Zeichenkette Heuhaufen_Zeichenketten_Ausdruck enthalten ist.",
+   "formats": [
+    "instr ( Heuhaufen_Zeichenketten_Ausdruck , Nadel_Zeichenketten_Ausdruck )",
+    "instr ( Heuhaufen_Zeichenketten_Ausdruck , Nadel_Zeichenketten_Ausdruck , Start_Ausdruck )",
+    "instr ( Heuhaufen_Zeichenketten_Ausdruck , Nadel_Zeichenketten_Ausdruck , Start_Ausdruck , boolescher_Ausdruck)",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "instrx": {
+   "summary": "Prüft, ob Text, der zum regulären Ausdruck regulärer_Ausdruck passt, in der Zeichenkette Heuhaufen_Zeichenketten_Ausdruck enthalten ist.",
+   "formats": [
+    "instrx ( Heuhaufen_Zeichenketten_Ausdruck , regulärer_Ausdruck )",
+    "instrx ( Heuhaufen_Zeichenketten_Ausdruck , regulärer_Ausdruck , Start_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "int": {
+   "summary": "Wandelt den Ausdruck in eine ganze Zahl um.",
+   "formats": [
+    "int ( Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "isnumeric": {
+   "summary": "Die Funktion IsNumeric gibt wahr zurück, wenn der Ausdruck eine ganze Zahl oder eine Gleitkommazahl ist oder eine Zeichenkette, die sich direkt in eine Zahl umwandeln lässt.",
+   "formats": [
+    "isnumeric ( Ausdruck )",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
+  "key": {
+   "summary": "Gibt sofort einen ganzzahligen Wert zurück, der der gerade gedrückten Taste entspricht (wenn das Argument fehlt oder falsch ist), oder die Unicode-Nummer des Zeichens, wenn das Argument wahr ist.",
+   "formats": [
+    "key",
+    "key()",
+    "key(Unicode_holen)",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "keypressed": {
+   "summary": "Die Funktion KeyPressed gibt wahr oder falsch zurück, je nachdem, ob eine Taste gerade gedrückt ist, oder sie gibt die Anzahl der gerade gedrückten Tasten zurück.",
+   "formats": [
+    "keypressed ( Ausdruck )",
+    "gibt boolescher_Ausdruck oder Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "kill": {
+   "summary": "Löscht die angegebene Datei Dateiname aus dem System.",
+   "formats": [
+    "kill Dateiname",
+    "kill ( Dateiname )"
+   ]
+  },
+  "lasterror": {
+   "summary": "Gibt die Nummer des letzten Laufzeitfehlers oder der letzten Warnung zurück, die mit Try / Catch / EndTry oder OnError abgefangen wurde.",
+   "formats": [
+    "lasterror",
+    "lasterror ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "lasterrorextra": {
+   "summary": "Gibt anweisungsspezifische „Zusatzinformationen“ zum letzten abgefangenen Fehler zurück.",
+   "formats": [
+    "lasterrorextra",
+    "lasterrorextra ( )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "lasterrorline": {
+   "summary": "Gibt die Zeilennummer im Programm zurück, in der der letzte abgefangene Laufzeitfehler aufgetreten ist.",
+   "formats": [
+    "lasterrorline",
+    "lasterrorline ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "lasterrormessage": {
+   "summary": "Gibt die Meldung des letzten abgefangenen Laufzeitfehlers oder der letzten Warnung zurück – denselben Text, den BASIC-256 anzeigt, wenn der Fehler nicht abgefangen wird, ohne den Teil „ERROR on line“.",
+   "formats": [
+    "lasterrormessage",
+    "lasterrormessage ( )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "left": {
+   "summary": "Ist die Länge größer oder gleich null, gibt die Funktion einen Teil des angegebenen Zeichenketten_Ausdrucks zurück, der beim ersten Zeichen links beginnt und Längen_Ausdruck Zeichen lang ist.",
+   "formats": [
+    "left( Zeichenketten_Ausdruck, Längen_Ausdruck)",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "length": {
+   "summary": "Gibt die Anzahl der Zeichen im Zeichenketten_Ausdruck zurück, die Anzahl der Elemente in einer Map oder die Anzahl der Werte in einem Array.",
+   "formats": [
+    "length( Zeichenketten_Ausdruck )",
+    "length( Array )",
+    "length( Map )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "line": {
+   "summary": "Zeichnet mit der aktuellen Stiftfarbe eine Linie vom Punkt (x1_Position, y1_Position) zum Punkt (x2_Position, y2_Position).",
+   "formats": [
+    "line x1_Position, y1_Position, x2_Position, y2_Position",
+    "line ( x1_Position, y1_Position, y2_Position, y2_Position )"
+   ]
+  },
+  "ljust": {
+   "summary": "Gibt eine linksbündige Zeichenkette mit mindestens Längen_Ausdruck Zeichen zurück, rechts aufgefüllt mit dem Füllzeichen.",
+   "formats": [
+    "ljust ( Zeichenketten_Ausdruck, Längen_Ausdruck)",
+    "ljust ( Zeichenketten_Ausdruck, Längen_Ausdruck, Füllzeichen)",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "locate": {
+   "summary": "Bewegt den Textcursor im Textfenster, sodass das nächste Print seine Zeichen dorthin setzt, wo du es sagst, statt ans Ende dessen, was schon dasteht.",
+   "formats": [
+    "locate Spalte, Zeile",
+    "locate ( Spalte, Zeile )"
+   ]
+  },
+  "log": {
+   "summary": "Gibt den natürlichen Logarithmus (zur Basis e) des numerischen Ausdrucks zurück.",
+   "formats": [
+    "log ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "log10": {
+   "summary": "Gibt den Logarithmus zur Basis 10 des numerischen Ausdrucks zurück.",
+   "formats": [
+    "log10 ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "lower": {
+   "summary": "Gibt den Zeichenketten_Ausdruck zurück, wobei alle Buchstaben in Kleinbuchstaben umgewandelt sind.",
+   "formats": [
+    "lower ( Zeichenketten_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "ltrim": {
+   "summary": "Die Funktion LTrim entfernt alle Leerraumzeichen am linken Ende einer Zeichenkette.\\ RTrim schneidet das rechte Ende der Zeichenkette ab, Trim entfernt alle Leerraumzeichen am Anfang und am Ende einer Zeichenkette.",
+   "formats": [
+    "ltrim ( Zeichenketten_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "maintoolbarvisible": {
+   "summary": "Legt fest, ob die Hauptwerkzeugleiste des Fensters angezeigt wird.",
+   "formats": [
+    "maintoolbarvisible ( boolescher_Ausdruck )",
+    "maintoolbarvisible boolescher_Ausdruck"
+   ]
+  },
+  "map": {
+   "summary": "Legt fest, dass eine oder mehrere Variablen vom Typ „Map“ sind.",
+   "formats": [
+    "map globale_Variablenliste"
+   ]
+  },
+  "maximize": {
+   "summary": "Maximiert das Hauptfenster von BASIC-256 – das, in dem Editor, Textfenster und Grafikfenster liegen – aus einem Programm heraus oder stellt es wieder her.",
+   "formats": [
+    "maximize ( boolescher_Ausdruck )",
+    "maximize boolescher_Ausdruck"
+   ]
+  },
+  "md5": {
+   "summary": "Gibt eine hexadezimale Zeichenkette mit dem MD5-Hashwert des Arguments Zeichenketten_Ausdruck zurück.",
+   "formats": [
+    "md5 ( Zeichenketten_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "mid": {
+   "summary": "Gibt einen Teil des angegebenen Zeichenketten_Ausdrucks zurück, der beim Startzeichen beginnt und Längen_Ausdruck Zeichen lang ist oder bis zum Ende des Zeichenketten_Ausdrucks reicht.",
+   "formats": [
+    "mid( Zeichenketten_Ausdruck, Start_Ausdruck, Längen_Ausdruck)",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "midx": {
+   "summary": "Gibt die erste Teilzeichenkette zurück, die zum regulären Ausdruck passt.",
+   "formats": [
+    "midx ( Heuhaufen_Zeichenketten_Ausdruck , regulärer_Ausdruck )",
+    "midx ( Heuhaufen_Zeichenketten_Ausdruck , regulärer_Ausdruck , Start_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "minute": {
+   "summary": "Gibt die aktuelle Minute der Stunde (0–59) laut Systemuhr zurück.",
+   "formats": [
+    "minute",
+    "minute ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "mkdir": {
+   "summary": "Legt ein Verzeichnis (einen Ordner) im aktuellen Arbeitsverzeichnis an.",
+   "formats": [
+    "mkdir Zeichenketten_Ausdruck",
+    "mkdir ( Zeichenketten_Ausdruck )"
+   ]
+  },
+  "month": {
+   "summary": "Gibt den aktuellen Monat laut Systemuhr zurück.",
+   "formats": [
+    "month",
+    "month ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "mouseb": {
+   "summary": "Gibt die Maustasten zurück, die gerade gedrückt sind (wenn der Mauszeiger über der Grafikausgabe ist).",
+   "formats": [
+    "mouseb",
+    "mouseb ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "mousex": {
+   "summary": "Gibt die aktuelle oder letzte x-Position des Mauszeigers über der Grafikausgabe zurück.",
+   "formats": [
+    "mousex",
+    "mousex ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "mousey": {
+   "summary": "Gibt die aktuelle oder letzte y-Position des Mauszeigers über der Grafikausgabe zurück.",
+   "formats": [
+    "mousey",
+    "mousey ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "msec": {
+   "summary": "Gibt die Anzahl der Millisekunden zurück, die das aktuelle BASIC256-Programm schon läuft.",
+   "formats": [
+    "msec",
+    "msec ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "netaddress": {
+   "summary": "Gibt eine Zeichenkette mit der IPv4-Adresse dieses Rechners im lokalen Netzwerk zurück.",
+   "formats": [
+    "netaddress",
+    "netaddress ( )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "netclose": {
+   "summary": "Schließt die angegebene Netzwerkverbindung (Socket).",
+   "formats": [
+    "netclose",
+    "netclose ( )",
+    "netclose Netzwerk_Socketnummer",
+    "netclose ( Netzwerk_Socketnummer )"
+   ]
+  },
+  "netconnect": {
+   "summary": "Öffnet eine Netzwerkverbindung (als Client) zu einem Server.",
+   "formats": [
+    "netconnect Servername, Portnummer",
+    "netconnect ( Servername, Portnummer )",
+    "netconnect Netzwerk_Socketnummer, Servername, Portnummer",
+    "netconnect ( Netzwerk_Socketnummer, Servername, Portnummer )"
+   ]
+  },
+  "netdata": {
+   "summary": "Gibt wahr zurück, wenn Daten darauf warten, mit der Funktion NetRead gelesen zu werden, sonst falsch.",
+   "formats": [
+    "netdata",
+    "netdata ( )",
+    "netdata ( Netzwerk_Socketnummer )",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
+  "netlisten": {
+   "summary": "Öffnet eine Netzwerkverbindung (als Server) auf einem bestimmten Port und wartet, bis sich ein anderes Programm verbindet.",
+   "formats": [
+    "netlisten Portnummer",
+    "netlisten ( Portnummer)",
+    "netlisten Netzwerk_Socketnummer, Portnummer",
+    "netlisten ( Netzwerk_Socketnummer, Portnummer)"
+   ]
+  },
+  "netread": {
+   "summary": "Liest Daten von der angegebenen Netzwerkverbindung und gibt sie als Zeichenkette zurück.",
+   "formats": [
+    "netread",
+    "netread ( )",
+    "netread ( Netzwerk_Socketnummer )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "netwrite": {
+   "summary": "Schickt eine Zeichenkette über die angegebene offene Netzwerkverbindung.",
+   "formats": [
+    "netwrite Zeichenketten_Ausdruck",
+    "netwrite ( Zeichenketten_Ausdruck )",
+    "netwrite Netzwerk_Socketnummer, Zeichenketten_Ausdruck",
+    "netwrite ( Netzwerk_Socketnummer, Zeichenketten_Ausdruck )"
+   ]
+  },
+  "noise": {
+   "summary": "Gibt einen glatten, reproduzierbaren Wert zwischen -1 und 1 zurück, der aus einem OpenSimplex-Rauschfeld stammt.",
+   "formats": [
+    "noise ( x )",
+    "noise ( x , y )",
+    "noise ( x , y , z )"
+   ]
+  },
+  "norm": {
+   "summary": "Gibt die Länge eines Vektors in einem Array zurück – die Quadratwurzel aus der Summe der Quadrate seiner Elemente, also dasselbe wie die Quadratwurzel aus v dot v.",
+   "formats": [
+    "norm ( Vektor )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "offerror": {
+   "summary": "Entfernt die zuletzt mit der Anweisung OnError festgelegte Fehlerbehandlung.",
+   "formats": [
+    "offerror"
+   ]
+  },
+  "onerror": {
+   "summary": "Richtet eine Fehlerbehandlung ein.",
+   "formats": [
+    "onerror Sprungmarke",
+    "onerror Unterprogrammname ( )"
+   ]
+  },
+  "open": {
+   "summary": "Öffnet eine Datei zum Lesen und Schreiben.",
+   "formats": [
+    "open Dateiname",
+    "open(Dateiname)",
+    "open offene_Dateinummer, Dateiname",
+    "open(offene_Dateinummer, Dateiname)",
+    "openb Dateiname",
+    "openb(Dateiname)",
+    "openb offene_Dateinummer, Dateiname",
+    "openb(offene_Dateinummer, Dateiname)"
+   ]
+  },
+  "openserial": {
+   "summary": "Diese Anweisung öffnet eine serielle Schnittstelle deines Computers für Ein- und Ausgabe.",
+   "formats": [
+    "openserial offene_Dateinummer, Portname",
+    "openserial offene_Dateinummer, Portname, Baudrate",
+    "openserial offene_Dateinummer, Portname, Baudrate, Datenbits",
+    "openserial offene_Dateinummer, Portname, Baudrate, Datenbits, Stoppbits",
+    "openserial offene_Dateinummer, Portname, Baudrate, Datenbits, Stoppbits, Parität",
+    "openserial offene_Dateinummer, Portname, Baudrate, Datenbits, Stoppbits, Parität, Flusssteuerung"
+   ]
+  },
+  "ostype": {
+   "summary": "Gibt eine Zahl zurück, die für das Betriebssystem bzw.",
+   "formats": [
+    "ostype",
+    "ostype ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "outputtoolbarvisible": {
+   "summary": "Legt fest, ob die Werkzeugleiste im Textausgabebereich des Fensters angezeigt wird.",
+   "formats": [
+    "outputtoolbarvisible ( boolescher_Ausdruck )",
+    "outputtoolbarvisible boolescher_Ausdruck"
+   ]
+  },
+  "outputvisible": {
+   "summary": "Legt fest, ob das „Textfenster“ angezeigt wird.",
+   "formats": [
+    "outputvisible ( boolescher_Ausdruck )",
+    "outputvisible boolescher_Ausdruck"
+   ]
+  },
+  "pause": {
+   "summary": "Hält die Ausführung für die angegebene Anzahl von Sekunden an.",
+   "formats": [
+    "pause numerischer_Ausdruck",
+    "pause (numerischer_Ausdruck)"
+   ]
+  },
+  "penwidth": {
+   "summary": "Legt die Breite des aktuellen Zeichenstifts fest.",
+   "formats": [
+    "penwidth Breite",
+    "penwidth( Breite )"
+   ]
+  },
+  "pie": {
+   "summary": "Zeichnet ein tortenstückförmiges Segment innerhalb eines umschließenden Rechtecks (festgelegt durch x_Position, y_Position, Breite und Höhe) oder innerhalb eines Quadrats, das einen Kreis umschließt (festgelegt durch Mittelpunkt_x_Position, Mittelpunkt_y_Position und Radius).",
+   "formats": [
+    "pie x_Position, y_Position, Breite, Höhe, Startwinkel, Öffnungswinkel",
+    "pie ( x_Position, y_Position, Breite, Höhe, Startwinkel, Öffnungswinkel )",
+    "pie Mittelpunkt_x_Position, Mittelpunkt_y_Position, Radius, Startwinkel, Öffnungswinkel",
+    "pie ( Mittelpunkt_x_Position, Mittelpunkt_y_Position, Radius, Startwinkel, Öffnungswinkel )"
+   ]
+  },
+  "pixel": {
+   "summary": "Gibt die Farbe des Pixels an der Koordinate x_Position, y_Position zurück, als dieselbe Art Zahl, die Rgb erzeugt, einschließlich Alpha.",
+   "formats": [
+    "pixel (x_Position, y_Position )",
+    "gibt RGB_Ausdruck zurück"
+   ]
+  },
+  "plot": {
+   "summary": "Setzt das Pixel bei x_Position,y_Position im Grafikfenster auf die aktuelle Farbe.",
+   "formats": [
+    "plot x_Position, y_Position",
+    "plot ( x_Position, y_Position )"
+   ]
+  },
+  "poly": {
+   "summary": "Zeichnet ein Vieleck (Polygon).",
+   "formats": [
+    "poly Variable[]",
+    "poly ( Variable[] )",
+    "poly { x1, y1, x2, y2, x3, y3 ... }",
+    "poly { {x1, y1}, {x2, y2}, {x3, y3} ... }"
+   ]
+  },
+  "portin": {
+   "summary": "Liest einen E/A-Port des Systems und gibt den Wert (0–255) zurück.",
+   "formats": [
+    "portin ( E/A-Portnummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "portout": {
+   "summary": "Schreibt einen Wert (0–255) auf einen E/A-Port des Systems.",
+   "formats": [
+    "portout E/A-Portnummer, Ganzzahl_Ausdruck",
+    "portout ( E/A-Portnummer, Ganzzahl_Ausdruck )"
+   ]
+  },
+  "print": {
+   "summary": "Schreibt Text in das Textfenster und hängt einen Zeilenumbruch an.",
+   "formats": [
+    "print Ausdruck [ ; ]",
+    "? Ausdruck [ ; ]",
+    "print Ausdruck ,Ausdruck…",
+    "? Ausdruck ,Ausdruck…"
+   ]
+  },
+  "printer cancel": {
+   "summary": "Bricht das mit printeron begonnene Druckdokument ab.",
+   "formats": [
+    "printercancel",
+    "printer cancel"
+   ]
+  },
+  "printer off": {
+   "summary": "Schaltet das Drucken aus.",
+   "formats": [
+    "printeroff",
+    "printer off"
+   ]
+  },
+  "printer on": {
+   "summary": "Schaltet das Drucken ein.",
+   "formats": [
+    "printeron",
+    "printer on"
+   ]
+  },
+  "printer page": {
+   "summary": "Schließt die aktuelle Druckseite und beginnt eine neue, leere Seite.",
+   "formats": [
+    "printerpage",
+    "printer page"
+   ]
+  },
+  "prompt": {
+   "summary": "Diese Funktion zeigt ein Meldungsfenster mit einem Eingabefeld an und gibt als Zeichenkette zurück, was der Benutzer in das Feld getippt hat.",
+   "formats": [
+    "prompt ( Eingabeaufforderung )",
+    "prompt ( Eingabeaufforderung , Vorgabe_Ausdruck)",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "putslice": {
+   "summary": "Setzt die im Slice-Array gespeicherte Grafik bei x,y auf den Bildschirm; x,y ist die linke obere Ecke der gemalten Fläche.",
+   "formats": [
+    "putslice x_Position, y_Position, Variable[]",
+    "putslice ( x_Position, y_Position, Variable[] )",
+    "putslice x_Position, y_Position, { x1, y1, x2, y2, x3, y3 ... }",
+    "putslice ( x_Position, y_Position, { x1, y1, x2, y2, x3, y3 ... } )"
+   ]
+  },
+  "radians": {
+   "summary": "<img src=\"/en/radians.png\" class=\"align-right\" alt=\"radians.png\" /> Rechnet einen Winkel von Grad ins Bogenmaß um.",
+   "formats": [
+    "radians ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "rand": {
+   "summary": "Gibt eine Zufallszahl zwischen 0 und 1 zurück.",
+   "formats": [
+    "rand",
+    "rand ( )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "read": {
+   "summary": "Liest ein Token aus einer offenen Datei und gibt es zurück.",
+   "formats": [
+    "read",
+    "read ( )",
+    "read ( offene_Dateinummer )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "readbyte": {
+   "summary": "Liest das nächste Byte (8 Bit) aus einer offenen Datei und gibt es als Zahl von 0 bis 255 zurück.",
+   "formats": [
+    "readbyte",
+    "readbyte ( )",
+    "readbyte ( offene_Dateinummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "readline": {
+   "summary": "Liest die nächste Zeile aus einer offenen Datei und gibt sie zurück, einschließlich des Zeilenendes, das sie abschließt.",
+   "formats": [
+    "readline",
+    "readline ( )",
+    "readline ( offene_Dateinummer )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "rect": {
+   "summary": "Zeichnet mit den aktuellen Stift- und Pinselfarben ein Rechteck von Breite x Höhe Pixeln.",
+   "formats": [
+    "rect x_Position,y_Position,Breite,Höhe",
+    "rect ( x_Position, y_Position, Breite, Höhe )"
+   ]
+  },
+  "redim": {
+   "summary": "Ändert die Größe eines bereits angelegten Arrays und behält dabei die Daten.",
+   "formats": [
+    "redim Array_Variable ( Ganzzahl )",
+    "redim Array_Variable ( Ganzzahl ) fill Ausdruck",
+    "redim Array_Variable [ Ganzzahl ]",
+    "redim Array_Variable [ Ganzzahl ] fill Ausdruck",
+    "redim Array_Variable ( Anzahl_Zeilen , Anzahl_Spalten)",
+    "redim Array_Variable ( Anzahl_Zeilen , Anzahl_Spalten) fill Ausdruck",
+    "redim Array_Variable \\ [Anzahl_Zeilen , Anzahl_Spalten]",
+    "redim Array_Variable \\ [Anzahl_Zeilen , Anzahl_Spalten] fill Ausdruck"
+   ]
+  },
+  "ref": {
+   "summary": "Standardmäßig werden Werte an Subroutines und Functions als Wert übergeben.",
+   "formats": [
+    "subroutine Unterprogrammname ( ref(Variable),Variable )",
+    "call Unterprogrammname ( ref(Variable),Variable )",
+    "function Funktionsname ( ref(Variable),Variable )",
+    "Funktionsname ( ref(Variable),Variable )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "refresh": {
+   "summary": "Aktualisiert das Grafikfenster, sodass alles angezeigt wird, was seit dem vorigen refresh-Befehl gezeichnet wurde.",
+   "formats": [
+    "refresh"
+   ]
+  },
+  "replace": {
+   "summary": "Gibt eine neue Zeichenkette zurück, in der jedes Vorkommen von alte_Zeichenkette in der Zeichenkette Heuhaufen durch neue_Zeichenkette ersetzt ist.",
+   "formats": [
+    "replace ( Heuhaufen_Zeichenketten_Ausdruck , alte_Zeichenkette , neue_Zeichenkette )",
+    "replace ( Heuhaufen_Zeichenketten_Ausdruck , alte_Zeichenkette , neue_Zeichenkette , ohne_Groß_Kleinschreibung)",
+    "gibt Zeichenkettenwert zurück"
+   ]
+  },
+  "replacex": {
+   "summary": "Gibt eine neue Zeichenkette zurück, in der jedes Vorkommen einer Teilzeichenkette, die zum regulären Ausdruck regulärer_Ausdruck passt, in der Zeichenkette Heuhaufen_Zeichenketten_Ausdruck durch Zeichenketten_Ausdruck ersetzt ist.",
+   "formats": [
+    "replacex ( Heuhaufen_Zeichenketten_Ausdruck , regulärer_Ausdruck , Zeichenketten_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "reset": {
+   "summary": "Leert eine offene Datei.",
+   "formats": [
+    "reset",
+    "reset()",
+    "reset(offene_Dateinummer)"
+   ]
+  },
+  "return": {
+   "summary": "Die Anweisung return wird mit der Anweisung GOSUB verwendet, um die Kontrolle an die nächste Anweisung zurückzugeben, innerhalb einer SUBROUTINE, um aus dem Unterprogramm zurückzukehren, oder in einer FUNCTION, um einen Wert an den aufrufenden Code zurückzugeben.",
+   "formats": [
+    "Bei einem gosub und innerhalb einer Subroutine:",
+    "return",
+    "Bei einer Function:",
+    "return numerischer_Ausdruck",
+    "return Zeichenketten_Ausdruck"
+   ]
+  },
+  "rgb": {
+   "summary": "Gibt den ARGB-Wert der Farbe zurück, die aus den Anteilen Rot, Grün und Blau besteht.",
+   "formats": [
+    "rgb(Rot, Grün, Blau )",
+    "rgb(Rot, Grün, Blau, Alpha )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "right": {
+   "summary": "Ist die Länge größer oder gleich null, gibt die Funktion einen Teil des angegebenen Zeichenketten_Ausdrucks zurück, der beim ersten Zeichen rechts beginnt und Längen_Ausdruck Zeichen lang ist.",
+   "formats": [
+    "right( Zeichenketten_Ausdruck, Längen_Ausdruck)",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "rjust": {
+   "summary": "Gibt eine rechtsbündige Zeichenkette mit mindestens Längen_Ausdruck Zeichen zurück, links aufgefüllt mit dem Füllzeichen.",
+   "formats": [
+    "rjust ( Zeichenketten_Ausdruck, Längen_Ausdruck)",
+    "rjust ( Zeichenketten_Ausdruck, Längen_Ausdruck, Füllzeichen)",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "round": {
+   "summary": "Diese Funktion rundet eine Gleitkommazahl.",
+   "formats": [
+    "round ( numerischer_Ausdruck )",
+    "round ( numerischer_Ausdruck, Ganzzahl_Ausdruck )",
+    "gibt numerischer_Ausdruck zurück"
+   ]
+  },
+  "rtrim": {
+   "summary": "Die Funktion RTrim entfernt alle Leerraumzeichen am rechten Ende einer Zeichenkette.\\ LTrim schneidet das linke Ende der Zeichenkette ab, und Trim entfernt alle Leerraumzeichen am Anfang und am Ende einer Zeichenkette.",
+   "formats": [
+    "rtrim ( Zeichenketten_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "say": {
+   "summary": "Spricht den Ausdruck mit der Sprachausgabe (Text-to-Speech, TTS) des Betriebssystems laut aus.",
+   "formats": [
+    "say Ausdruck",
+    "say ( Ausdruck )"
+   ]
+  },
+  "second": {
+   "summary": "Gibt die aktuelle Sekunde der laufenden Minute (0–59) laut Systemuhr zurück.",
+   "formats": [
+    "second",
+    "second ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "seed": {
+   "summary": "Initialisiert den Zufallszahlengenerator rand, sodass er eine bestimmte Folge von Pseudozufallszahlen beginnt.",
+   "formats": [
+    "seed Startwert",
+    "seed ( Startwert )"
+   ]
+  },
+  "seek": {
+   "summary": "Setzt die Lese-/Schreibposition in einer offenen Datei auf eine bestimmte Stelle (Abstand in Bytes vom Dateianfang).",
+   "formats": [
+    "seek Ort",
+    "seek ( Ort )",
+    "seek offene_Dateinummer, Ort",
+    "seek ( offene_Dateinummer, Ort )"
+   ]
+  },
+  "serialize": {
+   "summary": "Die Anweisung serialize erzeugt eine Zeichenkette, die die Dimensionen, Typen und Werte eines Arrays kodiert.",
+   "formats": [
+    "serialize ( Variable[] )",
+    "serialize ( { x1, y1, x2, y2, x3, y3 ... } )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "setclipboardimage": {
+   "summary": "Kopiert das Bild aus dem Speicher in die Zwischenablage des Systems.",
+   "formats": [
+    "SetClipboardImage ( interne_Bildkennung )"
+   ]
+  },
+  "setclipboardstring": {
+   "summary": "Kopiert die Zeichenkette in die Zwischenablage des Systems.",
+   "formats": [
+    "SetClipboardString ( Zeichenkette )"
+   ]
+  },
+  "setgraph": {
+   "summary": "Leitet die gesamte Grafikausgabe auf ein Bild im Speicher um oder schickt sie zurück ins Grafikfenster.",
+   "formats": [
+    "setgraph interne_Bildkennung",
+    "setgraph ( interne_Bildkennung )",
+    "setgraph",
+    "setgraph ( )"
+   ]
+  },
+  "setsetting": {
+   "summary": "Speichert einen Zeichenketten_Ausdruck in der Registrierung des Systems (oder einem anderen dauerhaften Speicher).",
+   "formats": [
+    "setsetting Programmname, Einstellungsschlüssel, Zeichenketten_Ausdruck",
+    "setsetting ( Programmname, Einstellungsschlüssel, Zeichenketten_Ausdruck )"
+   ]
+  },
+  "sin": {
+   "summary": "Berechnet den Sinus des Ausdrucks.",
+   "formats": [
+    "sin ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "size": {
+   "summary": "Gibt die Länge einer geöffneten Datei in Bytes zurück.",
+   "formats": [
+    "size",
+    "size ( )",
+    "size ( offene_Dateinummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "sort": {
+   "summary": "Sortiert ein Array an Ort und Stelle: Das Array selbst wird geordnet, und es wird nichts zurückgegeben.",
+   "formats": [
+    "sort Variable",
+    "sort Variable , Optionen",
+    "sort Variable , Spalte",
+    "sort Variable , Spalte , Optionen",
+    "wobei Optionen eine oder mehrere der Angaben ascending, descending und ignorecase sind, durch Kommas getrennt, in beliebiger Reihenfolge. Das Array kann auch als Variable[] geschrieben werden."
+   ]
+  },
+  "sound": {
+   "summary": "Spielt einen Klang über die Lautsprecher des Computers.",
+   "formats": [
+    "sound Frequenz, Dauer",
+    "sound ( Frequenz, Dauer )",
+    "sound Array[]",
+    "sound ( Array[] )",
+    "sound { Frequenz1, Dauer1, Frequenz2, Dauer2, ... }",
+    "sound Dateiname",
+    "sound URL",
+    "sound Ressource",
+    "sound Player#",
+    "sound Array[,]",
+    "sound ( Array[,] )",
+    "sound { { Frequenz1, Dauer1 }, { Frequenz2, Dauer2 }, ... }"
+   ]
+  },
+  "soundenvelope": {
+   "summary": "Formt die Lautstärke erzeugter Töne über ihre Dauer, statt sie gleichbleibend laut zu spielen.",
+   "formats": [
+    "soundenvelope Anstieg, Abfall, Haltepegel, Ausklang",
+    "soundenvelope Array[]",
+    "soundenvelope"
+   ]
+  },
+  "soundfade": {
+   "summary": "Ändert die Lautstärke eines Klangs innerhalb von Sekunden allmählich auf eine neue Ziel-Lautstärke, wahlweise nach einer Verzögerung von einigen Sekunden, bevor die Blende beginnt.",
+   "formats": [
+    "soundfade Player#, Lautstärke, Sekunden",
+    "soundfade Player#, Lautstärke, Sekunden, Verzögerung",
+    "soundfade Ressource, Lautstärke, Sekunden, Verzögerung"
+   ]
+  },
+  "soundharmonics": {
+   "summary": "Fügt erzeugten Tönen Obertöne hinzu, indem ganzzahlige Vielfache der Grundfrequenz beigemischt werden; das ergibt einen volleren Klang.",
+   "formats": [
+    "soundharmonics Oberton, Amplitude",
+    "soundharmonics Array[]",
+    "soundharmonics"
+   ]
+  },
+  "soundid": {
+   "summary": "Gibt die Kennung des zuletzt gespielten Klangs zurück.",
+   "formats": [
+    "soundid",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "soundlength": {
+   "summary": "Gibt die Länge (Dauer) eines Klangs in Sekunden zurück.",
+   "formats": [
+    "soundlength",
+    "soundlength ( Player# )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "soundload": {
+   "summary": "Legt vorab eine wiederverwendbare Klangressource an, ohne sie abzuspielen.",
+   "formats": [
+    "soundload ( Dateiname )",
+    "soundload ( URL )",
+    "soundload ( Frequenz, Dauer )",
+    "soundload ( Array[] )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "soundloadraw": {
+   "summary": "Baut eine Klangressource direkt aus rohen Audio-Abtastwerten und gibt ihre Ressourcenkennung (eine Zeichenkette) zurück, die dann an Sound, SoundPlay oder SoundPlayer übergeben werden kann.",
+   "formats": [
+    "soundloadraw ( Array[] )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "soundloop": {
+   "summary": "Legt fest, wie oft ein Klang wiederholt wird.",
+   "formats": [
+    "soundloop Player#, Anzahl",
+    "soundloop Ressource, Anzahl",
+    "soundloop Anzahl"
+   ]
+  },
+  "soundpause": {
+   "summary": "Hält die Wiedergabe einer Klanginstanz an; Player# ist die ganzzahlige Kennung, die SoundPlayer zurückgibt.",
+   "formats": [
+    "soundpause Player#"
+   ]
+  },
+  "soundplay": {
+   "summary": "Legt eine Klanginstanz an, startet sie und kehrt sofort zurück, ohne auf das Ende der Wiedergabe zu warten.",
+   "formats": [
+    "soundplay Dateiname",
+    "soundplay URL",
+    "soundplay Ressource",
+    "soundplay Player#",
+    "soundplay Array[]",
+    "soundplay { Frequenz1, Dauer1, Frequenz2, Dauer2, ... }"
+   ]
+  },
+  "soundplayer": {
+   "summary": "Baut eine Klanginstanz, ohne sie zu starten, und gibt ihre Player# zurück.",
+   "formats": [
+    "soundplayer ( Dateiname )",
+    "soundplayer ( URL )",
+    "soundplayer ( Ressource )",
+    "soundplayer ( Array[] )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "soundplayeroff": {
+   "summary": "Macht aus einem mit SoundPlayer angelegten Player wieder einen gewöhnlichen Klang: Er wird gestoppt und dann freigegeben, sodass er wie jeder beendete Klang automatisch aufgeräumt wird, statt für eine spätere Wiederverwendung erhalten zu bleiben.",
+   "formats": [
+    "soundplayeroff Player#",
+    "soundplayeroff"
+   ]
+  },
+  "soundposition": {
+   "summary": "Gibt die aktuelle Wiedergabeposition einer Klanginstanz in Sekunden zurück.",
+   "formats": [
+    "soundposition ( Player# )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "soundsamplerate": {
+   "summary": "Gibt die Abtastrate in Abtastwerten pro Sekunde (Hz) zurück, mit der das Tonsystem Audio erzeugt und abspielt.",
+   "formats": [
+    "soundsamplerate",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "soundseek": {
+   "summary": "Setzt die Wiedergabeposition einer Klanginstanz auf Position Sekunden ab dem Anfang.",
+   "formats": [
+    "soundseek Player#, Position"
+   ]
+  },
+  "soundstate": {
+   "summary": "Gibt den Wiedergabezustand einer Klanginstanz zurück.",
+   "formats": [
+    "soundstate ( Player# )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "soundstop": {
+   "summary": "Stoppt die Wiedergabe einer Klanginstanz; Player# ist die ganzzahlige Kennung, die SoundPlayer zurückgibt.",
+   "formats": [
+    "soundstop Player#"
+   ]
+  },
+  "soundsystem": {
+   "summary": "Schickt einen Befehl, der alle Klänge und Player auf einmal betrifft.",
+   "formats": [
+    "soundsystem Code"
+   ]
+  },
+  "soundvolume": {
+   "summary": "Setzt die Lautstärke eines einzelnen Klangs, ohne andere Klänge oder die Gesamtlautstärke Volume zu beeinflussen.",
+   "formats": [
+    "soundvolume Player#, Lautstärke",
+    "soundvolume Ressource, Lautstärke"
+   ]
+  },
+  "soundwait": {
+   "summary": "Hält das Programm an, bis der Klang fertig gespielt ist, und hält dabei die Anwendung (und die Ereignisschleife des Tonsystems) am Leben – so hörst du den Klang bis zum Ende.",
+   "formats": [
+    "soundwait",
+    "soundwait Player#"
+   ]
+  },
+  "soundwaveform": {
+   "summary": "Wählt die Form der Welle, mit der Sound, SoundPlay und SoundLoad Töne erzeugen.",
+   "formats": [
+    "soundwaveform Zahl",
+    "soundwaveform Array[]",
+    "soundwaveform Array[], Logik"
+   ]
+  },
+  "spritecollide": {
+   "summary": "Die Funktion gibt wahr zurück, wenn die beiden Sprites zusammenstoßen.",
+   "formats": [
+    "spritecollide ( Spritenummer, Spritenummer )",
+    "spritecollide ( Spritenummer, Spritenummer, exakt )",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
+  "spritedim": {
+   "summary": "Legt Platzhalter für Sprites im Speicher an.",
+   "formats": [
+    "spritedim positiver_Ganzzahl_Ausdruck",
+    "spritedim ( positiver_Ganzzahl_Ausdruck )"
+   ]
+  },
+  "spriteh": {
+   "summary": "Gibt die Höhe eines geladenen Sprites in Pixeln zurück, so wie es auf dem Bildschirm erscheint.",
+   "formats": [
+    "spriteh ( Spritenummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "spritehide": {
+   "summary": "Verbirgt ein Sprite.",
+   "formats": [
+    "spritehide Spritenummer",
+    "spritehide ( Spritenummer )"
+   ]
+  },
+  "spriteload": {
+   "summary": "Lädt ein Bild oder Foto aus einer Datei und speichert es als Sprite.",
+   "formats": [
+    "spriteload Spritenummer, Dateiname",
+    "spriteload ( Spritenummer, Dateiname )"
+   ]
+  },
+  "spritemove": {
+   "summary": "Bewegt ein Sprite von seiner aktuellen Position um die angegebene Anzahl Pixel.",
+   "formats": [
+    "spritemove Spritenummer, x_Position, y_Position",
+    "spritemove ( Spritenummer, x_Position, y_Position )",
+    "spritemove Spritenummer, x_Position, y_Position, Skalierungs_Ausdruck",
+    "spritemove ( Spritenummer, x_Position, y_Position, Skalierungs_Ausdruck )",
+    "spritemove Spritenummer, x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck",
+    "spritemove ( Spritenummer, x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck )"
+   ]
+  },
+  "spriteo": {
+   "summary": "Gibt die aktuelle Deckkraft des Sprites zurück, von 0.0 (ganz durchsichtig) bis 1.0 (ganz deckend).",
+   "formats": [
+    "spriteo ( Spritenummer )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "spriteplace": {
+   "summary": "Setzt den Mittelpunkt eines Sprites an eine bestimmte Stelle des Bildschirms (x,y).",
+   "formats": [
+    "spriteplace Spritenummer, x_Position, y_Position",
+    "spriteplace ( Spritenummer, x_Position, y_Position )",
+    "spriteplace Spritenummer, x_Position, y_Position, Skalierungs_Ausdruck",
+    "spriteplace ( Spritenummer, x_Position, y_Position, Skalierungs_Ausdruck )",
+    "spriteplace Spritenummer, x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck",
+    "spriteplace ( Spritenummer, x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck )"
+   ]
+  },
+  "spritepoly": {
+   "summary": "Erzeugt ein Sprite aus einer Liste von Punkten, die ein Vieleck bilden.",
+   "formats": [
+    "spritepoly Spritenummer, Variable[]",
+    "spritepoly ( Spritenummer, Variable[] )",
+    "spritepoly Spritenummer, { x1, y1, x2, y2, x3, y3 ... }",
+    "spritepoly ( Spritenummer, { x1, y1, x2, y2, x3, y3 ... } )",
+    "spritepoly Spritenummer, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "spritepoly ( Spritenummer, { {x1, y1}, {x2, y2}, {x3, y3} ... } )"
+   ]
+  },
+  "spriter": {
+   "summary": "Gibt die aktuelle Drehung des Sprites im Bogenmaß zurück.",
+   "formats": [
+    "spriter ( Spritenummer )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "sprites": {
+   "summary": "Gibt die aktuelle Skalierung des Sprites zurück.",
+   "formats": [
+    "sprites ( Spritenummer )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "spriteshow": {
+   "summary": "Zeigt ein verborgenes Sprite an.",
+   "formats": [
+    "spriteshow Spritenummer",
+    "spriteshow ( Spritenummer )"
+   ]
+  },
+  "spriteslice": {
+   "summary": "Kopiert den rechteckigen Bildschirmbereich mit der linken oberen Ecke bei x_Position und y_Position und der angegebenen Höhe und Breite und erzeugt daraus ein Sprite.",
+   "formats": [
+    "spriteslice Spritenummer, x_Position, y_Position, Breite, Höhe",
+    "spriteslice ( Spritenummer, x_Position, y_Position, Breite, Höhe )"
+   ]
+  },
+  "spritetext": {
+   "summary": "Erzeugt mit der aktuellen Schrift und Stiftfarbe ein Sprite mit Text darauf.",
+   "formats": [
+    "spritetext Spritenummer, Zeichenkette",
+    "spritetext ( Spritenummer, Zeichenkette )",
+    "spritetext Spritenummer, Zeichenkette, Farbe",
+    "spritetext ( Spritenummer, Zeichenkette, Farbe )"
+   ]
+  },
+  "spritev": {
+   "summary": "Gibt wahr zurück, wenn das Sprite sichtbar ist.",
+   "formats": [
+    "spritev ( Spritenummer )",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
+  "spritew": {
+   "summary": "Gibt die Breite eines geladenen Sprites in Pixeln zurück, so wie es auf dem Bildschirm erscheint.",
+   "formats": [
+    "spritew ( Spritenummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "spritex": {
+   "summary": "Gibt die x-Koordinate des Mittelpunkts eines geladenen Sprites zurück.",
+   "formats": [
+    "spritex ( Spritenummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "spritey": {
+   "summary": "Gibt die y-Koordinate des Mittelpunkts eines geladenen Sprites zurück.",
+   "formats": [
+    "spritey ( Spritenummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "sqrt": {
+   "summary": "Gibt die Quadratwurzel des numerischen Ausdrucks zurück.",
+   "formats": [
+    "sqr ( numerischer_Ausdruck )",
+    "sqrt ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "stamp": {
+   "summary": "Zeichnet ein Vieleck.",
+   "formats": [
+    "stamp x_Position, y_Position, Variable[]",
+    "stamp ( x_Position, y_Position, Variable[] )",
+    "stamp x_Position, y_Position, { x1, y1, x2, y2, x3, y3 ... }",
+    "stamp ( x_Position, y_Position, { x1, y1, x2, y2, x3, y3 ... } )",
+    "stamp x_Position, y_Position, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "stamp ( x_Position, y_Position, { {x1, y1}, {x2, y2}, {x3, y3} ... } )",
+    "stamp x_Position, y_Position, Skalierungs_Ausdruck, Variable[]",
+    "stamp ( x_Position, y_Position, Skalierungs_Ausdruck, Variable[] )",
+    "stamp x_Position, y_Position, Skalierungs_Ausdruck, { x1, y1, x2, y2, x3, y3 ... }",
+    "stamp ( x_Position, y_Position, Skalierungs_Ausdruck, { x1, y1, x2, y2, x3, y3 ... } )",
+    "stamp x_Position, y_Position, Skalierungs_Ausdruck, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "stamp ( x_Position, y_Position, Skalierungs_Ausdruck, { {x1, y1}, {x2, y2}, {x3, y3} ... } )",
+    "stamp x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck, Variable[]",
+    "stamp ( x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck, Variable[] )",
+    "stamp x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck, { x1, y1, x2, y2, x3, y3 ... }",
+    "stamp (x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck, { x1, y1, x2, y2, x3, y3 ... } )",
+    "stamp x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "stamp (x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck, { {x1, y1}, {x2, y2}, {x3, y3} ... } )"
+   ]
+  },
+  "string": {
+   "summary": "Gibt die Darstellung einer Zahl als Zeichenkette zurück.",
+   "formats": [
+    "string ( Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "subroutine": {
+   "summary": "Legt ein Unterprogramm an, das null oder mehr Werte empfängt und verarbeitet.",
+   "formats": [
+    "subroutine Unterprogrammname ( Funktionsvariablenliste )",
+    "end subroutine"
+   ]
+  },
+  "system": {
+   "summary": "Führt einen Befehl oder ein anderes Programm aus und wartet, bis es fertig ist.",
+   "formats": [
+    "system Ausdruck",
+    "system ( Ausdruck )"
+   ]
+  },
+  "tan": {
+   "summary": "Berechnet den Tangens eines Winkels im Bogenmaß.",
+   "formats": [
+    "tan ( numerischer_Ausdruck )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "text": {
+   "summary": "Malt eine Zeichenkette mit der aktuellen Farbe und Schrift bei x_Position, y_Position in das Grafikfenster.",
+   "formats": [
+    "text x_Position, y_Position, Zeichenketten_Ausdruck",
+    "text ( x_Position, y_Position, Zeichenketten_Ausdruck )"
+   ]
+  },
+  "textbackground": {
+   "summary": "Färbt das ganze Textfenster, nicht nur den Streifen hinter den Zeichen.",
+   "formats": [
+    "textbackground Farbe",
+    "textbackground ( Farbe )",
+    "textbackground"
+   ]
+  },
+  "textchar": {
+   "summary": "Gibt das einzelne Zeichen, das auf einem Feld des Zeichenbildschirms steht, als Zeichenkette zurück.",
+   "formats": [
+    "textchar ( Spalte, Zeile )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "textcol": {
+   "summary": "Gibt die Spalte zurück, in die das nächste Print schreibt, ab null gezählt.",
+   "formats": [
+    "textcol",
+    "textcol ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "textcolor": {
+   "summary": "Legt die Farbe fest, in der Print im Textfenster schreibt.",
+   "formats": [
+    "textcolor Farbe",
+    "textcolor ( Farbe )",
+    "textcolor Textfarbe, Hintergrundfarbe",
+    "textcolor ( Textfarbe, Hintergrundfarbe )",
+    "textcolor"
+   ]
+  },
+  "textfont": {
+   "summary": "Legt die Schrift fest, mit der Print im Textfenster schreibt.",
+   "formats": [
+    "textfont Schriftname",
+    "textfont Schriftname, Schriftgröße_in_Punkt",
+    "textfont Schriftname, Schriftgröße_in_Punkt, Schriftstärke",
+    "textfont Schriftname, Schriftgröße_in_Punkt, Schriftstärke, kursiv",
+    "Jede der obigen Formen kann auch mit den Argumenten in Klammern geschrieben werden."
+   ]
+  },
+  "textheight": {
+   "summary": "Gibt die Höhe der Schrift in Pixeln zurück, so wie die Anweisung Text sie zeichnen würde.",
+   "formats": [
+    "textheight ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "textrow": {
+   "summary": "Gibt die Zeile zurück, in die das nächste Print schreibt, ab null gezählt.",
+   "formats": [
+    "textrow",
+    "textrow ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "textscreen": {
+   "summary": "Macht das Textausgabefenster zu einem festen Zeichenbildschirm der gewünschten Größe – der Art Bildschirm, auf dem die Heimcomputer der Achtzigerjahre schrieben.",
+   "formats": [
+    "textscreen Spalten, Zeilen",
+    "textscreen ( Spalten, Zeilen )",
+    "textscreen Spalten, Zeilen, quadratisch",
+    "textscreen ( Spalten, Zeilen, quadratisch )",
+    "textscreen"
+   ]
+  },
+  "textwidth": {
+   "summary": "Gibt die Länge der Zeichenkette in Pixeln zurück, so wie die Anweisung Text sie zeichnen würde.",
+   "formats": [
+    "textwidth ( Zeichenketten_Ausdruck )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "throwerror": {
+   "summary": "Löst einen Laufzeitfehler mit der angegebenen Nummer aus.",
+   "formats": [
+    "throwerror Ganzzahl_Ausdruck",
+    "throwerror ( Ganzzahl_Ausdruck )"
+   ]
+  },
+  "tobinary": {
+   "summary": "Wandelt eine Zahl in eine Zeichenkette mit ihrem Binärwert aus Einsen und Nullen um.",
+   "formats": [
+    "ToBinary ( numerischer_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "tohex": {
+   "summary": "Diese Funktion wandelt den ganzzahligen Teil der übergebenen Zahl in eine hexadezimale Zeichenkette (Basis 16) um.",
+   "formats": [
+    "ToHex ( numerischer_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "tooctal": {
+   "summary": "Diese Funktion gibt eine Zeichenkette mit der oktalen Darstellung (Basis 8) der eingegebenen Zahl zurück.",
+   "formats": [
+    "ToOctal ( numerischer_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "toradix": {
+   "summary": "Wandelt eine Zahl (Basis 10) in dieselbe Zahl in einer beliebigen angegebenen Basis um.",
+   "formats": [
+    "toradix ( numerischer_Ausdruck , Zahlenbasis )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "trim": {
+   "summary": "Die Funktion Trim entfernt alle Leerraumzeichen am Anfang und am Ende einer Zeichenkette.\\ RTrim schneidet nur das rechte Ende ab und LTrim nur das linke Ende der Zeichenkette.",
+   "formats": [
+    "trim ( Zeichenketten_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "try": {
+   "summary": "Führt die Anweisung(en) im try-Teil aus.",
+   "formats": [
+    "try",
+    "catch",
+    "end try"
+   ]
+  },
+  "typeof": {
+   "summary": "Gibt eine Zahl zurück, die für den Typ des übergebenen Werts steht.",
+   "formats": [
+    "typeof ( Ausdruck )",
+    "typeof ( Variable )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "unassign": {
+   "summary": "Löscht den Inhalt einer Variable, eines Array-Elements oder eines Map-Elements und setzt seinen Typ auf 0 (siehe TypeOf und Assigned).",
+   "formats": [
+    "unassign Variable",
+    "unassign Array_Variable[i]",
+    "unassign Array_Variable[Zeile, Spalte]",
+    "unassign Map_Variable[Schlüssel]"
+   ]
+  },
+  "unit": {
+   "summary": "Gibt denselben Vektor auf die Länge eins gebracht zurück – eine Richtung, aus der die Entfernung herausgenommen ist.",
+   "formats": [
+    "unit ( Vektor )",
+    "gibt ein Array zurück."
+   ]
+  },
+  "unload": {
+   "summary": "Gibt den internen Speicher für eine geladene Bild- oder Klangressource frei.",
+   "formats": [
+    "unload interne_Bildkennung",
+    "unload interne_Klangkennung"
+   ]
+  },
+  "unserialize": {
+   "summary": "Die Funktion unserialize gibt eine Liste von Werten zurück.",
+   "formats": [
+    "Variable = unserialize ( Zeichenketten_Ausdruck )",
+    "gibt eine Liste von Werten zurück, die einer Variable zugewiesen werden sollte (dabei entsteht ein Array)"
+   ]
+  },
+  "upper": {
+   "summary": "Gibt den Zeichenketten_Ausdruck zurück, wobei alle Buchstaben in Großbuchstaben umgewandelt sind.",
+   "formats": [
+    "upper ( Zeichenketten_Ausdruck )",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "variablewatch": {
+   "summary": "Zeigt den aktuellen Inhalt einer Variable im Fenster „Variablen-Beobachtung“ an, während ein Programm läuft.",
+   "formats": [
+    "variablewatch Variable",
+    "variablewatch ( Variable )"
+   ]
+  },
+  "version": {
+   "summary": "Gibt eine ganze Zahl zurück, die für die Versionsnummer der gerade laufenden BASIC-256-Umgebung steht.",
+   "formats": [
+    "version",
+    "version ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "volume": {
+   "summary": "Stellt die Lautstärke (Amplitude) der Töne ein, die mit dem Befehl Sound gespielt werden.",
+   "formats": [
+    "volume positiver_Ganzzahl_Ausdruck",
+    "volume ( positiver_Ganzzahl_Ausdruck )"
+   ]
+  },
+  "wavlength": {
+   "summary": "Gibt die Länge der aktuell mit WAVplay geladenen Audiodatei in Sekunden (als Dezimalzahl) zurück.",
+   "formats": [
+    "wavlength",
+    "wavlength ( )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "wavpause": {
+   "summary": "Hält die Wiedergabe der aktuellen asynchron (im Hintergrund) spielenden Audiodatei an.",
+   "formats": [
+    "wavpause"
+   ]
+  },
+  "wavplay": {
+   "summary": "Spielt eine Audiodatei asynchron (im Hintergrund) ab oder startet eine vorher gestoppte oder angehaltene Audiodatei neu.",
+   "formats": [
+    "wavplay Dateiname",
+    "wavplay ( Dateiname )",
+    "wavplay"
+   ]
+  },
+  "wavpos": {
+   "summary": "Gibt die aktuelle Wiedergabe- oder Pausenposition der mit WAVplay geladenen Audiodatei in Sekunden (als Dezimalzahl) zurück.",
+   "formats": [
+    "wavpos",
+    "wavpos ( )",
+    "gibt Gleitkomma_Ausdruck zurück"
+   ]
+  },
+  "wavseek": {
+   "summary": "Setzt die Wiedergabeposition der aktuellen Audiodatei auf eine bestimmte Stelle (in Sekunden, als Dezimalzahl).",
+   "formats": [
+    "wavseek ( numerischer_Ausdruck )",
+    "wavseek numerischer_Ausdruck"
+   ]
+  },
+  "wavstate": {
+   "summary": "Gibt den Wiedergabezustand der aktuell mit WAVplay geladenen Audiodatei zurück.",
+   "formats": [
+    "wavstate",
+    "wavstate ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "wavstop": {
+   "summary": "Stoppt die Wiedergabe der aktuellen asynchron (im Hintergrund) spielenden WAV-Audiodatei.",
+   "formats": [
+    "wavstop"
+   ]
+  },
+  "wavwait": {
+   "summary": "Wartet, bis die gerade spielende WAV-Datei fertig ist.",
+   "formats": [
+    "wavwait"
+   ]
+  },
+  "while": {
+   "summary": "Führt die Anweisung(en) in der while-Schleife aus, bis der boolesche Ausdruck falsch ist.",
+   "formats": [
+    "while boolescher_Ausdruck",
+    "end while"
+   ]
+  },
+  "window": {
+   "summary": "Gibt dem Grafikbereich Koordinaten nach deiner Wahl.",
+   "formats": [
+    "window x1, y1, x2, y2",
+    "window ( x1, y1, x2, y2 )",
+    "window"
+   ]
+  },
+  "write": {
+   "summary": "Schreibt den Zeichenketten_Ausdruck an der Stelle des Dateizeigers in eine offene Datei und setzt den Zeiger direkt hinter das Geschriebene.",
+   "formats": [
+    "write Zeichenketten_Ausdruck",
+    "write ( Zeichenketten_Ausdruck )",
+    "write offene_Dateinummer, Zeichenketten_Ausdruck",
+    "write ( offene_Dateinummer, Zeichenketten_Ausdruck )"
+   ]
+  },
+  "writebyte": {
+   "summary": "Schreibt ein Byte (eine 8-Bit-Zahl) ans Ende einer offenen Datei.",
+   "formats": [
+    "writebyte Byte",
+    "writebyte ( Byte )",
+    "writebyte offene_Dateinummer, Byte",
+    "writebyte ( offene_Dateinummer, Byte )"
+   ]
+  },
+  "writeline": {
+   "summary": "Schreibt den Zeichenketten_Ausdruck mit einem Zeilenende an der Stelle des Dateizeigers in eine offene Datei und setzt den Zeiger direkt hinter das Geschriebene.",
+   "formats": [
+    "writeline Zeichenketten_Ausdruck",
+    "writeline ( Zeichenketten_Ausdruck )",
+    "writeline offene_Dateinummer, Zeichenketten_Ausdruck",
+    "writeline ( offene_Dateinummer, Zeichenketten_Ausdruck )"
+   ]
+  },
+  "year": {
+   "summary": "Gibt das aktuelle Jahr laut Systemuhr als vierstellige Zahl zurück.",
+   "formats": [
+    "year",
+    "year ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "zfill": {
+   "summary": "Gibt eine rechtsbündige Zeichenkette mit mindestens Längen_Ausdruck Zeichen zurück, links mit Nullen aufgefüllt.",
+   "formats": [
+    "zfill ( Zeichenketten_Ausdruck, Längen_Ausdruck)",
+    "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  }
+ }
+}

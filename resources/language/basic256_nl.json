@@ -1,0 +1,2138 @@
+{
+ "schema": 1,
+ "language": "nl",
+ "keywords": {
+  "abs": {
+   "summary": "Dit is een wiskundige functie.\\ Geeft de absolute waarde (wat is dat nu weer) terug van een numerieke uitdrukking.",
+   "formats": [
+    "abs ( uitdrukking )"
+   ]
+  },
+  "acos": {
+   "summary": "Dit is een wiskundige formule, meer bepaald uit de Goniometrie",
+   "formats": [
+    "acos ( uitdrukking )"
+   ]
+  },
+  "alert": {
+   "summary": "Toont een berichtvenster met de tekst en een knop “OK”.",
+   "formats": [
+    "alert vraag",
+    "alert ( vraag )"
+   ]
+  },
+  "arc": {
+   "summary": "Tekent een boog (een stuk van een cirkel of ellips) binnen een omringende rechthoek (bepaald door x_positie, y_positie, breedte en hoogte) of binnen een vierkant rond een cirkel (bepaald door x_middelpunt, y_middelpunt en straal).",
+   "formats": [
+    "arc x_position, y_position, breedte, hoogte, start_angle, width_angle",
+    "arc ( x_position, y_position, breedte, hoogte, start_angle, width_angle )",
+    "arc center_x_position, center_y_position, straal, start_angle, width_angle",
+    "arc ( center_x_position, center_y_position, straal, start_angle, width_angle )"
+   ]
+  },
+  "array base": {
+   "summary": "Geeft de array base terug die nu geldt — 0 of 1 — zoals ingesteld met de opdracht ArrayBase.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "arrayadd": {
+   "summary": "Voegt waarden toe aan het einde van een tabel, zodat die groter wordt.",
+   "formats": [
+    "arrayadd variabele , uitdrukking",
+    "arrayadd variabele , uitdrukking , uitdrukking ...",
+    "arrayadd variabele , tabel",
+    "De tabel mag je ook schrijven als variabele[]."
+   ]
+  },
+  "asc": {
+   "summary": "Verandert het eerste karakter van een string van uitdrukking naar een getal die de ASCII waarde weergeeft.",
+   "formats": [
+    "asc ( uitdrukking )"
+   ]
+  },
+  "asin": {
+   "summary": "Berekent de arcsinus (boogsinus) van uitdrukking.",
+   "formats": [
+    "asin ( uitdrukking )"
+   ]
+  },
+  "assigned": {
+   "summary": "Geeft waar terug als deze variabele, dit element van een tabel of dit element van een map een waarde gekregen heeft, en onwaar als dat niet zo is of als Unassign de waarde gewist heeft.",
+   "formats": [
+    "assigned(variabele)",
+    "assigned(Array_Variable[i])",
+    "assigned(tabelvariabele[rij, kolom])",
+    "assigned(Map_Variable[sleutel])",
+    "geeft booleaanse_uitdrukking terug"
+   ]
+  },
+  "atan": {
+   "summary": "Dit is een wiskundige formule, meer bepaald uit de Goniometrie",
+   "formats": [
+    "atan ( uitdrukking )"
+   ]
+  },
+  "call": {
+   "summary": "",
+   "formats": [
+    "call naam_subroutine ( lijst_van_uitdrukkingen )",
+    "call naam_subroutine"
+   ]
+  },
+  "case": {
+   "summary": "Met de structuur case kan je meerdere voorwaarden na elkaar testen.",
+   "formats": [
+    "begin case",
+    "(tab)case booleaanse_uitdrukking",
+    "(tab)case booleaanse_uitdrukking",
+    "(tab)else",
+    "end case"
+   ]
+  },
+  "ceil": {
+   "summary": "Afronden naar boven (ceil is het Engelse woord voor Plafond).\\ Het getal van de uitdrukking wordt daarbij afgerond naar het laagste gehele getal dat groter is dan of gelijk is aan het oorspronkelijke getal.",
+   "formats": [
+    "ceil ( uitdrukking )"
+   ]
+  },
+  "changedir": {
+   "summary": "Met deze functie verandert de huidige ‘werk’ directory naar het pad zoals opgegeven in de uitdrukking.\\ Voor alle systemen (Windows,Linux) geldt dat een forward slash (/) de verschillende folders van elkaar scheidt.",
+   "formats": [
+    "changedir uitdrukking",
+    "changedir ( uitdrukking )"
+   ]
+  },
+  "chord": {
+   "summary": "Tekent het vlak tussen een boog en een koorde van een cirkel of ellips, binnen een omringende rechthoek (bepaald door x_positie, y_positie, breedte en hoogte) of binnen een vierkant rond een cirkel (bepaald door x_middelpunt, y_middelpunt en straal).",
+   "formats": [
+    "chord x_position, y_position, breedte, hoogte, start_angle, width_angle",
+    "chord ( x_position, y_position, breedte, hoogte, start_angle, width_angle )",
+    "chord center_x_position, center_y_position, straal, start_angle, width_angle",
+    "chord ( center_x_position, center_y_position, straal, start_angle, width_angle )"
+   ]
+  },
+  "chr": {
+   "summary": "Verandert een geheel getal van uitdrukking naar een enkel karakter string uitdrukking op basis van de ASCII waarde van het getal.",
+   "formats": [
+    "chr ( uitdrukking )"
+   ]
+  },
+  "circle": {
+   "summary": "Hiermee ga je dus een cirkel tekenen die het middelpunt heeft op de x,y coördinaat in het grafisch venster, met een straal van r",
+   "formats": [
+    "circle x,y,r"
+   ]
+  },
+  "clg": {
+   "summary": "Wist het grafisch venster.",
+   "formats": [
+    "clg"
+   ]
+  },
+  "clickb": {
+   "summary": "De functie laat weten welke knop de gebruiker het laatst aangeklikt heeft in het ‘grafische venster’.",
+   "formats": [
+    "clickb",
+    "clickb ( )"
+   ]
+  },
+  "clickclear": {
+   "summary": "De functie zet de waarden van ClickB, Clickx, en Clicky op nul om zo de volgende klik correct te kennen.",
+   "formats": [
+    "clickclear",
+    "clickclear ( )"
+   ]
+  },
+  "clickx": {
+   "summary": "De functie geeft de x-coördinaat terug van de plaats waar u het laatst in het grafisch venster hebt geklikt.",
+   "formats": [
+    "clickx",
+    "clickx ( )"
+   ]
+  },
+  "clicky": {
+   "summary": "De functie geeft de y-coördinaat terug van de plaats waar u het laatst in het grafisch venster hebt geklikt.",
+   "formats": [
+    "clicky",
+    "clicky ( )"
+   ]
+  },
+  "close": {
+   "summary": "Deze functie sluit een bestand dat open is.",
+   "formats": [
+    "close",
+    "close ( )",
+    "close Bestandnr",
+    "close ( Bestandnr )"
+   ]
+  },
+  "cls": {
+   "summary": "Deze opdracht wist de informatie die in het teskstvenster staat.",
+   "formats": [
+    "cls"
+   ]
+  },
+  "color": {
+   "summary": "Zet de waarde van het potlood",
+   "formats": [
+    "color kleurnaam",
+    "color ( kleurnaam )",
+    "color rood, blauw, groen",
+    "color ( rood, blauw, groen )",
+    "color rgb_waarde",
+    "color ( rgb_waarde )"
+   ]
+  },
+  "confirm": {
+   "summary": "Deze functie toont een berichtvenster met de knoppen “Ja” en “Nee”.",
+   "formats": [
+    "confirm ( vraag )",
+    "confirm ( vraag, booleaanse_uitdrukking)",
+    "geeft booleaanse_uitdrukking terug"
+   ]
+  },
+  "continue do": {
+   "summary": "Laat een do-lus de rest van de code overslaan en meteen naar de until-test springen.",
+   "formats": [
+    "(tab)continue do"
+   ]
+  },
+  "continue for": {
+   "summary": "Laat een for-lus de rest van de code overslaan en meteen naar de next springen.",
+   "formats": [
+    "(tab)continue for"
+   ]
+  },
+  "continue while": {
+   "summary": "Laat een while-lus de rest van de code overslaan en meteen terugspringen naar het begin van de lus.",
+   "formats": [
+    "(tab)continue while"
+   ]
+  },
+  "cos": {
+   "summary": "Dit is een wiskundige formule, meer bepaald uit de Goniometrie",
+   "formats": [
+    "cos ( uitdrukking )"
+   ]
+  },
+  "count": {
+   "summary": "De functie geeft weer hoeveel keer /naald/ in de hooiberg werd gevonden.\\ JE kan ook optioneel (niet verlpich) meegeven of je al dan niet moet opletten voor hoofdletters en kleine letters.",
+   "formats": [
+    "count ( hooiberg , naald )",
+    "count ( hooiberg , naald , hoofdletterongevoelig)"
+   ]
+  },
+  "countx": {
+   "summary": "De functie geeft weer hoeveel keer de reguliere expressie regex in de hooiberg werd gevonden.",
+   "formats": [
+    "count ( hooiberg , regex )"
+   ]
+  },
+  "currentdir": {
+   "summary": "Geeft het volledig gekwalificeerd pad naar de werking directory van BASIC-256",
+   "formats": [
+    "currentdir",
+    "currentdir ( )"
+   ]
+  },
+  "day": {
+   "summary": "Geeft de dag terug op basis van de datum van de computer (1-31).",
+   "formats": [
+    "day",
+    "day ( )"
+   ]
+  },
+  "dbclose": {
+   "summary": "De functie sluit de SQLite database.",
+   "formats": [
+    "dbclose",
+    "dbclose ( )"
+   ]
+  },
+  "dbcloseset": {
+   "summary": "De functie sluit de recordset die via DBOpenSet geopend werd.",
+   "formats": [
+    "dbcloseset",
+    "dbcloseset ( )"
+   ]
+  },
+  "dbexecute": {
+   "summary": "De functie voert de SqlOpdracht uit op de open SQLite database.",
+   "formats": [
+    "dbexecute SqlOpdracht",
+    "dbexecute ( SqlOpdracht )"
+   ]
+  },
+  "dbfloat": {
+   "summary": "De functie geeft een de waarde van kolomnummer van de open recordset terug als decimale waarde.",
+   "formats": [
+    "dbfloat ( Kolomnummer )"
+   ]
+  },
+  "dbint": {
+   "summary": "De functie geeft een de waarde van kolomnummer van de open recordset terug als geheel getal.",
+   "formats": [
+    "dbint ( Kolomnummer )"
+   ]
+  },
+  "dbnull": {
+   "summary": "Geeft true terug als de opgegeven kolom (nummer of naam) van de huidige rij van de open recordset een NULL-waarde is.",
+   "formats": [
+    "dbnull ( numerieke_uitdrukking )",
+    "dbnull ( database_number , numerieke_uitdrukking )",
+    "dbnull ( database_number , database_recordset_number , numerieke_uitdrukking )",
+    "dbnull ( tekst_uitdrukking )",
+    "dbnull ( database_number , tekst_uitdrukking )",
+    "dbnull ( database_number , database_recordset_number , tekst_uitdrukking )",
+    "geeft booleaanse_uitdrukking terug"
+   ]
+  },
+  "dbopen": {
+   "summary": "De functie opent een SQLite database bestand.",
+   "formats": [
+    "dbopen SQLiteFile",
+    "dbopen ( SQLiteFile )"
+   ]
+  },
+  "dbopenset": {
+   "summary": "De functie voert een SQLOpdracht uit op de open database en maakt een recordset aan zodat het programma door het resultaat kan.",
+   "formats": [
+    "dbopenset SqlOpdracht",
+    "dbopenset ( SqlOpdracht )"
+   ]
+  },
+  "dbrow": {
+   "summary": "De functie wordt gebruikt om naar het volgend record in de open recordset te gaan.\\ De functie geef true weer als er een nieuwe rij werd gelezen, of geeft een false als er geen nieuwe rij werd uitgelezen en je op het einde van de recordset staat.",
+   "formats": [
+    "dbrow",
+    "dbrow ( )"
+   ]
+  },
+  "dbstring": {
+   "summary": "De functie geeft een de waarde van kolomnummer van de open recordset terug als string.",
+   "formats": [
+    "dbstring ( Kolomnummer )"
+   ]
+  },
+  "degrees": {
+   "summary": "!radians.png",
+   "formats": [
+    "degrees ( expression )"
+   ]
+  },
+  "dim": {
+   "summary": "met deze functie wordt een één-dimensionele tabel van getal lang aangemaakt of een twee-dimensionele tabel die je via (rij,kolom) kan bereiken.\\ Afhankelijk van de definitie wordt een numerieke of string tabel aangemaakt.\\ Het eerste element van de tabel heeft altijd een index = 0 .",
+   "formats": [
+    "dim numeriekevariable ( getal )",
+    "dim stringvariable$ ( getal )",
+    "dim numeriekevariable ( rijen , kolommen )",
+    "dim stringvariable$ ( rijen , kolommen )"
+   ]
+  },
+  "dir": {
+   "summary": "De functie opent de folder om er de namen van de bestanden en folders weer te geven.",
+   "formats": [
+    "dir ( )",
+    "dir ( folder )"
+   ]
+  },
+  "do": {
+   "summary": "Voert de opdracht(en) in de do-lus uit tot de booleaanse_uitdrukking waar is.",
+   "formats": [
+    "do",
+    "until booleaanse_uitdrukking"
+   ]
+  },
+  "editvisible": {
+   "summary": "De opdracht zet de ‘zichtbaar optie’ voor het Editvenster(waar het programma wordt geschreven) aan of uit.",
+   "formats": [
+    "editvisible ( boolean )",
+    "editvisible boolean"
+   ]
+  },
+  "ellipse": {
+   "summary": "Tekent een ellips met de huidige pen- en penseelkleur.",
+   "formats": [
+    "ellipse x_position, y_position, breedte, hoogte",
+    "ellipse ( x_position, y_position, breedte, hoogte )"
+   ]
+  },
+  "end": {
+   "summary": "Dez opdracht stop de uitvoering van het programma",
+   "formats": [
+    "end"
+   ]
+  },
+  "exists": {
+   "summary": "Deze functie geeft een (true/false)[^1] terug om aan te tonen of het bestandspad naar het bestand zoals in uitdrukking bestaat of niet.\\ Hou ermee rekening dat dze functie enkel weergeeft of het bestand dat je opgeeft bestaat in het opgegeven pad….",
+   "formats": [
+    "exists ( uitdrukking )"
+   ]
+  },
+  "exit do": {
+   "summary": "Laat het programma verder gaan met de eerste opdracht na de until.",
+   "formats": [
+    "(tab)exit do"
+   ]
+  },
+  "exit for": {
+   "summary": "Laat het programma verder gaan met de eerste opdracht na de next van de for-lus.",
+   "formats": [
+    "(tab)exit for"
+   ]
+  },
+  "exit while": {
+   "summary": "Laat het programma verder gaan met de eerste opdracht na de end while.",
+   "formats": [
+    "exit while"
+   ]
+  },
+  "exp": {
+   "summary": "Functie berekent e<sup>x</sup> (e=2.718282).",
+   "formats": [
+    "exp ( exponent )"
+   ]
+  },
+  "explode": {
+   "summary": "Deze functie deelt de string in stukjes telkens een afbakening wordt gevonden.",
+   "formats": [
+    "stringarrayvariabele$ = explode ( string , afbakening )",
+    "stringarrayvariabele$ = explode ( string , afbakening , hoofdletterongevoelig )",
+    "arrayvariabele$ = explode ( string , afbakening )",
+    "arrayvariabele$ = explode ( string , afbakening , hoofdletterongevoelig )"
+   ]
+  },
+  "explodex": {
+   "summary": "Deze functie deelt de string in stukjes telkens een regex reguliere expressie wordt gevonden.",
+   "formats": [
+    "stringarrayvariable$ = explodex ( string , regex )",
+    "arrayvariable$ = explodex ( string , regex )"
+   ]
+  },
+  "fastgraphics": {
+   "summary": "Met deze functie activeer je de fastgraphics mode tot je Basic-256 verlaat.",
+   "formats": [
+    "fastgraphics"
+   ]
+  },
+  "fill": {
+   "summary": "Vult een nieuwe of al eerder gedimensioneerde tabel met één waarde.",
+   "formats": [
+    "dim variabele ( array_size ) fill uitdrukking",
+    "dim variabele \\ [array_size ] fill uitdrukking",
+    "dim variabele ( array_size_rows , array_size_columns) fill uitdrukking",
+    "dim variabele \\ [array_size_rows , array_size_columns] fill uitdrukking",
+    "dim variabele fill uitdrukking",
+    "dim variabele[] fill uitdrukking",
+    "variabele fill uitdrukking",
+    "variabele[] fill uitdrukking"
+   ]
+  },
+  "float": {
+   "summary": "De functie converteert expression naar een decimaal getal.\\ Float converteert zowel een integer getal als een string naar een decimaal getal.\\ Indien de conversie niet lukt, wordt nul weergegeven !",
+   "formats": [
+    "float ( expression )"
+   ]
+  },
+  "floor": {
+   "summary": "Afronden naar beneden (floor is het Engelse woord voor vloer).\\ Het getal van de uitdrukking wordt daarbij afgerond naar het laagste gehele getal dat kleiner is dan of gelijk is aan het oorspronkelijke getal.",
+   "formats": [
+    "floor ( uitdrukking )"
+   ]
+  },
+  "font": {
+   "summary": "De functie definieert het lettertype dat in het grafisch venster zal worden gebruikt.\\ De groote wordt in points uitgedrukt.",
+   "formats": [
+    "font lettertype, grootte, gewicht"
+   ]
+  },
+  "for": {
+   "summary": "De opdrachten FOR en NEXT gebruik je samen om een opdracht of een groep opdrachten een bepaald aantal keer uit te voeren.",
+   "formats": [
+    "for variabele = start_uitdrukking to stop_expression \\ step [step_expression ]",
+    "next variabele"
+   ]
+  },
+  "for each": {
+   "summary": "De opdrachten FOREACH en NEXT gebruik je om alle elementen van een lijst, een tabel of een map te overlopen.",
+   "formats": [
+    "for each variabele in tabel",
+    "next variabele",
+    "for each sleutel in map",
+    "next variabele",
+    "for each sleutel -> waarde in map",
+    "next variabele"
+   ]
+  },
+  "framerate": {
+   "summary": "Houdt de lus waarin het staat op een vast aantal beelden per seconde.",
+   "formats": [
+    "framerate numerieke_uitdrukking",
+    "framerate ( numerieke_uitdrukking )"
+   ]
+  },
+  "freedb": {
+   "summary": "Met BASIC256 kan je meerdere databases tegelijk openen.",
+   "formats": [
+    "freedb",
+    "freedb ( )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "freedbset": {
+   "summary": "Met BASIC256 kan je meerdere databases met meerdere resultatensets tegelijk openen.",
+   "formats": [
+    "freedbset ( database_number )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "freefile": {
+   "summary": "Met BASIC256 kan je meerdere bestanden tegelijk openen.",
+   "formats": [
+    "freefile",
+    "freefile ( )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "freenet": {
+   "summary": "Met BASIC256 kan je meerdere netwerkverbindingen tegelijk openen.",
+   "formats": [
+    "freenet",
+    "freenet ( )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "frombinary": {
+   "summary": "Deze functie geeft het gehele getal terug dat door de binaire string (grondtal 2) wordt voorgesteld.",
+   "formats": [
+    "frombinary ( tekst_uitdrukking )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "fromhex": {
+   "summary": "Deze functie geeft het gehele getal terug dat door de hexadecimale string (grondtal 16) wordt voorgesteld.",
+   "formats": [
+    "fromhex ( tekst_uitdrukking )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "fromoctal": {
+   "summary": "Deze functie geeft het gehele getal terug dat door de octale string (grondtal 8) wordt voorgesteld.",
+   "formats": [
+    "FromOctal ( tekst_uitdrukking )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "fromradix": {
+   "summary": "Zet een string in een willekeurig grondtal van 2 tot 36 om naar een geheel getal.",
+   "formats": [
+    "fromradix ( tekst_uitdrukking, grondtal )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "function": {
+   "summary": "Maakt een functie die nul of meer waarden krijgt, die waarden verwerkt en een waarde teruggeeft.",
+   "formats": [
+    "function function_name ( function_variable_list )",
+    "end function"
+   ]
+  },
+  "getbrushcolor": {
+   "summary": "Geeft de ARGB-waarde terug van de huidige kleur van het tekenpenseel (zoals laatst ingesteld met de opdracht color).",
+   "formats": [
+    "getbrushcolor",
+    "getbrushcolor()",
+    "geeft rgb_expression terug"
+   ]
+  },
+  "getclipboardimage": {
+   "summary": "Haalt de afbeelding op die op het klembord van het systeem staat en maakt er een nieuwe afbeelding in het geheugen van.",
+   "formats": [
+    "GetClipboardImage ( )",
+    "geeft internal_image_identifier terug"
+   ]
+  },
+  "getclipboardstring": {
+   "summary": "Geeft de string terug die op het klembord van het systeem staat.",
+   "formats": [
+    "GetClipboardString ( )",
+    "geeft tekst terug"
+   ]
+  },
+  "getcolor": {
+   "summary": "De functie geeft de huidige ARGB waarde (alpha, rood, groen, blauw) terug van de kleur van het potlood.",
+   "formats": [
+    "getcolor",
+    "getcolor()"
+   ]
+  },
+  "getpenwidth": {
+   "summary": "Geeft de breedte van de huidige tekenpen terug.",
+   "formats": [
+    "getpenwidth",
+    "getpenwidth()",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "getsetting": {
+   "summary": "De functie haalt een parameter uit het systeem register (of alternatieve bewaarplaats).",
+   "formats": [
+    "getsetting ( programma_naam, sleutel )"
+   ]
+  },
+  "getslice": {
+   "summary": "de functie geeft een string terug die de hexadecimale representatie is van een vierhoek, op basis van de parameters die opgegeven zijn.\\ De string bestaat uit verschillende onderdelen:",
+   "formats": [
+    "getslice(x, y, breedte, hoogte)"
+   ]
+  },
+  "global": {
+   "summary": "Global maakt een lijst van een of meer variabelen (gescheiden door komma's) die je ook binnen Subroutines en Functions kan gebruiken en veranderen.",
+   "formats": [
+    "global global_variable_list"
+   ]
+  },
+  "gosub": {
+   "summary": "Springt naar het opgegeven label.",
+   "formats": [
+    "gosub label",
+    "return"
+   ]
+  },
+  "goto": {
+   "summary": "Gaat naar het etiket Een etiket wordt ook vaak label genoemd in het engels en bij het programmeren.",
+   "formats": [
+    "goto etiket"
+   ]
+  },
+  "graphheight": {
+   "summary": "Geeft de hoogte terug (y dimensie) van het huidig grafisch venster.",
+   "formats": [
+    "graphheight",
+    "graphheight()"
+   ]
+  },
+  "graphsize": {
+   "summary": "Verandert de grootte van het grafische venster en past dan ook de Basic-256 venster aan.",
+   "formats": [
+    "graphsize breedte, hoogte"
+   ]
+  },
+  "graphtoolbarvisible": {
+   "summary": "Toont of verbergt de werkbalk van het grafische deel van het venster.",
+   "formats": [
+    "graphtoolbarvisible ( booleaanse_uitdrukking )",
+    "graphtoolbarvisible booleaanse_uitdrukking"
+   ]
+  },
+  "graphvisible": {
+   "summary": "Met deze functie kan je het grafisch venster tonen of verbergen.",
+   "formats": [
+    "graphvisible ( boolean )",
+    "graphvisible boolean"
+   ]
+  },
+  "graphwidth": {
+   "summary": "Geeft de breedte terug (x dimensie) van het huidig grafisch venster.",
+   "formats": [
+    "graphwidth",
+    "graphwidth()"
+   ]
+  },
+  "hour": {
+   "summary": "Geeft het uur terug op basis van de tijd van de computer (0-23).",
+   "formats": [
+    "hour",
+    "hour()"
+   ]
+  },
+  "hsv": {
+   "summary": "Geeft de ARGB-waarde terug van een kleur die je beschrijft met haar tint, verzadiging en helderheid, in plaats van met hoeveel rood, groen en blauw erin zit.",
+   "formats": [
+    "hsv ( hue, saturation, waarde )",
+    "hsv ( hue, saturation, waarde, alfa )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "if": {
+   "summary": "Een IF op één regel test de booleaanse_uitdrukking; is die waar, dan worden de opdracht(en) na de then uitgevoerd, anders gaat het programma verder op de volgende regel.",
+   "formats": [
+    "if booleaanse_uitdrukking then opdracht",
+    "if booleaanse_uitdrukking then opdracht else opdracht",
+    "if booleaanse_uitdrukking then compound_statement",
+    "if booleaanse_uitdrukking then compound_statement else compound_statement",
+    "if booleaanse_uitdrukking then",
+    "end if",
+    "if booleaanse_uitdrukking then",
+    "else",
+    "end if"
+   ]
+  },
+  "imageautocrop": {
+   "summary": "Snijdt een gelijkmatige rand weg van een afbeelding in het geheugen, zodat ze krimpt tot de kleinste rechthoek waarin de interessante inhoud past.",
+   "formats": [
+    "imageautocrop afbeelding",
+    "imageautocrop afbeelding, kleur"
+   ]
+  },
+  "imagecentered": {
+   "summary": "Tekent een afbeelding uit het geheugen in het grafische venster met haar middelpunt op (x, y), en als je wilt geschaald, gedraaid en gedeeltelijk doorzichtig.",
+   "formats": [
+    "imagecentered afbeelding, x, y",
+    "imagecentered afbeelding, x, y, schaal",
+    "imagecentered afbeelding, x, y, schaal, radians",
+    "imagecentered afbeelding, x, y, schaal, radians, doorzichtigheid"
+   ]
+  },
+  "imagecopy": {
+   "summary": "Kopieert een stuk van het grafische venster naar het geheugen en geeft een string terug met een id, die je gebruikt bij de andere Image*-functies en -opdrachten.",
+   "formats": [
+    "imagecopy ( x, y, w, h )",
+    "geeft internal_image_identifier terug"
+   ]
+  },
+  "imagecrop": {
+   "summary": "Snijdt een afbeelding in het geheugen bij tot de rechthoek die begint op (x, y) met de opgegeven width (breedte) en height (hoogte), in pixels.",
+   "formats": [
+    "imagecrop afbeelding, x, y, breedte, hoogte"
+   ]
+  },
+  "imagedraw": {
+   "summary": "Tekent een afbeelding uit het geheugen op een bepaalde plaats in het grafische venster.",
+   "formats": [
+    "imagedraw internal_image_identifier, x, y"
+   ]
+  },
+  "imageflip": {
+   "summary": "Spiegelt een afbeelding in het geheugen; de afbeelding zelf wordt aangepast.",
+   "formats": [
+    "imageflip afbeelding, horizontal",
+    "imageflip afbeelding, horizontal, vertical"
+   ]
+  },
+  "imageheight": {
+   "summary": "Geeft de hoogte van een afbeelding in het geheugen terug.",
+   "formats": [
+    "imageheight ( internal_image_identifier)",
+    "geeft hoogte terug"
+   ]
+  },
+  "imageload": {
+   "summary": "Laadt een afbeeldingsbestand in het geheugen en geeft een string terug met een id, die je gebruikt bij de andere Image*-functies en -opdrachten.",
+   "formats": [
+    "imageload ( file_name)",
+    "geeft internal_image_identifier terug"
+   ]
+  },
+  "imagenew": {
+   "summary": "Maakt een nieuwe, lege afbeelding in het geheugen met de opgegeven width (breedte) en height (hoogte), in pixels, en geeft er een string-id voor terug, dat je gebruikt bij de andere Image*-functies en -opdrachten.",
+   "formats": [
+    "imagenew ( breedte, hoogte )",
+    "imagenew ( breedte, hoogte, kleur )",
+    "geeft internal_image_identifier terug"
+   ]
+  },
+  "imagepixel": {
+   "summary": "Geeft de kleur terug van de pixel op (x, y) in een afbeelding in het geheugen, als een geheel getal dat ook het alfakanaal (doorzichtigheid) bevat.",
+   "formats": [
+    "imagepixel ( afbeelding, x, y )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "imageresize": {
+   "summary": "Verandert de grootte van een afbeelding in het geheugen.",
+   "formats": [
+    "imageresize internal_image_identifier, schaal",
+    "imageresize internal_image_identifier, breedte, hoogte"
+   ]
+  },
+  "imagerotate": {
+   "summary": "Draait een afbeelding in het geheugen over radians (met Radians reken je graden om); de afbeelding zelf wordt aangepast.",
+   "formats": [
+    "imagerotate afbeelding, radians"
+   ]
+  },
+  "imagesetpixel": {
+   "summary": "Geeft de pixel op (x, y) in een afbeelding in het geheugen de kleur color (zie Rgb).",
+   "formats": [
+    "imagesetpixel afbeelding, x, y, kleur",
+    "imagesetpixel afbeelding, x, y"
+   ]
+  },
+  "imagesmooth": {
+   "summary": "Zet het vloeiend maken aan of uit voor de bewerkingen op afbeeldingen die daarna komen.",
+   "formats": [
+    "imagesmooth aan"
+   ]
+  },
+  "imagetransformed": {
+   "summary": "Tekent een afbeelding uit het geheugen in het grafische venster, vervormd zodat haar vier hoeken op de vier punten komen die je opgeeft.",
+   "formats": [
+    "imagetransformed afbeelding, x1, y1, x2, y2, x3, y3, x4, y4",
+    "imagetransformed afbeelding, x1, y1, x2, y2, x3, y3, x4, y4, doorzichtigheid"
+   ]
+  },
+  "imagewidth": {
+   "summary": "Geeft de breedte van een afbeelding in het geheugen terug.",
+   "formats": [
+    "imagewidth ( internal_image_identifier)",
+    "geeft breedte terug"
+   ]
+  },
+  "imgload": {
+   "summary": "Met deze functie wordt een beeld opgeladen van een bestand en wordt het weergegeven in het grafisch venster.\\ Met de paramaters x en y geeft je aan waar het CENTRUM van het beeld moet staan.",
+   "formats": [
+    "imgload x, y, bestandsnaam",
+    "imgload x, y, schaal, bestandsnaam",
+    "imgload x, y, schaal, rotatie, bestandsnaam"
+   ]
+  },
+  "imgsave": {
+   "summary": "Met deze functie bewaar je hetgeen in het grafishc venster bestaat in een bestand op je computer in je currentdir, je werkfolder.",
+   "formats": [
+    "imgsave bestandsnaam",
+    "imgsave bestandsnaam, type",
+    "imgsave ( bestandsnaam )",
+    "imgsave ( bestandsnaam, type )"
+   ]
+  },
+  "implode": {
+   "summary": "Voegt de elementen van een array (reeks) samen in één string.",
+   "formats": [
+    "implode ( arrayvariabele )",
+    "implode ( arrayvariabele , baken )"
+   ]
+  },
+  "input": {
+   "summary": "De input opdracht wacht tot de gebruiker iets intijpt op het klavier en op ‘return’ of ‘enter’ klikt.",
+   "formats": [
+    "input uitdrukking, stringvariable",
+    "input uitdrukking, numericvariable",
+    "input stringvariable",
+    "input numericvarvariable"
+   ]
+  },
+  "instr": {
+   "summary": "Met deze functie ga je naar of je de string naald in de -grotere- string hooiberg kan vinden.\\ * als dit zo is, dan geeft de functie de plaats van de naald in de hooiberg terug, wat we ook de index noemen.",
+   "formats": [
+    "instr ( hooiberg , naald )",
+    "instr ( hooiberg , naald , start )",
+    "instr ( hooiberg , naald , start , hoofdletterongevoelig)"
+   ]
+  },
+  "instrx": {
+   "summary": "Deze functie kijkt na of de tekst die in de reguliere expressie regex staat ook wel in de hooiberg te vinden is.",
+   "formats": [
+    "instrx ( hooiberg , regex )",
+    "instrx ( hooiberg , regex , start )"
+   ]
+  },
+  "int": {
+   "summary": "De functie converteer de expression naar een geheel getal.",
+   "formats": [
+    "int ( expression )"
+   ]
+  },
+  "isnumeric": {
+   "summary": "De functie IsNumeric geeft waar (true) terug als de uitdrukking een geheel getal of een decimaal getal is, of een string die rechtstreeks in een getal omgezet kan worden.",
+   "formats": [
+    "isnumeric ( uitdrukking )",
+    "geeft booleaanse_uitdrukking terug"
+   ]
+  },
+  "key": {
+   "summary": "Geeft onmiddellijk de gehele waarde terug die overeenkomt met de toets die op het toestenbord werd ingedrukt.",
+   "formats": [
+    "key",
+    "key()"
+   ]
+  },
+  "keypressed": {
+   "summary": "De functie KeyPressed geeft waar of onwaar terug, naargelang er op dit moment een toets ingedrukt is, of geeft het aantal toetsen terug dat nu ingedrukt is.",
+   "formats": [
+    "keypressed ( uitdrukking )",
+    "geeft booleaanse_uitdrukking of gehele_uitdrukking terug"
+   ]
+  },
+  "kill": {
+   "summary": "Deze functie verwijdert het bestand zoals in uitdrukking van het system .\\ Indien het bestand niet bestaat, krijg je een foutmelding.",
+   "formats": [
+    "kill ( uitdrukking )"
+   ]
+  },
+  "lasterror": {
+   "summary": "Geeft het laatste foutnummer terug dat werd tegengekomen bij het uitvoeren van het programma.",
+   "formats": [
+    "lasterror",
+    "lasterror ( )"
+   ]
+  },
+  "lasterrorextra": {
+   "summary": "Geeft “extra” informatie over de fout.",
+   "formats": [
+    "lasterrorextra",
+    "lasterrorextra ( )"
+   ]
+  },
+  "lasterrorline": {
+   "summary": "Geeft het lijnnummer weer van de lijn in het programma waar de fout zich voordeed.",
+   "formats": [
+    "lasterrorline",
+    "lasterrorline ( )"
+   ]
+  },
+  "lasterrormessage": {
+   "summary": "Geeft de laatste foutboodschap terug.",
+   "formats": [
+    "lasterrormessage",
+    "lasterrormessage ( )"
+   ]
+  },
+  "left": {
+   "summary": "De functie geeft lengte karakters van string terug, te beginnen van links.",
+   "formats": [
+    "left( string, lengte)"
+   ]
+  },
+  "length": {
+   "summary": "Deze functie geeft het aantal karakters van de string string",
+   "formats": [
+    "length( string )"
+   ]
+  },
+  "line": {
+   "summary": "Met deze functie teken je een … lijn :-)",
+   "formats": [
+    "line x<sub>0</sub>, y<sub>0</sub>, x<sub>1</sub>, y<sub>1</sub>",
+    "line(x<sub>0</sub>, y<sub>0</sub>, x<sub>1</sub>, y<sub>1</sub>)"
+   ]
+  },
+  "ljust": {
+   "summary": "Geeft een links uitgelijnde string terug van minstens lengte_uitdrukking tekens, aangevuld aan de rechterkant met het opvulteken.",
+   "formats": [
+    "ljust ( tekst_uitdrukking, lengte_uitdrukking)",
+    "ljust ( tekst_uitdrukking, lengte_uitdrukking, opvulteken)",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "locate": {
+   "summary": "Verplaatst de tekstcursor in het tekstuitvoervenster, zodat de volgende Print haar tekens zet waar jij het zegt, in plaats van achter wat er al staat.",
+   "formats": [
+    "locate kolom, rij",
+    "locate ( kolom, rij )"
+   ]
+  },
+  "log": {
+   "summary": "Geeft het natuurlijk logaritme van expression terug.",
+   "formats": [
+    "log ( expression )"
+   ]
+  },
+  "log10": {
+   "summary": "De functie geeft de logaritme met grondtal 10 terug van expression.",
+   "formats": [
+    "log10 ( expression )"
+   ]
+  },
+  "lower": {
+   "summary": "Deze functie verandert alle hoodletters in de string naar kleine letters.",
+   "formats": [
+    "lower( string)"
+   ]
+  },
+  "ltrim": {
+   "summary": "De functie LTrim haalt alle witruimte weg aan de linkerkant van een string.\\ RTrim haalt witruimte weg aan de rechterkant van de string en Trim haalt alle witruimte weg aan het begin en aan het einde van een string.",
+   "formats": [
+    "ltrim ( tekst_uitdrukking )",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "maintoolbarvisible": {
+   "summary": "Toont of verbergt de hoofdwerkbalk van het venster.",
+   "formats": [
+    "maintoolbarvisible ( booleaanse_uitdrukking )",
+    "maintoolbarvisible booleaanse_uitdrukking"
+   ]
+  },
+  "map": {
+   "summary": "Maakt van een of meer variabelen een “map”.",
+   "formats": [
+    "map lijst_van_variabelen"
+   ]
+  },
+  "maximize": {
+   "summary": "Maakt het hoofdvenster van BASIC-256 — het venster met de editor, het Tekst Venster en het Grafisch Venster — vanuit een programma zo groot mogelijk, of zet het terug.",
+   "formats": [
+    "maximize ( booleaanse_uitdrukking )",
+    "maximize booleaanse_uitdrukking"
+   ]
+  },
+  "md5": {
+   "summary": "Deze functie geeft een hexadecimale string weer met de MD5 hash van de opgegegeven sting .",
+   "formats": [
+    "md5 ( string )"
+   ]
+  },
+  "mid": {
+   "summary": "Hiermee krijg je een deel van je string terug , te beginnen van karakter en dat voor zoveel aantal karakters.",
+   "formats": [
+    "mid( string, start karakter, aantal)"
+   ]
+  },
+  "midx": {
+   "summary": "Geeft het eerste stuk van de string terug dat overeenkomt met de reguliere uitdrukking.",
+   "formats": [
+    "midx ( hooiberg_tekst_uitdrukking , reguliere_uitdrukking )",
+    "midx ( hooiberg_tekst_uitdrukking , reguliere_uitdrukking , start_uitdrukking )",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "minute": {
+   "summary": "Geeft de minuten terug op basis van de tijd van de computer (0-59).",
+   "formats": [
+    "minute",
+    "minute()"
+   ]
+  },
+  "mkdir": {
+   "summary": "Maakt een map (folder) in de huidige werkmap.",
+   "formats": [
+    "mkdir tekst_uitdrukking",
+    "mkdir ( tekst_uitdrukking )"
+   ]
+  },
+  "month": {
+   "summary": "Geeft de maand terug op basis van de tijd van de computer.",
+   "formats": [
+    "month",
+    "month()"
+   ]
+  },
+  "mouseb": {
+   "summary": "De functie geeft de huidige knop weer die ingedrukt wordt, naar analogie van clickb, alleen gaat het hier over de knop die op het moment zelf wordt ingedukt.",
+   "formats": [
+    "mouseb",
+    "mouseb()"
+   ]
+  },
+  "mousex": {
+   "summary": "De functie geeft de x-coördinaat terug van de plaats waar u nu met de muis staat of waar u het laatst in het grafisch venster hebt geklikt.",
+   "formats": [
+    "mousex",
+    "mousex ( )"
+   ]
+  },
+  "mousey": {
+   "summary": "De functie geeft de y-coördinaat terug van de plaats waar u nu met de muis staat of waar u het laatst in het grafisch venster hebt geklikt.",
+   "formats": [
+    "mousey",
+    "mousey ( )"
+   ]
+  },
+  "msec": {
+   "summary": "Geeft het aantal milliseconden aan sinds het huidig BASIC256 programma gewerkt heeft.",
+   "formats": [
+    "msec",
+    "msec()"
+   ]
+  },
+  "netaddress": {
+   "summary": "De Functie geeft het IPv4 address terug van deze comuter op het locale netwerk.",
+   "formats": [
+    "netaddress",
+    "netaddress ( )"
+   ]
+  },
+  "netclose": {
+   "summary": "De functie sluit de opgegeven netwerk connectie (socket_nummer).",
+   "formats": [
+    "netclose",
+    "netclose ( )",
+    "netclose socket_number",
+    "netclose ( socket_number )"
+   ]
+  },
+  "netconnect": {
+   "summary": "De functie opent een netwerk connectie (client) naar een server.",
+   "formats": [
+    "netconnect server_naam, poort_nummer",
+    "netconnect ( server_naam, poort_nummer )",
+    "netconnect socket_number, server_naam, poort_nummer",
+    "netconnect ( socket_number, server_naam, poort_nummer )"
+   ]
+  },
+  "netdata": {
+   "summary": "De functie geeft true terug als er data moet worden gelezen met de NetRead functie, andere geeft de functie false terug.\\ Als het socket_number niet werd meegegeven, wordt 0 gebruikt.",
+   "formats": [
+    "netdata",
+    "netdata ( )",
+    "netdata socket_number",
+    "netdata ( socket_number )"
+   ]
+  },
+  "netlisten": {
+   "summary": "De functie opent een netwerk connectie (server) op een specifieke poort en wacht dat een andere programma zich connecteert.",
+   "formats": [
+    "netlisten port_number",
+    "netlisten ( port_number)",
+    "netlisten socket_number, port_number",
+    "netlisten ( socket_number, port_number)"
+   ]
+  },
+  "netread": {
+   "summary": "De functie leest de data van de open netwerk connectie op socket_number en geeft die terug als string.\\ De functie wacht tot er data is ontvangen.",
+   "formats": [
+    "netread",
+    "netread ( )",
+    "netread ( socket_number )"
+   ]
+  },
+  "netwrite": {
+   "summary": "De functie stuurt de string naar het opgegeven socket_number ( open netwerk connectie).",
+   "formats": [
+    "netwrite string",
+    "netwrite ( string )",
+    "netwrite socket_number, string",
+    "netwrite ( socket_number, string )"
+   ]
+  },
+  "noise": {
+   "summary": "Geeft een vloeiende waarde tussen -1 en 1 terug, die altijd hetzelfde is voor dezelfde coördinaat en die uit een OpenSimplex-ruisveld komt.",
+   "formats": [
+    "noise ( x )",
+    "noise ( x , y )",
+    "noise ( x , y , z )"
+   ]
+  },
+  "norm": {
+   "summary": "Geeft de lengte terug van een vector in een tabel — de vierkantswortel van de som van de kwadraten van de elementen.",
+   "formats": [
+    "norm ( vector )",
+    "geeft decimale_uitdrukking terug."
+   ]
+  },
+  "offerror": {
+   "summary": "Zet de foutafhandeling af.",
+   "formats": [
+    "offerror"
+   ]
+  },
+  "onerror": {
+   "summary": "Activeert de foutafhandeling.",
+   "formats": [
+    "onerror label"
+   ]
+  },
+  "open": {
+   "summary": "Deze functie opent een bestand om erin te schrijven of te lezen.\\ in bestand geef je de bestandsnaam op met een absoluut of relatief pad [^1].",
+   "formats": [
+    "open bestand",
+    "open(bestand)",
+    "open bestandsnr, bestand",
+    "open(bestandsnr, bestand)"
+   ]
+  },
+  "openserial": {
+   "summary": "Deze opdracht opent een seriële poort op je computer voor invoer en uitvoer.",
+   "formats": [
+    "openserial open_file_number, port_name",
+    "openserial open_file_number, port_name, baud_rate",
+    "openserial open_file_number, port_name, baud_rate, data_bits",
+    "openserial open_file_number, port_name, baud_rate, data_bits, stop_bits",
+    "openserial open_bestandsnummer, poortnaam, baudrate, databits, stopbits, pariteit",
+    "openserial open_bestandsnummer, poortnaam, baudrate, databits, stopbits, pariteit, flowcontrol"
+   ]
+  },
+  "ostype": {
+   "summary": "Geeft een nummer terug die weergeeft op welk operating system/software deze BASIC256 applicatie gemaakt werd.",
+   "formats": [
+    "ostype ( )"
+   ]
+  },
+  "outputtoolbarvisible": {
+   "summary": "Toont of verbergt de werkbalk van het tekstuitvoer-deel van het venster.",
+   "formats": [
+    "outputtoolbarvisible ( booleaanse_uitdrukking )",
+    "outputtoolbarvisible booleaanse_uitdrukking"
+   ]
+  },
+  "outputvisible": {
+   "summary": "Deze opdracht geeft aan of het tekstvenster van de BASIC-256 IDE zichtbaar moet zijn of niet.",
+   "formats": [
+    "outputvisible ( boolean )",
+    "outputvisible boolean"
+   ]
+  },
+  "pause": {
+   "summary": "Laat de computer seconden wachten vooraleer hij de volgende opdracht uitvoert.",
+   "formats": [
+    "pause seconden",
+    "pause (seconden)"
+   ]
+  },
+  "penwidth": {
+   "summary": "Stelt de breedte van de huidige tekenpen in.",
+   "formats": [
+    "penwidth breedte",
+    "penwidth( breedte )"
+   ]
+  },
+  "pie": {
+   "summary": "Tekent een taartpunt binnen een omringende rechthoek (bepaald door x_positie, y_positie, breedte en hoogte) of binnen een vierkant rond een cirkel (bepaald door x_middelpunt, y_middelpunt en straal).",
+   "formats": [
+    "pie x_position, y_position, breedte, hoogte, start_angle, width_angle",
+    "pie ( x_position, y_position, breedte, hoogte, start_angle, width_angle )",
+    "pie center_x_position, center_y_position, straal, start_angle, width_angle",
+    "pie ( center_x_position, center_y_position, straal, start_angle, width_angle )"
+   ]
+  },
+  "pixel": {
+   "summary": "De functie geeft de RGB waarde terug van de pixel die zich op (x,y) bevindt.\\ De waarde bevat ook de alpha, net als bij Rgb.",
+   "formats": [
+    "pixel (x, y )"
+   ]
+  },
+  "plot": {
+   "summary": "Met deze functie verander je éé pixel op plaats (x,y) in het grafisch venster in de kleur van het potlood.",
+   "formats": [
+    "plot x, y",
+    "plot ( x, y )"
+   ]
+  },
+  "poly": {
+   "summary": "De functie tekent een veelhoek ( polygoon).\\ De hoeken van de veelhoek worden vastgelegd dankzij de (x,y) coördinaten die in de numerieke array variabele worden meegegeven.",
+   "formats": [
+    "poly numerieke array variabele",
+    "poly {x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub>, x<sub>3</sub>, y<sub>3</sub> …}"
+   ]
+  },
+  "portin": {
+   "summary": "De functie leest een systeem I/O poort van het geheugen uit en geeft de waarde teruf (0-255).",
+   "formats": [
+    "portin ( io port number )"
+   ]
+  },
+  "portout": {
+   "summary": "De functie schrijft een systeem I/O poort in het geheugen in.",
+   "formats": [
+    "portout ( io port number )"
+   ]
+  },
+  "print": {
+   "summary": "Deze opdracht schrijft de uitdrukking naar het tekstvenster.",
+   "formats": [
+    "print uitdrukking [ ; ]"
+   ]
+  },
+  "printer cancel": {
+   "summary": "Annuleert het printdocument dat met printeron gestart werd.",
+   "formats": [
+    "printercancel",
+    "printer cancel"
+   ]
+  },
+  "printer off": {
+   "summary": "Zet het printen uit.",
+   "formats": [
+    "printeroff",
+    "printer off"
+   ]
+  },
+  "printer on": {
+   "summary": "Zet het printen aan.",
+   "formats": [
+    "printeron",
+    "printer on"
+   ]
+  },
+  "printer page": {
+   "summary": "Sluit de huidige printerpagina af en begint een nieuwe, lege pagina.",
+   "formats": [
+    "printerpage",
+    "printer page"
+   ]
+  },
+  "prompt": {
+   "summary": "Deze functie toont een berichtvenster met een invulvak en geeft als string terug wat de gebruiker in het vak getypt heeft.",
+   "formats": [
+    "prompt ( vraag )",
+    "prompt ( vraag , default_expr)",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "putslice": {
+   "summary": "Met deze functie toon je de tekening die je in een vorge stap in een slice string hebt gezet.",
+   "formats": [
+    "putslice x, y, slice$",
+    "putslice x, y, slice$, doorichtige kleur"
+   ]
+  },
+  "radians": {
+   "summary": "!radians.png Converteert een hoek in graden naar radianen.",
+   "formats": [
+    "radians ( expression )"
+   ]
+  },
+  "rand": {
+   "summary": "De functie geeft een willekeurig getal tussen 0 en 1.",
+   "formats": [
+    "rand",
+    "rand()"
+   ]
+  },
+  "read": {
+   "summary": "Deze functie leest het bestand en geeft een token terug.",
+   "formats": [
+    "read",
+    "read()",
+    "read(bestandsnr)"
+   ]
+  },
+  "readbyte": {
+   "summary": "Leest de volgende byte (8 bits) uit een open bestand en geeft die terug als een getal van 0 tot 255.",
+   "formats": [
+    "readbyte",
+    "readbyte ( )",
+    "readbyte ( open_file_number )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "readline": {
+   "summary": "Deze functie leest het bestand lijn per lijn uit.",
+   "formats": [
+    "readline",
+    "readline()",
+    "readline(bestandsnr)"
+   ]
+  },
+  "rect": {
+   "summary": "De functie tekent een vierhoek van breedte x hoogte pixels met in kleur van het potlood.",
+   "formats": [
+    "rect x,y,breedte,hoogte",
+    "rect ( x, y, breedte,hoogte )"
+   ]
+  },
+  "redim": {
+   "summary": "De functie past de dimensie aan van een eerder aangemaakte tabel, mét behoud van gegevens.\\ Indien de array groter wordt, dan worden de nieuwe elementen in de tabel met 0 of met ’’ ( lege string) geïnitialiseerd.",
+   "formats": [
+    "redim numeriekevariable( getal )",
+    "redim stringvariable$( getal )",
+    "redim numeriekevariable( rijen , kolommen )",
+    "redim stringvariable$( rijen , kolommen )"
+   ]
+  },
+  "ref": {
+   "summary": "Standaard worden waarden aan subroutines en functies doorgegeven als waarde.",
+   "formats": [
+    "subroutine naam_subroutine ( ref(variabele),variabele )",
+    "call naam_subroutine ( // ref(variabele),variabele// )",
+    "function naam_functie ( ref(variabele),variabele )",
+    "naam_functie ( ref(variabele),variabele )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "refresh": {
+   "summary": "Deze functie ververst het grafisch venster om alles te tonen wat sinds het laatste refresh commando werd getekend.",
+   "formats": [
+    "refresh"
+   ]
+  },
+  "replace": {
+   "summary": "Dankzij deze functie kan je in een hooiber string de oudestring vervangen door een nieuwestring.",
+   "formats": [
+    "replace ( hooiberg , oudestring , nieuwestring )",
+    "replace ( hooiberg ,oudestring , nieuwestring, hoofdletterongevoelig)"
+   ]
+  },
+  "replacex": {
+   "summary": "Bij deze functie wordt in hooiberg de regex reguliere uitdrukking vervangen door de nieuwestring.",
+   "formats": [
+    "replacex ( hooiberg , regex , nieuwestring )"
+   ]
+  },
+  "reset": {
+   "summary": "Wist een open bestand.",
+   "formats": [
+    "reset",
+    "reset()",
+    "reset(filenumber)"
+   ]
+  },
+  "return": {
+   "summary": "De opdracht return gebruik je met GOSUB om terug te keren naar de opdracht na de gosub, binnen een SUBROUTINE om uit de subroutine terug te keren, of in een FUNCTION om een waarde terug te geven aan de code die de functie aanriep.",
+   "formats": [
+    "Bij een gosub en binnen een Subroutine:",
+    "return",
+    "Bij een Function:",
+    "return numerieke_uitdrukking",
+    "return tekst_uitdrukking"
+   ]
+  },
+  "rgb": {
+   "summary": "De functie geeft de rgb waarde weer van de combinatie van roog, groen en blauwe componentwaarden.\\ De waarden van de 3 componenten moeten tussen 0 en 255 liggen.",
+   "formats": [
+    "rgb(rood, groen, blauw )"
+   ]
+  },
+  "right": {
+   "summary": "Met deze funcite ga je het rechter gedeelte van string selecteren en dat zoveel aantal karakters van rechts beginnend.",
+   "formats": [
+    "right( string, aantal)"
+   ]
+  },
+  "rjust": {
+   "summary": "Geeft een rechts uitgelijnde string terug van minstens lengte_uitdrukking tekens, aangevuld aan de linkerkant met het opvulteken.",
+   "formats": [
+    "rjust ( tekst_uitdrukking, lengte_uitdrukking)",
+    "rjust ( tekst_uitdrukking, lengte_uitdrukking, opvulteken)",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "round": {
+   "summary": "Deze functie rondt een decimaal getal af.",
+   "formats": [
+    "round ( Numeric_expression )",
+    "round ( Numeric_expression, Integer_expression )",
+    "geeft Numeric_expression terug"
+   ]
+  },
+  "rtrim": {
+   "summary": "De functie RTrim haalt alle witruimte weg aan de rechterkant van een string.\\ LTrim haalt witruimte weg aan de linkerkant van de string en Trim haalt alle witruimte weg aan het begin en aan het einde van een string.",
+   "formats": [
+    "rtrim ( tekst_uitdrukking )",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "say": {
+   "summary": "deze functie maakt gebruik van de Text-to-Speech (TTS) om de uitdrukking uit te spreken.",
+   "formats": [
+    "say uitdrukking",
+    "say ( uitdrukking )"
+   ]
+  },
+  "second": {
+   "summary": "Geeft het aantal seconden terug op basis van de tijd van de computer (0-59).",
+   "formats": [
+    "second",
+    "second()"
+   ]
+  },
+  "seed": {
+   "summary": "Stelt de toevalsgenerator rand zo in dat hij een bepaalde reeks pseudo-toevalsgetallen geeft.",
+   "formats": [
+    "seed start_value",
+    "seed ( start_value )"
+   ]
+  },
+  "seek": {
+   "summary": "Deze funcite verplaatst de ‘lezen/schrijven’ plaats zoals opgegeven met plaats (aantal bytes vanaf het begin van het bestand) Als je geen bestandnummer opgeeft, wordt de functie uitgevoerd op bestandnummer 0, voor zover die er is.",
+   "formats": [
+    "seek plaats",
+    "seek ( plaats )",
+    "seek filenumber, plaats",
+    "seek ( filenumber, plaats )"
+   ]
+  },
+  "serialize": {
+   "summary": "De opdracht serialize maakt een string waarin de dimensies, de types en de waarden van een tabel gecodeerd zijn.",
+   "formats": [
+    "serialize ( variabele[] )",
+    "serialize ( { x1, y1, x2, y2, x3, y3 ... } )",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "setclipboardimage": {
+   "summary": "Kopieert de afbeelding uit het geheugen naar het klembord van het systeem.",
+   "formats": [
+    "SetClipboardImage ( internal_image_identifier )"
+   ]
+  },
+  "setclipboardstring": {
+   "summary": "Kopieert de string naar het klembord van het systeem.",
+   "formats": [
+    "SetClipboardString ( tekst )"
+   ]
+  },
+  "setgraph": {
+   "summary": "Stuurt alle grafische uitvoer naar een afbeelding in het geheugen, of weer terug naar het grafische venster.",
+   "formats": [
+    "setgraph internal_image_identifier",
+    "setgraph ( internal_image_identifier )",
+    "setgraph",
+    "setgraph ( )"
+   ]
+  },
+  "setsetting": {
+   "summary": "Bewaart een tekst_uitdrukking in het register van het systeem (of een andere blijvende opslag).",
+   "formats": [
+    "setsetting program_name, setting_key_name, tekst_uitdrukking",
+    "setsetting ( program_name, setting_key_name, tekst_uitdrukking )"
+   ]
+  },
+  "sin": {
+   "summary": "Dit is een wiskundige formule, meer bepaald uit de Goniometrie",
+   "formats": [
+    "sin ( uitdrukking )"
+   ]
+  },
+  "size": {
+   "summary": "Deze functie geeft weer hoe groot het bestand is in bytes[^1].",
+   "formats": [
+    "size",
+    "size()",
+    "size(filenumber)"
+   ]
+  },
+  "sort": {
+   "summary": "Sorteert een tabel ter plaatse: de tabel zelf wordt op volgorde gezet en er wordt niets teruggegeven.",
+   "formats": [
+    "sort variabele",
+    "sort variabele , opties",
+    "sort variabele , kolom",
+    "sort variabele , kolom , opties",
+    "waarbij opties een of meer van ascending, descending en ignorecase zijn, gescheiden door komma's, in elke volgorde. De tabel mag je ook schrijven als variabele[]."
+   ]
+  },
+  "sound": {
+   "summary": "Dankzij sound kan je een geluid om de luidsprekers van de computer laten horen.\\ De frequentie wordt in Hz.) uitgedrukt en de duur in milliseconden (1000 in een seconde).",
+   "formats": [
+    "sound frequentie, duur",
+    "sound ( frequentie, duur )",
+    "sound ( deuntje )",
+    "sound deuntje",
+    "sound {frequentie1, duur1, frequentie2, duur2, …}"
+   ]
+  },
+  "soundenvelope": {
+   "summary": "Geeft het volume van gemaakte tonen een vorm over hun duur, in plaats van ze op een vlak niveau te spelen.",
+   "formats": [
+    "soundenvelope attack, decay, sustain, release",
+    "soundenvelope tabel[]",
+    "soundenvelope"
+   ]
+  },
+  "soundfade": {
+   "summary": "Verandert het volume van een geluid geleidelijk naar een nieuw volume, in seconden seconden, en wacht eventueel eerst wachttijd seconden voordat het begint.",
+   "formats": [
+    "soundfade speler#, volume, seconden",
+    "soundfade speler#, volume, seconden, wachttijd",
+    "soundfade bron, volume, seconden, wachttijd"
+   ]
+  },
+  "soundharmonics": {
+   "summary": "Voegt boventonen toe aan gemaakte tonen, door veelvouden van de grondfrequentie erbij te mengen; zo klinkt de toon voller.",
+   "formats": [
+    "soundharmonics harmonische, amplitude",
+    "soundharmonics tabel[]",
+    "soundharmonics"
+   ]
+  },
+  "soundid": {
+   "summary": "Geeft het id terug van het geluid dat het laatst gestart werd.",
+   "formats": [
+    "soundid",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "soundlength": {
+   "summary": "Geeft de lengte (duur) van een geluid terug, in seconden.",
+   "formats": [
+    "soundlength",
+    "soundlength ( speler# )",
+    "geeft decimale_uitdrukking terug"
+   ]
+  },
+  "soundload": {
+   "summary": "Maakt vooraf een geluidsbron die je opnieuw kan gebruiken, zonder ze af te spelen.",
+   "formats": [
+    "soundload ( bestandsnaam )",
+    "soundload ( url )",
+    "soundload ( frequentie, duur )",
+    "soundload ( tabel[] )",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "soundloadraw": {
+   "summary": "Maakt een geluidsbron rechtstreeks uit ruwe geluidssamples en geeft de naam van die bron (een string) terug.",
+   "formats": [
+    "soundloadraw ( tabel[] )",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "soundloop": {
+   "summary": "Stelt in hoe vaak een geluid herhaald wordt.",
+   "formats": [
+    "soundloop speler#, aantal",
+    "soundloop bron, aantal",
+    "soundloop aantal"
+   ]
+  },
+  "soundpause": {
+   "summary": "Pauzeert het afspelen van een geluid; speler# is het gehele id dat SoundPlayer teruggaf.",
+   "formats": [
+    "soundpause speler#"
+   ]
+  },
+  "soundplay": {
+   "summary": "Maakt een geluid, start het en gaat meteen verder zonder te wachten tot het uitgespeeld is.",
+   "formats": [
+    "soundplay bestandsnaam",
+    "soundplay url",
+    "soundplay bron",
+    "soundplay speler#",
+    "soundplay tabel[]",
+    "soundplay { frequentie1, duur1, frequentie2, duur2, ... }"
+   ]
+  },
+  "soundplayer": {
+   "summary": "Maakt een geluid klaar zonder het te starten en geeft zijn speler# terug.",
+   "formats": [
+    "soundplayer ( bestandsnaam )",
+    "soundplayer ( url )",
+    "soundplayer ( bron )",
+    "soundplayer ( tabel[] )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "soundplayeroff": {
+   "summary": "Maakt van een speler die met SoundPlayer gemaakt werd weer een gewoon geluid: hij wordt gestopt en vrijgegeven, zodat hij vanzelf opgeruimd wordt zoals elk geluid dat klaar is, in plaats van bewaard te worden om later opnieuw te gebruiken.",
+   "formats": [
+    "soundplayeroff speler#",
+    "soundplayeroff"
+   ]
+  },
+  "soundposition": {
+   "summary": "Geeft de huidige afspeelpositie van een geluid terug, in seconden.",
+   "formats": [
+    "soundposition ( speler# )",
+    "geeft decimale_uitdrukking terug"
+   ]
+  },
+  "soundsamplerate": {
+   "summary": "Geeft de samplefrequentie terug, in samples per seconde (Hz), waarmee het geluidssysteem geluid maakt en afspeelt.",
+   "formats": [
+    "soundsamplerate",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "soundseek": {
+   "summary": "Verplaatst de afspeelpositie van een geluid naar positie seconden na het begin.",
+   "formats": [
+    "soundseek speler#, positie"
+   ]
+  },
+  "soundstate": {
+   "summary": "Geeft de afspeeltoestand van een geluid terug.",
+   "formats": [
+    "soundstate ( speler# )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "soundstop": {
+   "summary": "Stopt het afspelen van een geluid; speler# is het gehele id dat SoundPlayer teruggaf.",
+   "formats": [
+    "soundstop speler#"
+   ]
+  },
+  "soundsystem": {
+   "summary": "Stuurt een opdracht die alle geluiden en spelers tegelijk beïnvloedt.",
+   "formats": [
+    "soundsystem code"
+   ]
+  },
+  "soundvolume": {
+   "summary": "Stelt het volume in van één geluid, zonder de andere geluiden of het hoofdvolume (Volume) te veranderen.",
+   "formats": [
+    "soundvolume speler#, volume",
+    "soundvolume bron, volume"
+   ]
+  },
+  "soundwait": {
+   "summary": "Laat het programma wachten tot het geluid uitgespeeld is, terwijl de toepassing (en de gebeurtenislus van het geluidssysteem) blijft werken — zo hoor je het geluid helemaal tot het einde.",
+   "formats": [
+    "soundwait",
+    "soundwait speler#"
+   ]
+  },
+  "soundwaveform": {
+   "summary": "Kiest de vorm van de golf waarmee Sound, SoundPlay en SoundLoad tonen maken.",
+   "formats": [
+    "soundwaveform getal",
+    "soundwaveform tabel[]",
+    "soundwaveform tabel[], logic"
+   ]
+  },
+  "spritecollide": {
+   "summary": "MEt deze functie kan je weten of 2 sprites tegen elkaar botsen of niet.",
+   "formats": [
+    "spritecollide ( sprite1, sprite2)"
+   ]
+  },
+  "spritedim": {
+   "summary": "Deze functie maakt n sprite plaatshouders in het geheugen.",
+   "formats": [
+    "spritedim n",
+    "spritedim ( n )"
+   ]
+  },
+  "spriteh": {
+   "summary": "De functie geeft de hoogte in pixels van een geladen sprite.",
+   "formats": [
+    "spriteh ( spritenummer )"
+   ]
+  },
+  "spritehide": {
+   "summary": "De functie verbergt een sprite, de informatie erover blijft wel behouden.",
+   "formats": [
+    "spritehide spritenummer",
+    "spritehide ( spritenummer )"
+   ]
+  },
+  "spriteload": {
+   "summary": "De functie laadt een beeld uit een bestand op en bewaart het als sprit.",
+   "formats": [
+    "spriteload spritenumber, filename",
+    "spriteload ( spritenumber, filename )"
+   ]
+  },
+  "spritemove": {
+   "summary": "De functie verschuift een sprite van zijn huidige positie met het opgegeven aantal pixels.\\ De verschuiving blijft berpekt tot het huidie scherm.",
+   "formats": [
+    "spritemove spritenummer, dx, dy",
+    "spritemove ( spritenummer, dx, dy )"
+   ]
+  },
+  "spriteo": {
+   "summary": "Geeft de huidige doorzichtigheid (opaciteit) van de sprite terug, van 0.0 (helemaal doorzichtig) tot 1.0 (helemaal niet doorzichtig).",
+   "formats": [
+    "spriteo ( spritenummer )",
+    "geeft decimale_uitdrukking terug"
+   ]
+  },
+  "spriteplace": {
+   "summary": "De functie zet het midden van een sprite op een specifiek plaats op het scherm.\\ Naar analogie van de imgload functie, gebrukt deze functie het midden van de sprite en niet de linkerbovenhoek zoals de meeste grafische functies.",
+   "formats": [
+    "spriteplace spritenummer, x, y",
+    "spriteplace ( spritenummer, x, y )"
+   ]
+  },
+  "spritepoly": {
+   "summary": "Maakt een sprite uit een lijst met punten die samen een veelhoek vormen.",
+   "formats": [
+    "spritepoly spritenummer, variabele[]",
+    "spritepoly ( spritenummer, variabele[] )",
+    "spritepoly spritenummer, { x1, y1, x2, y2, x3, y3 ... }",
+    "spritepoly ( spritenummer, { x1, y1, x2, y2, x3, y3 ... } )",
+    "spritepoly spritenummer, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "spritepoly ( spritenummer, { {x1, y1}, {x2, y2}, {x3, y3} ... } )"
+   ]
+  },
+  "spriter": {
+   "summary": "Geeft de huidige draaiing van de sprite terug, in radialen.",
+   "formats": [
+    "spriter ( spritenummer )",
+    "geeft decimale_uitdrukking terug"
+   ]
+  },
+  "sprites": {
+   "summary": "Geeft de huidige schaal van de sprite terug.",
+   "formats": [
+    "sprites ( spritenummer )",
+    "geeft decimale_uitdrukking terug"
+   ]
+  },
+  "spriteshow": {
+   "summary": "De functie verbergt de sprite met referentie spritenummer",
+   "formats": [
+    "spriteshow spritenummer",
+    "spriteshow ( spritenummer )"
+   ]
+  },
+  "spriteslice": {
+   "summary": "De functie kopiëert een rechthoekig oppervlakte van het scherm van de linkerbovenhoek zoals opgegeven met de coördinaten x en y en dit voor een de opgegeven hoogte en breedte in een nieuw sprite met spritenummer.\\ De sprite is acitef en kan worden verschoven, maar is niet zichtbaar tot de spriteshow opdracht werd gegeven.",
+   "formats": [
+    "spriteslice spritenummer, x, y, breedte, hoogte",
+    "spriteslice ( spritenummer, x, y, breedte, hoogte )"
+   ]
+  },
+  "spritetext": {
+   "summary": "Maakt met het huidige lettertype en de huidige penkleur een sprite met tekst erop.",
+   "formats": [
+    "spritetext spritenummer, tekst",
+    "spritetext ( spritenummer, tekst )",
+    "spritetext spritenummer, tekst, color",
+    "spritetext ( spritenummer, tekst, color )"
+   ]
+  },
+  "spritev": {
+   "summary": "De functie geeft aan of de sprite getoond wordt of niet.",
+   "formats": [
+    "spritev ( spritenummer )"
+   ]
+  },
+  "spritew": {
+   "summary": "De functie geeft de breedte in pixels van een geladen sprite.",
+   "formats": [
+    "spritew ( spritenummer )"
+   ]
+  },
+  "spritex": {
+   "summary": "De functie geeft de x coördinaat van de het midden van een geladen sprite terug.",
+   "formats": [
+    "spritex ( spritenummer )"
+   ]
+  },
+  "spritey": {
+   "summary": "De functie geeft de y coördinaat van een geladen sprite terug.",
+   "formats": [
+    "spritey ( spritenummer )"
+   ]
+  },
+  "sqrt": {
+   "summary": "Geeft de viekantswortel terug van expression[^1]",
+   "formats": [
+    "sqr ( expression )",
+    "sqrt ( expression )"
+   ]
+  },
+  "stamp": {
+   "summary": "Met deze functie teken je een veelhoek (ploygoon) met de linkerbovenhoek in (x,y), in de opgegeven schaalgrootte schaal en draait dit in de opgegeven rotatie (kloksgewijs).",
+   "formats": [
+    "stamp x, y, array",
+    "stamp x, y, {x1, y1, x2, y2, x3, y3 …}",
+    "stamp x, y, schaal, array",
+    "stamp x, y, schaal, {x1, y1, x2, y2, x3, y3 …}",
+    "stamp x, y, schaal, rotatie, array",
+    "stamp x, y, schaal, rotatie, {x1, y1, x2, y2, x3, y3 …}"
+   ]
+  },
+  "string": {
+   "summary": "Je ziet hiermee niet veel gebeuren.",
+   "formats": [
+    "string ( uitdrukking )"
+   ]
+  },
+  "subroutine": {
+   "summary": "Maakt een subroutine (of deelprogramma) die nul of meer waarden krijgt en die waarden verwerkt.",
+   "formats": [
+    "subroutine subroutine_name ( function_variable_list )",
+    "end subroutine"
+   ]
+  },
+  "system": {
+   "summary": "Voert een commando of een ander programma uit en wacht tot het klaar is.",
+   "formats": [
+    "system uitdrukking",
+    "system ( uitdrukking )"
+   ]
+  },
+  "tan": {
+   "summary": "Dit is een wiskundige formule, meer bepaald uit de Goniometrie",
+   "formats": [
+    "tan ( uitdrukking )"
+   ]
+  },
+  "text": {
+   "summary": "De functie schrijft de string in het grafisch venster met het lettertype en kleur die op dat moment zijn gedefinieerd.",
+   "formats": [
+    "text x, y, string",
+    "text ( x, y, string )"
+   ]
+  },
+  "textbackground": {
+   "summary": "Kleurt het hele tekstuitvoervenster, en niet alleen de strook achter de tekens.",
+   "formats": [
+    "textbackground color",
+    "textbackground ( color )",
+    "textbackground"
+   ]
+  },
+  "textchar": {
+   "summary": "Geeft het teken terug dat op een vakje van het tekenscherm staat, als string.",
+   "formats": [
+    "textchar ( kolom, rij )"
+   ]
+  },
+  "textcol": {
+   "summary": "Geeft de kolom terug waarin de volgende Print zal schrijven, geteld vanaf nul.",
+   "formats": [
+    "textcol",
+    "textcol ( )"
+   ]
+  },
+  "textcolor": {
+   "summary": "Stelt de kleur in waarin Print in het tekstuitvoervenster schrijft.",
+   "formats": [
+    "textcolor color",
+    "textcolor ( color )",
+    "textcolor text_color, background_color",
+    "textcolor ( text_color, background_color )",
+    "textcolor"
+   ]
+  },
+  "textfont": {
+   "summary": "Stelt het lettertype in waarmee Print in het tekstuitvoervenster schrijft.",
+   "formats": [
+    "textfont font_name",
+    "textfont font_name, font_size_in_point",
+    "textfont font_name, font_size_in_point, font_weight",
+    "textfont lettertype, grootte_in_punten, dikte, cursief",
+    "Elk van de vormen hierboven mag je ook met de argumenten tussen haakjes schrijven."
+   ]
+  },
+  "textheight": {
+   "summary": "Geeft de hoogte van het lettertype terug, in pixels, zoals de opdracht Text het zou tekenen.",
+   "formats": [
+    "textheight ( )"
+   ]
+  },
+  "textrow": {
+   "summary": "Geeft de rij terug waarin de volgende Print zal schrijven, geteld vanaf nul.",
+   "formats": [
+    "textrow",
+    "textrow ( )"
+   ]
+  },
+  "textscreen": {
+   "summary": "Maakt van het tekstuitvoervenster een vast tekenscherm met de grootte die je vraagt -- het soort scherm waarop de thuiscomputers uit de jaren tachtig printten.",
+   "formats": [
+    "textscreen kolommen, rijen",
+    "textscreen ( kolommen, rijen )",
+    "textscreen kolommen, rijen, vierkant",
+    "textscreen ( kolommen, rijen, vierkant )",
+    "textscreen"
+   ]
+  },
+  "textwidth": {
+   "summary": "De functie geeft aan hoeveel pixels de opgegeven string zou nemen indien het met de Text functie zou worden geschreven in het grafisch venster.",
+   "formats": [
+    "textwidth ( string )"
+   ]
+  },
+  "throwerror": {
+   "summary": "Laat een fout gebeuren tijdens de uitvoering, met het opgegeven nummer.",
+   "formats": [
+    "throwerror int_expr",
+    "throwerror ( int_expr )"
+   ]
+  },
+  "tobinary": {
+   "summary": "Zet een getal om naar een string met de binaire waarde, opgebouwd uit enen en nullen.",
+   "formats": [
+    "ToBinary ( numerieke_uitdrukking )",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "tohex": {
+   "summary": "| | | |----------|----------------------| | 0.9.9.45 | Nieuw in deze versie |",
+   "formats": []
+  },
+  "tooctal": {
+   "summary": "| | | |----------|----------------------| | 0.9.9.45 | Nieuw in deze versie |",
+   "formats": []
+  },
+  "toradix": {
+   "summary": "Zet een getal (grondtal 10) om naar hetzelfde getal in het opgegeven grondtal.",
+   "formats": [
+    "toradix ( numerieke_uitdrukking , numeric_base )",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "trim": {
+   "summary": "De functie Trim haalt alle witruimte weg aan het begin en aan het einde van een string.\\ RTrim haalt alleen witruimte weg aan de rechterkant en LTrim alleen aan de linkerkant van de string.",
+   "formats": [
+    "trim ( tekst_uitdrukking )",
+    "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "try": {
+   "summary": "Voert de opdracht(en) in het try-deel uit.",
+   "formats": [
+    "try",
+    "catch",
+    "end try"
+   ]
+  },
+  "typeof": {
+   "summary": "Geeft een getal terug dat het type voorstelt van de waarde die je meegaf.",
+   "formats": [
+    "typeof ( uitdrukking )",
+    "typeof ( variabele )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "unassign": {
+   "summary": "Wist de inhoud van een variabele, een element van een tabel of een element van een map en zet het type op 0 (zie TypeOf en Assigned).",
+   "formats": [
+    "unassign variabele",
+    "unassign Array_Variable[i]",
+    "unassign tabelvariabele[rij, kolom]",
+    "unassign Map_Variable[sleutel]"
+   ]
+  },
+  "unit": {
+   "summary": "Geeft dezelfde vector terug, geschaald tot lengte één — een richting zonder de afstand.",
+   "formats": [
+    "unit ( vector )",
+    "geeft een tabel terug."
+   ]
+  },
+  "unload": {
+   "summary": "Geeft het interne geheugen vrij van een geladen afbeelding of geluid.",
+   "formats": [
+    "unload internal_image_identifier",
+    "unload internal_sound_identifier"
+   ]
+  },
+  "unserialize": {
+   "summary": "De functie unserialize geeft een lijst met waarden terug.",
+   "formats": [
+    "variable = unserialize ( tekst_uitdrukking )",
+    "geeft een lijst met waarden terug, die je aan een variabele toekent (daarmee maak je een tabel)"
+   ]
+  },
+  "upper": {
+   "summary": "Geeft de string terug waarin alle kleine letters door grote letters werden vervangen.",
+   "formats": [
+    "upper ( string )"
+   ]
+  },
+  "variablewatch": {
+   "summary": "Toont de huidige inhoud van een variabele in het venster “Variabelen Verklikker” terwijl een programma loopt.",
+   "formats": [
+    "variablewatch variabele",
+    "variablewatch ( variabele )"
+   ]
+  },
+  "version": {
+   "summary": "Geeft een geheel getal terug dat het versienummer voorstelt van de BASIC-256 die nu draait.",
+   "formats": [
+    "version",
+    "version ( )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "volume": {
+   "summary": "Pas het volume aan met het Sound commando.",
+   "formats": [
+    "volume niveau",
+    "volume ( niveau )"
+   ]
+  },
+  "wavlength": {
+   "summary": "Geeft de lengte terug, in decimale seconden, van het geluidsbestand dat met WAVplay geladen werd.",
+   "formats": [
+    "wavlength",
+    "wavlength ( )",
+    "geeft decimale_uitdrukking terug"
+   ]
+  },
+  "wavpause": {
+   "summary": "Pauzeert het geluidsbestand dat op de achtergrond (asynchroon) speelt.",
+   "formats": [
+    "wavpause"
+   ]
+  },
+  "wavplay": {
+   "summary": "Deze functie speelt het WAV audio bestand asynchroon uit(bestand wordt in de achtergrond gespeeld).",
+   "formats": [
+    "wavplay bestandsnaam",
+    "wavplay ( bestandsnaam )"
+   ]
+  },
+  "wavpos": {
+   "summary": "Geeft de huidige afspeel- of pauzepositie terug, in decimale seconden, van het geluidsbestand dat met WAVplay geladen werd.",
+   "formats": [
+    "wavpos",
+    "wavpos ( )",
+    "geeft decimale_uitdrukking terug"
+   ]
+  },
+  "wavseek": {
+   "summary": "Verplaatst de afspeelpositie van het huidige geluidsbestand naar een bepaalde plaats (in decimale seconden).",
+   "formats": [
+    "wavseek ( numerieke_uitdrukking )",
+    "wavseek numerieke_uitdrukking"
+   ]
+  },
+  "wavstate": {
+   "summary": "Geeft de afspeeltoestand terug van het geluidsbestand dat met WAVplay geladen werd.",
+   "formats": [
+    "wavstate",
+    "wavstate ( )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "wavstop": {
+   "summary": "Deze functie stopt het spelen van het WAV audio bestand .",
+   "formats": [
+    "wavstop bestandsnaam"
+   ]
+  },
+  "wavwait": {
+   "summary": "Wacht tot het WAV audio bestand volledig afgespeeld is .",
+   "formats": [
+    "wavwait bestandsnaam"
+   ]
+  },
+  "while": {
+   "summary": "Voert de opdracht(en) in de while-lus uit zolang de booleaanse_uitdrukking waar is.",
+   "formats": [
+    "while booleaanse_uitdrukking",
+    "end while"
+   ]
+  },
+  "window": {
+   "summary": "Geeft het grafische venster coördinaten die je zelf kiest.",
+   "formats": [
+    "window x1, y1, x2, y2",
+    "window ( x1, y1, x2, y2 )",
+    "window"
+   ]
+  },
+  "write": {
+   "summary": "Schrijft string aan het einde van een open bestand toe.",
+   "formats": [
+    "write string",
+    "write ( string )",
+    "write filenumber, string",
+    "write ( filenumber, string )"
+   ]
+  },
+  "writebyte": {
+   "summary": "Schrijft een byte (een getal van 8 bits) aan het einde van een open bestand.",
+   "formats": [
+    "writebyte byte",
+    "writebyte ( byte )",
+    "writebyte open_bestandsnummer, byte",
+    "writebyte ( open_bestandsnummer, byte )"
+   ]
+  },
+  "writeline": {
+   "summary": "De functie schrijft string aan het einde van een open bestand toe samen met een nieuwe lijn.",
+   "formats": [
+    "writeline string",
+    "writeline ( string )",
+    "writeline filenumber, string",
+    "writeline ( filenumber, string )"
+   ]
+  },
+  "year": {
+   "summary": "Geeft het jaartal terug van de huidige systeemdatum.",
+   "formats": [
+    "year",
+    "year ( )"
+   ]
+  },
+  "zfill": {
+   "summary": "Geeft een rechts uitgelijnde string terug van minstens lengte_uitdrukking tekens, met nullen links aangevuld.",
+   "formats": [
+    "zfill ( tekst_uitdrukking, lengte_uitdrukking)",
+    "geeft tekst_uitdrukking terug"
+   ]
+  }
+ }
+}

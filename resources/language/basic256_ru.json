@@ -1,0 +1,2085 @@
+{
+ "schema": 1,
+ "language": "ru",
+ "keywords": {
+  "abs": {
+   "summary": "",
+   "formats": [
+    "abs( выражение )"
+   ]
+  },
+  "acos": {
+   "summary": "",
+   "formats": [
+    "acos( выражение )"
+   ]
+  },
+  "alert": {
+   "summary": "Display a message box containing the prompt with an “OK” button.",
+   "formats": [
+    "alert prompt",
+    "alert ( prompt )"
+   ]
+  },
+  "arc": {
+   "summary": "Draws an arc (part of a circle or ellipse) inside the rectangle defined by a bounding rectangle (defined by x_position, y_position, width, and height) or by a square bounding a circle (defined by center_x_position, center_y_position, radius).",
+   "formats": [
+    "arc x_position, y_position, width, height, start_angle, width_angle",
+    "arc ( x_position, y_position, width, height, start_angle, width_angle )",
+    "arc center_x_position, center_y_position, radius, start_angle, width_angle",
+    "arc ( center_x_position, center_y_position, radius, start_angle, width_angle )"
+   ]
+  },
+  "array base": {
+   "summary": "Returns the array base currently in effect — 0 or 1 — as set by the ArrayBase statement.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )"
+   ]
+  },
+  "arrayadd": {
+   "summary": "Adds values to the end of an array, making it bigger.",
+   "formats": [
+    "arrayadd variable , expression",
+    "arrayadd variable , expression , expression ...",
+    "arrayadd variable , array",
+    "The array may also be written as variable[]."
+   ]
+  },
+  "asc": {
+   "summary": "",
+   "formats": [
+    "asc( выражение )"
+   ]
+  },
+  "asin": {
+   "summary": "",
+   "formats": [
+    "asin( выражение )"
+   ]
+  },
+  "assigned": {
+   "summary": "Returns true if this variable, array element, or map element has been assigned a value, and false if it has not or if Unassign has cleared it.",
+   "formats": [
+    "assigned(Variable)",
+    "assigned(Array_Variable[i])",
+    "assigned(Array_Variable[row, col])",
+    "assigned(Map_Variable[key])"
+   ]
+  },
+  "atan": {
+   "summary": "",
+   "formats": [
+    "atan( выражение )"
+   ]
+  },
+  "call": {
+   "summary": "",
+   "formats": [
+    "call subroutinename ( expression_list )",
+    "call subroutinename"
+   ]
+  },
+  "case": {
+   "summary": "The case structure allows the programmer to create a structure to test multiple conditions.",
+   "formats": [
+    "begin case",
+    "(tab)case boolean_expression",
+    "(tab)case boolean_expression",
+    "(tab)else",
+    "end case"
+   ]
+  },
+  "ceil": {
+   "summary": "",
+   "formats": [
+    "ceil( выражение )"
+   ]
+  },
+  "changedir": {
+   "summary": "",
+   "formats": [
+    "changedir выражение",
+    "changedir( выражение )"
+   ]
+  },
+  "chord": {
+   "summary": "Draws an area bounded by an arc and chord (segment) of the circle or ellipse inside the rectangle defined by a bounding rectangle (defined by x_position, y_position, width, and height) or by a square bounding a circle (defined by center_x_position, center_y_position, radius).",
+   "formats": [
+    "chord x_position, y_position, width, height, start_angle, width_angle",
+    "chord ( x_position, y_position, width, height, start_angle, width_angle )",
+    "chord center_x_position, center_y_position, radius, start_angle, width_angle",
+    "chord ( center_x_position, center_y_position, radius, start_angle, width_angle )"
+   ]
+  },
+  "chr": {
+   "summary": "",
+   "formats": [
+    "chr( выражение )"
+   ]
+  },
+  "circle": {
+   "summary": "",
+   "formats": [
+    "circle x, y, r"
+   ]
+  },
+  "clg": {
+   "summary": "",
+   "formats": [
+    "clg"
+   ]
+  },
+  "clickb": {
+   "summary": "",
+   "formats": [
+    "clickb",
+    "clickb()"
+   ]
+  },
+  "clickclear": {
+   "summary": "",
+   "formats": [
+    "clickclear",
+    "clickclear()"
+   ]
+  },
+  "clickx": {
+   "summary": "",
+   "formats": [
+    "clickx",
+    "clickx()"
+   ]
+  },
+  "clicky": {
+   "summary": "",
+   "formats": [
+    "clicky",
+    "clicky()"
+   ]
+  },
+  "close": {
+   "summary": "",
+   "formats": [
+    "close",
+    "close()",
+    "close номер_файла",
+    "close( номер_файла )"
+   ]
+  },
+  "cls": {
+   "summary": "",
+   "formats": [
+    "cls"
+   ]
+  },
+  "color": {
+   "summary": "",
+   "formats": [
+    "color имя_цвета",
+    "color( имя_цвета )",
+    "color rgb_значение",
+    "color( rgb_значение )",
+    "Обе формы написания серого цвета допустимы: grey и gray — это один и тот же цвет, так же как darkgrey и darkgray. Регистр букв значения не имеет."
+   ]
+  },
+  "confirm": {
+   "summary": "This function displays a message box with “Yes” and “No” buttons.",
+   "formats": [
+    "confirm ( prompt )",
+    "confirm ( prompt, boolean_expression)"
+   ]
+  },
+  "continue do": {
+   "summary": "Causes a do loop to jump over the remaining code to the until test.",
+   "formats": [
+    "(tab)continue do"
+   ]
+  },
+  "continue for": {
+   "summary": "Causes a for loop to jump over the remaining code to the next.",
+   "formats": [
+    "(tab)continue for"
+   ]
+  },
+  "continue while": {
+   "summary": "Causes a while loop to jump over the remaining code bacl to the top of the loop.",
+   "formats": [
+    "(tab)continue while"
+   ]
+  },
+  "cos": {
+   "summary": "",
+   "formats": [
+    "cos( выражение )"
+   ]
+  },
+  "count": {
+   "summary": "",
+   "formats": [
+    "count( строка, искомая_строка )",
+    "count( строка, искомое, регистр_не_важен )"
+   ]
+  },
+  "countx": {
+   "summary": "",
+   "formats": [
+    "countx( строка, рег_выражение )"
+   ]
+  },
+  "currentdir": {
+   "summary": "",
+   "formats": [
+    "currentdir",
+    "currentdir( )"
+   ]
+  },
+  "day": {
+   "summary": "",
+   "formats": [
+    "day",
+    "day()"
+   ]
+  },
+  "dbclose": {
+   "summary": "",
+   "formats": [
+    "dbclose",
+    "dbclose()"
+   ]
+  },
+  "dbcloseset": {
+   "summary": "",
+   "formats": [
+    "dbcloseset",
+    "dbcloseset( )"
+   ]
+  },
+  "dbexecute": {
+   "summary": "",
+   "formats": [
+    "dbexecute SQL_запрос",
+    "dbexecute( SQL_запрос )"
+   ]
+  },
+  "dbfloat": {
+   "summary": "",
+   "formats": [
+    "dbfloat ( номер_колонки )"
+   ]
+  },
+  "dbint": {
+   "summary": "",
+   "formats": [
+    "dbint ( номер_колонки )"
+   ]
+  },
+  "dbnull": {
+   "summary": "Return a true if the specified column number or name of the current row of the open recordset is a NULL vale.",
+   "formats": [
+    "dbnull ( numeric_expression )",
+    "dbnull ( database_number , numeric_expression )",
+    "dbnull ( database_number , database_recordset_number , numeric_expression )",
+    "dbnull ( string_expression )",
+    "dbnull ( database_number , string_expression )",
+    "dbnull ( database_number , database_recordset_number , string_expression )"
+   ]
+  },
+  "dbopen": {
+   "summary": "",
+   "formats": [
+    "dbopen SQLite_имя_файла",
+    "dbopen( SQLite_имя_файла )"
+   ]
+  },
+  "dbopenset": {
+   "summary": "",
+   "formats": [
+    "dbopenset SQL_запрос",
+    "dbopenset( SQL_запрос )"
+   ]
+  },
+  "dbrow": {
+   "summary": "",
+   "formats": [
+    "dbrow",
+    "dbrow( )"
+   ]
+  },
+  "dbstring": {
+   "summary": "",
+   "formats": [
+    "dbstring( номер_колонки )"
+   ]
+  },
+  "degrees": {
+   "summary": "",
+   "formats": [
+    "degrees( выражение )"
+   ]
+  },
+  "dim": {
+   "summary": "",
+   "formats": [
+    "dim числовая_переменная( целое )",
+    "dim строковая_переменная$( целое )",
+    "dim числовая_переменная( ряд, колонка )",
+    "dim строковая_переменная$( ряд, колонка )"
+   ]
+  },
+  "dir": {
+   "summary": "Open a folder to retrieve the names the files or folders that are contained in it.",
+   "formats": [
+    "dir ( )",
+    "dir ( folder_name )"
+   ]
+  },
+  "do": {
+   "summary": "Execute the statement(s) inside the do loop until the boolean_expression evaluates to true.",
+   "formats": [
+    "do",
+    "until boolean_expression"
+   ]
+  },
+  "editvisible": {
+   "summary": "Sets the view option for the “Edit” portion of the main window, this is where the program is displayed and edited.",
+   "formats": [
+    "editvisible ( boolean_expression )",
+    "editvisible boolean_expression"
+   ]
+  },
+  "ellipse": {
+   "summary": "Draws an ellipse using the current pen and brush colors.",
+   "formats": [
+    "ellipse x_position, y_position, width, height",
+    "ellipse ( x_position, y_position, width, height )"
+   ]
+  },
+  "end": {
+   "summary": "",
+   "formats": [
+    "end"
+   ]
+  },
+  "exists": {
+   "summary": "",
+   "formats": [
+    "exists( выражение )"
+   ]
+  },
+  "exit do": {
+   "summary": "Causes program execution to jump to the first statement following the until statement.",
+   "formats": [
+    "(tab)exit do"
+   ]
+  },
+  "exit for": {
+   "summary": "Causes program execution to jump to the first statement following the for statement.",
+   "formats": [
+    "(tab)exit for"
+   ]
+  },
+  "exit while": {
+   "summary": "Causes program execution to jump to the first statement following the end while statement.",
+   "formats": [
+    "exit while"
+   ]
+  },
+  "exp": {
+   "summary": "",
+   "formats": [
+    "exp( выражение )"
+   ]
+  },
+  "explode": {
+   "summary": "Splits up the string_expression into substrings wherever the delimiter_expression occurs.",
+   "formats": [
+    "variable = explode ( string_expression , delimiter_expression )",
+    "variable = explode ( string_expression , delimiter_expression , boolean_expression )"
+   ]
+  },
+  "explodex": {
+   "summary": "Splits up string_expression into substrings wherever the regular expression regular_expression occurs.",
+   "formats": [
+    "variable = explodex ( string_expression , regular_expression )"
+   ]
+  },
+  "fastgraphics": {
+   "summary": "",
+   "formats": [
+    "fastgraphics"
+   ]
+  },
+  "fill": {
+   "summary": "Fills a newly dimensioned or previously dimensioned array with a single value.",
+   "formats": [
+    "dim variable ( array_size ) fill expression",
+    "dim variable \\ [array_size ] fill expression",
+    "dim variable ( array_size_rows , array_size_columns) fill expression",
+    "dim variable \\ [array_size_rows , array_size_columns] fill expression",
+    "dim variable fill expression",
+    "dim variable[] fill expression",
+    "variable fill expression",
+    "variable[] fill expression"
+   ]
+  },
+  "float": {
+   "summary": "",
+   "formats": [
+    "float( выражение )"
+   ]
+  },
+  "floor": {
+   "summary": "",
+   "formats": [
+    "floor( выражение )"
+   ]
+  },
+  "font": {
+   "summary": "",
+   "formats": [
+    "font имя_шрифта, размер, вес"
+   ]
+  },
+  "for": {
+   "summary": "The FOR and NEXT commands are used in conjunction to execute a command or group of commands a specified number of times.",
+   "formats": [
+    "for variable = start_expression to stop_expression \\ step [step_expression ]",
+    "next variable"
+   ]
+  },
+  "for each": {
+   "summary": "The FOREACH and NEXT commands are used to loop through the elementf of a list, an array, or a maap.",
+   "formats": [
+    "for each variable in array",
+    "next variable",
+    "for each key in map",
+    "next variable",
+    "for each key -> value in map",
+    "next variable"
+   ]
+  },
+  "framerate": {
+   "summary": "Holds the loop it is written in to a steady number of frames a second.",
+   "formats": [
+    "framerate numeric_expression",
+    "framerate ( numeric_expression )"
+   ]
+  },
+  "freedb": {
+   "summary": "BASIC256 allows for multiple databases to be opened at a single time.",
+   "formats": [
+    "freedb",
+    "freedb ( )"
+   ]
+  },
+  "freedbset": {
+   "summary": "BASIC256 allows for multiple databases with multiple result sets to be opened at a single time.",
+   "formats": [
+    "freedbset ( database_number )"
+   ]
+  },
+  "freefile": {
+   "summary": "BASIC256 allows for multiple files to be opened at a single time.",
+   "formats": [
+    "freefile",
+    "freefile ( )"
+   ]
+  },
+  "freenet": {
+   "summary": "BASIC256 allows for multiple network connections to be opened at a single time.",
+   "formats": [
+    "freenet",
+    "freenet ( )"
+   ]
+  },
+  "frombinary": {
+   "summary": "This function returns an integer number represented by the binary (base 2) string.",
+   "formats": [
+    "frombinary ( string_expression )"
+   ]
+  },
+  "fromhex": {
+   "summary": "This function returns an integer number represented by the Hexadecimal (base 16) string.",
+   "formats": [
+    "fromhex ( string_expression )"
+   ]
+  },
+  "fromoctal": {
+   "summary": "This function returns an integer number represented by the Octal (base 8) string.",
+   "formats": [
+    "FromOctal ( string_expression )"
+   ]
+  },
+  "fromradix": {
+   "summary": "Converts a string in any base from 2 to 36 into an integer value.",
+   "formats": [
+    "fromradix ( string_expression, numeric_base )"
+   ]
+  },
+  "function": {
+   "summary": "Create a function that will receive zero or more values, process those values and return either a value.",
+   "formats": [
+    "function function_name ( function_variable_list )",
+    "end function"
+   ]
+  },
+  "getbrushcolor": {
+   "summary": "Returns the ARGB value of the current drawing brush color (last set by color statement).",
+   "formats": [
+    "getbrushcolor",
+    "getbrushcolor()"
+   ]
+  },
+  "getclipboardimage": {
+   "summary": "Gets the image data on the system clipboard and creates a new memory image.",
+   "formats": [
+    "GetClipboardImage ( )"
+   ]
+  },
+  "getclipboardstring": {
+   "summary": "Returns the string on the system system clipboard.",
+   "formats": [
+    "GetClipboardString ( )"
+   ]
+  },
+  "getcolor": {
+   "summary": "",
+   "formats": [
+    "getcolor",
+    "getcolor()"
+   ]
+  },
+  "getpenwidth": {
+   "summary": "Returns the width of the current drawing pen.",
+   "formats": [
+    "getpenwidth",
+    "getpenwidth()"
+   ]
+  },
+  "getsetting": {
+   "summary": "",
+   "formats": [
+    "getsetting ( имя_программы, имя_ключа )"
+   ]
+  },
+  "getslice": {
+   "summary": "",
+   "formats": [
+    "getslice(x, y, width, height )"
+   ]
+  },
+  "global": {
+   "summary": "Global will define a list of one or more (comma separated) variables that will be accessible and changeable within Subroutines and Functions.",
+   "formats": [
+    "global global_variable_list"
+   ]
+  },
+  "gosub": {
+   "summary": "Jumps to the specified label.",
+   "formats": [
+    "gosub label",
+    "return"
+   ]
+  },
+  "goto": {
+   "summary": "",
+   "formats": [
+    "goto метка"
+   ]
+  },
+  "graphheight": {
+   "summary": "",
+   "formats": [
+    "graphheight",
+    "graphheight()"
+   ]
+  },
+  "graphsize": {
+   "summary": "",
+   "formats": [
+    "graphsize x_expression, y_expression"
+   ]
+  },
+  "graphtoolbarvisible": {
+   "summary": "Sets the view option for the tool bar on the Graphics portion of the window.",
+   "formats": [
+    "graphtoolbarvisible ( boolean_expression )",
+    "graphtoolbarvisible boolean_expression"
+   ]
+  },
+  "graphvisible": {
+   "summary": "Sets the view option for the “Graphics Output” window.",
+   "formats": [
+    "graphvisible ( boolean_expression )",
+    "graphvisible boolean_expression"
+   ]
+  },
+  "graphwidth": {
+   "summary": "",
+   "formats": [
+    "graphwidth",
+    "graphwidth()"
+   ]
+  },
+  "hour": {
+   "summary": "",
+   "formats": [
+    "hour",
+    "hour()"
+   ]
+  },
+  "hsv": {
+   "summary": "Returns the ARGB value of a colour described by its hue, saturation and value rather than by how much red, green and blue it holds.",
+   "formats": [
+    "hsv ( hue, saturation, value )",
+    "hsv ( hue, saturation, value, alpha )"
+   ]
+  },
+  "if": {
+   "summary": "A single line IF evaluates booleanexpr, when true the statement(s) following the then is executed, otherwise execution continues on the next line.",
+   "formats": [
+    "if boolean_expression then statement",
+    "if boolean_expression then statement else statement",
+    "if boolean_expression then compound_statement",
+    "if boolean_expression then compound_statement else compound_statement",
+    "if boolean_expression then",
+    "end if",
+    "if boolean_expression then",
+    "else",
+    "end if"
+   ]
+  },
+  "imageautocrop": {
+   "summary": "Trims a uniform border away from an image held in memory, shrinking it to the smallest rectangle that contains the interesting content.",
+   "formats": [
+    "imageautocrop image",
+    "imageautocrop image, color"
+   ]
+  },
+  "imagecentered": {
+   "summary": "Draws an image held in memory onto the graphics output so that its center is at (x, y), optionally scaled, rotated, and made partly transparent.",
+   "formats": [
+    "imagecentered image, x, y",
+    "imagecentered image, x, y, scale",
+    "imagecentered image, x, y, scale, radians",
+    "imagecentered image, x, y, scale, radians, opacity"
+   ]
+  },
+  "imagecopy": {
+   "summary": "Copy area of image from the graphics output window into memory and returns a string with an identifier for use with the other Image* functions and statements.",
+   "formats": [
+    "imagecopy ( x, y, w, h )"
+   ]
+  },
+  "imagecrop": {
+   "summary": "Crops an image held in memory down to the rectangle starting at (x, y) with the given width and height, in pixels.",
+   "formats": [
+    "imagecrop image, x, y, width, height"
+   ]
+  },
+  "imagedraw": {
+   "summary": "Draws an image in memory to the graphics output window, at a specific location.",
+   "formats": [
+    "imagedraw internal_image_identifier, x, y"
+   ]
+  },
+  "imageflip": {
+   "summary": "Mirrors an image held in memory, in place.",
+   "formats": [
+    "imageflip image, horizontal",
+    "imageflip image, horizontal, vertical"
+   ]
+  },
+  "imageheight": {
+   "summary": "Returns the height of an image in memory.",
+   "formats": [
+    "imageheight ( internal_image_identifier)"
+   ]
+  },
+  "imageload": {
+   "summary": "Load an image file into memory and returns a string with an identifier for use with the other Image* functions and statements.",
+   "formats": [
+    "imageload ( file_name)"
+   ]
+  },
+  "imagenew": {
+   "summary": "Creates a new, empty image in memory of the given width and height (in pixels) and returns a string identifier for it, for use with the other Image* functions and statements.",
+   "formats": [
+    "imagenew ( width, height )",
+    "imagenew ( width, height, color )"
+   ]
+  },
+  "imagepixel": {
+   "summary": "Returns the color of the pixel at (x, y) in an image held in memory, as an integer that includes the alpha (transparency) channel.",
+   "formats": [
+    "imagepixel ( image, x, y )"
+   ]
+  },
+  "imageresize": {
+   "summary": "Resize an image in memory.",
+   "formats": [
+    "imageresize internal_image_identifier, scale",
+    "imageresize internal_image_identifier, width, height"
+   ]
+  },
+  "imagerotate": {
+   "summary": "Rotates an image held in memory by radians (see Radians to convert from degrees), in place.",
+   "formats": [
+    "imagerotate image, radians"
+   ]
+  },
+  "imagesetpixel": {
+   "summary": "Sets the single pixel at (x, y) in an image held in memory to color (see Rgb).",
+   "formats": [
+    "imagesetpixel image, x, y, color",
+    "imagesetpixel image, x, y"
+   ]
+  },
+  "imagesmooth": {
+   "summary": "Turns smoothing on or off for image transformations performed afterwards.",
+   "formats": [
+    "imagesmooth on"
+   ]
+  },
+  "imagetransformed": {
+   "summary": "Draws an image held in memory onto the graphics output, warped so that its four corners are mapped to the four points you supply.",
+   "formats": [
+    "imagetransformed image, x1, y1, x2, y2, x3, y3, x4, y4",
+    "imagetransformed image, x1, y1, x2, y2, x3, y3, x4, y4, opacity"
+   ]
+  },
+  "imagewidth": {
+   "summary": "Returns the width of an image in memory.",
+   "formats": [
+    "imagewidth ( internal_image_identifier)"
+   ]
+  },
+  "imgload": {
+   "summary": "",
+   "formats": [
+    "imgload x, y, имя_файла",
+    "imgload x, y, масштаб, имя_файла",
+    "imgload x, y, масштаб, угол_поворота, имя_файла"
+   ]
+  },
+  "imgsave": {
+   "summary": "",
+   "formats": [
+    "imgsave имя_файла",
+    "imgsave имя_файла, тип_файла",
+    "imgsave( имя_файла )",
+    "imgsave ( имя_файла, тип_файла )"
+   ]
+  },
+  "implode": {
+   "summary": "Append the elements in an array into a string.",
+   "formats": [
+    "implode ( variable[] )",
+    "implode ( variable[] , delimiter_expression )",
+    "implode ( variable[] , row_delimiter_expression, column_delimiter_expression )",
+    "implode ( { x1, y1, x2, y2, x3, y3 ... } )",
+    "implode ( { x1, y1, x2, y2, x3, y3 ... } , delimiter_expression )",
+    "implode ( { x1, y1, x2, y2, x3, y3 ... } , row_delimiter_expression, column_delimiter_expression )",
+    "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } )",
+    "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , delimiter_expression )",
+    "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , row_delimiter_expression, column_delimiter_expression )"
+   ]
+  },
+  "input": {
+   "summary": "",
+   "formats": [
+    "input выражение, строковая_переменная",
+    "input выражение, числовая_переменная",
+    "input строковая_переменная",
+    "input числовая_переменная"
+   ]
+  },
+  "instr": {
+   "summary": "",
+   "formats": [
+    "instr( строка, подстрока )",
+    "instr( строка, подстрока, старт_символ )",
+    "instr( строка, подстрока, старт_символ, регистр_не_важен )"
+   ]
+  },
+  "instrx": {
+   "summary": "",
+   "formats": [
+    "instrx( строка, рег_выражение )",
+    "instrx( строка, рег_выражение, старт_символ )"
+   ]
+  },
+  "int": {
+   "summary": "",
+   "formats": [
+    "int( выражение )"
+   ]
+  },
+  "isnumeric": {
+   "summary": "The IsNumeric function returns true if the expression is an integer, a floating point number, or if it is a string that can be directly converted to a number.",
+   "formats": [
+    "isnumeric ( expression )",
+    "return boolean_expression"
+   ]
+  },
+  "key": {
+   "summary": "",
+   "formats": [
+    "key",
+    "key()"
+   ]
+  },
+  "keypressed": {
+   "summary": "The KeyPressed function returns a true or false value if a key is currently pressed, or returns the number of keys that are currently being pressed.",
+   "formats": [
+    "keypressed ( expression )",
+    "return boolean_expression or integer_expression"
+   ]
+  },
+  "kill": {
+   "summary": "",
+   "formats": [
+    "kill имя_файла",
+    "kill( имя_файла )"
+   ]
+  },
+  "lasterror": {
+   "summary": "",
+   "formats": [
+    "lasterror",
+    "lasterror( )"
+   ]
+  },
+  "lasterrorextra": {
+   "summary": "",
+   "formats": [
+    "lasterrorextra",
+    "lasterrorextra( )"
+   ]
+  },
+  "lasterrorline": {
+   "summary": "",
+   "formats": [
+    "lasterrorline",
+    "lasterrorline( )"
+   ]
+  },
+  "lasterrormessage": {
+   "summary": "",
+   "formats": [
+    "lasterrormessage",
+    "lasterrormessage( )"
+   ]
+  },
+  "left": {
+   "summary": "",
+   "formats": [
+    "left( строка, длина_строки )"
+   ]
+  },
+  "length": {
+   "summary": "",
+   "formats": [
+    "length( строка )"
+   ]
+  },
+  "line": {
+   "summary": "",
+   "formats": [
+    "line x0, y0, x1, y1"
+   ]
+  },
+  "ljust": {
+   "summary": "Return a left justified string of at least length_expression with fill_character appended to the right.",
+   "formats": [
+    "ljust ( string_expression, length_expression)",
+    "ljust ( string_expression, length_expression, fill_character)"
+   ]
+  },
+  "locate": {
+   "summary": "Moves the text cursor in the text output window, so that the next Print puts its characters where you say rather than at the end of what is already there.",
+   "formats": [
+    "locate column, row",
+    "locate ( column, row )"
+   ]
+  },
+  "log": {
+   "summary": "",
+   "formats": [
+    "log( выражение )"
+   ]
+  },
+  "log10": {
+   "summary": "",
+   "formats": [
+    "log10( выражение )"
+   ]
+  },
+  "lower": {
+   "summary": "",
+   "formats": [
+    "lower( строка )"
+   ]
+  },
+  "ltrim": {
+   "summary": "The LTrim function removes all whitespace characters from the left end of a string.\\ RTrim trims the right end of the string Trim removes all whitespace characters from both the beginning and ending of a string",
+   "formats": [
+    "ltrim ( string_expression )",
+    "return string_expression"
+   ]
+  },
+  "maintoolbarvisible": {
+   "summary": "Sets the view option for the main tool bar on the the window.",
+   "formats": [
+    "maintoolbarvisible ( boolean_expression )",
+    "maintoolbarvisible boolean_expression"
+   ]
+  },
+  "map": {
+   "summary": "Defines one or more variables to be a “map” type.",
+   "formats": [
+    "map global_variable_list"
+   ]
+  },
+  "maximize": {
+   "summary": "Maximizes or restores the main BASIC-256 window — the one that holds the Edit, Text Output and Graphics Output windows — from inside a program.",
+   "formats": [
+    "maximize ( boolean_expression )",
+    "maximize boolean_expression"
+   ]
+  },
+  "md5": {
+   "summary": "",
+   "formats": [
+    "md5( строка )"
+   ]
+  },
+  "mid": {
+   "summary": "",
+   "formats": [
+    "mid( строка, номер_начала, длина )"
+   ]
+  },
+  "midx": {
+   "summary": "Returns the first substring that was matched by the regular expression.",
+   "formats": [
+    "midx ( haystack_string_expression , regular_expression )",
+    "midx ( haystack_string_expression , regular_expression , start_expression )"
+   ]
+  },
+  "minute": {
+   "summary": "",
+   "formats": [
+    "minute",
+    "minute()"
+   ]
+  },
+  "mkdir": {
+   "summary": "Create a directory/folder in the current working directory.",
+   "formats": [
+    "mkdir string_expression",
+    "mkdir ( string_expression )"
+   ]
+  },
+  "month": {
+   "summary": "",
+   "formats": [
+    "month",
+    "month()"
+   ]
+  },
+  "mouseb": {
+   "summary": "",
+   "formats": [
+    "mouseb",
+    "mouseb()"
+   ]
+  },
+  "mousex": {
+   "summary": "",
+   "formats": [
+    "mousex",
+    "mousex()"
+   ]
+  },
+  "mousey": {
+   "summary": "",
+   "formats": [
+    "mousey",
+    "mousey()"
+   ]
+  },
+  "msec": {
+   "summary": "Returns the number of milliseconds the current BASIC256 program has been running.",
+   "formats": [
+    "msec",
+    "msec ( )"
+   ]
+  },
+  "netaddress": {
+   "summary": "",
+   "formats": [
+    "netaddress",
+    "netaddress( )"
+   ]
+  },
+  "netclose": {
+   "summary": "",
+   "formats": [
+    "netclose",
+    "netclose( )",
+    "netclose номер_сокета",
+    "netclose( номер_сокета )"
+   ]
+  },
+  "netconnect": {
+   "summary": "",
+   "formats": [
+    "netconnect имя_сервера, номер_порта",
+    "netconnect( имя_сервера, номер_порта )",
+    "netconnect номер_сокета, имя_сервера, номер_порта",
+    "netconnect( номер_сокета, имя_сервера, номер_порта )"
+   ]
+  },
+  "netdata": {
+   "summary": "",
+   "formats": [
+    "netdata",
+    "netdata( )",
+    "netdata номер_сокета",
+    "netdata( номер_сокета )"
+   ]
+  },
+  "netlisten": {
+   "summary": "",
+   "formats": [
+    "netlisten номер_порта",
+    "netlisten( номер_порта )",
+    "netlisten номер_сокета, номер_порта",
+    "netlisten( номер_сокета, номер_порта )",
+    "NETLISTEN принимает подключения только с этого компьютера. Подключения с"
+   ]
+  },
+  "netread": {
+   "summary": "",
+   "formats": [
+    "netread",
+    "netread( )",
+    "netread( номер_сокета )"
+   ]
+  },
+  "netwrite": {
+   "summary": "",
+   "formats": [
+    "netwrite string",
+    "netwrite( строка )",
+    "netwrite номер_сокета, строка",
+    "netwrite( номер_сокета, строка )"
+   ]
+  },
+  "noise": {
+   "summary": "Returns a smooth, repeatable value between -1 and 1 taken from an OpenSimplex noise field.",
+   "formats": [
+    "noise ( x )",
+    "noise ( x , y )"
+   ]
+  },
+  "norm": {
+   "summary": "Returns the length of a vector held in an array — the square root of the sum of the squares of its elements, which is the same as the square root of v dot v.",
+   "formats": [
+    "norm ( vector )"
+   ]
+  },
+  "offerror": {
+   "summary": "",
+   "formats": [
+    "offerror"
+   ]
+  },
+  "onerror": {
+   "summary": "",
+   "formats": [
+    "onerror метка"
+   ]
+  },
+  "open": {
+   "summary": "",
+   "formats": [
+    "open имя_файла",
+    "open( имя_файла )",
+    "open номер_файла, имя_файла",
+    "open( номер_файла, имя_файла )"
+   ]
+  },
+  "openserial": {
+   "summary": "This statement opens a serial port on your computer for inoput and output.",
+   "formats": [
+    "openserial open_file_number, port_name",
+    "openserial open_file_number, port_name, baud_rate",
+    "openserial open_file_number, port_name, baud_rate, data_bits",
+    "openserial open_file_number, port_name, baud_rate, data_bits, stop_bits",
+    "openserial open_file_number, port_name, baud_rate, data_bits, stop_bits, parity",
+    "openserial open_file_number, port_name, baud_rate, data_bits, stop_bits, parity, flow_control"
+   ]
+  },
+  "ostype": {
+   "summary": "",
+   "formats": [
+    "ostype()",
+    "Will display something like"
+   ]
+  },
+  "outputtoolbarvisible": {
+   "summary": "Sets the view option for the tool bar on the Text Output portion of the window.",
+   "formats": [
+    "outputtoolbarvisible ( boolean_expression )",
+    "outputtoolbarvisible boolean_expression"
+   ]
+  },
+  "outputvisible": {
+   "summary": "Sets the view option for the “Text Output” window.",
+   "formats": [
+    "outputvisible ( boolean_expression )",
+    "outputvisible boolean_expression"
+   ]
+  },
+  "pause": {
+   "summary": "FrameRate, Msec",
+   "formats": [
+    "pause секунд",
+    "pause ( секунд )"
+   ]
+  },
+  "penwidth": {
+   "summary": "Set the width of the current drawing pen.",
+   "formats": [
+    "penwidth width",
+    "penwidth( width )"
+   ]
+  },
+  "pie": {
+   "summary": "Draws a pie shaped slice inside the rectangle defined by a bounding rectangle (defined by x_position, y_position, width, and height) or by a square bounding a circle (defined by center_x_position, center_y_position, radius).",
+   "formats": [
+    "pie x_position, y_position, width, height, start_angle, width_angle",
+    "pie ( x_position, y_position, width, height, start_angle, width_angle )",
+    "pie center_x_position, center_y_position, radius, start_angle, width_angle",
+    "pie ( center_x_position, center_y_position, radius, start_angle, width_angle )"
+   ]
+  },
+  "pixel": {
+   "summary": "",
+   "formats": [
+    "pixel( x, y )"
+   ]
+  },
+  "plot": {
+   "summary": "",
+   "formats": [
+    "plot x, y"
+   ]
+  },
+  "poly": {
+   "summary": "",
+   "formats": [
+    "poly числовой_массив",
+    "poly { x1, y1, x2, y2, x3, y3 … }"
+   ]
+  },
+  "portin": {
+   "summary": "",
+   "formats": [
+    "portin( номер_порта_вв/выв )"
+   ]
+  },
+  "portout": {
+   "summary": "",
+   "formats": [
+    "portout ( номер_порта_вв/выв, значение )"
+   ]
+  },
+  "print": {
+   "summary": "",
+   "formats": [
+    "print выражение [ ; ]"
+   ]
+  },
+  "printer cancel": {
+   "summary": "Cancels the current print document started with printeron.",
+   "formats": [
+    "printercancel",
+    "printer cancel"
+   ]
+  },
+  "printer off": {
+   "summary": "Turns printing off.",
+   "formats": [
+    "printeroff",
+    "printer off"
+   ]
+  },
+  "printer on": {
+   "summary": "Turns printing on.",
+   "formats": [
+    "printeron",
+    "printer on"
+   ]
+  },
+  "printer page": {
+   "summary": "Closes the current printer page and starts a new blank page.",
+   "formats": [
+    "printerpage",
+    "printer page"
+   ]
+  },
+  "prompt": {
+   "summary": "This function displays a message box with an input box and returns a string value of what the user typed in the box.",
+   "formats": [
+    "prompt ( prompt )",
+    "prompt ( prompt , default_expr)"
+   ]
+  },
+  "putslice": {
+   "summary": "",
+   "formats": [
+    "putslice x, y, имя_объекта$",
+    "putslice x, y, имя_объекта$, прозрачный_цвет"
+   ]
+  },
+  "radians": {
+   "summary": "",
+   "formats": [
+    "radians( выражение )"
+   ]
+  },
+  "rand": {
+   "summary": "",
+   "formats": [
+    "rand",
+    "rand()"
+   ]
+  },
+  "read": {
+   "summary": "",
+   "formats": [
+    "read",
+    "read()",
+    "read( номер_файла )"
+   ]
+  },
+  "readbyte": {
+   "summary": "Reads and returns the next byte (8 bits) as a number 0-255 from an open file.",
+   "formats": [
+    "readbyte",
+    "readbyte ( )",
+    "readbyte ( open_file_number )"
+   ]
+  },
+  "readline": {
+   "summary": "",
+   "formats": [
+    "readline",
+    "readline()",
+    "readline( номер_файла )"
+   ]
+  },
+  "rect": {
+   "summary": "",
+   "formats": [
+    "rect x, y, ширина, высота",
+    "rect( x, y, ширина, высота )"
+   ]
+  },
+  "redim": {
+   "summary": "",
+   "formats": [
+    "redim числовая_переменная( целое )",
+    "redim строковая_переменная$( целое )",
+    "redim числовая_переменная( ряды, колонки )",
+    "redim строковая_переменная$( ряды, колонки )"
+   ]
+  },
+  "ref": {
+   "summary": "By default values are passed to Subroutines and Functions by value.",
+   "formats": [
+    "subroutine subroutinename ( ref(variable),variable )",
+    "call subroutinename ( // ref(variable),variable// )",
+    "function functionname ( ref(variable),variable )",
+    "functionname ( ref(variable),variable )"
+   ]
+  },
+  "refresh": {
+   "summary": "",
+   "formats": [
+    "refresh"
+   ]
+  },
+  "replace": {
+   "summary": "",
+   "formats": [
+    "replace( строка, что_меняем, на_что_меняем )",
+    "replace( строка, что_меняем, на_что_меняем, регистр_не_важен )"
+   ]
+  },
+  "replacex": {
+   "summary": "",
+   "formats": [
+    "replacex( строка, рег_выражение, на_что_меняем )"
+   ]
+  },
+  "reset": {
+   "summary": "",
+   "formats": [
+    "reset",
+    "reset()",
+    "reset( номер_файла )"
+   ]
+  },
+  "return": {
+   "summary": "The return statement is used with the GOSUB statement to return control to the next statement, within a SUBROUTINE to return control from the subroutine, or with a FUNCTION to return a value to the calling code.",
+   "formats": [
+    "In the context of a gosub and within a Subroutine:",
+    "return",
+    "In the context of a Function:",
+    "return numeric_expression",
+    "return string_expression"
+   ]
+  },
+  "rgb": {
+   "summary": "",
+   "formats": [
+    "rgb( красный, зеленый, синий )"
+   ]
+  },
+  "right": {
+   "summary": "",
+   "formats": [
+    "right( строка, длина )"
+   ]
+  },
+  "rjust": {
+   "summary": "Return a right justified string of at least length_expression with fill_character appended to the left.",
+   "formats": [
+    "rjust ( string_expression, length_expression)",
+    "rjust ( string_expression, length_expression, fill_character)"
+   ]
+  },
+  "round": {
+   "summary": "This function rounds a floating point number.",
+   "formats": [
+    "round ( Numeric_expression )",
+    "round ( Numeric_expression, Integer_expression )",
+    "return Numeric_expression"
+   ]
+  },
+  "rtrim": {
+   "summary": "The RTrim function removes all whitespace characters from the right end of a string.\\ LTrim trims the left end of the string and Trim removes all whitespace characters from both the beginning and ending of a string",
+   "formats": [
+    "rtrim ( string_expression )",
+    "return string_expression"
+   ]
+  },
+  "say": {
+   "summary": "",
+   "formats": [
+    "say выражение"
+   ]
+  },
+  "second": {
+   "summary": "",
+   "formats": [
+    "second",
+    "second()"
+   ]
+  },
+  "seed": {
+   "summary": "Initializes the random number generator rand to start a specific sequence of pseudo-random numbers.",
+   "formats": [
+    "seed start_value",
+    "seed ( start_value )"
+   ]
+  },
+  "seek": {
+   "summary": "",
+   "formats": [
+    "seek место",
+    "seek( место )",
+    "seek( номер_файла, место )"
+   ]
+  },
+  "serialize": {
+   "summary": "The serialize statement creates a string that encodes the dimensions, types, and values in an array.",
+   "formats": [
+    "serialize ( variable[] )",
+    "serialize ( { x1, y1, x2, y2, x3, y3 ... } )"
+   ]
+  },
+  "setclipboardimage": {
+   "summary": "Copies the in memory image to the system clipboard.",
+   "formats": [
+    "SetClipboardImage ( internal_image_identifier )"
+   ]
+  },
+  "setclipboardstring": {
+   "summary": "Copies the string to the system clipboard.",
+   "formats": [
+    "SetClipboardString ( string )"
+   ]
+  },
+  "setgraph": {
+   "summary": "Redirects all graphics output to an image held in memory, or sends it back to the graphics output window.",
+   "formats": [
+    "setgraph internal_image_identifier",
+    "setgraph ( internal_image_identifier )",
+    "setgraph",
+    "setgraph ( )"
+   ]
+  },
+  "setsetting": {
+   "summary": "",
+   "formats": [
+    "setsetting имя_программы, имя_ключа, значение",
+    "setsetting( имя_программы, имя_ключа, значение )"
+   ]
+  },
+  "sin": {
+   "summary": "",
+   "formats": [
+    "sin( выражение )"
+   ]
+  },
+  "size": {
+   "summary": "",
+   "formats": [
+    "size",
+    "size()",
+    "size( номер_файла )"
+   ]
+  },
+  "sort": {
+   "summary": "Sorts an array in place, so the array itself is put in order and nothing is returned.",
+   "formats": [
+    "sort variable",
+    "sort variable , options",
+    "sort variable , column",
+    "sort variable , column , options",
+    "where options is one or more of ascending, descending and ignorecase, separated by commas, in any order. The array may also be written as variable[]."
+   ]
+  },
+  "sound": {
+   "summary": "",
+   "formats": [
+    "sound частота, длительность",
+    "sound( частота, длительность )",
+    "sound( массив )",
+    "sound массив",
+    "sound { частота1, длительность1, частота2, длительность2, … }"
+   ]
+  },
+  "soundenvelope": {
+   "summary": "Shapes the volume of generated tones over their duration, instead of playing them at a flat level.",
+   "formats": [
+    "soundenvelope attack, decay, sustain, release",
+    "soundenvelope array[]",
+    "soundenvelope"
+   ]
+  },
+  "soundfade": {
+   "summary": "Gradually changes the volume of a sound to a new target volume over seconds, optionally waiting delay seconds before the fade begins.",
+   "formats": [
+    "soundfade player#, volume, seconds",
+    "soundfade player#, volume, seconds, delay",
+    "soundfade resource, volume, seconds, delay"
+   ]
+  },
+  "soundharmonics": {
+   "summary": "Adds overtones to generated tones by mixing in whole-number multiples of the fundamental frequency, giving a richer timbre.",
+   "formats": [
+    "soundharmonics harmonic, amplitude",
+    "soundharmonics array[]",
+    "soundharmonics"
+   ]
+  },
+  "soundid": {
+   "summary": "Returns the id of the most recently played sound.",
+   "formats": [
+    "soundid"
+   ]
+  },
+  "soundlength": {
+   "summary": "Returns the length (duration) in seconds of a sound.",
+   "formats": [
+    "soundlength",
+    "soundlength ( player# )"
+   ]
+  },
+  "soundload": {
+   "summary": "Creates a reusable sound resource ahead of time, without playing it.",
+   "formats": [
+    "soundload ( filename )",
+    "soundload ( url )",
+    "soundload ( frequency, duration )",
+    "soundload ( array[] )"
+   ]
+  },
+  "soundloadraw": {
+   "summary": "Builds a sound resource directly from raw audio samples and returns its resource handle (a string), which can then be passed to Sound, SoundPlay, or SoundPlayer.",
+   "formats": [
+    "soundloadraw ( array[] )"
+   ]
+  },
+  "soundloop": {
+   "summary": "Sets how many times a sound will repeat.",
+   "formats": [
+    "soundloop player#, count",
+    "soundloop resource, count",
+    "soundloop count"
+   ]
+  },
+  "soundpause": {
+   "summary": "Pauses playback of a sound instance, where player# is the integer id returned by SoundPlayer.",
+   "formats": [
+    "soundpause player#"
+   ]
+  },
+  "soundplay": {
+   "summary": "Creates a sound instance, starts it, and returns immediately without waiting for playback to finish.",
+   "formats": [
+    "soundplay filename",
+    "soundplay url",
+    "soundplay resource",
+    "soundplay player#",
+    "soundplay array[]",
+    "soundplay { frequency1, duration1, frequency2, duration2, ... }"
+   ]
+  },
+  "soundplayer": {
+   "summary": "Builds a sound instance without starting it and returns its player#.",
+   "formats": [
+    "soundplayer ( filename )",
+    "soundplayer ( url )",
+    "soundplayer ( resource )",
+    "soundplayer ( array[] )"
+   ]
+  },
+  "soundplayeroff": {
+   "summary": "Turns a player created with SoundPlayer back into an ordinary sound: it is stopped and then released so it is cleaned up automatically like any finished sound, instead of being kept alive for later reuse.",
+   "formats": [
+    "soundplayeroff player#",
+    "soundplayeroff"
+   ]
+  },
+  "soundposition": {
+   "summary": "Returns the current playback position, in seconds, of a sound instance.",
+   "formats": [
+    "soundposition ( player# )"
+   ]
+  },
+  "soundsamplerate": {
+   "summary": "Returns the sample rate, in samples per second (Hz), used by the sound system to generate and play audio.",
+   "formats": [
+    "soundsamplerate"
+   ]
+  },
+  "soundseek": {
+   "summary": "Moves the playback position of a sound instance to position seconds from the start.",
+   "formats": [
+    "soundseek player#, position"
+   ]
+  },
+  "soundstate": {
+   "summary": "Returns the playback state of a sound instance.",
+   "formats": [
+    "soundstate ( player# )"
+   ]
+  },
+  "soundstop": {
+   "summary": "Stops playback of a sound instance, where player# is the integer id returned by SoundPlayer.",
+   "formats": [
+    "soundstop player#"
+   ]
+  },
+  "soundsystem": {
+   "summary": "Sends a command that affects all sounds and players at once.",
+   "formats": [
+    "soundsystem code"
+   ]
+  },
+  "soundvolume": {
+   "summary": "Sets the volume of an individual sound, without affecting other sounds or the master Volume.",
+   "formats": [
+    "soundvolume player#, volume",
+    "soundvolume resource, volume"
+   ]
+  },
+  "soundwait": {
+   "summary": "Blocks the program until the sound has finished playing, while keeping the application (and the sound system's event loop) alive — so you will hear the sound through to the end.",
+   "formats": [
+    "soundwait",
+    "soundwait player#"
+   ]
+  },
+  "soundwaveform": {
+   "summary": "Chooses the shape of the wave used to generate tones by Sound, SoundPlay, and SoundLoad.",
+   "formats": [
+    "soundwaveform number",
+    "soundwaveform array[]",
+    "soundwaveform array[], logic"
+   ]
+  },
+  "spritecollide": {
+   "summary": "",
+   "formats": [
+    "spritecollide( спрайт1, спрайт2 )"
+   ]
+  },
+  "spritedim": {
+   "summary": "",
+   "formats": [
+    "spritedim число_спрайтов"
+   ]
+  },
+  "spriteh": {
+   "summary": "",
+   "formats": [
+    "spriteh( номер_спрайта )"
+   ]
+  },
+  "spritehide": {
+   "summary": "",
+   "formats": [
+    "spritehide номер_спрайта"
+   ]
+  },
+  "spriteload": {
+   "summary": "",
+   "formats": [
+    "spriteload номер_спрайта, имя_файла",
+    "spriteload( номер_спрайта, имя_файла )"
+   ]
+  },
+  "spritemove": {
+   "summary": "",
+   "formats": [
+    "spritemove номер_спрайта, dx, dy",
+    "spritemove( номер_спрайта, dx, dy )"
+   ]
+  },
+  "spriteo": {
+   "summary": "Returns the current opacity of the sprite, from 0.0 (fully transparent) to 1.0 (fully opaque).",
+   "formats": [
+    "spriteo ( sprite_number )"
+   ]
+  },
+  "spriteplace": {
+   "summary": "",
+   "formats": [
+    "spriteplace номер_спрайта, x, y"
+   ]
+  },
+  "spritepoly": {
+   "summary": "Create a sprite from a list of points that represent a polygon.",
+   "formats": [
+    "spritepoly sprite_number, variable[]",
+    "spritepoly ( sprite_number, variable[] )",
+    "spritepoly sprite_number, { x1, y1, x2, y2, x3, y3 ... }",
+    "spritepoly ( sprite_number, { x1, y1, x2, y2, x3, y3 ... } )",
+    "spritepoly sprite_number, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "spritepoly ( sprite_number, { {x1, y1}, {x2, y2}, {x3, y3} ... } )"
+   ]
+  },
+  "spriter": {
+   "summary": "Returns the current rotation of the sprite in radians.",
+   "formats": [
+    "spriter ( sprite_number )"
+   ]
+  },
+  "sprites": {
+   "summary": "Returns the current scaling of the sprite.",
+   "formats": [
+    "sprites ( sprite_number )"
+   ]
+  },
+  "spriteshow": {
+   "summary": "",
+   "formats": [
+    "spriteshow номер_спрайта"
+   ]
+  },
+  "spriteslice": {
+   "summary": "",
+   "formats": [
+    "spriteslice номер_спрайта, x, y, ширина, высота"
+   ]
+  },
+  "spritetext": {
+   "summary": "Use the current font and pen color to create a sprite with text on it.",
+   "formats": [
+    "spritetext sprite_number, string",
+    "spritetext ( sprite_number, string )",
+    "spritetext sprite_number, string, color",
+    "spritetext ( sprite_number, string, color )"
+   ]
+  },
+  "spritev": {
+   "summary": "",
+   "formats": [
+    "spritev( номер_спрайта )"
+   ]
+  },
+  "spritew": {
+   "summary": "",
+   "formats": [
+    "spritew( номер_спрайта )"
+   ]
+  },
+  "spritex": {
+   "summary": "",
+   "formats": [
+    "spritex( номер_спрайта )"
+   ]
+  },
+  "spritey": {
+   "summary": "",
+   "formats": [
+    "spritey( номер_спрайта )"
+   ]
+  },
+  "sqrt": {
+   "summary": "",
+   "formats": [
+    "sqr( выражение )",
+    "sqrt( выражение )"
+   ]
+  },
+  "stamp": {
+   "summary": "",
+   "formats": [
+    "stamp x, y, массив",
+    "stamp x, y, { x1, y1, x2, y2, x3, y3 … }",
+    "stamp x, y, масштаб, массив",
+    "stamp x, y, масштаб, { x1, y1, x2, y2, x3, y3 … }",
+    "stamp x, y, масштаб, угол, массив",
+    "stamp x, y, масштаб, угол, { x1, y1, x2, y2, x3, y3 … }"
+   ]
+  },
+  "string": {
+   "summary": "",
+   "formats": [
+    "string( выражение )"
+   ]
+  },
+  "subroutine": {
+   "summary": "Create a subroutine (or subprogram) that will receive zero or more values and process those values.",
+   "formats": [
+    "subroutine subroutine_name ( function_variable_list )",
+    "end subroutine"
+   ]
+  },
+  "system": {
+   "summary": "",
+   "formats": [
+    "system выражение",
+    "system( выражение )"
+   ]
+  },
+  "tan": {
+   "summary": "",
+   "formats": [
+    "tan( выражение )"
+   ]
+  },
+  "text": {
+   "summary": "",
+   "formats": [
+    "text x, y, строка"
+   ]
+  },
+  "textbackground": {
+   "summary": "Colours the whole text output window, rather than only the strip behind the characters.",
+   "formats": [
+    "textbackground color",
+    "textbackground ( color )",
+    "textbackground"
+   ]
+  },
+  "textchar": {
+   "summary": "Returns the single character standing at a square of the character screen, as a string.",
+   "formats": [
+    "textchar ( column, row )"
+   ]
+  },
+  "textcol": {
+   "summary": "Returns the column the next Print will write in, counting from zero.",
+   "formats": [
+    "textcol",
+    "textcol ( )"
+   ]
+  },
+  "textcolor": {
+   "summary": "Sets the colour that Print writes in, in the text output window.",
+   "formats": [
+    "textcolor color",
+    "textcolor ( color )",
+    "textcolor text_color, background_color",
+    "textcolor ( text_color, background_color )",
+    "textcolor"
+   ]
+  },
+  "textfont": {
+   "summary": "Sets the font that Print writes with in the text output window.",
+   "formats": [
+    "textfont font_name",
+    "textfont font_name, font_size_in_point",
+    "textfont font_name, font_size_in_point, font_weight",
+    "textfont font_name, font_size_in_point, font_weight, italic",
+    "Any of the forms above may also be written with the arguments in brackets."
+   ]
+  },
+  "textheight": {
+   "summary": "Returns the height of the font in pixels as it would be drawn by the Text statement.",
+   "formats": [
+    "textheight ( )"
+   ]
+  },
+  "textrow": {
+   "summary": "Returns the row the next Print will write in, counting from zero.",
+   "formats": [
+    "textrow",
+    "textrow ( )"
+   ]
+  },
+  "textscreen": {
+   "summary": "Turns the text output window into a fixed character screen of the size you ask for -- the kind of screen the home computers of the eighties printed on.",
+   "formats": [
+    "textscreen columns, rows",
+    "textscreen ( columns, rows )",
+    "textscreen columns, rows, square",
+    "textscreen ( columns, rows, square )",
+    "textscreen"
+   ]
+  },
+  "textwidth": {
+   "summary": "Returns the length in pixels of the string as it would be drawn by the Text statement.",
+   "formats": [
+    "textwidth ( string_expression )"
+   ]
+  },
+  "throwerror": {
+   "summary": "Cause a runtime error to occur, with the number given.",
+   "formats": [
+    "throwerror int_expr",
+    "throwerror ( int_expr )"
+   ]
+  },
+  "tobinary": {
+   "summary": "Converts a number to its a string containing a binary value of ones and zeros.",
+   "formats": [
+    "ToBinary ( numeric_expression )"
+   ]
+  },
+  "tohex": {
+   "summary": "| | | |----------|----------------| | 0.9.9.45 | New To Version |",
+   "formats": []
+  },
+  "tooctal": {
+   "summary": "| | | |----------|----------------| | 0.9.9.45 | New To Version |",
+   "formats": []
+  },
+  "toradix": {
+   "summary": "Changes a number (base 10) to the same number in whatever base defined.",
+   "formats": [
+    "toradix ( numeric_expression , numeric_base )",
+    "return string_expression"
+   ]
+  },
+  "trim": {
+   "summary": "The Trim function removes all whitespace characters from both the beginning and ending of a string.\\ RTrim trims only the right end and LTrim only trims the left end of the string.",
+   "formats": [
+    "trim ( string_expression )",
+    "return string_expression"
+   ]
+  },
+  "try": {
+   "summary": "Execute the statement(s) inside the try.",
+   "formats": [
+    "try",
+    "catch",
+    "end try"
+   ]
+  },
+  "typeof": {
+   "summary": "Returns a number representing the type of value that was passed.",
+   "formats": [
+    "typeof ( expression )",
+    "typeof ( variable )"
+   ]
+  },
+  "unassign": {
+   "summary": "Clears the contents of a variable, an array element, or a map element and sets its type to 0 (see TypeOf and Assigned).",
+   "formats": [
+    "unassign Variable",
+    "unassign Array_Variable[i]",
+    "unassign Array_Variable[row, col]",
+    "unassign Map_Variable[key]"
+   ]
+  },
+  "unit": {
+   "summary": "Returns the same vector scaled to length one — a direction with the distance taken out of it.",
+   "formats": [
+    "unit ( vector )"
+   ]
+  },
+  "unload": {
+   "summary": "Releases the internal storage for a loaded image or sound resource.",
+   "formats": [
+    "unload internal_image_identifier",
+    "unload internal_sound_identifier"
+   ]
+  },
+  "unserialize": {
+   "summary": "The unserialize function returns a list of values.",
+   "formats": [
+    "variable = unserialize ( string_expression )"
+   ]
+  },
+  "upper": {
+   "summary": "",
+   "formats": [
+    "upper( строка )"
+   ]
+  },
+  "variablewatch": {
+   "summary": "Displays the current contents of a variable in the “Variable Watch” window when a program is running.",
+   "formats": [
+    "variablewatch variable",
+    "variablewatch ( variable )"
+   ]
+  },
+  "version": {
+   "summary": "Returns an integer number representing the version number of the BASIC-256 environment currently running.",
+   "formats": [
+    "version",
+    "version ( )"
+   ]
+  },
+  "volume": {
+   "summary": "",
+   "formats": [
+    "volume уровень",
+    "volume( уровень )"
+   ]
+  },
+  "wavlength": {
+   "summary": "Returns the length in decimal seconds of the current autio file loaded by WAVplay.",
+   "formats": [
+    "wavlength",
+    "wavlength ( )"
+   ]
+  },
+  "wavpause": {
+   "summary": "Pause playing the current asynchronous (background) audio file.",
+   "formats": [
+    "wavpause"
+   ]
+  },
+  "wavplay": {
+   "summary": "",
+   "formats": [
+    "Устарело. Команды WAV устарели. При запуске выводится предупреждение — `WAVPLAY suite is obsolete. Use SOUND/SOUNDPLAY/SOUNDPLAYER instead`. Используйте вместо них Sound, SoundPlay или SoundPlayer.",
+    "wavplay имя_файла",
+    "wavplay ( имя_файла )"
+   ]
+  },
+  "wavpos": {
+   "summary": "Returns the current playback or paused position in decimal seconds of the current autio file loaded by WAVplay.",
+   "formats": [
+    "wavpos",
+    "wavpos ( )"
+   ]
+  },
+  "wavseek": {
+   "summary": "Moves the output location of the current autio file to a specific location (decimal seconds).",
+   "formats": [
+    "wavseek ( numeric_expression )",
+    "wavseek numeric_expression"
+   ]
+  },
+  "wavstate": {
+   "summary": "Returns the playback status if the current autio file loaded by WAVplay.",
+   "formats": [
+    "wavstate",
+    "wavstate ( )"
+   ]
+  },
+  "wavstop": {
+   "summary": "",
+   "formats": [
+    "Устарело. Команды WAV устарели. При запуске выводится предупреждение — `WAVPLAY suite is obsolete. Use SOUND/SOUNDPLAY/SOUNDPLAYER instead`. Используйте вместо них Sound, SoundPlay или SoundPlayer.",
+    "wavstop"
+   ]
+  },
+  "wavwait": {
+   "summary": "",
+   "formats": [
+    "Устарело. Команды WAV устарели. При запуске выводится предупреждение — `WAVPLAY suite is obsolete. Use SOUND/SOUNDPLAY/SOUNDPLAYER instead`. Используйте вместо них Sound, SoundPlay или SoundPlayer.",
+    "wavwait"
+   ]
+  },
+  "while": {
+   "summary": "Execute the statement(s) inside the while loop until the boolean_expression evaluates to false.",
+   "formats": [
+    "while boolean_expression",
+    "end while"
+   ]
+  },
+  "window": {
+   "summary": "Gives the graphics area coordinates of your own choosing.",
+   "formats": [
+    "window x1, y1, x2, y2",
+    "window ( x1, y1, x2, y2 )",
+    "window"
+   ]
+  },
+  "write": {
+   "summary": "",
+   "formats": [
+    "write строка",
+    "write( строка )",
+    "write номер_файла, строка",
+    "write( номер_файла, строка )"
+   ]
+  },
+  "writebyte": {
+   "summary": "Writes an byte (8 bit number) to the end of an open file.",
+   "formats": [
+    "writebyte byte",
+    "writebyte ( byte )",
+    "writebyte open_file_number, byte",
+    "writebyte ( open_file_number, byte )"
+   ]
+  },
+  "writeline": {
+   "summary": "",
+   "formats": [
+    "writeline строка",
+    "writeline( строка )",
+    "writeline номер_файла, строка",
+    "writeline( номер_файла, строка )"
+   ]
+  },
+  "year": {
+   "summary": "",
+   "formats": [
+    "year",
+    "year()"
+   ]
+  },
+  "zfill": {
+   "summary": "Return a right justified string of at least length_expression characters, with zeros added on the left.",
+   "formats": [
+    "zfill ( string_expression, length_expression)"
+   ]
+  }
+ }
+}

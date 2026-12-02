@@ -1,0 +1,2355 @@
+{
+ "schema": 1,
+ "language": "it",
+ "keywords": {
+  "abs": {
+   "summary": "Restituisce il valore assoluto di una espressione_numerica.",
+   "formats": [
+    "abs ( espressione_numerica )",
+    "restituisce espressione_decimale o espressione_intera, a seconda del tipo dell'espressione passata."
+   ]
+  },
+  "acos": {
+   "summary": "Calcola l'arcocoseno dell'espressione.",
+   "formats": [
+    "acos ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "alert": {
+   "summary": "Mostra una finestra di messaggio con il testo indicato e un pulsante “OK”.",
+   "formats": [
+    "alert messaggio",
+    "alert ( messaggio )"
+   ]
+  },
+  "arc": {
+   "summary": "Disegna un arco (una parte di cerchio o di ellisse) all'interno di un rettangolo di contorno (definito da posizione_x, posizione_y, larghezza e altezza) oppure di un quadrato che racchiude un cerchio (definito da posizione_x_centro, posizione_y_centro e raggio).",
+   "formats": [
+    "arc posizione_x, posizione_y, larghezza, altezza, angolo_iniziale, ampiezza_angolo",
+    "arc ( posizione_x, posizione_y, larghezza, altezza, angolo_iniziale, ampiezza_angolo )",
+    "arc posizione_x_centro, posizione_y_centro, raggio, angolo_iniziale, ampiezza_angolo",
+    "arc ( posizione_x_centro, posizione_y_centro, raggio, angolo_iniziale, ampiezza_angolo )"
+   ]
+  },
+  "array base": {
+   "summary": "Restituisce la base degli array attualmente in vigore — 0 o 1 — come impostata dall'istruzione ArrayBase.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "arrayadd": {
+   "summary": "Aggiunge valori in fondo a un array, rendendolo più grande.",
+   "formats": [
+    "arrayadd variabile , espressione",
+    "arrayadd variabile , espressione , espressione ...",
+    "arrayadd variabile , array"
+   ]
+  },
+  "asc": {
+   "summary": "Converte il primo carattere di una espressione_stringa in un intero che rappresenta il suo valore UNICODE.",
+   "formats": [
+    "asc ( espressione_stringa )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "asin": {
+   "summary": "Calcola l'arcoseno; l'angolo è espresso in radianti (da 0 a 2pi).",
+   "formats": [
+    "asin ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "assigned": {
+   "summary": "Restituisce vero se alla variabile, all'elemento dell'array o all'elemento della map è stato assegnato un valore, e falso se non è stato assegnato o se Unassign lo ha cancellato.",
+   "formats": [
+    "assigned(Variabile)",
+    "assigned(Variabile_array[i])",
+    "assigned(Variabile_array[riga, colonna])",
+    "assigned(Variabile_map[chiave])",
+    "restituisce espressione_booleana"
+   ]
+  },
+  "atan": {
+   "summary": "Calcola l'arcotangente; l'angolo è espresso in radianti (da 0 a 2pi).",
+   "formats": [
+    "atan ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "call": {
+   "summary": "Chiama (esegue) una Subroutine, passandole i valori della lista di espressioni.",
+   "formats": [
+    "call nome_subroutine ( lista_di_espressioni )",
+    "call nome_subroutine"
+   ]
+  },
+  "case": {
+   "summary": "La struttura case permette al programmatore di verificare più condizioni.",
+   "formats": [
+    "begin case",
+    "(tab)case espressione_booleana",
+    "(tab)case espressione_booleana",
+    "(tab)else",
+    "end case"
+   ]
+  },
+  "ceil": {
+   "summary": "Restituisce il più piccolo intero maggiore o uguale all'espressione.",
+   "formats": [
+    "ceil ( espressione_numerica )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "changedir": {
+   "summary": "Cambia la directory di lavoro corrente nel percorso indicato dall'espressione.",
+   "formats": [
+    "changedir espressione_stringa",
+    "changedir ( espressione_stringa )"
+   ]
+  },
+  "chord": {
+   "summary": "Disegna un'area delimitata da un arco e dalla corda (segmento) del cerchio o dell'ellisse, all'interno di un rettangolo di contorno (definito da posizione_x, posizione_y, larghezza e altezza) oppure di un quadrato che racchiude un cerchio (definito da posizione_x_centro, posizione_y_centro e raggio).",
+   "formats": [
+    "chord posizione_x, posizione_y, larghezza, altezza, angolo_iniziale, ampiezza_angolo",
+    "chord ( posizione_x, posizione_y, larghezza, altezza, angolo_iniziale, ampiezza_angolo )",
+    "chord posizione_x_centro, posizione_y_centro, raggio, angolo_iniziale, ampiezza_angolo",
+    "chord ( posizione_x_centro, posizione_y_centro, raggio, angolo_iniziale, ampiezza_angolo )"
+   ]
+  },
+  "chr": {
+   "summary": "Converte l'espressione intera in una stringa di un solo carattere, il cui valore UNICODE è quel numero.",
+   "formats": [
+    "chr ( espressione_numerica )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "circle": {
+   "summary": "Disegna un cerchio con centro in x,y e raggio r, usando i colori correnti della penna e del pennello.",
+   "formats": [
+    "circle posizione_x, posizione_y, espressione_raggio",
+    "circle ( posizione_x, posizione_y, espressione_raggio )"
+   ]
+  },
+  "clg": {
+   "summary": "Cancella la finestra grafica oppure la colora con il colore indicato.",
+   "formats": [
+    "clg",
+    "clg nome_colore",
+    "clg ( nome_colore )",
+    "clg espressione_rgb",
+    "clg ( espressione_rgb )"
+   ]
+  },
+  "clickb": {
+   "summary": "Restituisce i pulsanti del mouse che l'utente ha cliccato l'ultima volta (se il puntatore era sopra la finestra grafica).",
+   "formats": [
+    "clickb",
+    "clickb ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "clickclear": {
+   "summary": "Azzera ClickB, Clickx e Clicky, così è facile capire quando viene registrato il prossimo clic del mouse.",
+   "formats": [
+    "clickclear",
+    "clickclear ( )"
+   ]
+  },
+  "clickx": {
+   "summary": "Restituisce la posizione x del puntatore del mouse sopra la finestra grafica l'ultima volta che l'utente ha cliccato un pulsante del mouse.",
+   "formats": [
+    "clickx",
+    "clickx ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "clicky": {
+   "summary": "Restituisce la posizione y del puntatore del mouse sopra la finestra grafica l'ultima volta che l'utente ha cliccato un pulsante del mouse.",
+   "formats": [
+    "clicky",
+    "clicky ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "close": {
+   "summary": "Chiude un file aperto.",
+   "formats": [
+    "close",
+    "close ( )",
+    "close numero_file_aperto",
+    "close ( numero_file_aperto )"
+   ]
+  },
+  "cls": {
+   "summary": "Cancella la finestra di testo.",
+   "formats": [
+    "cls"
+   ]
+  },
+  "color": {
+   "summary": "Imposta il colore di disegno corrente a nome_colore oppure a un valore ARGB, dove ((a * 256 + r) * 256 + g) * 256 + b.",
+   "formats": [
+    "color colore",
+    "color ( colore )",
+    "color colore_penna, colore_pennello",
+    "color ( colore_penna, colore_pennello )"
+   ]
+  },
+  "confirm": {
+   "summary": "Questa funzione mostra una finestra di messaggio con i pulsanti “Sì” e “No”.",
+   "formats": [
+    "confirm ( messaggio )",
+    "confirm ( messaggio, espressione_booleana)",
+    "restituisce espressione_booleana"
+   ]
+  },
+  "continue do": {
+   "summary": "Fa saltare a un ciclo do il resto del codice, fino al test until.",
+   "formats": [
+    "(tab)continue do"
+   ]
+  },
+  "continue for": {
+   "summary": "Fa saltare a un ciclo for il resto del codice, fino al next.",
+   "formats": [
+    "(tab)continue for"
+   ]
+  },
+  "continue while": {
+   "summary": "Fa saltare a un ciclo while il resto del codice e lo riporta all'inizio del ciclo.",
+   "formats": [
+    "(tab)continue while"
+   ]
+  },
+  "cos": {
+   "summary": "Calcola il coseno di un angolo espresso in radianti.",
+   "formats": [
+    "cos ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "count": {
+   "summary": "Restituisce quante volte la stringa ago compare nella stringa pagliaio.",
+   "formats": [
+    "count ( espressione_stringa_pagliaio , espressione_stringa_ago )",
+    "count ( espressione_stringa_pagliaio , espressione_stringa_ago , espressione_booleana)",
+    "restituisce espressione_intera"
+   ]
+  },
+  "countx": {
+   "summary": "Restituisce quante volte l'espressione regolare regex trova una corrispondenza nella stringa pagliaio.",
+   "formats": [
+    "countx ( espressione_stringa_pagliaio , espressione_regolare )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "currentdir": {
+   "summary": "Restituisce il percorso completo della directory corrente di BASIC-256.",
+   "formats": [
+    "currentdir",
+    "currentdir ( )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "day": {
+   "summary": "Restituisce il giorno del mese (1-31) dell'orologio di sistema.",
+   "formats": [
+    "day",
+    "day ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "dbclose": {
+   "summary": "Chiude un file di database SQLite aperto.",
+   "formats": [
+    "dbclose",
+    "dbclose ( )",
+    "dbclose numero_database",
+    "dbclose ( numero_database )"
+   ]
+  },
+  "dbcloseset": {
+   "summary": "Chiude il recordset aperto con DBOpenSet.",
+   "formats": [
+    "dbcloseset",
+    "dbcloseset ( )",
+    "dbcloseset numero_database",
+    "dbcloseset ( numero_database )",
+    "dbcloseset numero_database , numero_recordset",
+    "dbcloseset ( numero_database, numero_recordset )"
+   ]
+  },
+  "dbexecute": {
+   "summary": "Esegue l'istruzione SQL contenuta nell'espressione stringa sul file di database SQLite aperto.",
+   "formats": [
+    "dbexecute istruzione_sql",
+    "dbexecute ( istruzione_sql )",
+    "dbexecute numero_database , istruzione_sql",
+    "dbexecute ( numero_database , istruzione_sql )"
+   ]
+  },
+  "dbfloat": {
+   "summary": "Restituisce un valore decimale (in virgola mobile) dalla colonna indicata, per numero o per nome, della riga corrente del recordset aperto.",
+   "formats": [
+    "dbfloat ( espressione_numerica )",
+    "dbfloat ( numero_database , espressione_numerica )",
+    "dbfloat ( numero_database , numero_recordset , espressione_numerica )",
+    "dbfloat ( espressione_stringa )",
+    "dbfloat ( numero_database , espressione_stringa )",
+    "dbfloat ( numero_database , numero_recordset , espressione_stringa )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "dbint": {
+   "summary": "Restituisce un valore intero dalla colonna indicata, per numero o per nome, della riga corrente del recordset aperto.",
+   "formats": [
+    "dbint ( espressione_numerica )",
+    "dbint ( numero_database , espressione_numerica )",
+    "dbint ( numero_database , numero_recordset , espressione_numerica )",
+    "dbint ( espressione_stringa )",
+    "dbint ( numero_database , espressione_stringa )",
+    "dbint ( numero_database , numero_recordset , espressione_stringa )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "dbnull": {
+   "summary": "Restituisce true se la colonna indicata, per numero o per nome, della riga corrente del recordset aperto contiene il valore NULL.",
+   "formats": [
+    "dbnull ( espressione_numerica )",
+    "dbnull ( numero_database , espressione_numerica )",
+    "dbnull ( numero_database , numero_recordset , espressione_numerica )",
+    "dbnull ( espressione_stringa )",
+    "dbnull ( numero_database , espressione_stringa )",
+    "dbnull ( numero_database , numero_recordset , espressione_stringa )",
+    "restituisce espressione_booleana"
+   ]
+  },
+  "dbopen": {
+   "summary": "Apre un file di database SQLite.",
+   "formats": [
+    "dbopen nome_file",
+    "dbopen ( nome_file )",
+    "dbopen numero_database , nome_file",
+    "dbopen ( numero_database , nome_file )"
+   ]
+  },
+  "dbopenset": {
+   "summary": "Esegue un'istruzione SQL e crea un recordset, così che il programma possa scorrerne e usarne i risultati.",
+   "formats": [
+    "dbopenset istruzione_sql",
+    "dbopenset ( istruzione_sql )",
+    "dbopenset numero_database , istruzione_sql",
+    "dbopenset ( numero_database , istruzione_sql )",
+    "dbopenset numero_database , numero_recordset , istruzione_sql",
+    "dbopenset ( numero_database , numero_recordset , istruzione_sql )"
+   ]
+  },
+  "dbrow": {
+   "summary": "Funzione che fa avanzare il recordset alla riga successiva.",
+   "formats": [
+    "dbrow",
+    "dbrow ( )",
+    "dbrow ( numero_database )",
+    "dbrow ( numero_database , numero_recordset )",
+    "restituisce espressione_booleana"
+   ]
+  },
+  "dbstring": {
+   "summary": "Restituisce una stringa dalla colonna indicata, per numero o per nome, della riga corrente del recordset aperto.",
+   "formats": [
+    "dbstring ( espressione_numerica )",
+    "dbstring ( numero_database , espressione_numerica )",
+    "dbstring ( numero_database , numero_recordset , espressione_numerica )",
+    "dbstring ( espressione_stringa )",
+    "dbstring ( numero_database , espressione_stringa )",
+    "dbstring ( numero_database , numero_recordset , espressione_stringa )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "degrees": {
+   "summary": "<img src=\"/en/radians.png\" class=\"align-right\" alt=\"radians.png\" /> Converte un angolo da radianti a gradi.",
+   "formats": [
+    "degrees ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "dim": {
+   "summary": "Crea un nuovo array unidimensionale di lunghezza intero, oppure un array bidimensionale accessibile per riga e colonna.",
+   "formats": [
+    "dim variabile ( dimensione_array )",
+    "dim variabile ( dimensione_array ) fill espressione",
+    "dim variabile \\ [dimensione_array ]",
+    "dim variabile \\ [dimensione_array ] fill espressione",
+    "dim variabile ( numero_righe , numero_colonne)",
+    "dim variabile ( numero_righe , numero_colonne) fill espressione",
+    "dim variabile \\ [numero_righe , numero_colonne]",
+    "dim variabile \\ [numero_righe , numero_colonne] fill espressione",
+    "dim variabile = { lista ... }",
+    "dim variabile[] = { lista ... }",
+    "dim variabile = { { lista ... }, { lista ... } ... }",
+    "dim variabile[] = { { lista ... }, { lista ... } ... }",
+    "dim variabile = variabile[]",
+    "dim variabile[] = variabile[]",
+    "dim variabile fill espressione",
+    "dim variabile[] fill espressione"
+   ]
+  },
+  "dir": {
+   "summary": "Apre una cartella per ottenere i nomi dei file o delle cartelle che contiene.",
+   "formats": [
+    "dir ( )",
+    "dir ( nome_cartella )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "do": {
+   "summary": "Esegue le istruzioni all'interno del ciclo do finché l'espressione_booleana diventa vera.",
+   "formats": [
+    "do",
+    "until espressione_booleana"
+   ]
+  },
+  "editvisible": {
+   "summary": "Mostra o nasconde la parte di “scrittura” della finestra principale, dove il programma viene mostrato e modificato.",
+   "formats": [
+    "editvisible ( espressione_booleana )",
+    "editvisible espressione_booleana"
+   ]
+  },
+  "ellipse": {
+   "summary": "Disegna un'ellisse con i colori correnti della penna e del pennello.",
+   "formats": [
+    "ellipse posizione_x, posizione_y, larghezza, altezza",
+    "ellipse ( posizione_x, posizione_y, larghezza, altezza )"
+   ]
+  },
+  "end": {
+   "summary": "Ferma l'esecuzione del programma.",
+   "formats": [
+    "end"
+   ]
+  },
+  "exists": {
+   "summary": "Restituisce un indicatore binario (vero/falso) che segnala se il percorso di file o la directory indicati dall'espressione esistono.",
+   "formats": [
+    "exists ( nome_file )",
+    "restituisce espressione_booleana"
+   ]
+  },
+  "exit do": {
+   "summary": "Fa saltare l'esecuzione del programma alla prima istruzione dopo l'istruzione until.",
+   "formats": [
+    "(tab)exit do"
+   ]
+  },
+  "exit for": {
+   "summary": "Fa saltare l'esecuzione del programma alla prima istruzione dopo il ciclo for (dopo il next).",
+   "formats": [
+    "(tab)exit for"
+   ]
+  },
+  "exit while": {
+   "summary": "Fa saltare l'esecuzione del programma alla prima istruzione dopo l'istruzione end while.",
+   "formats": [
+    "exit while"
+   ]
+  },
+  "exp": {
+   "summary": "Restituisce la base del logaritmo naturale e (circa 2.718282) elevata alla potenza indicata.",
+   "formats": [
+    "exp ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "explode": {
+   "summary": "Divide l'espressione_stringa in sottostringhe in ogni punto in cui compare l'espressione_delimitatore.",
+   "formats": [
+    "variabile = explode ( espressione_stringa , espressione_delimitatore )",
+    "variabile = explode ( espressione_stringa , espressione_delimitatore , espressione_booleana )",
+    "restituisce una lista di stringhe. Di solito questa funzione si usa per creare un array."
+   ]
+  },
+  "explodex": {
+   "summary": "Divide l'espressione_stringa in sottostringhe in ogni punto in cui l'espressione_regolare trova una corrispondenza.",
+   "formats": [
+    "variabile = explodex ( espressione_stringa , espressione_regolare )",
+    "restituisce una lista di stringhe, che deve essere assegnata a una variabile o usata ovunque si possa usare una lista."
+   ]
+  },
+  "fastgraphics": {
+   "summary": "Attiva la modalità fastgraphics fino all'arresto del programma.",
+   "formats": [
+    "fastgraphics"
+   ]
+  },
+  "fill": {
+   "summary": "Riempie con un unico valore un array appena dimensionato o dimensionato in precedenza.",
+   "formats": [
+    "dim variabile ( dimensione_array ) fill espressione",
+    "dim variabile \\ [dimensione_array ] fill espressione",
+    "dim variabile ( numero_righe , numero_colonne) fill espressione",
+    "dim variabile \\ [numero_righe , numero_colonne] fill espressione",
+    "dim variabile fill espressione",
+    "dim variabile[] fill espressione",
+    "variabile fill espressione",
+    "variabile[] fill espressione"
+   ]
+  },
+  "float": {
+   "summary": "Converte l'espressione in un numero decimale (in virgola mobile).",
+   "formats": [
+    "float ( espressione )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "floor": {
+   "summary": "Restituisce il più grande intero minore o uguale all'espressione.",
+   "formats": [
+    "floor ( espressione_numerica )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "font": {
+   "summary": "Imposta il tipo di carattere usato dal comando text a nome_carattere.",
+   "formats": [
+    "font nome_carattere, dimensione_in_punti, spessore",
+    "font ( nome_carattere, dimensione_in_punti, spessore )"
+   ]
+  },
+  "for": {
+   "summary": "I comandi FOR e NEXT si usano insieme per eseguire un comando o un gruppo di comandi un certo numero di volte.",
+   "formats": [
+    "for variabile = espressione_inizio to espressione_fine \\ step [espressione_passo ]",
+    "next variabile"
+   ]
+  },
+  "for each": {
+   "summary": "I comandi FOREACH e NEXT servono a scorrere gli elementi di una lista, di un array o di una map.",
+   "formats": [
+    "for each variabile in array",
+    "next variabile",
+    "for each chiave in map",
+    "next variabile",
+    "for each chiave -> valore in map",
+    "next variabile"
+   ]
+  },
+  "framerate": {
+   "summary": "Mantiene il ciclo in cui si trova a un numero costante di fotogrammi al secondo.",
+   "formats": [
+    "framerate espressione_numerica",
+    "framerate ( espressione_numerica )"
+   ]
+  },
+  "freedb": {
+   "summary": "BASIC256 permette di avere più database aperti contemporaneamente.",
+   "formats": [
+    "freedb",
+    "freedb ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "freedbset": {
+   "summary": "BASIC256 permette di avere più database, con più insiemi di risultati, aperti contemporaneamente.",
+   "formats": [
+    "freedbset ( numero_database )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "freefile": {
+   "summary": "BASIC256 permette di avere più file aperti contemporaneamente.",
+   "formats": [
+    "freefile",
+    "freefile ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "freenet": {
+   "summary": "BASIC256 permette di avere più connessioni di rete aperte contemporaneamente.",
+   "formats": [
+    "freenet",
+    "freenet ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "frombinary": {
+   "summary": "Questa funzione restituisce il numero intero rappresentato dalla stringa binaria (base 2).",
+   "formats": [
+    "frombinary ( espressione_stringa )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "fromhex": {
+   "summary": "Questa funzione restituisce il numero intero rappresentato dalla stringa esadecimale (base 16).",
+   "formats": [
+    "fromhex ( espressione_stringa )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "fromoctal": {
+   "summary": "Questa funzione restituisce il numero intero rappresentato dalla stringa ottale (base 8).",
+   "formats": [
+    "FromOctal ( espressione_stringa )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "fromradix": {
+   "summary": "Converte una stringa in una base qualsiasi da 2 a 36 in un valore intero.",
+   "formats": [
+    "fromradix ( espressione_stringa, base_numerica )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "function": {
+   "summary": "Crea una funzione che riceve zero o più valori, li elabora e restituisce un valore.",
+   "formats": [
+    "function nome_funzione ( lista_variabili_funzione )",
+    "end function"
+   ]
+  },
+  "getbrushcolor": {
+   "summary": "Restituisce il valore ARGB del colore corrente del pennello di disegno (l'ultimo impostato con l'istruzione color).",
+   "formats": [
+    "getbrushcolor",
+    "getbrushcolor()",
+    "restituisce espressione_rgb"
+   ]
+  },
+  "getclipboardimage": {
+   "summary": "Prende l'immagine presente negli appunti di sistema e crea una nuova immagine in memoria.",
+   "formats": [
+    "GetClipboardImage ( )",
+    "restituisce identificatore_interno_immagine"
+   ]
+  },
+  "getclipboardstring": {
+   "summary": "Restituisce la stringa presente negli appunti di sistema.",
+   "formats": [
+    "GetClipboardString ( )",
+    "restituisce stringa"
+   ]
+  },
+  "getcolor": {
+   "summary": "Restituisce il valore ARGB del colore corrente della penna di disegno (l'ultimo impostato con l'istruzione color).",
+   "formats": [
+    "getcolor",
+    "getcolor()",
+    "restituisce espressione_rgb"
+   ]
+  },
+  "getpenwidth": {
+   "summary": "Restituisce lo spessore corrente della penna di disegno.",
+   "formats": [
+    "getpenwidth",
+    "getpenwidth()",
+    "restituisce espressione_intera"
+   ]
+  },
+  "getsetting": {
+   "summary": "Legge un'impostazione dal registro di sistema (o da un altro archivio persistente).",
+   "formats": [
+    "getsetting ( nome_programma, nome_chiave )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "getslice": {
+   "summary": "Restituisce un array bidimensionale con i pixel del rettangolo definito dai parametri.",
+   "formats": [
+    "getslice ( posizione_x, posizione_y, larghezza, altezza )",
+    "getslice ( posizione_x, posizione_y, larghezza, altezza, livello )",
+    "restituisce una lista di valori"
+   ]
+  },
+  "global": {
+   "summary": "Global definisce un elenco di una o più variabili (separate da virgole) che saranno accessibili e modificabili dentro le Subroutine e le Function.",
+   "formats": [
+    "global lista_variabili_globali"
+   ]
+  },
+  "gosub": {
+   "summary": "Salta all'etichetta indicata.",
+   "formats": [
+    "gosub etichetta",
+    "return"
+   ]
+  },
+  "goto": {
+   "summary": "Salta all'etichetta indicata.",
+   "formats": [
+    "goto etichetta"
+   ]
+  },
+  "graphheight": {
+   "summary": "Restituisce l'altezza (dimensione y) della finestra grafica corrente.",
+   "formats": [
+    "graphheight",
+    "graphheight()",
+    "restituisce espressione_intera"
+   ]
+  },
+  "graphsize": {
+   "summary": "Cambia le dimensioni della finestra grafica e ridisegna l'applicazione BASIC256.",
+   "formats": [
+    "graphsize larghezza_grafica, altezza_grafica",
+    "graphsize ( larghezza_grafica, altezza_grafica )",
+    "graphsize larghezza_grafica, altezza_grafica, scala",
+    "graphsize ( larghezza_grafica, altezza_grafica, scala )"
+   ]
+  },
+  "graphtoolbarvisible": {
+   "summary": "Mostra o nasconde la barra degli strumenti della parte grafica della finestra.",
+   "formats": [
+    "graphtoolbarvisible ( espressione_booleana )",
+    "graphtoolbarvisible espressione_booleana"
+   ]
+  },
+  "graphvisible": {
+   "summary": "Mostra o nasconde la finestra “Output grafica”.",
+   "formats": [
+    "graphvisible ( espressione_booleana )",
+    "graphvisible espressione_booleana"
+   ]
+  },
+  "graphwidth": {
+   "summary": "Restituisce la larghezza (dimensione x) della finestra grafica corrente.",
+   "formats": [
+    "graphwidth",
+    "graphwidth()",
+    "restituisce espressione_intera"
+   ]
+  },
+  "hour": {
+   "summary": "Restituisce l'ora del giorno (0-23) dell'orologio di sistema.",
+   "formats": [
+    "hour",
+    "hour()",
+    "restituisce espressione_intera"
+   ]
+  },
+  "hsv": {
+   "summary": "Restituisce il valore ARGB di un colore descritto dalla sua tonalità, saturazione e valore, invece che da quanto rosso, verde e blu contiene.",
+   "formats": [
+    "hsv ( tonalità, saturazione, valore )",
+    "hsv ( tonalità, saturazione, valore, alfa )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "if": {
+   "summary": "Un IF su una sola riga valuta l'espressione_booleana; quando è vera vengono eseguite le istruzioni dopo il then, altrimenti l'esecuzione continua alla riga successiva.",
+   "formats": [
+    "if espressione_booleana then istruzione",
+    "if espressione_booleana then istruzione else istruzione",
+    "if espressione_booleana then istruzione_composta",
+    "if espressione_booleana then istruzione_composta else istruzione_composta",
+    "if espressione_booleana then",
+    "end if",
+    "if espressione_booleana then",
+    "else",
+    "end if"
+   ]
+  },
+  "imageautocrop": {
+   "summary": "Toglie un bordo uniforme da un'immagine in memoria, riducendola al più piccolo rettangolo che contiene il contenuto interessante.",
+   "formats": [
+    "imageautocrop immagine",
+    "imageautocrop immagine, colore"
+   ]
+  },
+  "imagecentered": {
+   "summary": "Disegna nella finestra grafica un'immagine in memoria con il centro in (x, y), facoltativamente ridimensionata, ruotata e resa in parte trasparente.",
+   "formats": [
+    "imagecentered immagine, x, y",
+    "imagecentered immagine, x, y, scala",
+    "imagecentered immagine, x, y, scala, radianti",
+    "imagecentered immagine, x, y, scala, radianti, opacità"
+   ]
+  },
+  "imagecopy": {
+   "summary": "Copia in memoria un'area dell'immagine della finestra grafica e restituisce una stringa con un identificatore da usare con le altre funzioni e istruzioni Image*.",
+   "formats": [
+    "imagecopy ( x, y, w, h )",
+    "restituisce identificatore_interno_immagine"
+   ]
+  },
+  "imagecrop": {
+   "summary": "Ritaglia un'immagine in memoria al rettangolo che parte da (x, y) con la larghezza e l'altezza indicate, in pixel.",
+   "formats": [
+    "imagecrop immagine, x, y, larghezza, altezza"
+   ]
+  },
+  "imagedraw": {
+   "summary": "Disegna un'immagine in memoria nella finestra grafica, in una posizione precisa.",
+   "formats": [
+    "imagedraw identificatore_interno_immagine, x, y"
+   ]
+  },
+  "imageflip": {
+   "summary": "Rispecchia un'immagine in memoria, modificandola direttamente.",
+   "formats": [
+    "imageflip immagine, orizzontale",
+    "imageflip immagine, orizzontale, verticale"
+   ]
+  },
+  "imageheight": {
+   "summary": "Restituisce l'altezza di un'immagine in memoria.",
+   "formats": [
+    "imageheight ( identificatore_interno_immagine)",
+    "restituisce altezza"
+   ]
+  },
+  "imageload": {
+   "summary": "Carica in memoria un file immagine e restituisce una stringa con un identificatore da usare con le altre funzioni e istruzioni Image*.",
+   "formats": [
+    "imageload ( nome_file)",
+    "restituisce identificatore_interno_immagine"
+   ]
+  },
+  "imagenew": {
+   "summary": "Crea in memoria una nuova immagine vuota della larghezza e dell'altezza indicate (in pixel) e ne restituisce un identificatore stringa, da usare con le altre funzioni e istruzioni Image*.",
+   "formats": [
+    "imagenew ( larghezza, altezza )",
+    "imagenew ( larghezza, altezza, colore )",
+    "restituisce identificatore_interno_immagine"
+   ]
+  },
+  "imagepixel": {
+   "summary": "Restituisce il colore del pixel in (x, y) di un'immagine in memoria, come intero che include il canale alfa (trasparenza).",
+   "formats": [
+    "imagepixel ( immagine, x, y )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "imageresize": {
+   "summary": "Ridimensiona un'immagine in memoria.",
+   "formats": [
+    "imageresize identificatore_interno_immagine, scala",
+    "imageresize identificatore_interno_immagine, larghezza, altezza"
+   ]
+  },
+  "imagerotate": {
+   "summary": "Ruota un'immagine in memoria di radianti (vedi Radians per convertire dai gradi), modificandola direttamente.",
+   "formats": [
+    "imagerotate immagine, radianti"
+   ]
+  },
+  "imagesetpixel": {
+   "summary": "Imposta al colore indicato (vedi Rgb) il singolo pixel in (x, y) di un'immagine in memoria.",
+   "formats": [
+    "imagesetpixel immagine, x, y, colore",
+    "imagesetpixel immagine, x, y"
+   ]
+  },
+  "imagesmooth": {
+   "summary": "Attiva o disattiva la levigatura per le trasformazioni di immagine fatte in seguito.",
+   "formats": [
+    "imagesmooth attivo"
+   ]
+  },
+  "imagetransformed": {
+   "summary": "Disegna nella finestra grafica un'immagine in memoria, deformata in modo che i suoi quattro angoli finiscano sui quattro punti che indichi.",
+   "formats": [
+    "imagetransformed immagine, x1, y1, x2, y2, x3, y3, x4, y4",
+    "imagetransformed immagine, x1, y1, x2, y2, x3, y3, x4, y4, opacità"
+   ]
+  },
+  "imagewidth": {
+   "summary": "Restituisce la larghezza di un'immagine in memoria.",
+   "formats": [
+    "imagewidth ( identificatore_interno_immagine)",
+    "restituisce larghezza"
+   ]
+  },
+  "imgload": {
+   "summary": "Carica un'immagine o una foto da un file e la dipinge nella finestra grafica.\\ I parametri posizione_x e posizione_y indicano la posizione sullo schermo del CENTRO dell'immagine caricata.",
+   "formats": [
+    "imgload posizione_x, posizione_y, nome_file",
+    "imgload ( posizione_x, posizione_y, nome_file )",
+    "imgload posizione_x, posizione_y, espressione_scala, nome_file",
+    "imgload ( posizione_x, posizione_y, espressione_scala, nome_file )",
+    "imgload posizione_x, posizione_y, espressione_scala, espressione_rotazione, nome_file",
+    "imgload ( posizione_x, posizione_y, espressione_scala, espressione_rotazione, nome_file )"
+   ]
+  },
+  "imgsave": {
+   "summary": "Salva la finestra grafica corrente in un file immagine.\\ Per impostazione predefinita l'immagine viene salvata come file Portable Network Graphics (PNG).",
+   "formats": [
+    "imgsave nome_file",
+    "imgsave ( nome_file )",
+    "imgsave nome_file, tipo_immagine",
+    "imgsave ( nome_file, tipo_immagine )"
+   ]
+  },
+  "implode": {
+   "summary": "Unisce gli elementi di un array in una stringa, mettendo facoltativamente l'espressione_delimitatore tra gli elementi.",
+   "formats": [
+    "implode ( variabile[] )",
+    "implode ( variabile[] , espressione_delimitatore )",
+    "implode ( variabile[] , delimitatore_righe, delimitatore_colonne )",
+    "implode ( { x1, y1, x2, y2, x3, y3 ... } )",
+    "implode ( { x1, y1, x2, y2, x3, y3 ... } , espressione_delimitatore )",
+    "implode ( { x1, y1, x2, y2, x3, y3 ... } , delimitatore_righe, delimitatore_colonne )",
+    "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } )",
+    "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , espressione_delimitatore )",
+    "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , delimitatore_righe, delimitatore_colonne )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "input": {
+   "summary": "Aspetta che l'utente scriva una riga di testo nella finestra di testo.",
+   "formats": [
+    "input messaggio, variabile",
+    "input variabile",
+    "input messaggio, variabile_array \\ [indice ]",
+    "input variabile_array \\ [indice ]",
+    "input messaggio, variabile_array \\ [indice_riga, indice_colonna ]",
+    "input variabile_array \\ [indice_riga, indice_colonna ]",
+    "input float messaggio, variabile",
+    "input float variabile",
+    "input float messaggio, variabile_array \\ [indice ]",
+    "input float variabile_array \\ [indice ]",
+    "input float messaggio, variabile_array \\ [indice_riga, indice_colonna ]",
+    "input float variabile_array \\ [indice_riga, indice_colonna ]",
+    "input integer messaggio, variabile",
+    "input integer variabile",
+    "input integer messaggio, variabile_array \\ [indice ]",
+    "input integer variabile_array \\ [indice ]",
+    "input integer messaggio, variabile_array \\ [indice_riga, indice_colonna ]",
+    "input integer variabile_array \\ [indice_riga, indice_colonna ]",
+    "input string messaggio, variabile",
+    "input string variabile",
+    "input string messaggio, variabile_array \\ [indice ]",
+    "input string variabile_array \\ [indice ]",
+    "input string messaggio, variabile_array \\ [indice_riga, indice_colonna ]",
+    "input string variabile_array \\ [indice_riga, indice_colonna ]"
+   ]
+  },
+  "instr": {
+   "summary": "Controlla se la stringa espressione_stringa_ago è contenuta nella stringa espressione_stringa_pagliaio.",
+   "formats": [
+    "instr ( espressione_stringa_pagliaio , espressione_stringa_ago )",
+    "instr ( espressione_stringa_pagliaio , espressione_stringa_ago , espressione_inizio )",
+    "instr ( espressione_stringa_pagliaio , espressione_stringa_ago , espressione_inizio , espressione_booleana)",
+    "restituisce espressione_intera"
+   ]
+  },
+  "instrx": {
+   "summary": "Controlla se il testo descritto dall'espressione_regolare è contenuto nella stringa espressione_stringa_pagliaio.",
+   "formats": [
+    "instrx ( espressione_stringa_pagliaio , espressione_regolare )",
+    "instrx ( espressione_stringa_pagliaio , espressione_regolare , espressione_inizio )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "int": {
+   "summary": "Converte l'espressione in un numero intero.",
+   "formats": [
+    "int ( espressione )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "isnumeric": {
+   "summary": "La funzione IsNumeric restituisce vero se l'espressione è un intero, un numero decimale, o una stringa che può essere convertita direttamente in un numero.",
+   "formats": [
+    "isnumeric ( espressione )",
+    "restituisce espressione_booleana"
+   ]
+  },
+  "key": {
+   "summary": "Restituisce subito un valore intero corrispondente al tasto della tastiera premuto in quel momento (se l'argomento è omesso o falso), oppure il numero del carattere Unicode se l'argomento è vero.",
+   "formats": [
+    "key",
+    "key()",
+    "key(ottieniUnicode)",
+    "restituisce espressione_intera"
+   ]
+  },
+  "keypressed": {
+   "summary": "La funzione KeyPressed restituisce vero o falso a seconda che un tasto sia premuto in quel momento, oppure restituisce il numero di tasti premuti in quel momento.",
+   "formats": [
+    "keypressed ( espressione )",
+    "restituisce espressione_booleana o espressione_intera"
+   ]
+  },
+  "kill": {
+   "summary": "Cancella dal sistema il file nome_file indicato.",
+   "formats": [
+    "kill nome_file",
+    "kill ( nome_file )"
+   ]
+  },
+  "lasterror": {
+   "summary": "Restituisce il numero dell'ultimo errore o avviso di esecuzione intercettato con Try / Catch / EndTry o OnError.",
+   "formats": [
+    "lasterror",
+    "lasterror ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "lasterrorextra": {
+   "summary": "Restituisce informazioni “extra”, specifiche dell'istruzione, sull'ultimo errore intercettato.",
+   "formats": [
+    "lasterrorextra",
+    "lasterrorextra ( )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "lasterrorline": {
+   "summary": "Restituisce il numero della riga del programma in cui è avvenuto l'ultimo errore di esecuzione intercettato.",
+   "formats": [
+    "lasterrorline",
+    "lasterrorline ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "lasterrormessage": {
+   "summary": "Restituisce il messaggio dell'ultimo errore o avviso di esecuzione intercettato, lo stesso testo che BASIC-256 mostra quando l'errore non viene intercettato, senza la parte “ERROR on line”.",
+   "formats": [
+    "lasterrormessage",
+    "lasterrormessage ( )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "left": {
+   "summary": "Se la lunghezza è maggiore o uguale a zero, restituisce una parte dell'espressione_stringa, a partire dal primo carattere a sinistra e lunga espressione_lunghezza caratteri.",
+   "formats": [
+    "left( espressione_stringa, espressione_lunghezza)",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "length": {
+   "summary": "Restituisce il numero di caratteri dell'espressione_stringa, il numero di elementi di una map o il numero di valori di un array.",
+   "formats": [
+    "length( espressione_stringa )",
+    "length( array )",
+    "length( map )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "line": {
+   "summary": "Disegna una linea dal punto (posizione_x1, posizione_y1) al punto (posizione_x2, posizione_y2) con il colore corrente della penna.",
+   "formats": [
+    "line posizione_x1, posizione_y1, posizione_x2, posizione_y2",
+    "line ( posizione_x1, posizione_y1, posizione_x2, posizione_y2 )"
+   ]
+  },
+  "ljust": {
+   "summary": "Restituisce una stringa allineata a sinistra lunga almeno espressione_lunghezza, aggiungendo a destra il carattere_riempimento.",
+   "formats": [
+    "ljust ( espressione_stringa, espressione_lunghezza)",
+    "ljust ( espressione_stringa, espressione_lunghezza, carattere_riempimento)",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "locate": {
+   "summary": "Sposta il cursore di testo nella finestra di testo, così il prossimo Print mette i suoi caratteri dove dici tu invece che in fondo a ciò che c'è già.",
+   "formats": [
+    "locate colonna, riga",
+    "locate ( colonna, riga )"
+   ]
+  },
+  "log": {
+   "summary": "Restituisce il logaritmo in base e (logaritmo naturale) dell'espressione_numerica.",
+   "formats": [
+    "log ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "log10": {
+   "summary": "Restituisce il logaritmo in base 10 dell'espressione_numerica.",
+   "formats": [
+    "log10 ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "lower": {
+   "summary": "Restituisce l'espressione_stringa con tutte le lettere convertite in minuscolo.",
+   "formats": [
+    "lower ( espressione_stringa )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "ltrim": {
+   "summary": "La funzione LTrim toglie tutti gli spazi bianchi dall'estremità sinistra di una stringa.\\ RTrim taglia l'estremità destra della stringa e Trim toglie tutti gli spazi bianchi sia dall'inizio sia dalla fine di una stringa.",
+   "formats": [
+    "ltrim ( espressione_stringa )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "maintoolbarvisible": {
+   "summary": "Mostra o nasconde la barra degli strumenti principale della finestra.",
+   "formats": [
+    "maintoolbarvisible ( espressione_booleana )",
+    "maintoolbarvisible espressione_booleana"
+   ]
+  },
+  "map": {
+   "summary": "Definisce una o più variabili come di tipo “map”.",
+   "formats": [
+    "map lista_variabili"
+   ]
+  },
+  "maximize": {
+   "summary": "Ingrandisce o ripristina, da dentro un programma, la finestra principale di BASIC-256 — quella che contiene le finestre di scrittura, Output testo e Output grafica.",
+   "formats": [
+    "maximize ( espressione_booleana )",
+    "maximize espressione_booleana"
+   ]
+  },
+  "md5": {
+   "summary": "Restituisce una stringa esadecimale con l'impronta (digest) MD5 dell'argomento espressione_stringa.",
+   "formats": [
+    "md5 ( espressione_stringa )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "mid": {
+   "summary": "Restituisce una parte dell'espressione_stringa, a partire dal carattere iniziale e lunga espressione_lunghezza caratteri o fino alla fine dell'espressione_stringa.",
+   "formats": [
+    "mid( espressione_stringa, espressione_inizio, espressione_lunghezza)",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "midx": {
+   "summary": "Restituisce la prima sottostringa trovata dall'espressione regolare.",
+   "formats": [
+    "midx ( espressione_stringa_pagliaio , espressione_regolare )",
+    "midx ( espressione_stringa_pagliaio , espressione_regolare , espressione_inizio )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "minute": {
+   "summary": "Restituisce il minuto dell'ora (0-59) dell'orologio di sistema.",
+   "formats": [
+    "minute",
+    "minute ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "mkdir": {
+   "summary": "Crea una directory/cartella nella directory di lavoro corrente.",
+   "formats": [
+    "mkdir espressione_stringa",
+    "mkdir ( espressione_stringa )"
+   ]
+  },
+  "month": {
+   "summary": "Restituisce il mese dell'orologio di sistema.",
+   "formats": [
+    "month",
+    "month ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "mouseb": {
+   "summary": "Restituisce i pulsanti del mouse premuti in quel momento (se il puntatore è sopra la finestra grafica).",
+   "formats": [
+    "mouseb",
+    "mouseb ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "mousex": {
+   "summary": "Restituisce la posizione x, attuale o l'ultima nota, del puntatore del mouse sopra la finestra grafica.",
+   "formats": [
+    "mousex",
+    "mousex ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "mousey": {
+   "summary": "Restituisce la posizione y, attuale o l'ultima nota, del puntatore del mouse sopra la finestra grafica.",
+   "formats": [
+    "mousey",
+    "mousey ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "msec": {
+   "summary": "Restituisce il numero di millisecondi da cui il programma BASIC256 corrente è in esecuzione.",
+   "formats": [
+    "msec",
+    "msec ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "netaddress": {
+   "summary": "Restituisce una stringa con l'indirizzo IPv4 di questo computer sulla rete locale.",
+   "formats": [
+    "netaddress",
+    "netaddress ( )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "netclose": {
+   "summary": "Chiude la connessione di rete (socket) indicata.",
+   "formats": [
+    "netclose",
+    "netclose ( )",
+    "netclose numero_socket_di_rete",
+    "netclose ( numero_socket_di_rete )"
+   ]
+  },
+  "netconnect": {
+   "summary": "Apre una connessione di rete (client) verso un server.",
+   "formats": [
+    "netconnect nome_server, numero_porta",
+    "netconnect ( nome_server, numero_porta )",
+    "netconnect numero_socket_di_rete, nome_server, numero_porta",
+    "netconnect ( numero_socket_di_rete, nome_server, numero_porta )"
+   ]
+  },
+  "netdata": {
+   "summary": "Restituisce vero se ci sono dati in attesa di essere letti con la funzione NetRead, altrimenti falso.",
+   "formats": [
+    "netdata",
+    "netdata ( )",
+    "netdata ( numero_socket_di_rete )",
+    "restituisce espressione_booleana"
+   ]
+  },
+  "netlisten": {
+   "summary": "Apre una connessione di rete (server) su una porta precisa e aspetta che un altro programma si colleghi.",
+   "formats": [
+    "netlisten numero_porta",
+    "netlisten ( numero_porta)",
+    "netlisten numero_socket_di_rete, numero_porta",
+    "netlisten ( numero_socket_di_rete, numero_porta)"
+   ]
+  },
+  "netread": {
+   "summary": "Legge dati dalla connessione di rete indicata e li restituisce come stringa.",
+   "formats": [
+    "netread",
+    "netread ( )",
+    "netread ( numero_socket_di_rete )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "netwrite": {
+   "summary": "Invia una stringa alla connessione di rete aperta indicata.",
+   "formats": [
+    "netwrite espressione_stringa",
+    "netwrite ( espressione_stringa )",
+    "netwrite numero_socket_di_rete, espressione_stringa",
+    "netwrite ( numero_socket_di_rete, espressione_stringa )"
+   ]
+  },
+  "noise": {
+   "summary": "Restituisce un valore regolare e ripetibile tra -1 e 1, preso da un campo di rumore OpenSimplex.",
+   "formats": [
+    "noise ( x )",
+    "noise ( x , y )",
+    "noise ( x , y , z )"
+   ]
+  },
+  "norm": {
+   "summary": "Restituisce la lunghezza di un vettore contenuto in un array — la radice quadrata della somma dei quadrati dei suoi elementi, che è la stessa cosa della radice quadrata di v dot v.",
+   "formats": [
+    "norm ( vettore )",
+    "restituisce espressione_decimale."
+   ]
+  },
+  "offerror": {
+   "summary": "Rimuove l'ultima routine di gestione degli errori definita con l'istruzione OnError.",
+   "formats": [
+    "offerror"
+   ]
+  },
+  "onerror": {
+   "summary": "Imposta una routine di gestione degli errori.",
+   "formats": [
+    "onerror etichetta",
+    "onerror nome_subroutine ( )"
+   ]
+  },
+  "open": {
+   "summary": "Apre un file in lettura e scrittura.",
+   "formats": [
+    "open nome_file",
+    "open(nome_file)",
+    "open numero_file_aperto, nome_file",
+    "open(numero_file_aperto, nome_file)",
+    "openb nome_file",
+    "openb(nome_file)",
+    "openb numero_file_aperto, nome_file",
+    "openb(numero_file_aperto, nome_file)"
+   ]
+  },
+  "openserial": {
+   "summary": "Questa istruzione apre una porta seriale del computer per input e output.",
+   "formats": [
+    "openserial numero_file_aperto, nome_porta",
+    "openserial numero_file_aperto, nome_porta, velocità",
+    "openserial numero_file_aperto, nome_porta, velocità, bit_dati",
+    "openserial numero_file_aperto, nome_porta, velocità, bit_dati, bit_stop",
+    "openserial numero_file_aperto, nome_porta, velocità, bit_dati, bit_stop, parità",
+    "openserial numero_file_aperto, nome_porta, velocità, bit_dati, bit_stop, parità, controllo_flusso"
+   ]
+  },
+  "ostype": {
+   "summary": "Restituisce un numero che rappresenta il sistema operativo/ambiente per cui è stato compilato questo eseguibile di BASIC256.",
+   "formats": [
+    "ostype",
+    "ostype ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "outputtoolbarvisible": {
+   "summary": "Mostra o nasconde la barra degli strumenti della parte Output testo della finestra.",
+   "formats": [
+    "outputtoolbarvisible ( espressione_booleana )",
+    "outputtoolbarvisible espressione_booleana"
+   ]
+  },
+  "outputvisible": {
+   "summary": "Mostra o nasconde la finestra “Output testo”.",
+   "formats": [
+    "outputvisible ( espressione_booleana )",
+    "outputvisible espressione_booleana"
+   ]
+  },
+  "pause": {
+   "summary": "Sospende l'esecuzione per il numero di secondi indicato.",
+   "formats": [
+    "pause espressione_numerica",
+    "pause (espressione_numerica)"
+   ]
+  },
+  "penwidth": {
+   "summary": "Imposta lo spessore della penna di disegno corrente.",
+   "formats": [
+    "penwidth spessore",
+    "penwidth( spessore )"
+   ]
+  },
+  "pie": {
+   "summary": "Disegna una fetta a forma di spicchio di torta all'interno di un rettangolo di contorno (definito da posizione_x, posizione_y, larghezza e altezza) oppure di un quadrato che racchiude un cerchio (definito da posizione_x_centro, posizione_y_centro e raggio).",
+   "formats": [
+    "pie posizione_x, posizione_y, larghezza, altezza, angolo_iniziale, ampiezza_angolo",
+    "pie ( posizione_x, posizione_y, larghezza, altezza, angolo_iniziale, ampiezza_angolo )",
+    "pie posizione_x_centro, posizione_y_centro, raggio, angolo_iniziale, ampiezza_angolo",
+    "pie ( posizione_x_centro, posizione_y_centro, raggio, angolo_iniziale, ampiezza_angolo )"
+   ]
+  },
+  "pixel": {
+   "summary": "Restituisce il colore del pixel alla coordinata posizione_x, posizione_y, come lo stesso tipo di numero prodotto da Rgb, alfa compreso.",
+   "formats": [
+    "pixel (posizione_x, posizione_y )",
+    "restituisce espressione_rgb"
+   ]
+  },
+  "plot": {
+   "summary": "Cambia nel colore corrente il pixel in posizione_x,posizione_y della finestra grafica.",
+   "formats": [
+    "plot posizione_x, posizione_y",
+    "plot ( posizione_x, posizione_y )"
+   ]
+  },
+  "poly": {
+   "summary": "Disegna un poligono.",
+   "formats": [
+    "poly variabile[]",
+    "poly ( variabile[] )",
+    "poly { x1, y1, x2, y2, x3, y3 ... }",
+    "poly { {x1, y1}, {x2, y2}, {x3, y3} ... }"
+   ]
+  },
+  "portin": {
+   "summary": "Legge una porta di I/O di sistema e ne restituisce il valore (0-255).",
+   "formats": [
+    "portin ( numero_porta_io )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "portout": {
+   "summary": "Scrive un valore (0-255) su una porta di I/O di sistema.",
+   "formats": [
+    "portout numero_porta_io, espressione_intera",
+    "portout ( numero_porta_io, espressione_intera )"
+   ]
+  },
+  "print": {
+   "summary": "Scrive del testo nella finestra di testo e va a capo.",
+   "formats": [
+    "print espressione [ ; ]",
+    "? espressione [ ; ]",
+    "print espressione ,espressione…",
+    "? espressione ,espressione…"
+   ]
+  },
+  "printer cancel": {
+   "summary": "Annulla il documento di stampa corrente iniziato con printeron.",
+   "formats": [
+    "printercancel",
+    "printer cancel"
+   ]
+  },
+  "printer off": {
+   "summary": "Disattiva la stampa.",
+   "formats": [
+    "printeroff",
+    "printer off"
+   ]
+  },
+  "printer on": {
+   "summary": "Attiva la stampa.",
+   "formats": [
+    "printeron",
+    "printer on"
+   ]
+  },
+  "printer page": {
+   "summary": "Chiude la pagina di stampa corrente e ne inizia una nuova vuota.",
+   "formats": [
+    "printerpage",
+    "printer page"
+   ]
+  },
+  "prompt": {
+   "summary": "Questa funzione mostra una finestra di messaggio con una casella di inserimento e restituisce come stringa ciò che l'utente ha scritto nella casella.",
+   "formats": [
+    "prompt ( messaggio )",
+    "prompt ( messaggio , espressione_predefinita)",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "putslice": {
+   "summary": "Mette sullo schermo la grafica memorizzata nell'array della fetta (slice), in x,y, che è l'angolo in alto a sinistra del punto in cui viene dipinta.",
+   "formats": [
+    "putslice posizione_x, posizione_y, variabile[]",
+    "putslice ( posizione_x, posizione_y, variabile[] )",
+    "putslice posizione_x, posizione_y, { x1, y1, x2, y2, x3, y3 ... }",
+    "putslice ( posizione_x, posizione_y, { x1, y1, x2, y2, x3, y3 ... } )"
+   ]
+  },
+  "radians": {
+   "summary": "<img src=\"/en/radians.png\" class=\"align-right\" alt=\"radians.png\" /> Converte un angolo da gradi a radianti.",
+   "formats": [
+    "radians ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "rand": {
+   "summary": "Restituisce un numero casuale tra 0 e 1.",
+   "formats": [
+    "rand",
+    "rand ( )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "read": {
+   "summary": "Legge e restituisce un token da un file aperto.",
+   "formats": [
+    "read",
+    "read ( )",
+    "read ( numero_file_aperto )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "readbyte": {
+   "summary": "Legge e restituisce il byte successivo (8 bit) di un file aperto, come numero da 0 a 255.",
+   "formats": [
+    "readbyte",
+    "readbyte ( )",
+    "readbyte ( numero_file_aperto )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "readline": {
+   "summary": "Legge e restituisce la riga successiva di un file aperto, compreso il fine riga che la chiude.",
+   "formats": [
+    "readline",
+    "readline ( )",
+    "readline ( numero_file_aperto )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "rect": {
+   "summary": "Disegna un rettangolo di larghezza x altezza pixel con i colori correnti della penna e del pennello.",
+   "formats": [
+    "rect posizione_x,posizione_y,larghezza,altezza",
+    "rect ( posizione_x, posizione_y, larghezza, altezza )"
+   ]
+  },
+  "redim": {
+   "summary": "Ridimensiona un array creato in precedenza, conservando i dati.",
+   "formats": [
+    "redim variabile_array ( intero )",
+    "redim variabile_array ( intero ) fill espressione",
+    "redim variabile_array [ intero ]",
+    "redim variabile_array [ intero ] fill espressione",
+    "redim variabile_array ( numero_righe , numero_colonne)",
+    "redim variabile_array ( numero_righe , numero_colonne) fill espressione",
+    "redim variabile_array \\ [numero_righe , numero_colonne]",
+    "redim variabile_array \\ [numero_righe , numero_colonne] fill espressione"
+   ]
+  },
+  "ref": {
+   "summary": "Per impostazione predefinita i valori vengono passati alle Subroutine e alle Function per valore.",
+   "formats": [
+    "subroutine nome_subroutine ( ref(variabile),variabile )",
+    "call nome_subroutine ( ref(variabile),variabile )",
+    "function nome_funzione ( ref(variabile),variabile )",
+    "nome_funzione ( ref(variabile),variabile )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "refresh": {
+   "summary": "Aggiorna la finestra grafica per mostrare tutto ciò che è stato disegnato dal comando refresh precedente.",
+   "formats": [
+    "refresh"
+   ]
+  },
+  "replace": {
+   "summary": "Restituisce una nuova stringa in cui tutte le occorrenze di da nella stringa pagliaio sono sostituite da a.",
+   "formats": [
+    "replace ( espressione_stringa_pagliaio , espressione_da , espressione_a )",
+    "replace ( espressione_stringa_pagliaio , espressione_da , espressione_a , ignora_maiuscole)",
+    "restituisce una stringa"
+   ]
+  },
+  "replacex": {
+   "summary": "Restituisce una nuova stringa in cui tutte le sottostringhe di espressione_stringa_pagliaio che corrispondono all'espressione_regolare sono sostituite dall'espressione_stringa.",
+   "formats": [
+    "replacex ( espressione_stringa_pagliaio , espressione_regolare , espressione_stringa )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "reset": {
+   "summary": "Svuota un file aperto.",
+   "formats": [
+    "reset",
+    "reset()",
+    "reset(numero_file_aperto)"
+   ]
+  },
+  "return": {
+   "summary": "L'istruzione return si usa con l'istruzione GOSUB per restituire il controllo all'istruzione successiva, dentro una SUBROUTINE per uscire dalla subroutine, oppure con una FUNCTION per restituire un valore al codice chiamante.",
+   "formats": [
+    "Nel contesto di un gosub e dentro una Subroutine:",
+    "return",
+    "Nel contesto di una Function:",
+    "return espressione_numerica",
+    "return espressione_stringa"
+   ]
+  },
+  "rgb": {
+   "summary": "Restituisce il valore ARGB del colore formato dalle componenti rossa, verde e blu.",
+   "formats": [
+    "rgb(rosso, verde, blu )",
+    "rgb(rosso, verde, blu, alfa )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "right": {
+   "summary": "Se la lunghezza è maggiore o uguale a zero, restituisce una parte dell'espressione_stringa, a partire dal primo carattere a destra e lunga espressione_lunghezza caratteri.",
+   "formats": [
+    "right( espressione_stringa, espressione_lunghezza)",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "rjust": {
+   "summary": "Restituisce una stringa allineata a destra lunga almeno espressione_lunghezza, aggiungendo a sinistra il carattere_riempimento.",
+   "formats": [
+    "rjust ( espressione_stringa, espressione_lunghezza)",
+    "rjust ( espressione_stringa, espressione_lunghezza, carattere_riempimento)",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "round": {
+   "summary": "Questa funzione arrotonda un numero decimale.",
+   "formats": [
+    "round ( espressione_numerica )",
+    "round ( espressione_numerica, espressione_intera )",
+    "restituisce espressione_numerica"
+   ]
+  },
+  "rtrim": {
+   "summary": "La funzione RTrim toglie tutti gli spazi bianchi dall'estremità destra di una stringa.\\ LTrim taglia l'estremità sinistra della stringa e Trim toglie tutti gli spazi bianchi sia dall'inizio sia dalla fine di una stringa.",
+   "formats": [
+    "rtrim ( espressione_stringa )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "say": {
+   "summary": "Pronuncia ad alta voce l'espressione con il motore di sintesi vocale (TTS) del sistema operativo.",
+   "formats": [
+    "say espressione",
+    "say ( espressione )"
+   ]
+  },
+  "second": {
+   "summary": "Restituisce il secondo del minuto corrente (0-59) dell'orologio di sistema.",
+   "formats": [
+    "second",
+    "second ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "seed": {
+   "summary": "Inizializza il generatore di numeri casuali rand perché parta da una sequenza precisa di numeri pseudocasuali.",
+   "formats": [
+    "seed valore_iniziale",
+    "seed ( valore_iniziale )"
+   ]
+  },
+  "seek": {
+   "summary": "Sposta la posizione di lettura/scrittura in un file aperto a una posizione precisa (distanza in byte dall'inizio del file).",
+   "formats": [
+    "seek posizione",
+    "seek ( posizione )",
+    "seek numero_file_aperto, posizione",
+    "seek ( numero_file_aperto, posizione )"
+   ]
+  },
+  "serialize": {
+   "summary": "L'istruzione serialize crea una stringa che codifica le dimensioni, i tipi e i valori di un array.",
+   "formats": [
+    "serialize ( variabile[] )",
+    "serialize ( { x1, y1, x2, y2, x3, y3 ... } )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "setclipboardimage": {
+   "summary": "Copia negli appunti di sistema l'immagine in memoria.",
+   "formats": [
+    "SetClipboardImage ( identificatore_interno_immagine )"
+   ]
+  },
+  "setclipboardstring": {
+   "summary": "Copia la stringa negli appunti di sistema.",
+   "formats": [
+    "SetClipboardString ( stringa )"
+   ]
+  },
+  "setgraph": {
+   "summary": "Reindirizza tutto il disegno verso un'immagine in memoria, oppure lo rimanda alla finestra grafica.",
+   "formats": [
+    "setgraph identificatore_interno_immagine",
+    "setgraph ( identificatore_interno_immagine )",
+    "setgraph",
+    "setgraph ( )"
+   ]
+  },
+  "setsetting": {
+   "summary": "Salva una espressione_stringa nel registro di sistema (o in un altro archivio persistente).",
+   "formats": [
+    "setsetting nome_programma, nome_chiave, espressione_stringa",
+    "setsetting ( nome_programma, nome_chiave, espressione_stringa )"
+   ]
+  },
+  "sin": {
+   "summary": "Calcola il seno dell'espressione.",
+   "formats": [
+    "sin ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "size": {
+   "summary": "Restituisce la lunghezza, in byte, di un file aperto.",
+   "formats": [
+    "size",
+    "size ( )",
+    "size ( numero_file_aperto )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "sort": {
+   "summary": "Ordina un array sul posto: è l'array stesso a essere messo in ordine, e non viene restituito nulla.",
+   "formats": [
+    "sort variabile",
+    "sort variabile , opzioni",
+    "sort variabile , colonna",
+    "sort variabile , colonna , opzioni",
+    "dove opzioni è una o più tra ascending, descending e ignorecase, separate da virgole, in qualunque ordine. L'array può anche essere scritto come variabile[]."
+   ]
+  },
+  "sound": {
+   "summary": "Suona un suono dagli altoparlanti del computer.",
+   "formats": [
+    "sound frequenza, durata",
+    "sound ( frequenza, durata )",
+    "sound array[]",
+    "sound ( array[] )",
+    "sound { frequenza1, durata1, frequenza2, durata2, ... }",
+    "sound nome_file",
+    "sound url",
+    "sound risorsa",
+    "sound player#",
+    "sound array[,]",
+    "sound ( array[,] )",
+    "sound { { frequenza1, durata1 }, { frequenza2, durata2 }, ... }"
+   ]
+  },
+  "soundenvelope": {
+   "summary": "Modella il volume dei toni generati lungo la loro durata, invece di suonarli a livello costante.",
+   "formats": [
+    "soundenvelope attacco, decadimento, sostegno, rilascio",
+    "soundenvelope array[]",
+    "soundenvelope"
+   ]
+  },
+  "soundfade": {
+   "summary": "Cambia gradualmente il volume di un suono fino a un nuovo volume in secondi, aspettando facoltativamente ritardo secondi prima che inizi la dissolvenza.",
+   "formats": [
+    "soundfade player#, volume, secondi",
+    "soundfade player#, volume, secondi, ritardo",
+    "soundfade risorsa, volume, secondi, ritardo"
+   ]
+  },
+  "soundharmonics": {
+   "summary": "Aggiunge armonici ai toni generati, mescolando multipli interi della frequenza fondamentale, per un timbro più ricco.",
+   "formats": [
+    "soundharmonics armonica, ampiezza",
+    "soundharmonics array[]",
+    "soundharmonics"
+   ]
+  },
+  "soundid": {
+   "summary": "Restituisce l'id dell'ultimo suono suonato.",
+   "formats": [
+    "soundid",
+    "restituisce espressione_intera"
+   ]
+  },
+  "soundlength": {
+   "summary": "Restituisce la lunghezza (durata) in secondi di un suono.",
+   "formats": [
+    "soundlength",
+    "soundlength ( player# )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "soundload": {
+   "summary": "Crea in anticipo una risorsa sonora riutilizzabile, senza suonarla.",
+   "formats": [
+    "soundload ( nome_file )",
+    "soundload ( url )",
+    "soundload ( frequenza, durata )",
+    "soundload ( array[] )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "soundloadraw": {
+   "summary": "Costruisce una risorsa sonora direttamente da campioni audio grezzi e ne restituisce l'identificatore (una stringa), che si può poi passare a Sound, SoundPlay o SoundPlayer.",
+   "formats": [
+    "soundloadraw ( array[] )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "soundloop": {
+   "summary": "Imposta quante volte si ripete un suono.",
+   "formats": [
+    "soundloop player#, conteggio",
+    "soundloop risorsa, conteggio",
+    "soundloop conteggio"
+   ]
+  },
+  "soundpause": {
+   "summary": "Mette in pausa la riproduzione di un'istanza di suono, dove player# è l'id intero restituito da SoundPlayer.",
+   "formats": [
+    "soundpause player#"
+   ]
+  },
+  "soundplay": {
+   "summary": "Crea un'istanza di suono, la avvia e torna subito, senza aspettare che la riproduzione finisca.",
+   "formats": [
+    "soundplay nome_file",
+    "soundplay url",
+    "soundplay risorsa",
+    "soundplay player#",
+    "soundplay array[]",
+    "soundplay { frequenza1, durata1, frequenza2, durata2, ... }"
+   ]
+  },
+  "soundplayer": {
+   "summary": "Costruisce un'istanza di suono senza avviarla e ne restituisce il player#.",
+   "formats": [
+    "soundplayer ( nome_file )",
+    "soundplayer ( url )",
+    "soundplayer ( risorsa )",
+    "soundplayer ( array[] )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "soundplayeroff": {
+   "summary": "Ritrasforma un player creato con SoundPlayer in un suono normale: viene fermato e poi rilasciato, così viene ripulito automaticamente come qualunque suono finito, invece di essere tenuto in vita per un uso successivo.",
+   "formats": [
+    "soundplayeroff player#",
+    "soundplayeroff"
+   ]
+  },
+  "soundposition": {
+   "summary": "Restituisce la posizione di riproduzione corrente, in secondi, di un'istanza di suono.",
+   "formats": [
+    "soundposition ( player# )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "soundsamplerate": {
+   "summary": "Restituisce la frequenza di campionamento, in campioni al secondo (Hz), usata dal sistema audio per generare e riprodurre l'audio.",
+   "formats": [
+    "soundsamplerate",
+    "restituisce espressione_intera"
+   ]
+  },
+  "soundseek": {
+   "summary": "Sposta la posizione di riproduzione di un'istanza di suono a posizione secondi dall'inizio.",
+   "formats": [
+    "soundseek player#, posizione"
+   ]
+  },
+  "soundstate": {
+   "summary": "Restituisce lo stato di riproduzione di un'istanza di suono.",
+   "formats": [
+    "soundstate ( player# )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "soundstop": {
+   "summary": "Ferma la riproduzione di un'istanza di suono, dove player# è l'id intero restituito da SoundPlayer.",
+   "formats": [
+    "soundstop player#"
+   ]
+  },
+  "soundsystem": {
+   "summary": "Invia un comando che riguarda tutti i suoni e i player insieme.",
+   "formats": [
+    "soundsystem codice"
+   ]
+  },
+  "soundvolume": {
+   "summary": "Imposta il volume di un singolo suono, senza toccare gli altri suoni né il volume generale (Volume).",
+   "formats": [
+    "soundvolume player#, volume",
+    "soundvolume risorsa, volume"
+   ]
+  },
+  "soundwait": {
+   "summary": "Blocca il programma finché il suono non ha finito di suonare, mantenendo attiva l'applicazione (e il ciclo di eventi del sistema audio) — così senti il suono fino alla fine.",
+   "formats": [
+    "soundwait",
+    "soundwait player#"
+   ]
+  },
+  "soundwaveform": {
+   "summary": "Sceglie la forma dell'onda usata per generare i toni di Sound, SoundPlay e SoundLoad.",
+   "formats": [
+    "soundwaveform numero",
+    "soundwaveform array[]",
+    "soundwaveform array[], logica"
+   ]
+  },
+  "spritecollide": {
+   "summary": "La funzione restituisce vero se i due sprite si stanno scontrando.",
+   "formats": [
+    "spritecollide ( numero_sprite, numero_sprite )",
+    "spritecollide ( numero_sprite, numero_sprite, esatto )",
+    "restituisce espressione_booleana"
+   ]
+  },
+  "spritedim": {
+   "summary": "Crea in memoria i posti per gli sprite.",
+   "formats": [
+    "spritedim espressione_intera_positiva",
+    "spritedim ( espressione_intera_positiva )"
+   ]
+  },
+  "spriteh": {
+   "summary": "Restituisce l'altezza, in pixel, di uno sprite caricato così come appare sullo schermo.",
+   "formats": [
+    "spriteh ( numero_sprite )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "spritehide": {
+   "summary": "Nasconde uno sprite.",
+   "formats": [
+    "spritehide numero_sprite",
+    "spritehide ( numero_sprite )"
+   ]
+  },
+  "spriteload": {
+   "summary": "Carica un'immagine o una foto da un file e la salva come sprite.",
+   "formats": [
+    "spriteload numero_sprite, nome_file",
+    "spriteload ( numero_sprite, nome_file )"
+   ]
+  },
+  "spritemove": {
+   "summary": "Sposta uno sprite dalla sua posizione corrente del numero di pixel indicato.",
+   "formats": [
+    "spritemove numero_sprite, posizione_x, posizione_y",
+    "spritemove ( numero_sprite, posizione_x, posizione_y )",
+    "spritemove numero_sprite, posizione_x, posizione_y, espressione_scala",
+    "spritemove ( numero_sprite, posizione_x, posizione_y, espressione_scala )",
+    "spritemove numero_sprite, posizione_x, posizione_y, espressione_scala, espressione_rotazione",
+    "spritemove ( numero_sprite, posizione_x, posizione_y, espressione_scala, espressione_rotazione )"
+   ]
+  },
+  "spriteo": {
+   "summary": "Restituisce l'opacità corrente dello sprite, da 0.0 (del tutto trasparente) a 1.0 (del tutto opaco).",
+   "formats": [
+    "spriteo ( numero_sprite )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "spriteplace": {
+   "summary": "Mette il centro di uno sprite in una posizione precisa dello schermo (x,y).",
+   "formats": [
+    "spriteplace numero_sprite, posizione_x, posizione_y",
+    "spriteplace ( numero_sprite, posizione_x, posizione_y )",
+    "spriteplace numero_sprite, posizione_x, posizione_y, espressione_scala",
+    "spriteplace ( numero_sprite, posizione_x, posizione_y, espressione_scala )",
+    "spriteplace numero_sprite, posizione_x, posizione_y, espressione_scala, espressione_rotazione",
+    "spriteplace ( numero_sprite, posizione_x, posizione_y, espressione_scala, espressione_rotazione )"
+   ]
+  },
+  "spritepoly": {
+   "summary": "Crea uno sprite da un elenco di punti che rappresentano un poligono.",
+   "formats": [
+    "spritepoly numero_sprite, variabile[]",
+    "spritepoly ( numero_sprite, variabile[] )",
+    "spritepoly numero_sprite, { x1, y1, x2, y2, x3, y3 ... }",
+    "spritepoly ( numero_sprite, { x1, y1, x2, y2, x3, y3 ... } )",
+    "spritepoly numero_sprite, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "spritepoly ( numero_sprite, { {x1, y1}, {x2, y2}, {x3, y3} ... } )"
+   ]
+  },
+  "spriter": {
+   "summary": "Restituisce la rotazione corrente dello sprite, in radianti.",
+   "formats": [
+    "spriter ( numero_sprite )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "sprites": {
+   "summary": "Restituisce la scala corrente dello sprite.",
+   "formats": [
+    "sprites ( numero_sprite )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "spriteshow": {
+   "summary": "Mostra uno sprite nascosto.",
+   "formats": [
+    "spriteshow numero_sprite",
+    "spriteshow ( numero_sprite )"
+   ]
+  },
+  "spriteslice": {
+   "summary": "Copia la regione rettangolare dello schermo con l'angolo in alto a sinistra in posizione_x e posizione_y, dell'altezza e della larghezza indicate, e ne crea uno sprite.",
+   "formats": [
+    "spriteslice numero_sprite, posizione_x, posizione_y, larghezza, altezza",
+    "spriteslice ( numero_sprite, posizione_x, posizione_y, larghezza, altezza )"
+   ]
+  },
+  "spritetext": {
+   "summary": "Usa il carattere e il colore della penna correnti per creare uno sprite con sopra del testo.",
+   "formats": [
+    "spritetext numero_sprite, stringa",
+    "spritetext ( numero_sprite, stringa )",
+    "spritetext numero_sprite, stringa, colore",
+    "spritetext ( numero_sprite, stringa, colore )"
+   ]
+  },
+  "spritev": {
+   "summary": "Restituisce vero se lo sprite è visibile.",
+   "formats": [
+    "spritev ( numero_sprite )",
+    "restituisce espressione_booleana"
+   ]
+  },
+  "spritew": {
+   "summary": "Restituisce la larghezza, in pixel, di uno sprite caricato così come appare sullo schermo.",
+   "formats": [
+    "spritew ( numero_sprite )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "spritex": {
+   "summary": "Restituisce la coordinata x del centro di uno sprite caricato.",
+   "formats": [
+    "spritex ( numero_sprite )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "spritey": {
+   "summary": "Restituisce la coordinata y del centro di uno sprite caricato.",
+   "formats": [
+    "spritey ( numero_sprite )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "sqrt": {
+   "summary": "Restituisce la radice quadrata dell'espressione_numerica.",
+   "formats": [
+    "sqr ( espressione_numerica )",
+    "sqrt ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "stamp": {
+   "summary": "Disegna un poligono.",
+   "formats": [
+    "stamp posizione_x, posizione_y, variabile[]",
+    "stamp ( posizione_x, posizione_y, variabile[] )",
+    "stamp posizione_x, posizione_y, { x1, y1, x2, y2, x3, y3 ... }",
+    "stamp ( posizione_x, posizione_y, { x1, y1, x2, y2, x3, y3 ... } )",
+    "stamp posizione_x, posizione_y, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "stamp ( posizione_x, posizione_y, { {x1, y1}, {x2, y2}, {x3, y3} ... } )",
+    "stamp posizione_x, posizione_y, espressione_scala, variabile[]",
+    "stamp ( posizione_x, posizione_y, espressione_scala, variabile[] )",
+    "stamp posizione_x, posizione_y, espressione_scala, { x1, y1, x2, y2, x3, y3 ... }",
+    "stamp ( posizione_x, posizione_y, espressione_scala, { x1, y1, x2, y2, x3, y3 ... } )",
+    "stamp posizione_x, posizione_y, espressione_scala, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "stamp ( posizione_x, posizione_y, espressione_scala, { {x1, y1}, {x2, y2}, {x3, y3} ... } )",
+    "stamp posizione_x, posizione_y, espressione_scala, espressione_rotazione, variabile[]",
+    "stamp ( posizione_x, posizione_y, espressione_scala, espressione_rotazione, variabile[] )",
+    "stamp posizione_x, posizione_y, espressione_scala, espressione_rotazione, { x1, y1, x2, y2, x3, y3 ... }",
+    "stamp (posizione_x, posizione_y, espressione_scala, espressione_rotazione, { x1, y1, x2, y2, x3, y3 ... } )",
+    "stamp posizione_x, posizione_y, espressione_scala, espressione_rotazione, { {x1, y1}, {x2, y2}, {x3, y3} ... }",
+    "stamp (posizione_x, posizione_y, espressione_scala, espressione_rotazione, { {x1, y1}, {x2, y2}, {x3, y3} ... } )"
+   ]
+  },
+  "string": {
+   "summary": "Restituisce la rappresentazione come stringa di un numero.",
+   "formats": [
+    "string ( espressione )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "subroutine": {
+   "summary": "Crea una subroutine (o sottoprogramma) che riceve zero o più valori e li elabora.",
+   "formats": [
+    "subroutine nome_subroutine ( lista_variabili_funzione )",
+    "end subroutine"
+   ]
+  },
+  "system": {
+   "summary": "Esegue un comando o un altro programma e aspetta che sia terminato.",
+   "formats": [
+    "system espressione",
+    "system ( espressione )"
+   ]
+  },
+  "tan": {
+   "summary": "Calcola la tangente di un angolo in radianti.",
+   "formats": [
+    "tan ( espressione_numerica )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "text": {
+   "summary": "Dipinge una stringa di testo nella finestra grafica in posizione_x, posizione_y, usando il colore e il carattere correnti.",
+   "formats": [
+    "text posizione_x, posizione_y, espressione_stringa",
+    "text ( posizione_x, posizione_y, espressione_stringa )"
+   ]
+  },
+  "textbackground": {
+   "summary": "Colora tutta la finestra di testo, invece della sola striscia dietro i caratteri.",
+   "formats": [
+    "textbackground colore",
+    "textbackground ( colore )",
+    "textbackground"
+   ]
+  },
+  "textchar": {
+   "summary": "Restituisce, come stringa, il singolo carattere che si trova in una casella dello schermo a caratteri.",
+   "formats": [
+    "textchar ( colonna, riga )"
+   ]
+  },
+  "textcol": {
+   "summary": "Restituisce la colonna in cui scriverà il prossimo Print, contando da zero.",
+   "formats": [
+    "textcol",
+    "textcol ( )"
+   ]
+  },
+  "textcolor": {
+   "summary": "Imposta il colore con cui Print scrive nella finestra di testo.",
+   "formats": [
+    "textcolor colore",
+    "textcolor ( colore )",
+    "textcolor colore_testo, colore_sfondo",
+    "textcolor ( colore_testo, colore_sfondo )",
+    "textcolor"
+   ]
+  },
+  "textfont": {
+   "summary": "Imposta il carattere con cui Print scrive nella finestra di testo.",
+   "formats": [
+    "textfont nome_carattere",
+    "textfont nome_carattere, dimensione_in_punti",
+    "textfont nome_carattere, dimensione_in_punti, spessore",
+    "textfont nome_carattere, dimensione_in_punti, spessore, corsivo",
+    "Ognuna delle forme qui sopra si può scrivere anche con gli argomenti tra parentesi."
+   ]
+  },
+  "textheight": {
+   "summary": "Restituisce l'altezza in pixel del carattere come verrebbe disegnato dall'istruzione Text.",
+   "formats": [
+    "textheight ( )"
+   ]
+  },
+  "textrow": {
+   "summary": "Restituisce la riga in cui scriverà il prossimo Print, contando da zero.",
+   "formats": [
+    "textrow",
+    "textrow ( )"
+   ]
+  },
+  "textscreen": {
+   "summary": "Trasforma la finestra di testo in uno schermo a caratteri fisso delle dimensioni che chiedi — il tipo di schermo su cui stampavano gli home computer degli anni Ottanta.",
+   "formats": [
+    "textscreen colonne, righe",
+    "textscreen ( colonne, righe )",
+    "textscreen colonne, righe, quadrate",
+    "textscreen ( colonne, righe, quadrate )",
+    "textscreen"
+   ]
+  },
+  "textwidth": {
+   "summary": "Restituisce la lunghezza in pixel della stringa come verrebbe disegnata dall'istruzione Text.",
+   "formats": [
+    "textwidth ( espressione_stringa )"
+   ]
+  },
+  "throwerror": {
+   "summary": "Provoca un errore di esecuzione con il numero indicato.",
+   "formats": [
+    "throwerror espressione_intera",
+    "throwerror ( espressione_intera )"
+   ]
+  },
+  "tobinary": {
+   "summary": "Converte un numero in una stringa che contiene il suo valore binario fatto di uno e di zero.",
+   "formats": [
+    "ToBinary ( espressione_numerica )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "tohex": {
+   "summary": "Questa funzione converte la parte intera del numero passato in una stringa esadecimale (base 16).",
+   "formats": [
+    "ToHex ( espressione_numerica )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "tooctal": {
+   "summary": "Questa funzione restituisce una stringa con la rappresentazione ottale (base 8) del numero inserito.",
+   "formats": [
+    "ToOctal ( espressione_numerica )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "toradix": {
+   "summary": "Converte un numero (in base 10) nello stesso numero nella base indicata.",
+   "formats": [
+    "toradix ( espressione_numerica , base_numerica )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "trim": {
+   "summary": "La funzione Trim toglie tutti gli spazi bianchi sia dall'inizio sia dalla fine di una stringa.\\ RTrim taglia solo l'estremità destra e LTrim solo l'estremità sinistra della stringa.",
+   "formats": [
+    "trim ( espressione_stringa )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "try": {
+   "summary": "Esegue le istruzioni dentro il try.",
+   "formats": [
+    "try",
+    "catch",
+    "end try"
+   ]
+  },
+  "typeof": {
+   "summary": "Restituisce un numero che rappresenta il tipo del valore passato.",
+   "formats": [
+    "typeof ( espressione )",
+    "typeof ( variabile )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "unassign": {
+   "summary": "Cancella il contenuto di una variabile, di un elemento di array o di un elemento di map e ne imposta il tipo a 0 (vedi TypeOf e Assigned).",
+   "formats": [
+    "unassign Variabile",
+    "unassign Variabile_array[i]",
+    "unassign Variabile_array[riga, colonna]",
+    "unassign Variabile_map[chiave]"
+   ]
+  },
+  "unit": {
+   "summary": "Restituisce lo stesso vettore ridotto a lunghezza uno — una direzione senza la distanza.",
+   "formats": [
+    "unit ( vettore )",
+    "restituisce un array."
+   ]
+  },
+  "unload": {
+   "summary": "Libera la memoria interna di un'immagine o di una risorsa sonora caricata.",
+   "formats": [
+    "unload identificatore_interno_immagine",
+    "unload identificatore_interno_suono"
+   ]
+  },
+  "unserialize": {
+   "summary": "La funzione unserialize restituisce una lista di valori.",
+   "formats": [
+    "variabile = unserialize ( espressione_stringa )",
+    "restituisce una lista di valori da assegnare a una variabile (creando un array)"
+   ]
+  },
+  "upper": {
+   "summary": "Restituisce l'espressione_stringa con tutte le lettere convertite in maiuscolo.",
+   "formats": [
+    "upper ( espressione_stringa )",
+    "restituisce espressione_stringa"
+   ]
+  },
+  "variablewatch": {
+   "summary": "Mostra il contenuto corrente di una variabile nella finestra “Osservazione variabili” mentre il programma è in esecuzione.",
+   "formats": [
+    "variablewatch variabile",
+    "variablewatch ( variabile )"
+   ]
+  },
+  "version": {
+   "summary": "Restituisce un numero intero che rappresenta il numero di versione dell'ambiente BASIC-256 in esecuzione.",
+   "formats": [
+    "version",
+    "version ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "volume": {
+   "summary": "Regola l'ampiezza delle note suonate con il comando Sound.",
+   "formats": [
+    "volume espressione_intera_positiva",
+    "volume ( espressione_intera_positiva )"
+   ]
+  },
+  "wavlength": {
+   "summary": "Restituisce la durata in secondi decimali del file audio corrente caricato da WAVplay.",
+   "formats": [
+    "wavlength",
+    "wavlength ( )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "wavpause": {
+   "summary": "Mette in pausa il file audio asincrono (in sottofondo) corrente.",
+   "formats": [
+    "wavpause"
+   ]
+  },
+  "wavplay": {
+   "summary": "Riproduce un file audio in modo asincrono (in sottofondo) o fa ripartire un file audio fermato o messo in pausa.",
+   "formats": [
+    "wavplay nome_file",
+    "wavplay ( nome_file )",
+    "wavplay"
+   ]
+  },
+  "wavpos": {
+   "summary": "Restituisce la posizione corrente di riproduzione o di pausa, in secondi decimali, del file audio corrente caricato da WAVplay.",
+   "formats": [
+    "wavpos",
+    "wavpos ( )",
+    "restituisce espressione_decimale"
+   ]
+  },
+  "wavseek": {
+   "summary": "Sposta la posizione di riproduzione del file audio corrente a una posizione precisa (in secondi decimali).",
+   "formats": [
+    "wavseek ( espressione_numerica )",
+    "wavseek espressione_numerica"
+   ]
+  },
+  "wavstate": {
+   "summary": "Restituisce lo stato di riproduzione del file audio corrente caricato da WAVplay.",
+   "formats": [
+    "wavstate",
+    "wavstate ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "wavstop": {
+   "summary": "Ferma la riproduzione del file audio WAV asincrono (in sottofondo) corrente.",
+   "formats": [
+    "wavstop"
+   ]
+  },
+  "wavwait": {
+   "summary": "Aspetta che il file WAV in riproduzione termini.",
+   "formats": [
+    "wavwait"
+   ]
+  },
+  "while": {
+   "summary": "Esegue le istruzioni all'interno del ciclo while finché l'espressione_booleana non diventa falsa.",
+   "formats": [
+    "while espressione_booleana",
+    "end while"
+   ]
+  },
+  "window": {
+   "summary": "Dà alla finestra grafica le coordinate che scegli tu.",
+   "formats": [
+    "window x1, y1, x2, y2",
+    "window ( x1, y1, x2, y2 )",
+    "window"
+   ]
+  },
+  "write": {
+   "summary": "Scrive l'espressione_stringa in un file aperto, nel punto in cui si trova il puntatore del file, e sposta il puntatore subito dopo ciò che è stato scritto.",
+   "formats": [
+    "write espressione_stringa",
+    "write ( espressione_stringa )",
+    "write numero_file_aperto, espressione_stringa",
+    "write ( numero_file_aperto, espressione_stringa )"
+   ]
+  },
+  "writebyte": {
+   "summary": "Scrive un byte (numero a 8 bit) alla fine di un file aperto.",
+   "formats": [
+    "writebyte byte",
+    "writebyte ( byte )",
+    "writebyte numero_file_aperto, byte",
+    "writebyte ( numero_file_aperto, byte )"
+   ]
+  },
+  "writeline": {
+   "summary": "Scrive l'espressione_stringa seguita da un fine riga in un file aperto, nel punto in cui si trova il puntatore del file, e sposta il puntatore subito dopo ciò che è stato scritto.",
+   "formats": [
+    "writeline espressione_stringa",
+    "writeline ( espressione_stringa )",
+    "writeline numero_file_aperto, espressione_stringa",
+    "writeline ( numero_file_aperto, espressione_stringa )"
+   ]
+  },
+  "year": {
+   "summary": "Restituisce l'anno a 4 cifre dell'orologio di sistema.",
+   "formats": [
+    "year",
+    "year ( )",
+    "restituisce espressione_intera"
+   ]
+  },
+  "zfill": {
+   "summary": "Restituisce una stringa allineata a destra lunga almeno espressione_lunghezza caratteri, con degli zeri aggiunti a sinistra.",
+   "formats": [
+    "zfill ( espressione_stringa, espressione_lunghezza)",
+    "restituisce espressione_stringa"
+   ]
+  }
+ }
+}
