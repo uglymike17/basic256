@@ -113,11 +113,12 @@ private:
 	QGridLayout * usertablayout;
 #ifndef Q_OS_WASM
 	QCheckBox *warnoverwritecheckbox;
+#endif
+	// editor help switches (EditorAssist) - in the browser build too
 	QLabel *editorassistlabel;
 	QCheckBox *autocompletecheckbox;
 	QCheckBox *hintscheckbox;
 	QCheckBox *livecheckcheckbox;
-#endif
 	QLabel *typeconvlabel;
 	QComboBox *typeconvcombo;
 	QLabel *varnotassignedlabel;
