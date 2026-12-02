@@ -33,6 +33,7 @@
 
 class CodeCompleter;
 class CodeHinter;
+class ProgramDiagnostics;
 class ProgramSymbols;
 
 class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
@@ -125,6 +126,7 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 		ProgramSymbols *symbols;
 		CodeCompleter *completer = nullptr;
 		CodeHinter *hinter = nullptr;
+		ProgramDiagnostics *diagnostics = nullptr;
 		const int STATECLEAR = -1;
 		const int STATEBREAKPOINT = 1;
 		int currentLine;

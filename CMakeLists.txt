@@ -64,6 +64,7 @@ set(SOURCES_CORE
     src/core/GraphicsBuffer.cpp
     src/core/Interpreter.cpp
     src/core/Interpreter_arrays.cpp
+    src/core/ProgramCheck.cpp
     src/core/Interpreter_database.cpp
     src/core/Interpreter_files.cpp
     src/core/Interpreter_graphics.cpp
@@ -101,6 +102,7 @@ set(HEADERS_CORE
     src/core/FileSecurity.h
     src/core/GraphicsBuffer.h
     src/core/Interpreter.h
+    src/core/ProgramCheck.h
     src/core/InterpreterPrivate.h
     src/core/md5.h
     src/core/opensimplex.h
@@ -141,6 +143,7 @@ set(SOURCES_GUI
     src/gui/MainWindow.cpp
     src/gui/MenuIndicatorStyle.cpp
     src/gui/PreferencesWin.cpp
+    src/gui/ProgramDiagnostics.cpp
     src/gui/ProgramSymbols.cpp
     src/gui/ReplaceWin.cpp
     src/gui/VariableWin.cpp
@@ -168,6 +171,7 @@ set(HEADERS_GUI
     src/gui/MainWindow.h
     src/gui/MenuIndicatorStyle.h
     src/gui/PreferencesWin.h
+    src/gui/ProgramDiagnostics.h
     src/gui/ProgramSymbols.h
     src/gui/ReplaceWin.h
     src/gui/Settings.h

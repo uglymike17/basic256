@@ -156,7 +156,9 @@ private:
 	}
 
 	bool isIdent(int k, int last) const {
-		return k < last && m_tokens.at(k).type == CodeToken::Identifier;
+		// a module function's name (tk_button, ma_sum) is coloured as one, but
+		// to the lexer it is a name like any other
+		return k < last && (m_tokens.at(k).type == CodeToken::Identifier || m_tokens.at(k).type == CodeToken::Module);
 	}
 
 	QString word(int k) const { return m_text.mid(m_tokens.at(k).start, m_tokens.at(k).length); }

@@ -1037,6 +1037,170 @@ void Interpreter::decreaserecurse() {
 }
 
 
+// The text of a compile warning or error, without "COMPILE ERROR on line n: "
+// and the full stop - shared with the editor's own check (ProgramCheck).
+QString Interpreter::compileWarningText(int warning) {
+	QString msg;
+	switch(warning) {
+	case COMPWARNING_MAXIMUMWARNINGS:
+		msg += tr("The maximum number of compiler warnings have been displayed");
+		break;
+	case COMPWARNING_DEPRECATED_FORM:
+		msg += tr("Statement format has been deprecated. It is recommended that you reauthor");
+		break;
+	case COMPWARNING_DEPRECATED_REF:
+		msg += tr("You should use REF() when passing arguments, not in the SUBROUTINE/FUNCTION definition");
+		break;
+
+	default:
+		msg += tr("Unknown compiler warning #") + QString::number(warning);
+	}
+	return msg;
+}
+
+QString Interpreter::compileErrorText(int result, int errorColumn) {
+	QString msg;
+	switch(result) {
+	case COMPERR_FUNCTIONGOTO:
+		msg += tr("You may not define a label or use a GOTO or GOSUB statement in a FUNCTION/SUBROUTINE declaration");
+		break;
+	case COMPERR_GLOBALNOTHERE:
+		msg += tr("You may not define GLOBAL variable(s) inside an IF, loop, TRY, CATCH, or FUNCTION/SUBROUTINE");
+		break;
+	case COMPERR_FUNCTIONNOTHERE:
+		msg += tr("You may not define a FUNCTION/SUBROUTINE inside an IF, loop, TRY, CATCH, or other FUNCTION/SUBROUTINE");
+		break;
+	case COMPERR_ENDFUNCTION:
+		msg += tr("END FUNCTION without matching FUNCTION");
+		break;
+	case COMPERR_ENDSUBROUTINE:
+		msg += tr("END SUBROUTINE without matching SUBROUTINE");
+		break;
+	case COMPERR_FUNCTIONNOEND:
+		msg += tr("FUNCTION without matching END FUNCTION statement");
+		break;
+	case COMPERR_SUBROUTINENOEND:
+		msg += tr("SUBROUTINE without matching END SUBROUTINE statement");
+		break;
+	case COMPERR_FORNOEND:
+		msg += tr("FOR without matching NEXT statement");
+		break;
+	case COMPERR_WHILENOEND:
+		msg += tr("WHILE without matching END WHILE statement");
+		break;
+	case COMPERR_DONOEND:
+		msg += tr("DO without matching UNTIL statement");
+		break;
+	case COMPERR_ELSENOEND:
+		msg += tr("ELSE without matching END IF or END CASE statement");
+		break;
+	case COMPERR_IFNOEND:
+		msg += tr("IF without matching END IF or ELSE statement");
+		break;
+	case COMPERR_UNTIL:
+		msg += tr("UNTIL without matching DO");
+		break;
+	case COMPERR_ENDWHILE:
+		msg += tr("END WHILE without matching WHILE");
+		break;
+	case COMPERR_ELSE:
+		msg += tr("ELSE without matching IF");
+		break;
+	case COMPERR_ENDIF:
+		msg += tr("END IF without matching IF");
+		break;
+	case COMPERR_NEXT:
+		msg += tr("NEXT without matching FOR");
+		break;
+	case COMPERR_RETURNVALUE:
+		msg += tr("RETURN with a value is only valid inside a FUNCTION");
+		break;
+	case COMPERR_CONTINUEDO:
+		msg += tr("CONTINUE DO without matching DO");
+		break;
+	case COMPERR_CONTINUEFOR:
+		msg += tr("CONTINUE DO without matching DO");
+		break;
+	case COMPERR_CONTINUEWHILE:
+		msg += tr("CONTINUE WHILE without matching WHILE");
+		break;
+	case COMPERR_EXITDO:
+		msg += tr("EXIT DO without matching DO");
+		break;
+	case COMPERR_EXITFOR:
+		msg += tr("EXIT FOR without matching FOR");
+		break;
+	case COMPERR_EXITWHILE:
+		msg += tr("EXIT WHILE without matching WHILE");
+		break;
+	case COMPERR_INCLUDEFILE:
+		msg += tr("Unable to open INCLUDE file");
+		break;
+	case COMPERR_INCLUDEDEPTH:
+		msg += tr("Maximum depth of INCLUDE files");
+		break;
+	case COMPERR_TRYNOEND:
+		msg += tr("TRY without matching CATCH statement");
+		break;
+	case COMPERR_CATCH:
+		msg += tr("CATCH without matching TRY statement");
+		break;
+	case COMPERR_CATCHNOEND:
+		msg += tr("CATCH without matching ENDTRY statement");
+		break;
+	case COMPERR_ENDTRY:
+		msg += tr("ENDTRY without matching CATCH statement");
+		break;
+	case COMPERR_ENDBEGINCASE:
+		msg += tr("CASE without matching BEGIN CASE statement");
+		break;
+	case COMPERR_ENDENDCASEBEGIN:
+		msg += tr("END CASE without matching BEGIN CASE statement");
+		break;
+	case COMPERR_ENDENDCASE:
+		msg += tr("END CASE without matching CASE statement");
+		break;
+	case COMPERR_BEGINCASENOEND:
+		msg += tr("BEGIN CASE without matching END CASE statement");
+		break;
+	case COMPERR_CASENOEND:
+		msg += tr("CASE without next CASE or matching END CASE statement");
+		break;
+	case COMPERR_LABELREDEFINED:
+		msg += tr("Labels, functions and subroutines must have a unique name");
+		break;
+	case COMPERR_NEXTWRONGFOR:
+		msg += tr("Variable in NEXT does not match FOR");
+		break;
+	case COMPERR_INCLUDEMAX:
+		msg += tr("Maximum number of INCLUDE files");
+		break;
+	case COMPERR_INCLUDENOTALONE:
+		msg += tr("INCLUDE must be placed in a separate line");
+		break;
+	case COMPERR_INCLUDENOFILE:
+		msg += tr("No file specified for INCLUDE");
+		break;
+	case COMPERR_ONERRORCALL:
+		msg += tr("Cannot pass arguments to a SUBROUTINE used by ONERROR statement");
+		break;
+	case COMPERR_NUMBERTOOLARGE:
+		msg += tr("Number too large");
+		break;
+	case COMPERR_SORTOPTION:
+		msg += tr("SORT option repeated, or both ASCENDING and DESCENDING given");
+		break;
+
+	default:
+		if(errorColumn==0) {
+			msg += tr("Syntax error around beginning line");
+		} else {
+			msg += tr("Syntax error around character ") + QString::number(errorColumn);
+		}
+	}
+	return msg;
+}
+
 int Interpreter::compileProgram(char *code) {
 	if (initializeBasicParse() != 0) {
 		emit(outputError(tr("COMPILE ERROR") + QStringLiteral(": ") + tr("Out of memory") + QStringLiteral(".\n")));
@@ -1060,20 +1224,7 @@ int Interpreter::compileProgram(char *code) {
 			gotowarning = false;
 		}
 		msg += tr(" on line ") + QString::number(parsewarningtablelinenumber[i]) + QStringLiteral(": ");
-		switch(parsewarningtable[i]) {
-			case COMPWARNING_MAXIMUMWARNINGS:
-				msg += tr("The maximum number of compiler warnings have been displayed");
-				break;
-			case COMPWARNING_DEPRECATED_FORM:
-				msg += tr("Statement format has been deprecated. It is recommended that you reauthor");
-				break;
-			case COMPWARNING_DEPRECATED_REF:
-				msg += tr("You should use REF() when passing arguments, not in the SUBROUTINE/FUNCTION definition");
-				break;
-
-			default:
-				msg += tr("Unknown compiler warning #") + QString::number(parsewarningtable[i]);
-		}
+		msg += compileWarningText(parsewarningtable[i]);
 		msg += QStringLiteral(".\n");
 		emit(outputError(msg));
 		//
@@ -1090,144 +1241,7 @@ int Interpreter::compileProgram(char *code) {
 			gotoerror = false;
 		}
 		msg += tr(" on line ") + QString::number(linenumber) + QStringLiteral(": ");
-		switch(result) {
-			case COMPERR_FUNCTIONGOTO:
-				msg += tr("You may not define a label or use a GOTO or GOSUB statement in a FUNCTION/SUBROUTINE declaration");
-				break;
-			case COMPERR_GLOBALNOTHERE:
-				msg += tr("You may not define GLOBAL variable(s) inside an IF, loop, TRY, CATCH, or FUNCTION/SUBROUTINE");
-				break;
-			case COMPERR_FUNCTIONNOTHERE:
-				msg += tr("You may not define a FUNCTION/SUBROUTINE inside an IF, loop, TRY, CATCH, or other FUNCTION/SUBROUTINE");
-				break;
-			case COMPERR_ENDFUNCTION:
-				msg += tr("END FUNCTION without matching FUNCTION");
-				break;
-			case COMPERR_ENDSUBROUTINE:
-				msg += tr("END SUBROUTINE without matching SUBROUTINE");
-				break;
-			case COMPERR_FUNCTIONNOEND:
-				msg += tr("FUNCTION without matching END FUNCTION statement");
-				break;
-			case COMPERR_SUBROUTINENOEND:
-				msg += tr("SUBROUTINE without matching END SUBROUTINE statement");
-				break;
-			case COMPERR_FORNOEND:
-				msg += tr("FOR without matching NEXT statement");
-				break;
-			case COMPERR_WHILENOEND:
-				msg += tr("WHILE without matching END WHILE statement");
-				break;
-			case COMPERR_DONOEND:
-				msg += tr("DO without matching UNTIL statement");
-				break;
-			case COMPERR_ELSENOEND:
-				msg += tr("ELSE without matching END IF or END CASE statement");
-				break;
-			case COMPERR_IFNOEND:
-				msg += tr("IF without matching END IF or ELSE statement");
-				break;
-			case COMPERR_UNTIL:
-				msg += tr("UNTIL without matching DO");
-				break;
-			case COMPERR_ENDWHILE:
-				msg += tr("END WHILE without matching WHILE");
-				break;
-			case COMPERR_ELSE:
-				msg += tr("ELSE without matching IF");
-				break;
-			case COMPERR_ENDIF:
-				msg += tr("END IF without matching IF");
-				break;
-			case COMPERR_NEXT:
-				msg += tr("NEXT without matching FOR");
-				break;
-			case COMPERR_RETURNVALUE:
-				msg += tr("RETURN with a value is only valid inside a FUNCTION");
-				break;
-			case COMPERR_CONTINUEDO:
-				msg += tr("CONTINUE DO without matching DO");
-				break;
-			case COMPERR_CONTINUEFOR:
-				msg += tr("CONTINUE DO without matching DO");
-				break;
-			case COMPERR_CONTINUEWHILE:
-				msg += tr("CONTINUE WHILE without matching WHILE");
-				break;
-			case COMPERR_EXITDO:
-				msg += tr("EXIT DO without matching DO");
-				break;
-			case COMPERR_EXITFOR:
-				msg += tr("EXIT FOR without matching FOR");
-				break;
-			case COMPERR_EXITWHILE:
-				msg += tr("EXIT WHILE without matching WHILE");
-				break;
-			case COMPERR_INCLUDEFILE:
-				msg += tr("Unable to open INCLUDE file");
-				break;
-			case COMPERR_INCLUDEDEPTH:
-				msg += tr("Maximum depth of INCLUDE files");
-				break;
-			case COMPERR_TRYNOEND:
-				msg += tr("TRY without matching CATCH statement");
-				break;
-			case COMPERR_CATCH:
-				msg += tr("CATCH without matching TRY statement");
-				break;
-			case COMPERR_CATCHNOEND:
-				msg += tr("CATCH without matching ENDTRY statement");
-				break;
-			case COMPERR_ENDTRY:
-				msg += tr("ENDTRY without matching CATCH statement");
-				break;
-			case COMPERR_ENDBEGINCASE:
-				msg += tr("CASE without matching BEGIN CASE statement");
-				break;
-			case COMPERR_ENDENDCASEBEGIN:
-				msg += tr("END CASE without matching BEGIN CASE statement");
-				break;
-			case COMPERR_ENDENDCASE:
-				msg += tr("END CASE without matching CASE statement");
-				break;
-			case COMPERR_BEGINCASENOEND:
-				msg += tr("BEGIN CASE without matching END CASE statement");
-				break;
-			case COMPERR_CASENOEND:
-				msg += tr("CASE without next CASE or matching END CASE statement");
-				break;
-			case COMPERR_LABELREDEFINED:
-				msg += tr("Labels, functions and subroutines must have a unique name");
-				break;
-			case COMPERR_NEXTWRONGFOR:
-				msg += tr("Variable in NEXT does not match FOR");
-				break;
-			case COMPERR_INCLUDEMAX:
-				msg += tr("Maximum number of INCLUDE files");
-				break;
-			case COMPERR_INCLUDENOTALONE:
-				msg += tr("INCLUDE must be placed in a separate line");
-				break;
-			case COMPERR_INCLUDENOFILE:
-				msg += tr("No file specified for INCLUDE");
-				break;
-			case COMPERR_ONERRORCALL:
-				msg += tr("Cannot pass arguments to a SUBROUTINE used by ONERROR statement");
-				break;
-			case COMPERR_NUMBERTOOLARGE:
-				msg += tr("Number too large");
-				break;
-			case COMPERR_SORTOPTION:
-				msg += tr("SORT option repeated, or both ASCENDING and DESCENDING given");
-				break;
-
-			default:
-				if(column==0) {
-					msg += tr("Syntax error around beginning line");
-				} else {
-					msg += tr("Syntax error around character ") + QString::number(column);
-				}
-		}
+		msg += compileErrorText(result, column);
 		msg += QStringLiteral(".\n");
 		emit(outputError(msg));
 

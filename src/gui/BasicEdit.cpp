@@ -46,6 +46,7 @@
 #include "ProgramSymbols.h"
 #include "CodeCompleter.h"
 #include "CodeHinter.h"
+#include "ProgramDiagnostics.h"
 
 extern int guiState;
 
@@ -110,6 +111,22 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
         hinter = new CodeHinter(this, symbols);
         connect(completer, &CodeCompleter::inserted, hinter, &CodeHinter::trigger);
     }
+
+    // the live check: underlines what the parser and the name checks find
+    if (guiState == GUISTATENORMAL) {
+        diagnostics = new ProgramDiagnostics(document(), symbols, this);
+        // the parser's tables belong to a running or paused program
+        diagnostics->setCompileAllowed([this]() { return runState == RUNSTATESTOP; });
+        diagnostics->setFolderProvider([this]() {
+            return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
+        });
+        connect(diagnostics, &ProgramDiagnostics::updated, this, &BasicEdit::highlightCurrentLine);
+        connect(diagnostics, &ProgramDiagnostics::updated, this, &BasicEdit::cursorMove);
+        hinter->setDiagnosticProvider([this](int line, int column) {
+            const Diagnostic *d = diagnostics->at(line, column);
+            return d ? QPair<bool, QString>(d->error, d->text) : QPair<bool, QString>(false, QString());
+        });
+    }
 }
 
 
@@ -135,8 +152,12 @@ void BasicEdit::setFont(QFont f) {
 void
 BasicEdit::cursorMove() {
 	QTextCursor t(textCursor());
-	emit(changeStatusBar(tr("Line: ") + QString::number(t.blockNumber()+1)
-		+ tr(" Character: ") + QString::number(t.positionInBlock())));
+	QString status = tr("Line: ") + QString::number(t.blockNumber()+1)
+		+ tr(" Character: ") + QString::number(t.positionInBlock());
+	// what the live check found on this line, if anything
+	const Diagnostic *d = diagnostics ? diagnostics->onLine(t.blockNumber() + 1) : nullptr;
+	if (d) status += QStringLiteral("   ") + QChar(0x2014) + QStringLiteral("   ") + (d->error ? tr("Error: ") : tr("Warning: ")) + d->text;
+	emit(changeStatusBar(status));
 }
 
 void
@@ -856,6 +877,23 @@ void BasicEdit::highlightCurrentLine() {
             }
         }
     }
+    // wavy underlines under what the live check found
+    if (diagnostics) {
+        for (const Diagnostic &d : diagnostics->diagnostics()) {
+            const QTextBlock b = document()->findBlockByNumber(d.line - 1);
+            if (!b.isValid()) continue;
+            QTextEdit::ExtraSelection mark;
+            mark.format.setUnderlineStyle(QTextCharFormat::WaveUnderline);
+            mark.format.setUnderlineColor(d.error ? QColor(230, 40, 40) : QColor(230, 150, 0));
+            const int start = qMin(d.start, b.length() - 1);
+            int length = d.length > 0 ? d.length : b.length() - 1 - start;
+            if (length <= 0) length = 1;	// an empty line: mark where it is
+            mark.cursor = QTextCursor(b);
+            mark.cursor.setPosition(b.position() + start);
+            mark.cursor.setPosition(qMin(b.position() + start + length, b.position() + b.length() - 1), QTextCursor::KeepAnchor);
+            extraSelections.append(mark);
+        }
+    }
     setExtraSelections(extraSelections);
 }
 
@@ -1159,6 +1197,8 @@ void BasicEdit::setEditorRunState(int state){
         }
         //setDisabled(!(state==RUNSTATESTOP&&guiState==GUISTATENORMAL));
         highlightCurrentLine();
+        // a check skipped during the run can be made now
+        if (diagnostics && state == RUNSTATESTOP) diagnostics->schedule();
     }
 }
 

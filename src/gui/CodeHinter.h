@@ -16,7 +16,10 @@
 #ifndef __CODEHINTER_H
 #define __CODEHINTER_H
 
+#include <functional>
+
 #include <QObject>
+#include <QPair>
 
 class QKeyEvent;
 class QLabel;
@@ -42,6 +45,10 @@ public:
 	// after the editor has handled the key
 	void keyPressAfter(QKeyEvent *e);
 
+	// what the live check found at column of line (1-based): (is it an
+	// error, its text), text "" when nothing; shown first in a hover tip
+	void setDiagnosticProvider(std::function<QPair<bool, QString>(int, int)> provider) { m_diagnosticAt = provider; }
+
 	bool isShown() const;
 	void hide();
 
@@ -60,6 +67,7 @@ private:
 	QPlainTextEdit *m_editor;
 	ProgramSymbols *m_symbols;
 	QLabel *m_tip;
+	std::function<QPair<bool, QString>(int, int)> m_diagnosticAt;
 };
 
 #endif	// __CODEHINTER_H

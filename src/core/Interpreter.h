@@ -187,6 +187,9 @@ class Interpreter : public QThread
 		Interpreter(QLocale*, GraphicsBuffer*, BasicKeyboard*);
 		~Interpreter();
 		int compileProgram(char *);
+		// the message for a COMPWARNING_* / COMPERR_* code (errorColumn: for syntax errors)
+		static QString compileWarningText(int warning);
+		static QString compileErrorText(int result, int errorColumn);
 		void initialize();
 		bool isRunning();
 		bool isStopped();

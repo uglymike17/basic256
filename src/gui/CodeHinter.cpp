@@ -158,6 +158,21 @@ bool CodeHinter::eventFilter(QObject *watched, QEvent *event) {
 			// beyond the end of a line the cursor still finds its last word
 			if (!word.adjusted(-2, 0, 2, 0).contains(he->pos())) html.clear();
 		}
+		// a problem the live check found there comes first, wherever on it the mouse is
+		QPair<bool, QString> diag;
+		const int col = c.positionInBlock();
+		if (m_diagnosticAt && col < block.length() - 1) diag = m_diagnosticAt(line, col);
+		if (m_diagnosticAt && diag.second.isEmpty() && col > 0) diag = m_diagnosticAt(line, col - 1);
+		if (!diag.second.isEmpty()) {
+			const QString problem = QStringLiteral("<p style='margin:0; color:%1'><b>%2</b> %3</p>")
+				.arg(diag.first ? QStringLiteral("#c62828") : QStringLiteral("#b26a00"),
+					(diag.first ? tr("Error:") : tr("Warning:")).toHtmlEscaped(), diag.second.toHtmlEscaped());
+			html = html.isEmpty() ? problem : problem + QStringLiteral("<hr>") + html;
+			if (!word.adjusted(-2, 0, 2, 0).contains(he->pos())) {
+				const QRect rc = m_editor->cursorRect(c);
+				word = QRect(rc.left() - 4, rc.top(), 8, rc.height());
+			}
+		}
 		if (html.isEmpty()) {
 			QToolTip::hideText();
 		} else {
