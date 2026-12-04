@@ -6,7 +6,7 @@
 # Whoopsie! Apparently the program on the (long gone) website had been broken for quite some time....
 # I have now updated it to work with the new color mechanism implemented as of 0.9.9.28
 #
-#21/10/2024:
+# 21/10/2024:
 #...and slightly more than a decade later, I have updated it to 2.0.0.11!!
 # Made it quite a bit larger (beefy PC is required) and improved the Full Julia set creation
 # Colorhandling internally is a mess, but still, nice results can be had
