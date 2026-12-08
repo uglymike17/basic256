@@ -401,6 +401,8 @@ int main(int argc, char *argv[]) {
                 // in the player modes (no editor is shown), but ?mode=ide/edit
                 // would come up as an IDE with no document at all.
                 mw->newProgram();
+                WasmLaunch::consoleLog(WasmLaunch::ConsoleLevel::Error,
+                    QStringLiteral("unable to load the program requested in the page address (%1)").arg(title));
                 // RULE 2: exec() never returns on the WASM main thread, so the
                 // box has to be shown non-modally.
                 QMessageBox *msgBox = new QMessageBox(mw);

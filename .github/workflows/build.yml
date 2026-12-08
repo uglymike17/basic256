@@ -400,9 +400,9 @@ jobs:
     # flags OFF (mirrors the flags-off dress rehearsal above, but for real --
     # the wasm Qt SDK doesn't ship Sql/SerialPort/PrintSupport/TextToSpeech
     # at all, so this isn't optional here the way it is on desktop). No
-    # TestSuite gate yet (that needs a browser + COOP/COEP headers -- Phase
-    # 4/5's "local smoke test" gate items are manual, not CI); this job only
-    # proves the toolchain links and produces a loadable artifact.
+    # TestSuite gate yet; the smoke test at the end opens the assembled site
+    # in headless Chromium and fails if a few ?run= examples do not start
+    # cleanly, which also keeps a broken site from reaching pages-deploy.
     name: WASM Phase 4 build (Emscripten 4.0.7 + Qt 6.11.1 wasm_multithread)
     runs-on: ubuntu-22.04
     steps:
@@ -435,6 +435,27 @@ jobs:
         # .nojekyll would be dropped otherwise -- v4 and later skip dotfiles.
         include-hidden-files: true
         path: public
+
+    # Load the site the way a visitor would: headless Chromium, served with
+    # the COOP/COEP headers, opening ?run= links for a few examples. Fails on
+    # any console error (BASIC compile/runtime errors and an unknown ?run=
+    # name go to the console in the WASM build), a page error, a missing site
+    # file, Qt exiting, or a program that never logs "run started". After the
+    # upload on purpose, so the artifact is there to look at when it fails.
+    - name: Install Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Smoke test the site in headless Chromium
+      run: |
+        mkdir -p "$RUNNER_TEMP/wasm-smoke"
+        cp .github/scripts/wasm_smoke_test.mjs "$RUNNER_TEMP/wasm-smoke/"
+        cd "$RUNNER_TEMP/wasm-smoke"
+        npm init -y > /dev/null
+        npm install --no-audit --no-fund playwright@1
+        npx playwright install --with-deps chromium
+        node wasm_smoke_test.mjs "$GITHUB_WORKSPACE/public"
 
   pages-deploy:
     # Phase 6: publish the wasm build to GitHub Pages. Gated on the

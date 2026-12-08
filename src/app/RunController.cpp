@@ -106,6 +106,7 @@ SoundSystem *sound;
 // call the extern "C" EMSCRIPTEN_KEEPALIVE export directly, typeof-guarded.
 #include <emscripten.h>
 #include <emscripten/em_js.h>
+#include "WasmLaunch.h"
 
 EM_JS(void, wasmSay, (const char* utf8), {
     var text = UTF8ToString(utf8);
@@ -584,6 +585,9 @@ RunController::startRun() {
 		if (replacewin) replacewin->close();
 		startGuiHeartbeat();
 		i->start();
+#ifdef Q_OS_WASM
+		WasmLaunch::consoleLog(WasmLaunch::ConsoleLevel::Log, "run started: " + currentEditor->title);
+#endif
 	 }
 }
 
@@ -627,6 +631,13 @@ void RunController::outputError(QString text) {
 		mainWindowsVisible(2,true);
 		outwin->outputText(text, EditorTheme::current().outputError);
 	}
+#ifdef Q_OS_WASM
+	// The Text Output window is drawn on a canvas; the console is where a
+	// test or the developer tools can see the message. The WASM build is
+	// English only, so the untranslated prefixes tell warnings from errors.
+	WasmLaunch::consoleLog(text.startsWith(QStringLiteral("WARNING")) || text.startsWith(QStringLiteral("COMPILE WARNING"))
+		? WasmLaunch::ConsoleLevel::Warn : WasmLaunch::ConsoleLevel::Error, text);
+#endif
 	waitCond->wakeAll();
 	mymutex->unlock();
 }
@@ -774,6 +785,9 @@ void RunController::stopRunFinalized(bool ok) {
 	mainwin->setRunState(RUNSTATESTOP);
 	mainwin->ifGuiStateClose(ok);
 	i->setStatus(R_STOPPED);
+#ifdef Q_OS_WASM
+	WasmLaunch::consoleLog(WasmLaunch::ConsoleLevel::Log, ok ? QStringLiteral("run ended") : QStringLiteral("run ended with an error"));
+#endif
 }
 
 void RunController::showOnlineDocumentation() {
