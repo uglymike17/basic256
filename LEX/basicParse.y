@@ -528,6 +528,25 @@
 		addIntOp(OP_ARRAYFILL, v);
 	}
 
+	// DIM/REDIM ... AS T: fill the array just dimensioned with fresh records of
+	// type ti, every element its own copy.  mode as in addDefaultFill.
+	void addRecordFill(int v, int ti, int mode) {
+		addIntOp(OP_REC_NEW, ti);
+		addIntOp(OP_PUSHINT, mode);
+		addIntOp(OP_ARRAYFILL, v);
+	}
+
+	// the record type a DIM ... AS or T() names - an action that gets -1 back
+	// returns -1 itself, the error having been set
+	int recordTypeNamed(int symbol) {
+		int ti = findRecordType(symbol);
+		if (ti < 0) {
+			errorsymbol = symbol;
+			errorcode = COMPERR_TYPEUNKNOWN;
+		}
+		return ti;
+	}
+
 	#define INTERNALSYMBOLEXIT 0 //at the end of the loop - all done
 	#define INTERNALSYMBOLCONTINUE 1 //at the test of the loop
         #define INTERNALSYMBOLTOP 2 // at the top of the loop - all done
@@ -1542,16 +1561,28 @@ expr_multi:
 expr_function:
 	variable '(' callexprlist ')' {
 		// function call with arguments
+		if (symtableaddresstype[varnumber[nvarnumber-1]] == ADDRESSTYPE_RECORDTYPE) {
+			// T(...) - a record constructor takes no arguments (yet)
+			errorsymbol = varnumber[nvarnumber-1];
+			errorcode = COMPERR_RECORDARGS;
+			return -1;
+		}
 		addIntOp(OP_PUSHINT, listlen); //push number of arguments passed to compare with FUNCTION definition
 		addIntOp(OP_CALLFUNCTION, varnumber[--nvarnumber]);
 		callArguments(varnumber[nvarnumber], listlen);
 		addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
 	}
 	| variable '(' ')' {
-		// function call without arguments
-		addIntOp(OP_PUSHINT, 0); //push number of arguments passed to compare with FUNCTION definition
-		addIntOp(OP_CALLFUNCTION, varnumber[--nvarnumber]);
-		addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
+		int v = varnumber[--nvarnumber];
+		if (symtableaddresstype[v] == ADDRESSTYPE_RECORDTYPE) {
+			// T() - a fresh record of a TYPE declared above
+			addIntOp(OP_REC_NEW, findRecordType(v));
+		} else {
+			// function call without arguments
+			addIntOp(OP_PUSHINT, 0); //push number of arguments passed to compare with FUNCTION definition
+			addIntOp(OP_CALLFUNCTION, v);
+			addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
+		}
 	}
 
 	;
@@ -3282,6 +3313,37 @@ dimstmt: 	B256DIM array_element {
 			| B256DIM variable_a '=' expr {
 				addIntOp(OP_VAR_SET, varnumber[--nvarnumber]);
 			}
+			/* DIM ... AS T - a record, or an array of records each its own copy */
+			| B256DIM variable_a B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($4);
+				if (ti < 0) return -1;
+				addIntOp(OP_REC_NEW, ti);
+				addIntOp(OP_VAR_SET, v);
+			}
+			| B256DIM array_element B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($4);
+				if (ti < 0) return -1;
+				addIntOp(OP_DIM, v);
+				addRecordFill(v, ti, 1);
+			}
+			| B256DIM variable_a expr B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($5);
+				if (ti < 0) return -1;
+				addIntOp(OP_PUSHINT, 1);
+				addOp(OP_STACKSWAP);
+				addIntOp(OP_DIM, v);
+				addRecordFill(v, ti, 1);
+			}
+			| B256DIM variable_a args_ee B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($5);
+				if (ti < 0) return -1;
+				addIntOp(OP_DIM, v);
+				addRecordFill(v, ti, 1);
+			}
 			| B256DIM variable_a B256FILL expr {
 				addIntOp(OP_PUSHINT, 1);
 				addIntOp(OP_ARRAYFILL, varnumber[--nvarnumber]);
@@ -3326,6 +3388,30 @@ redimstmt:	B256REDIM array_element {
 				addIntOp(OP_REDIM, varnumber[--nvarnumber]);
 				addIntOp(OP_PUSHINT, 0);		// just fill unassigned
 				addIntOp(OP_ARRAYFILL, varnumber[nvarnumber]);
+			}
+			/* REDIM ... AS T - only the new elements get fresh records */
+			| B256REDIM array_element B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($4);
+				if (ti < 0) return -1;
+				addIntOp(OP_REDIM, v);
+				addRecordFill(v, ti, 0);
+			}
+			| B256REDIM variable_a expr B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($5);
+				if (ti < 0) return -1;
+				addIntOp(OP_PUSHINT, 1);
+				addOp(OP_STACKSWAP);
+				addIntOp(OP_REDIM, v);
+				addRecordFill(v, ti, 0);
+			}
+			| B256REDIM variable_a args_ee B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($5);
+				if (ti < 0) return -1;
+				addIntOp(OP_REDIM, v);
+				addRecordFill(v, ti, 0);
 			}
 			;
 

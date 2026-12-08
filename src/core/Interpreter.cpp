@@ -318,6 +318,7 @@ QString Interpreter::opname(int op) {
 	case OP_READLINE : return QString("OP_READLINE");
 	case OP_RECT : return QString("OP_RECT");
 	case OP_REDIM : return QString("OP_REDIM");
+	case OP_REC_NEW : return QString("OP_REC_NEW");
 	case OP_REFRESH : return QString("OP_REFRESH");
 	case OP_REGEXMINIMAL : return QString("OP_REGEXMINIMAL");
 	case OP_REPLACE : return QString("OP_REPLACE");
@@ -2584,6 +2585,14 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 
 				case OP_PUSHINT: {
 					stack->pushInt(i);
+				}
+				break;
+
+				case OP_REC_NEW: {
+					// a fresh record of type i - DIM ... AS, REDIM ... AS and T()
+					DataElement d;
+					d.recordNew(i);
+					stack->pushDE(&d);
 				}
 				break;
 

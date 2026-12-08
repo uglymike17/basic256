@@ -393,6 +393,7 @@
 #define OP_PUSHINT 				OPTYPE_INT + 0x000000
 #define OP_CURRLINE 			OPTYPE_INT + 0x000001
 #define OP_RESTORELINE 			OPTYPE_INT + 0x000002	// the calling line again, after a call returns
+#define OP_REC_NEW				OPTYPE_INT + 0x000003	// push a new record of type index n, every field at its default
 
 #define OP_PUSHFLOAT 			OPTYPE_FLOAT + 0x000000
 
