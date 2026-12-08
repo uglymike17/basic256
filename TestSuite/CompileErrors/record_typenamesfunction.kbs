@@ -1,0 +1,8 @@
+# compile error test: a TYPE named like a function
+# expect: COMPILE ERROR on line 6: The name Particle is already used by a TYPE, FUNCTION, SUBROUTINE or label.
+function Particle(a)
+	return a
+end function
+type Particle
+	x, y
+end type

@@ -3,6 +3,7 @@
 # Modification History
 # date		programmer	description
 # 20260922	m.vilain	original coding
+# 20261208	m.vilain	particle update on parallel arrays and on records
 #
 # Times each part of the interpreter separately and prints one table at the
 # end. The point is comparison -- between two builds, two machines, or the
@@ -475,6 +476,54 @@ for benchk = 1 to benchn
    benchint = benchint + benchmap["key" + benchk]
 next benchk
 call record("map lookup", benchn, msec - benchstart)
+
+###################################################
+# records
+###################################################
+
+# The same particle update twice: once on four parallel arrays, once on an
+# array of records. The pair is the comparison - what keeping a particle's
+# numbers together in one record costs over keeping them apart.
+
+type BenchParticle
+   x, y, vx, vy
+end type
+
+benchparts = 10000
+benchn = reps(20 * benchscale)
+dim benchpx(benchparts)
+dim benchpy(benchparts)
+dim benchpvx(benchparts)
+dim benchpvy(benchparts)
+dim benchswarm[benchparts] as BenchParticle
+for benchk = 0 to benchparts - 1
+   benchpvx[benchk] = (benchk % 7) - 3
+   benchpvy[benchk] = (benchk % 5) - 2
+   benchswarm[benchk].vx = benchpvx[benchk]
+   benchswarm[benchk].vy = benchpvy[benchk]
+next benchk
+
+benchstart = msec
+for benchi = 1 to benchn
+   for benchk = 0 to benchparts - 1
+      benchpx[benchk] = benchpx[benchk] + benchpvx[benchk]
+      benchpy[benchk] = benchpy[benchk] + benchpvy[benchk]
+      benchpvy[benchk] = benchpvy[benchk] + 0.1
+      if benchpy[benchk] > 100 then benchpy[benchk] = 0
+   next benchk
+next benchi
+call record("particle update (parallel arrays)", benchn * benchparts, msec - benchstart)
+
+benchstart = msec
+for benchi = 1 to benchn
+   for benchk = 0 to benchparts - 1
+      benchswarm[benchk].x = benchswarm[benchk].x + benchswarm[benchk].vx
+      benchswarm[benchk].y = benchswarm[benchk].y + benchswarm[benchk].vy
+      benchswarm[benchk].vy = benchswarm[benchk].vy + 0.1
+      if benchswarm[benchk].y > 100 then benchswarm[benchk].y = 0
+   next benchk
+next benchi
+call record("particle update (array of records)", benchn * benchparts, msec - benchstart)
 
 ###################################################
 # noise and random

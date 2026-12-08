@@ -1,0 +1,6 @@
+# compile error test: a TYPE named like a label
+# expect: COMPILE ERROR on line 4: The name Particle is already used by a TYPE, FUNCTION, SUBROUTINE or label.
+Particle:
+type Particle
+	x, y
+end type

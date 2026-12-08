@@ -1,0 +1,57 @@
+# Particle fountain - an array of records
+# BASIC-256 v2.4
+#
+# A record keeps the numbers that belong to one thing together. Here every
+# particle has a position, a speed and an age, and an array holds a whole
+# swarm of them. Press any key to stop.
+
+# TYPE ... END TYPE describes what one particle holds. A field whose name
+# ends in $ would start as "", the others start as 0.
+type Particle
+	x, y		# where it is
+	vx, vy		# how far it moves each frame
+	age		# frames since it left the fountain
+end type
+
+n = 300			# how many particles
+gravity = 0.15
+graphsize 600, 400
+fastgraphics
+
+# DIM ... AS makes an array where every element is a Particle record
+dim swarm[n] as Particle
+
+# a subroutine gets the whole array by reference and starts particle i again
+subroutine launch(ref(swarm), i)
+	swarm[i].x = 300
+	swarm[i].y = 390
+	swarm[i].vx = rand * 4 - 2		# a little left or right
+	swarm[i].vy = -(rand * 5 + 6)		# upwards, at different speeds
+	swarm[i].age = 0
+end subroutine
+
+for i = 0 to n - 1
+	call launch(swarm, i)
+next i
+
+# PRINT shows a record with its type and every field
+print swarm[0]
+
+while key = 0
+	framerate 60
+	clg black
+	for i = 0 to n - 1
+		# a dot and the name of the field: read it, change it, store it back
+		swarm[i].vy += gravity
+		swarm[i].x += swarm[i].vx
+		swarm[i].y += swarm[i].vy
+		swarm[i].age++
+		# young particles are yellow, old ones fade to red
+		fade = 255 - swarm[i].age * 3
+		if fade < 0 then fade = 0
+		color rgb(255, fade, 0)
+		circle swarm[i].x, swarm[i].y, 3
+		if swarm[i].y > 400 then call launch(swarm, i)
+	next i
+	refresh
+end while

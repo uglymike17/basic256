@@ -1,0 +1,7 @@
+# compile error test: TYPE inside an IF block
+# expect: COMPILE ERROR on line 4: TYPE must be declared on its own, outside any FUNCTION, SUBROUTINE, IF or loop.
+if 1 then
+	type Particle
+		x
+	end type
+end if

@@ -1,0 +1,7 @@
+# compile error test: a field name no TYPE declares
+# expect: COMPILE ERROR on line 7: No TYPE declares a field named z.
+type Particle
+	x, y
+end type
+dim p as Particle
+p.z = 1

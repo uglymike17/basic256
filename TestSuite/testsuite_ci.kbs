@@ -152,6 +152,11 @@ call section("Map")
 include "testsuite_map_include.kbs"
 
 ###################################################
+call section("Records: TYPE ... END TYPE")
+###################################################
+include "testsuite_record_include.kbs"
+
+###################################################
 call section("Headless graphics: fractional coordinates and WINDOW")
 ###################################################
 # Unlike testsuite_graphics_include.kbs, which asks the user to confirm what

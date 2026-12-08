@@ -1,0 +1,6 @@
+# compile error test: a field declared twice in one TYPE
+# expect: COMPILE ERROR on line 5: Field x is declared twice in this TYPE.
+type Particle
+	x, y
+	x
+end type

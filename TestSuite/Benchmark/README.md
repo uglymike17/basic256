@@ -78,7 +78,8 @@ one- and two-dimensional array reads and writes, an insertion sort, the
 `SORT` statement on numbers, strings and a two-dimensional table, `MAT`
 add/transpose/multiply/invert, the `DOT`/`CROSS`/`NORM`/`UNIT` vector
 operators, string concatenation, search, replace, slicing, case conversion and
-number conversion, map insert and lookup, `NOISE` in one and two dimensions,
+number conversion, map insert and lookup, a particle update on parallel
+arrays and on an array of records, `NOISE` in one and two dimensions,
 `RAND`, file output and input, database insert and select, `PLOT`/`LINE`/
 `RECT`/`CIRCLE`/`STAMP`, `GETSLICE`/`PUTSLICE`, whole-frame drawing with
 `REFRESH`, sprite placement, collision and movement, and text output to both
@@ -87,6 +88,9 @@ the flowing pane and a `TEXTSCREEN` character grid.
 A few lines come in pairs on purpose, because the pair is the interesting part:
 
 * **`for`/`next` against `while`** -- the same count, two loop constructs.
+* **particle update on parallel arrays against an array of records** -- the
+  same 10,000 particles moved the same way, their numbers kept in four arrays
+  or together in one record each (`TYPE` ... `END TYPE`).
 * **graphics drawing against graphics frames** -- the cost of the drawing
   itself, then the cost of showing it with `REFRESH` every pass.
 * **database insert committing every row against one transaction** -- a commit

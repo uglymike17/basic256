@@ -1,0 +1,232 @@
+# testsuite_record_include section for BASIC256
+
+# Modification History
+# date		programmer	description
+# 20261208	m.vilain	records: TYPE ... END TYPE, DIM ... AS, fields
+
+currentsuite = "record"
+
+# a TYPE is declared once, at the top level, before it is used.  Fields are
+# written one or more to a line; a name ending in $ starts as "", the others
+# as 0.
+type Particle
+	x, y
+	vx, vy		# velocity
+	name$
+end type
+
+# keywords can be field names - after a dot they are always fields
+type Box
+	color, size, step
+endtype
+
+type World
+	player
+	score
+end type
+
+# --- defaults --------------------------------------------------------------
+dim recp as Particle
+call n("default numeric field", recp.x, 0)
+call s("default string field", recp.name$, "")
+call n("typeof a record", typeof(recp), TYPE_RECORD)
+call n("TYPE_RECORD is 7", TYPE_RECORD, 7)
+call boolean("assigned field", assigned(recp.x))
+
+# --- set, get and the compound operators -----------------------------------
+recp.x = 10 : recp.vx = 2
+recp.x += recp.vx
+call n("field +=", recp.x, 12)
+recp.x++
+call n("field ++", recp.x, 13)
+recp.y = 5
+recp.y--
+recp.y -= 1
+call n("field -- and -=", recp.y, 3)
+recp.y *= 4
+call n("field *=", recp.y, 12)
+recp.y /= 3
+call n("field /=", recp.y, 4)
+recp.y = 6
+recp.y &= 3
+call n("field &=", recp.y, 2)
+recp.y = 0
+recp.name$ = "a"
+recp.name$ += "b"
+call s("string field += keeps the order", recp.name$, "ab")
+recp.name$ ;= "c"
+call s("string field ;=", recp.name$, "abc")
+let recp.vy = 1.5
+call n("LET with a field", recp.vy, 1.5)
+recp.vy = 0
+call n("field in an expression", recp.x * 2 + recp.vx, 28)
+
+# --- a copy is a copy ------------------------------------------------------
+recq = recp
+recq.x = 99
+call n("assignment copies the record", recp.x, 13)
+call n("the copy has the new value", recq.x, 99)
+
+# --- the constructor -------------------------------------------------------
+recr = Particle()
+call n("constructor defaults", recr.y, 0)
+call n("typeof constructor", typeof(Particle()), TYPE_RECORD)
+
+# --- keywords as field names -----------------------------------------------
+dim recb as Box
+recb.color = 5 : recb.step = 2 : recb.size = 9
+call n("keyword field color", recb.color, 5)
+call n("keyword field step", recb.step, 2)
+call n("keyword field size", recb.size, 9)
+
+# --- arrays of records -----------------------------------------------------
+dim recs[5] as Particle
+recs[2].x = 7
+call n("array element field", recs[2].x, 7)
+call n("elements are independent", recs[3].x, 0)
+recs[2].x += 1
+call n("array field +=", recs[2].x, 8)
+recs[2].x++
+recs[2].x--
+call n("array field ++ and --", recs[2].x, 8)
+recs[2].name$ = "x"
+recs[2].name$ += "y"
+call s("array string field +=", recs[2].name$, "xy")
+recs[2].vx = 3
+recs[2].vx *= 2
+recs[2].vx -= 1
+recs[2].vx /= 5
+call n("array field *= -= /=", recs[2].vx, 1)
+reci = 2
+recs[reci].y = recs[reci].y + recs[reci].x
+call n("array field from an index variable", recs[2].y, 8)
+call n("length of an array of records", length(recs), 5)
+
+# 2-D array of records
+dim recg[3,4] as Particle
+recg[1,2].y = 4
+call n("2d array field", recg[1,2].y, 4)
+call n("2d other element", recg[2,1].y, 0)
+
+# DIM with a size in round brackets
+dim recold(3) as Particle
+recold[2].x = 1
+call n("dim (n) as", recold[2].x, 1)
+
+# REDIM keeps the old records and adds fresh ones
+redim recs[8] as Particle
+call n("redim keeps the old records", recs[2].x, 8)
+call s("redim keeps strings", recs[2].name$, "xy")
+call n("redim new element default", recs[7].x, 0)
+call n("redim new length", length(recs), 8)
+
+# a whole element copied out is a copy too
+rect1 = recs[2]
+rect1.x = 0
+call n("element copied out is a copy", recs[2].x, 8)
+recs[3] = rect1
+call n("record assigned into an element", recs[3].x, 0)
+call s("... with its other fields", recs[3].name$, "xy")
+
+# --- maps of records -------------------------------------------------------
+map recm
+recm["hero"] = Particle()
+recm["hero"].x = 3
+recm["hero"].x += 2
+call n("map element field", recm["hero"].x, 5)
+
+# --- records in records ----------------------------------------------------
+dim recw as World
+recw.player = Particle()
+recpl = recw.player
+recpl.x = 42
+recw.player = recpl
+call n("nested read chain", recw.player.x, 42)
+call n("a field can hold a record", typeof(recw.player), TYPE_RECORD)
+
+# --- functions: by value and by ref() ---------------------------------------
+function recbump(z)
+	z.x = z.x + 100
+	return z.x
+end function
+call n("by value result", recbump(recp), 113)
+call n("by value leaves the caller alone", recp.x, 13)
+
+subroutine recbumpref(ref(z))
+	z.x = z.x + 1
+end subroutine
+call recbumpref(recp)
+call n("ref() aliases the caller", recp.x, 14)
+
+function recmake(xx)
+	dim nr as Particle
+	nr.x = xx
+	return nr
+end function
+recr = recmake(77)
+call n("record returned from a function", recr.x, 77)
+
+# --- how a record prints ---------------------------------------------------
+recp.vy = 0
+call s("string() of a record", string(recp), 'Particle{x=14, y=0, vx=2, vy=0, name$="abc"}')
+recb.size = 0.5
+call s("string() with a float field", string(recb), 'Box{color=5, size=0.5, step=2}')
+
+# --- records are not numbers or text ----------------------------------------
+recerr = 0
+try
+	recz = recp + 1
+catch
+	recerr = lasterror
+end try
+call n("arithmetic on a record is an error", recerr, 144)
+recerr = 0
+try
+	if recp = recq then recz = 1
+catch
+	recerr = lasterror
+end try
+call n("comparing records is an error", recerr, 144)
+recerr = 0
+try
+	recz = serialize(recp)
+catch
+	recerr = lasterror
+end try
+call n("serialize of a record is an error", recerr, 145)
+recerr = 0
+try
+	recz = recp.color
+catch
+	recerr = lasterror
+end try
+call n("a field the record's type has not", recerr, 143)
+recerr = 0
+recnum = 5
+try
+	recz = recnum.x
+catch
+	recerr = lasterror
+end try
+call n("a field of something that is not a record", recerr, 142)
+recerr = 0
+try
+	recnum.x = 1
+catch
+	recerr = lasterror
+end try
+call n("setting a field of a number", recerr, 142)
+recerr = 0
+try
+	for each recf in recp
+	next recf
+catch
+	recerr = lasterror
+end try
+call n("for each over a record", recerr, 125)
+
+# --- TYPE did not take the name "type" away ---------------------------------
+type = 3
+call n("variable named type", type, 3)
+type += 1
+call n("variable named type +=", type, 4)

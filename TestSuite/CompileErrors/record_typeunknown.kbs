@@ -1,0 +1,6 @@
+# compile error test: DIM ... AS a type that was never declared
+# expect: COMPILE ERROR on line 6: Partcle is not a TYPE declared before this line.
+type Particle
+	x, y
+end type
+dim p as Partcle

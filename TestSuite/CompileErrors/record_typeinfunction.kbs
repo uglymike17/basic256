@@ -1,0 +1,8 @@
+# compile error test: TYPE inside a function
+# expect: COMPILE ERROR on line 4: TYPE must be declared on its own, outside any FUNCTION, SUBROUTINE, IF or loop.
+function f(a)
+	type Particle
+		x
+	end type
+	return a
+end function

@@ -1,0 +1,8 @@
+# compile error test: the same TYPE declared twice
+# expect: COMPILE ERROR on line 6: The name Particle is already used by a TYPE, FUNCTION, SUBROUTINE or label.
+type Particle
+	x, y
+end type
+type Particle
+	z
+end type

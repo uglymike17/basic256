@@ -1,0 +1,4 @@
+# compile error test: END TYPE without TYPE
+# expect: COMPILE ERROR on line 4: END TYPE without matching TYPE.
+print 1
+end type

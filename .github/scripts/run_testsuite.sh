@@ -13,6 +13,10 @@
 # literal word "fail" and for the final "BASIC256_TESTSUITE_CI_PASSED"
 # marker, in addition to the exit code (which still catches a genuine
 # interpreter crash/script-load error).
+#
+# Then each program in TestSuite/CompileErrors must stop with exactly the
+# COMPILE ERROR its "# expect:" line names: compile errors cannot be caught
+# from inside a BASIC-256 program, so they are tested one program each.
 # ─────────────────────────────────────────────────────────────────────────────
 set -uo pipefail
 
@@ -76,6 +80,21 @@ if ! grep -q "BASIC256_TESTSUITE_CI_PASSED" "${LOG_FILE}"; then
 fi
 
 rm -f "${LOG_FILE}"
+
+echo "==> Checking the programs in TestSuite/CompileErrors"
+for f in "${TESTSUITE_DIR}"/CompileErrors/*.kbs; do
+    name="$(basename "${f}")"
+    expect="$(grep -m1 '^# expect: ' "${f}" | tr -d '\r' | sed 's/^# expect: //')"
+    got="$(cd "${TESTSUITE_DIR}/CompileErrors" && "${BASIC256_BIN}" -s "${name}" 2>&1 </dev/null | tr -d '\r' | grep -m1 'COMPILE ERROR')"
+    if [ -n "${expect}" ] && [ "${got}" = "${expect}" ]; then
+        echo "pass  ${name}"
+    else
+        echo "FAIL  ${name}"
+        echo "      expected: ${expect}"
+        echo "      got:      ${got}"
+        FAILED=1
+    fi
+done
 
 if [ "${FAILED}" -ne 0 ]; then
     exit 1
