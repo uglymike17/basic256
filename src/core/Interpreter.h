@@ -347,6 +347,12 @@ class Interpreter : public QThread
 		void watchvariable(bool, int, int, int);
 		void watchvariable(bool, int, QString);
 		void watchdecurse(bool);
+		// the field of a record for the field opcodes, or NULL with the
+		// error queued; var, x and y only name the culprit in the message
+		DataElement *recordField(DataElement *rec, int field, int var, int x = -1, int y = -1);
+		// the element of an array or map the ARR_F opcodes address, or NULL
+		// with the error queued; r and c come back for the watch window
+		DataElement *recordElement(int var, DataElement *row, DataElement *col, int &r, int &c, QString &key);
 		void watchallvariables();
 		bool skipWatch();
 		void debugWait(bool);

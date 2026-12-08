@@ -513,7 +513,12 @@ QString Error::getErrorMessage(char **symtable) {
 			errormessage = tr("HSV needs a hue from 0 to 360, and saturation, value and alpha from 0 to 100");
 			break;
 		case ERROR_NOTRECORD:
-			errormessage = tr("Variable %VARNAME% is not a record");
+			if (var >= 0) {
+				errormessage = tr("Variable %VARNAME% is not a record");
+			} else {
+				// a later link of a chain such as a.b.c - the extra text is the field
+				errormessage = tr("Value is not a record");
+			}
 			break;
 		case ERROR_RECORDFIELD:
 			// the extra text is "type<TAB>field" - see Interpreter::recordFieldError()

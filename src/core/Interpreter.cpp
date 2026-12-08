@@ -319,6 +319,11 @@ QString Interpreter::opname(int op) {
 	case OP_RECT : return QString("OP_RECT");
 	case OP_REDIM : return QString("OP_REDIM");
 	case OP_REC_NEW : return QString("OP_REC_NEW");
+	case OP_FIELD_GET : return QString("OP_FIELD_GET");
+	case OP_VAR_FGET : return QString("OP_VAR_FGET");
+	case OP_VAR_FSET : return QString("OP_VAR_FSET");
+	case OP_ARR_FGET : return QString("OP_ARR_FGET");
+	case OP_ARR_FSET : return QString("OP_ARR_FSET");
 	case OP_REFRESH : return QString("OP_REFRESH");
 	case OP_REGEXMINIMAL : return QString("OP_REGEXMINIMAL");
 	case OP_REPLACE : return QString("OP_REPLACE");
@@ -569,6 +574,48 @@ void Interpreter::watchvariable(bool doit, int i, QString k) {
 		}
 		emit(varWinAssign(&variables, varnum, level, k));
 	}
+}
+
+DataElement *Interpreter::recordField(DataElement *rec, int field, int var, int x, int y) {
+	DataElement *f = rec ? rec->recordGetField(field) : NULL;		// DONT RELEASE
+	if (!f) {
+		const int err = DataElement::getError(true);
+		if (err == ERROR_RECORDFIELD) {
+			// "type<TAB>field" - Error::getErrorMessage() builds the sentence
+			const RecordTypeInfo *info = RecordRegistry::type(rec->recordTypeIndex());
+			error->q(ERROR_RECORDFIELD, var, x, y, (info ? info->name : QStringLiteral("?")) + QLatin1Char('\t') + RecordRegistry::fieldName(field));
+		} else if (var >= 0) {
+			error->q(ERROR_NOTRECORD, var, x, y, QString());
+		} else {
+			// a link further down a chain, a.b.c: there is no variable to name
+			error->q(ERROR_NOTRECORD, QStringLiteral(".") + RecordRegistry::fieldName(field));
+		}
+	}
+	return f;
+}
+
+DataElement *Interpreter::recordElement(int var, DataElement *row, DataElement *col, int &r, int &c, QString &key) {
+	// mirrors OP_ARR_GET: arraybase, clamping, and the map key from col
+	DataElement *vdata = variables->getData(var);			// DONT RELEASE
+	DataElement *el = NULL;
+	switch (DataElement::getType(vdata)) {
+		case T_ARRAY:
+			c = convert->getInt(col) - arraybase;
+			r = convert->getInt(row) - arraybase;
+			if (c<0) c=0;
+			if (r<0) r=0;
+			el = vdata->arrayGetData(r, c);		// DONT RELEASE
+			if (DataElement::getError()) {error->q(DataElement::getError(true),var,r+arraybase,c+arraybase);}
+			break;
+		case T_MAP:
+			key = convert->getString(col);
+			el = vdata->mapGetData(key);			// DONT RELEASE
+			if (DataElement::getError()) {error->q(DataElement::getError(true),var);}
+			break;
+		default:
+			error->q(ERROR_ARRAYORMAPEXPR);
+	}
+	return el;
 }
 
 void Interpreter::watchdecurse(bool doit) {
@@ -1994,6 +2041,68 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 				}
 				break;
 
+				// record fields - i is the variable, i2 the field's symbol.  The
+				// field is read or written where it lives, so a field of an
+				// array element costs no copy of the record around it.
+				case OP_VAR_FGET: {
+					DataElement *f = recordField(variables->getData(i), i2, i);		// DONT RELEASE
+					if (!f) {
+						stack->pushUnassigned();
+					} else if (DataElement::getType(f)==T_UNASSIGNED) {
+						error->q(ERROR_VARNOTASSIGNED,i);
+						stack->pushUnassigned();
+					} else {
+						stack->pushDE(f);
+					}
+				}
+				break;
+
+				case OP_VAR_FSET: {
+					DataElement *e = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *f = recordField(variables->getData(i), i2, i);		// DONT RELEASE
+					if (f) {
+						f->copy(e);
+						watchvariable(debugMode, i);
+					}
+				}
+				break;
+
+				case OP_ARR_FGET: {
+					// borrowed: both are read before anything is pushed
+					DataElement *col = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *row = stack->popDEborrow();		// DO NOT RELEASE
+					int r = -1, c = -1;
+					QString key;
+					DataElement *el = recordElement(i, row, col, r, c, key);		// DONT RELEASE
+					DataElement *f = el ? recordField(el, i2, i, r>=0?r+arraybase:-1, c>=0?c+arraybase:-1) : NULL;
+					if (f && DataElement::getType(f)!=T_UNASSIGNED) {
+						stack->pushDE(f);
+					} else {
+						stack->pushUnassigned();
+					}
+				}
+				break;
+
+				case OP_ARR_FSET: {
+					// borrowed: nothing is pushed before the last read of them
+					DataElement *e = stack->popDEborrow();			// DO NOT RELEASE
+					DataElement *col = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *row = stack->popDEborrow();		// DO NOT RELEASE
+					int r = -1, c = -1;
+					QString key;
+					DataElement *el = recordElement(i, row, col, r, c, key);		// DONT RELEASE
+					DataElement *f = el ? recordField(el, i2, i, r>=0?r+arraybase:-1, c>=0?c+arraybase:-1) : NULL;
+					if (f) {
+						f->copy(e);
+						if (r >= 0) {
+							watchvariable(debugMode, i, r, c);
+						} else {
+							watchvariable(debugMode, i, key);
+						}
+					}
+				}
+				break;
+
 				// add additional optype var_var here
 
 			}
@@ -2593,6 +2702,20 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 					DataElement d;
 					d.recordNew(i);
 					stack->pushDE(&d);
+				}
+				break;
+
+				case OP_FIELD_GET: {
+					// field i of the record on the stack - the second and later
+					// links of a chain such as world.player.x
+					DataElement *d = stack->popDE();			// RELEASE
+					DataElement *f = recordField(d, i, -1);		// DONT RELEASE
+					if (f && DataElement::getType(f)!=T_UNASSIGNED) {
+						stack->pushDE(f);
+					} else {
+						stack->pushUnassigned();
+					}
+					delete d;
 				}
 				break;
 

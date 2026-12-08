@@ -284,6 +284,10 @@
 		return 0;
 	}
 
+	// a field name after a dot must be declared by some TYPE above it - the
+	// compiler cannot know the type of the record, but it can catch a typo
+	#define CHECKFIELD(sym) if (!isDeclaredField(sym)) { errorsymbol = (sym); errorcode = COMPERR_FIELDUNKNOWN; return -1; }
+
 	int newRecordType(int symbol) {
 		recordtypes = growArray(recordtypes, &maxrecordtypes, numrecordtypes + 1, sizeof(struct recordtype));
 		recordtypes[numrecordtypes].namesymbol = symbol;
@@ -1183,6 +1187,9 @@
 %token B256AS
 %token B256TYPE_RECORD
 
+/* varfield/arrfield: the field's symbol; the variable is on varnumber[] */
+%type <number> varfield arrfield
+
 
 %right ','
 %left B256IN
@@ -1523,6 +1530,38 @@ expr:
 	| expr_dataelement
 	| array_element {
 		addIntOp(OP_ARR_GET, varnumber[--nvarnumber]);
+	}
+	| fieldaccess
+	;
+
+/* record fields: p.x, a[i].x, m["k"].x, and reading down a chain w.p.x.
+   varfield and arrfield emit nothing themselves - the field is read or
+   written by one opcode once the statement knows which it is, so the record
+   is never copied to reach one of its fields. */
+varfield:
+	variable B256FIELD {
+		CHECKFIELD($2);
+		$$ = $2;
+	}
+	;
+
+arrfield:
+	array_element B256FIELD {
+		CHECKFIELD($2);
+		$$ = $2;
+	}
+	;
+
+fieldaccess:
+	varfield {
+		addIntIntOp(OP_VAR_FGET, varnumber[--nvarnumber], $1);
+	}
+	| arrfield {
+		addIntIntOp(OP_ARR_FGET, varnumber[--nvarnumber], $1);
+	}
+	| fieldaccess B256FIELD {
+		CHECKFIELD($2);
+		addIntOp(OP_FIELD_GET, $2);
 	}
 	;
 
@@ -2515,6 +2554,12 @@ expr_numeric:
 	| B256ASSIGNED '(' array_element ')' {
 		addIntOp(OP_ARR_ASSIGNED, varnumber[--nvarnumber]);
 	}
+	| B256ASSIGNED '(' fieldaccess ')' {
+		// a field reads as unassigned only after an error; ask its type
+		addOp(OP_TYPEOF);
+		addIntOp(OP_PUSHINT, T_UNASSIGNED);
+		addOp(OP_NEQUAL);
+	}
 	| variable array_size {
 		addIntOp(OP_ALEN, varnumber[--nvarnumber]);
 	}
@@ -3225,9 +3270,11 @@ whilestmt: 		B256WHILE {
 letstmt:	B256LET assign
 			| B256LET arrayassign
 			| B256LET arrayelementassign
+			| B256LET fieldassign
 			| assign
 			| arrayassign
 			| arrayelementassign
+			| fieldassign
 			;
 
 mapstmt: 	B256MAP functionvariables {
@@ -3577,6 +3624,164 @@ arrayelementassign:
 			}
 			;
 			
+/* assign to a record field - each alternative mirrors the matching one of
+   assign (for var.field) or arrayelementassign (for a[r,c].field), with the
+   field opcodes in place of OP_VAR_GET/SET and OP_ARR_GET/SET */
+fieldassign:
+			varfield '=' expr {
+				addIntIntOp(OP_VAR_FSET, varnumber[--nvarnumber], $1);
+			}
+			| varfield B256ADD1 {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addIntOp(OP_PUSHINT,1);
+				addOp(OP_ADD);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256SUB1 {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addIntOp(OP_PUSHINT,-1);
+				addOp(OP_ADD);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256ADDEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);			// old value first, so "x" += "y" is "xy"
+				addOp(OP_ADD);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256SUBEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);
+				addOp(OP_SUB);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256MULEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_MUL);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256DIVEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);
+				addOp(OP_DIV);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256AMPEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);
+				addOp(OP_BINARYAND);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256SEMICOLONEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);
+				addOp(OP_CONCATENATE);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| arrfield '=' expr {
+				addIntIntOp(OP_ARR_FSET, varnumber[--nvarnumber], $1);
+			}
+			| arrfield B256ADD1 {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKDUP2);			// save indexes
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addIntOp(OP_PUSHINT,1);
+				addOp(OP_ADD);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256SUB1 {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKDUP2);			// save indexes
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addIntOp(OP_PUSHINT,-1);
+				addOp(OP_ADD);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256ADDEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);			// old value first, so "x" += "y" is "xy"
+				addOp(OP_ADD);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256SUBEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);
+				addOp(OP_SUB);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256MULEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_MUL);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256DIVEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);
+				addOp(OP_DIV);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256AMPEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);
+				addOp(OP_BINARYAND);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256SEMICOLONEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);
+				addOp(OP_CONCATENATE);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			/* a.b.c = ... is not in this version: the error says what to do */
+			| fieldaccess B256FIELD fieldassignop {
+				errorcode = COMPERR_FIELDCHAINASSIGN;
+				return -1;
+			}
+			;
+
+fieldassignop:
+			'=' | B256ADD1 | B256SUB1 | B256ADDEQUAL | B256SUBEQUAL | B256MULEQUAL
+			| B256DIVEQUAL | B256AMPEQUAL | B256SEMICOLONEQUAL
+			;
+
 /* assign an entire array in one statement */
 arrayassign:
 			variable_a B256FILL expr {

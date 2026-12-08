@@ -389,11 +389,17 @@
 #define OP_ARRAYADD				OPTYPE_VARIABLE + 0x00001e
 
 #define OP_FOREACH				OPTYPE_VAR_VAR + 0x000000
+// record fields: the first word is the variable, the second the field's symbol
+#define OP_VAR_FGET				OPTYPE_VAR_VAR + 0x000001	// push var.field
+#define OP_VAR_FSET				OPTYPE_VAR_VAR + 0x000002	// var.field = value popped
+#define OP_ARR_FGET				OPTYPE_VAR_VAR + 0x000003	// row,col -> push var[row,col].field (map: col is the key)
+#define OP_ARR_FSET				OPTYPE_VAR_VAR + 0x000004	// row,col,value -> var[row,col].field = value
 
 #define OP_PUSHINT 				OPTYPE_INT + 0x000000
 #define OP_CURRLINE 			OPTYPE_INT + 0x000001
 #define OP_RESTORELINE 			OPTYPE_INT + 0x000002	// the calling line again, after a call returns
 #define OP_REC_NEW				OPTYPE_INT + 0x000003	// push a new record of type index n, every field at its default
+#define OP_FIELD_GET			OPTYPE_INT + 0x000004	// record -> its field n (the 2nd and later links of a.b.c)
 
 #define OP_PUSHFLOAT 			OPTYPE_FLOAT + 0x000000
 
