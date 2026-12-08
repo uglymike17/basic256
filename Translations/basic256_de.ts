@@ -2075,6 +2075,10 @@ Bitte die Drucker-Einstellungen überprüfen.</translation>
         <source>... %1 more not shown</source>
         <translation>... %1 weitere nicht angezeigt</translation>
     </message>
+    <message>
+        <source>Type: Record</source>
+        <translation>Typ: Record</translation>
+    </message>
 </context>
 <context>
     <name>SettingsBrowser</name>
@@ -2149,6 +2153,18 @@ Bitte die Drucker-Einstellungen überprüfen.</translation>
         <source>global %1</source>
         <translation>%1 (global)</translation>
     </message>
+    <message>
+        <source>record type</source>
+        <translation>Recordtyp</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>Feld von %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>Array von %1</translation>
+    </message>
 </context>
 <context>
     <name>CodeHints</name>
@@ -2211,6 +2227,22 @@ Bitte die Drucker-Einstellungen überprüfen.</translation>
     <message>
         <source>first used on %1</source>
         <translation>zuerst verwendet in %1</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>Feld von %1</translation>
+    </message>
+    <message>
+        <source>record type, %1</source>
+        <translation>Recordtyp, %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>Array von %1</translation>
+    </message>
+    <message>
+        <source>record of type %1</source>
+        <translation>Record vom Typ %1</translation>
     </message>
 </context>
 <context>

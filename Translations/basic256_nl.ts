@@ -1860,6 +1860,10 @@ Check uw printer instelling.</translation>
         <source>... %1 more not shown</source>
         <translation>... %1 meer niet getoond</translation>
     </message>
+    <message>
+        <source>Type: Record</source>
+        <translation>Type: record</translation>
+    </message>
 </context>
 <context>
     <name>SettingsBrowser</name>
@@ -1934,6 +1938,18 @@ Check uw printer instelling.</translation>
         <source>global %1</source>
         <translation>%1 (globaal)</translation>
     </message>
+    <message>
+        <source>record type</source>
+        <translation>recordtype</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>veld van %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>array van %1</translation>
+    </message>
 </context>
 <context>
     <name>CodeHints</name>
@@ -1996,6 +2012,22 @@ Check uw printer instelling.</translation>
     <message>
         <source>first used on %1</source>
         <translation>voor het eerst gebruikt op %1</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>veld van %1</translation>
+    </message>
+    <message>
+        <source>record type, %1</source>
+        <translation>recordtype, %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>array van %1</translation>
+    </message>
+    <message>
+        <source>record of type %1</source>
+        <translation>record van type %1</translation>
     </message>
 </context>
 <context>

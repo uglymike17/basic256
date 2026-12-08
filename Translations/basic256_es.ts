@@ -1796,6 +1796,10 @@ Por favor, comprueba la configuración de la impresora.</translation>
         <source>... %1 more not shown</source>
         <translation>... %1 más sin mostrar</translation>
     </message>
+    <message>
+        <source>Type: Record</source>
+        <translation>Tipo: registro</translation>
+    </message>
 </context>
 <context>
     <name>SettingsBrowser</name>
@@ -1870,6 +1874,18 @@ Por favor, comprueba la configuración de la impresora.</translation>
         <source>global %1</source>
         <translation>%1 (global)</translation>
     </message>
+    <message>
+        <source>record type</source>
+        <translation>tipo de registro</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>campo de %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>array de %1</translation>
+    </message>
 </context>
 <context>
     <name>CodeHints</name>
@@ -1932,6 +1948,22 @@ Por favor, comprueba la configuración de la impresora.</translation>
     <message>
         <source>first used on %1</source>
         <translation>usada por primera vez en %1</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>campo de %1</translation>
+    </message>
+    <message>
+        <source>record type, %1</source>
+        <translation>tipo de registro, %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>array de %1</translation>
+    </message>
+    <message>
+        <source>record of type %1</source>
+        <translation>registro de tipo %1</translation>
     </message>
 </context>
 <context>

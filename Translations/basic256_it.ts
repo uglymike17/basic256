@@ -857,6 +857,50 @@
         <source>Error in bytecode during label referencing at line </source>
         <translation>Errore nel bytecode durante referenziazione di una label alla riga </translation>
     </message>
+    <message>
+        <source>No TYPE declares a field named %1</source>
+        <translation>Nessun TYPE dichiara un campo di nome %1</translation>
+    </message>
+    <message>
+        <source>%1 is not a TYPE declared before this line</source>
+        <translation>%1 non è un TYPE dichiarato prima di questa riga</translation>
+    </message>
+    <message>
+        <source>TYPE must be declared on its own, outside any FUNCTION, SUBROUTINE, IF or loop</source>
+        <translation>Un TYPE va dichiarato a sé, fuori da qualsiasi FUNCTION, SUBROUTINE, IF o loop</translation>
+    </message>
+    <message>
+        <source>The name %1 is already used by a TYPE, FUNCTION, SUBROUTINE or label</source>
+        <translation>Il nome %1 è già usato da un TYPE, una FUNCTION, una SUBROUTINE o una label</translation>
+    </message>
+    <message>
+        <source>Field %1 is declared twice in this TYPE</source>
+        <translation>Il campo %1 è dichiarato due volte in questo TYPE</translation>
+    </message>
+    <message>
+        <source>TYPE %1 has no fields</source>
+        <translation>Il TYPE %1 non ha campi</translation>
+    </message>
+    <message>
+        <source>Only field names, separated by commas, can be written inside a TYPE</source>
+        <translation>All'interno di un TYPE si possono scrivere solo nomi di campi, separati da virgole</translation>
+    </message>
+    <message>
+        <source>Assign to a nested field by copying the inner record out, changing it and assigning it back</source>
+        <translation>Per assegnare un campo annidato, copiare fuori il record interno, modificarlo e riassegnarlo</translation>
+    </message>
+    <message>
+        <source>TYPE without matching END TYPE statement</source>
+        <translation>TYPE senza istruzione END TYPE corrispondente</translation>
+    </message>
+    <message>
+        <source>END TYPE without matching TYPE</source>
+        <translation>END TYPE senza TYPE corrispondente</translation>
+    </message>
+    <message>
+        <source>Record constructors take no arguments in this version</source>
+        <translation>In questa versione i costruttori di record non accettano argomenti</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -1990,6 +2034,10 @@ Controllare le impostazione della stampante.</translation>
         <source>... %1 more not shown</source>
         <translation>... altri %1 non mostrati</translation>
     </message>
+    <message>
+        <source>Type: Record</source>
+        <translation>Tipo: record</translation>
+    </message>
 </context>
 <context>
     <name>SettingsBrowser</name>
@@ -2064,6 +2112,18 @@ Controllare le impostazione della stampante.</translation>
         <source>global %1</source>
         <translation>%1 (globale)</translation>
     </message>
+    <message>
+        <source>record type</source>
+        <translation>tipo record</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>campo di %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>array di %1</translation>
+    </message>
 </context>
 <context>
     <name>CodeHints</name>
@@ -2126,6 +2186,22 @@ Controllare le impostazione della stampante.</translation>
     <message>
         <source>first used on %1</source>
         <translation>usata la prima volta in %1</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>campo di %1</translation>
+    </message>
+    <message>
+        <source>record type, %1</source>
+        <translation>tipo record, %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>array di %1</translation>
+    </message>
+    <message>
+        <source>record of type %1</source>
+        <translation>record di tipo %1</translation>
     </message>
 </context>
 <context>

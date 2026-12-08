@@ -1880,6 +1880,10 @@ Please check your printer settings.</source>
         <source>... %1 more not shown</source>
         <translation>... ещё %1 не показано</translation>
     </message>
+    <message>
+        <source>Type: Record</source>
+        <translation>Тип: запись</translation>
+    </message>
 </context>
 <context>
     <name>SettingsBrowser</name>
@@ -1954,6 +1958,18 @@ Please check your printer settings.</source>
         <source>global %1</source>
         <translation>%1 (глоб.)</translation>
     </message>
+    <message>
+        <source>record type</source>
+        <translation>тип записи</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>поле типа %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>массив типа %1</translation>
+    </message>
 </context>
 <context>
     <name>CodeHints</name>
@@ -2016,6 +2032,22 @@ Please check your printer settings.</source>
     <message>
         <source>first used on %1</source>
         <translation>впервые используется: %1</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>поле типа %1</translation>
+    </message>
+    <message>
+        <source>record type, %1</source>
+        <translation>тип записи, %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>массив типа %1</translation>
+    </message>
+    <message>
+        <source>record of type %1</source>
+        <translation>запись типа %1</translation>
     </message>
 </context>
 <context>

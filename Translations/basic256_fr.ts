@@ -1798,6 +1798,10 @@ Please check your printer settings.</source>
         <source>... %1 more not shown</source>
         <translation>... %1 de plus non affichés</translation>
     </message>
+    <message>
+        <source>Type: Record</source>
+        <translation>Type : enregistrement</translation>
+    </message>
 </context>
 <context>
     <name>SettingsBrowser</name>
@@ -1872,6 +1876,18 @@ Please check your printer settings.</source>
         <source>global %1</source>
         <translation>%1, portée globale</translation>
     </message>
+    <message>
+        <source>record type</source>
+        <translation>type d'enregistrement</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>champ de %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>tableau de %1</translation>
+    </message>
 </context>
 <context>
     <name>CodeHints</name>
@@ -1934,6 +1950,22 @@ Please check your printer settings.</source>
     <message>
         <source>first used on %1</source>
         <translation>première utilisation : %1</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>champ de %1</translation>
+    </message>
+    <message>
+        <source>record type, %1</source>
+        <translation>type d'enregistrement, %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>tableau de %1</translation>
+    </message>
+    <message>
+        <source>record of type %1</source>
+        <translation>enregistrement de type %1</translation>
     </message>
 </context>
 <context>
