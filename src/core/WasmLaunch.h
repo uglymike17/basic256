@@ -104,6 +104,15 @@ Request parseQuery();
 // loaded (unknown example, undecodable base64, fetch/CORS/HTTP failure).
 void resolve(const Request &req, std::function<void(bool ok, QByteArray source)> done);
 
+// Write a line to the browser's developer console, prefixed "BASIC256: ".
+// The page itself is a canvas, so this is the only place a test (or anyone
+// with the developer tools open) can read what happened: the CI smoke test
+// (.github/scripts/wasm_smoke_test.mjs) waits for "run started" and fails on
+// any console error. Level: Log -> console.log, Warn -> console.warn,
+// Error -> console.error. Safe from any thread.
+enum class ConsoleLevel { Log, Warn, Error };
+void consoleLog(ConsoleLevel level, const QString &text);
+
 } // namespace WasmLaunch
 
 #endif // Q_OS_WASM
