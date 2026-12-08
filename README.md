@@ -96,6 +96,22 @@ The browser runs inside a sandbox, so some desktop features are unavailable:
 
 ## What's new
 
+### BASIC256 2.3.3
+
+#### 🐞 Debugger
+- **Pause (F6):** *Run/Pause* stops a running program at its next line, so it can be looked at and then stepped, run on or stopped like a Debug run. The Variable Watch window fills in with every variable as the program pauses.
+- **Step Over (F10) & Step Out (Shift+F11):** Step Over runs the current line, including any `GOSUB`, subroutine or function it calls, and stops at the next line. Step Out runs on until the current `GOSUB`, subroutine or function returns and stops back on the line that called it. Both still stop at a breakpoint on the way.
+- **Stop on Error:** A Debug run that hits an error stops on the line with the error instead of ending, so the variables can still be inspected. A normal Run, and errors caught with `TRY`/`CATCH` or `ONERROR`, are unchanged.
+- **Faster Run to:** With the debug speed in Preferences at *Fast*, *Run to* reaches the breakpoint at full speed. When the debugger stops, an Edit window hidden with `EDITVISIBLE 0` is shown again with the current line in view.
+- **Variable Watch:** Shows the first 1000 elements of an array or map and the first 1000 characters of a string, so a huge value no longer holds up a Debug run. Map elements appear as they are assigned.
+
+#### 🌐 Help
+- **F1 in Your Language:** F1 opens the help page for the word under the cursor in the IDE's language — Dutch, French, German, Hindi, Italian, Portuguese, Russian or Spanish — now that [doc.basic256.org](https://doc.basic256.org) has every keyword page in each of them.
+
+#### ⚙️ Fixes
+- **Compiler:** Running a program many times in one IDE session no longer leads to false compile errors such as "CONTINUE DO without matching DO" (each `FOR`…`NEXT` used to leave an entry behind on the parser's stack).
+- **BasicPaint:** The circle sizing outline no longer leaves traces on the canvas.
+
 ### BASIC256 2.3.2
 
 #### 🌐 Languages
