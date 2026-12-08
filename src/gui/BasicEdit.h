@@ -131,8 +131,10 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 		// cursor leaves it; -1 = none
 		int editingLine = -1;
 		bool hideDiagnostic(int line) const;
-		const int STATECLEAR = -1;
-		const int STATEBREAKPOINT = 1;
+		// the breakpoint is one bit of the block's user state, which the
+		// syntax highlighter shares (EditSyntaxHighlighter::BlockState)
+		static bool hasBreakPoint(const QTextBlock &block);
+		static void setBreakPoint(QTextBlock block, bool on);
 		int currentLine;
 		int startPos;
 		int linePos;

@@ -371,8 +371,13 @@ def parse_lexer():
                          "qregex": r"\brem\b|#"}
     tokens["B256INCLUDE"] = {"spellings": ["include"], "match": [], "noargColon": False,
                              "qregex": r"^[ \t]*include\b"}
+    # TYPE starts a record declaration only as "type Name" at the start of a
+    # line; anywhere else "type" is an ordinary name
+    tokens["B256TYPEDEF"] = {"spellings": ["type"], "match": [], "noargColon": False,
+                             "qregex": r"type"}
     report["lexer: spelling not derived"] = [r for r in report["lexer: spelling not derived"]
-                                             if not r.startswith("B256REM ")]
+                                             if not r.startswith("B256REM ")
+                                             and not r.startswith("B256TYPEDEF ")]
     return tokens
 
 

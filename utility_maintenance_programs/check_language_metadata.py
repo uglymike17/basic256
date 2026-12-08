@@ -148,11 +148,12 @@ def check_keywords(meta):
                 error("%s: grammar form %s (%s) has no metadata form" % (name, g, k))
 
         # a statement that may stand alone needs the {stmt}":" lexer rule
+        # (TYPE is never alone: it is a declaration only as "type Name")
         # (only rules the statement rule lists itself: SORT's ASCENDING is
         # never at the start of a line)
         alone = [f for f in gforms if f["context"] == "statement" and f["rule"] in top_statements
                  and not f["slots"] and not any(isinstance(i, dict) for i in f["items"])]
-        if alone and tok in lex and not lex[tok]["noargColon"] and tok not in ("B256REM", "B256INCLUDE"):
+        if alone and tok in lex and not lex[tok]["noargColon"] and tok not in ("B256REM", "B256INCLUDE", "B256TYPEDEF"):
             error("%s: can be used without arguments but basicParse.l has no {%s}\":\" rule, "
                   "so '%s:' at the start of a line is read as a label"
                   % (name, name.replace(" ", ""), e["spellings"][0]))

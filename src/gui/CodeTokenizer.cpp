@@ -40,11 +40,12 @@ const QRegularExpression &numberPattern() {
 
 }
 
-QVector<CodeToken> CodeTokenizer::tokenize(const QString &line) {
+QVector<CodeToken> CodeTokenizer::tokenize(const QString &line, bool *typeBody) {
 	QVector<CodeToken> tokens;
 	const LanguageMetadata &meta = LanguageMetadata::instance();
 	const int n = line.size();
 	bool onlyBlanksBefore = true;
+	bool inBody = typeBody && *typeBody;
 	int i = 0;
 	while (i < n) {
 		const QChar c = line.at(i);
@@ -111,6 +112,56 @@ QVector<CodeToken> CodeTokenizer::tokenize(const QString &line) {
 		const LanguageEntry *entry = meta.lookupWord(word);
 		int len = end - i;
 
+		// a word after a dot is a field of a record ("p.x", "b.color")
+		if (i > 0 && line.at(i - 1) == QLatin1Char('.')) {
+			tokens.append({CodeToken::Identifier, i, len, nullptr});
+			i = end;
+			continue;
+		}
+
+		// inside TYPE ... END TYPE every word is a field name but END TYPE
+		if (inBody) {
+			const LanguageEntry *endType = nullptr;
+			int endLen = len;
+			for (const LanguageMetadata::MultiWord &mw : meta.multiWords(word)) {
+				if (mw.entry->token != QLatin1String("B256ENDTYPE")) continue;
+				QRegularExpressionMatch m = mw.pattern.match(line, i, QRegularExpression::NormalMatch,
+					QRegularExpression::AnchorAtOffsetMatchOption);
+				int after = i + m.capturedLength();
+				if (m.hasMatch() && !(after < n && isWordChar(line.at(after)))) {
+					endType = mw.entry;
+					endLen = m.capturedLength();
+				}
+			}
+			if (!endType && entry && entry->token == QLatin1String("B256ENDTYPE")) endType = entry;	// "endtype"
+			if (endType) {
+				tokens.append({CodeToken::Keyword, i, endLen, endType});
+				inBody = false;
+				i += endLen;
+			} else {
+				tokens.append({CodeToken::Identifier, i, len, nullptr});
+				i = end;
+			}
+			continue;
+		}
+
+		// TYPE declares a record type only as "type Name" opening a line;
+		// anywhere else "type" is an ordinary variable name
+		if (entry && entry->token == QLatin1String("B256TYPEDEF")) {
+			int j = end;
+			while (j < n && isBlank(line.at(j))) j++;
+			if (lineStart && j > end && j < n && isWordStart(line.at(j))) {
+				tokens.append({CodeToken::Keyword, i, len, entry});
+				int k = j + 1;
+				while (k < n && isWordChar(line.at(k))) k++;
+				tokens.append({CodeToken::Identifier, j, k - j, nullptr});
+				inBody = true;
+				i = k;
+				continue;
+			}
+			entry = nullptr;
+		}
+
 		// "name:" opening a line is a label - except for the statements that may
 		// stand alone, whose {stmt}":" rule wins the tie in the lexer
 		if (lineStart && end < n && line.at(end) == QLatin1Char(':') && !(entry && entry->noArgsColonRule)) {
@@ -138,6 +189,7 @@ QVector<CodeToken> CodeTokenizer::tokenize(const QString &line) {
 		tokens.append({type, i, len, entry});
 		i += len;
 	}
+	if (typeBody) *typeBody = inBody;
 	return tokens;
 }
 

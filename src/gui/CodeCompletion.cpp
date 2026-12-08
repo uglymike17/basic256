@@ -173,6 +173,8 @@ void addSymbols(QVector<CompletionItem> &out, const QVector<ProgramSymbol> &visi
 		|| w == CompletionContext::Statement;
 	const bool funcs = w == CompletionContext::Statement || w == CompletionContext::Expression;
 	const bool vars = funcs || w == CompletionContext::Variable;
+	// a record type: its name after AS, its constructor Type() in an expression
+	const bool types = w == CompletionContext::TypeName || w == CompletionContext::Expression;
 
 	QSet<QString> seen;		// a variable is listed once, whatever its scopes
 	for (const ProgramSymbol &s : visible) {
@@ -221,7 +223,17 @@ void addSymbols(QVector<CompletionItem> &out, const QVector<ProgramSymbol> &visi
 			item.insert = s.name;
 			item.detail = s.array ? tr("array") : tr("variable");
 			if (s.global) item.detail = tr("global %1").arg(item.detail);
+			if (!s.recordType.isEmpty()) item.detail = s.array ? tr("array of %1").arg(s.recordType) : s.recordType;
 			item.tooltip = s.name + (s.array ? QStringLiteral("[]") : QString());
+			break;
+		case ProgramSymbol::RecordType:
+			if (!types) continue;
+			item.kind = CompletionItem::RecordType;
+			item.insert = w == CompletionContext::TypeName ? s.name : s.name + QStringLiteral("()");
+			item.detail = file.isEmpty() ? tr("record type") : file;
+			item.tooltip = QStringLiteral("type ") + s.name + QLatin1Char('\n')
+				+ QLatin1Char('\t') + s.fields.join(QStringLiteral(", ")) + QStringLiteral("\nend type");
+			item.summary = s.summary;
 			break;
 		}
 		if (s.kind == ProgramSymbol::Function || s.kind == ProgramSymbol::Subroutine) {
@@ -231,6 +243,38 @@ void addSymbols(QVector<CompletionItem> &out, const QVector<ProgramSymbol> &visi
 			item.tooltip = tooltipFor(syntax, item.summary);
 		}
 		out.append(item);
+	}
+}
+
+// the fields that fit after "owner.": those of the owner's record type when
+// the program says what it is, else those of every record type
+void addFields(QVector<CompletionItem> &out, const QVector<ProgramSymbol> &visible, const CompletionContext &ctx) {
+	QString type;
+	if (!ctx.owner.isEmpty()) {
+		for (const ProgramSymbol &s : visible) {
+			if (s.kind == ProgramSymbol::Variable && !s.recordType.isEmpty()
+					&& s.name.compare(ctx.owner, Qt::CaseInsensitive) == 0) {
+				type = s.recordType;
+				break;
+			}
+		}
+	}
+	QSet<QString> seen;
+	for (const ProgramSymbol &s : visible) {
+		if (s.kind != ProgramSymbol::RecordType) continue;
+		if (!type.isEmpty() && s.name.compare(type, Qt::CaseInsensitive) != 0) continue;
+		for (const QString &f : s.fields) {
+			if (seen.contains(f.toLower())) continue;
+			seen.insert(f.toLower());
+			CompletionItem item;
+			item.kind = CompletionItem::Field;
+			item.key = f;
+			item.text = f;
+			item.insert = f;
+			item.detail = tr("field of %1").arg(s.name);
+			item.tooltip = s.name + QLatin1Char('.') + f;
+			out.append(item);
+		}
 	}
 }
 
@@ -251,6 +295,26 @@ CompletionContext CodeCompletion::contextAt(const QString &line, int column) {
 	ctx.prefixStart = start;
 	ctx.prefix = left.mid(start);
 	if (!ctx.prefix.isEmpty() && !isWordStart(ctx.prefix.at(0))) return ctx;		// 12, 1e5, 0x1f
+
+	// a field: "p.", "swarm[i].", "w.player." - but not the dot of "1.5"
+	if (start > 0 && left.at(start - 1) == QLatin1Char('.')) {
+		int o = start - 1;
+		int depth = 0;
+		while (o > 0 && (depth > 0 || left.at(o - 1) == QLatin1Char(']'))) {
+			const QChar c = left.at(o - 1);
+			if (c == QLatin1Char(']')) depth++;
+			else if (c == QLatin1Char('[')) depth--;
+			o--;
+		}
+		int w = o;
+		while (w > 0 && isWordChar(left.at(w - 1))) w--;
+		if (w < o && isWordStart(left.at(w))) {
+			ctx.where = CompletionContext::Field;
+			// "w.player." - the owner is itself a field, whose type is not known
+			ctx.owner = (w > 0 && left.at(w - 1) == QLatin1Char('.')) ? QString() : left.mid(w, o - w);
+		}
+		return ctx;
+	}
 
 	int ind = 0;
 	while (ind < line.size() && (line.at(ind) == QLatin1Char(' ') || line.at(ind) == QLatin1Char('\t'))) ind++;
@@ -308,6 +372,8 @@ CompletionContext CodeCompletion::contextAt(const QString &line, int column) {
 		ctx.where = CompletionContext::LabelOrSubroutine;
 	} else if (isToken(last, "B256NEXT") || isToken(last, "B256GLOBAL") || isToken(last, "B256REDIM")) {
 		ctx.where = CompletionContext::Variable;
+	} else if (isToken(last, "B256AS")) {
+		ctx.where = CompletionContext::TypeName;
 	} else {
 		ctx.where = CompletionContext::Expression;
 	}
@@ -327,10 +393,13 @@ QVector<CompletionItem> CodeCompletion::candidates(const CompletionContext &ctx,
 	case CompletionContext::Expression:
 		addLanguage(out, ctx.where);
 		break;
+	case CompletionContext::Field:
+		addFields(out, visible, ctx);
+		break;
 	default:
 		break;
 	}
-	addSymbols(out, visible, ctx, line);
+	if (ctx.where != CompletionContext::Field) addSymbols(out, visible, ctx, line);
 	std::stable_sort(out.begin(), out.end(), [](const CompletionItem &a, const CompletionItem &b) {
 		return a.key.compare(b.key, Qt::CaseInsensitive) < 0;
 	});
@@ -342,7 +411,8 @@ CodeCompletion::Expansion CodeCompletion::expand(const CompletionItem &item, con
 	// keywords typed in capitals stay in capitals: PRI -> PRINT
 	const bool upper = item.kind != CompletionItem::Snippet && item.kind != CompletionItem::UserFunction
 		&& item.kind != CompletionItem::UserSubroutine && item.kind != CompletionItem::Label
-		&& item.kind != CompletionItem::Variable
+		&& item.kind != CompletionItem::Variable && item.kind != CompletionItem::RecordType
+		&& item.kind != CompletionItem::Field
 		&& ctx.prefix.contains(QRegularExpression(QStringLiteral("[A-Z]")))
 		&& ctx.prefix == ctx.prefix.toUpper();
 

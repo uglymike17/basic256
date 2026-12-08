@@ -395,7 +395,9 @@
     "dim variable = variable[]",
     "dim variable[] = variable[]",
     "dim variable fill expresión",
-    "dim variable[] fill expresión"
+    "dim variable[] fill expresión",
+    "dim variable as nombre_del_tipo",
+    "dim variable [tamaño_del_array] as nombre_del_tipo"
    ]
   },
   "dir": {
@@ -1485,7 +1487,8 @@
     "redim variable_array ( número_de_filas , número_de_columnas)",
     "redim variable_array ( número_de_filas , número_de_columnas) fill expresión",
     "redim variable_array \\ [número_de_filas , número_de_columnas]",
-    "redim variable_array \\ [número_de_filas , número_de_columnas] fill expresión"
+    "redim variable_array \\ [número_de_filas , número_de_columnas] fill expresión",
+    "redim variable_array [tamaño_del_array] as nombre_del_tipo"
    ]
   },
   "ref": {
@@ -2162,6 +2165,14 @@
     "try",
     "catch",
     "end try"
+   ]
+  },
+  "type": {
+   "summary": "Declara un tipo de registro: un grupo de campos con nombre que una sola variable puede guardar a la vez.",
+   "formats": [
+    "type nombre_del_tipo",
+    "    campo, campo ...",
+    "end type"
    ]
   },
   "typeof": {

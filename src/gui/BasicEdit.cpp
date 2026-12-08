@@ -960,7 +960,7 @@ void BasicEdit::lineNumberAreaPaintEvent(QPaintEvent *event) {
                 painter.fillRect(0,top,lineNumberArea->width(),bottom-top-(blockNumber==lastBlockNumber?3:0), EditorTheme::current().gutterHover);
 
             // Draw breakpoints
-            if (block.userState()==STATEBREAKPOINT) {
+            if (hasBreakPoint(block)) {
                     painter.setBrush(EditorTheme::current().breakpoint);
                     painter.setPen(EditorTheme::current().breakpoint);
                     int w = lineNumberArea->width();
@@ -1007,19 +1007,19 @@ void BasicEdit::lineNumberAreaMouseClickEvent(QMouseEvent *event) {
 		if (event->y() < bottom) {
             if(event->button() == Qt::LeftButton){
                 //keep breakPoints list update for debug running mode
-                if(block.userState()==STATEBREAKPOINT){
-                    block.setUserState(STATECLEAR);
+                if(hasBreakPoint(block)){
+                    setBreakPoint(block, false);
                     if (breakPoints->contains(line))
                         breakPoints->removeAt(breakPoints->indexOf(line,0));
                 }else{
-                    block.setUserState(STATEBREAKPOINT);
+                    setBreakPoint(block, true);
                     breakPoints->append(line);
                 }
                 lineNumberArea->repaint();
             }else if(event->button() == Qt::RightButton){
                 rightClickBlockNumber = line;
                 QMenu contextMenu(this);
-                if(block.userState()==STATEBREAKPOINT)
+                if(hasBreakPoint(block))
                     contextMenu.addAction ( tr("Remove breakpoint from line") + " " + QString::number(line+1), this , SLOT (toggleBreakPoint()) );
                 else
                     contextMenu.addAction ( tr("Set breakpoint at line") + " " + QString::number(line+1), this , SLOT (toggleBreakPoint()) );
@@ -1054,12 +1054,12 @@ void BasicEdit::toggleBreakPoint(){
     if(block.isValid()){
         if(block.blockNumber()==rightClickBlockNumber){
             //keep breakPoints list update for debug running mode
-            if(block.userState()==STATEBREAKPOINT){
-                block.setUserState(STATECLEAR);
+            if(hasBreakPoint(block)){
+                setBreakPoint(block, false);
                 if (breakPoints->contains(rightClickBlockNumber))
                     breakPoints->removeAt(breakPoints->indexOf(rightClickBlockNumber,0));
             }else{
-                block.setUserState(STATEBREAKPOINT);
+                setBreakPoint(block, true);
                 breakPoints->append(rightClickBlockNumber);
             }
             lineNumberArea->repaint();
@@ -1068,11 +1068,22 @@ void BasicEdit::toggleBreakPoint(){
     rightClickBlockNumber=-1;
 }
 
+bool BasicEdit::hasBreakPoint(const QTextBlock &block) {
+    const int s = block.userState();
+    return s != -1 && (s & EditSyntaxHighlighter::StateBreakpoint);
+}
+
+void BasicEdit::setBreakPoint(QTextBlock block, bool on) {
+    int s = block.userState();
+    if (s == -1) s = 0;
+    block.setUserState(on ? (s | EditSyntaxHighlighter::StateBreakpoint) : (s & ~EditSyntaxHighlighter::StateBreakpoint));
+}
+
 void BasicEdit::clearBreakPoints() {
     // remove all breakpoints
     QTextBlock b(document()->firstBlock());
     while (b.isValid()){
-        b.setUserState(STATECLEAR);
+        setBreakPoint(b, false);
         b = b.next();
     }
     breakPoints->clear();
@@ -1083,7 +1094,7 @@ bool BasicEdit::isBreakPoint() {
     // check if there are breakpoints to be cleared (usefull to update menu)
     QTextBlock b(document()->firstBlock());
     while (b.isValid()){
-        if(b.userState()==STATEBREAKPOINT)
+        if(hasBreakPoint(b))
             return true;
         b = b.next();
     }
@@ -1094,7 +1105,7 @@ void BasicEdit::updateBreakPointsList() {
     breakPoints->clear();
     QTextBlock b(document()->firstBlock());
     while (b.isValid()){
-        if(b.userState()==STATEBREAKPOINT)
+        if(hasBreakPoint(b))
             breakPoints->append(b.blockNumber());
         b = b.next();
     }

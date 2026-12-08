@@ -1109,6 +1109,7 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {endsubroutine}":"			{ count(); unputcolon(); return B256ENDSUBROUTINE; }
  /* END TYPE outside a TYPE body - always an error, which the grammar reports */
 {endtype}					{ count(); return B256ENDTYPE; }
+{endtype}":"				{ count(); unputcolon(); return B256ENDTYPE; }
 {endtry}					{ count(); return B256ENDTRY; }
 {endtry}":"					{ count(); unputcolon(); return B256ENDTRY; }
 {endwhile}					{ count(); return B256ENDWHILE; }

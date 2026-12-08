@@ -132,9 +132,10 @@ QVector<Diagnostic> CodeDiagnostics::fromCompile(const QVector<CompileMessage> &
 
 QVector<Diagnostic> CodeDiagnostics::checkNames(const QStringList &lines, const QVector<ProgramSymbol> &symbols) {
 	QHash<QString, const ProgramSymbol *> labels, functions, subroutines;
-	QSet<QString> included;
+	QSet<QString> included, types;
 	for (const ProgramSymbol &s : symbols) {
 		const QString k = s.name.toLower();
+		if (s.kind == ProgramSymbol::RecordType) types.insert(k);
 		if (s.kind == ProgramSymbol::Label) labels.insert(k, &s);
 		else if (s.kind == ProgramSymbol::Function) functions.insert(k, &s);
 		else if (s.kind == ProgramSymbol::Subroutine) subroutines.insert(k, &s);
@@ -202,6 +203,8 @@ QVector<Diagnostic> CodeDiagnostics::checkNames(const QStringList &lines, const 
 				const int open = t.start + t.length;
 				if (functions.contains(key)) {
 					checkCount(t, *functions.value(key), open);
+				} else if (types.contains(key)) {
+					// Type(): a fresh record (arguments are the parser's to refuse)
 				} else if (subroutines.contains(key)) {
 					add(t, tr("%1 is a subroutine: run it with CALL %1(...)").arg(name));
 				} else if (t.type == CodeToken::Module && t.entry) {

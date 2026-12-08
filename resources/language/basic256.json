@@ -192,6 +192,7 @@
    "type_float",
    "type_int",
    "type_map",
+   "type_record",
    "type_ref",
    "type_string",
    "type_unassigned"
@@ -947,6 +948,33 @@
     "unassign"
    ],
    "since": "2.3.1",
+   "hidden": false
+  },
+  {
+   "name": "as",
+   "token": "B256AS",
+   "spellings": [
+    "as"
+   ],
+   "match": "as",
+   "kind": "keyword",
+   "category": "variables",
+   "module": null,
+   "partOf": [
+    "dim",
+    "redim"
+   ],
+   "noArgsColonRule": false,
+   "doc": "type",
+   "summary": "Names the record type in DIM name AS TypeName and REDIM name AS TypeName.",
+   "seeAlso": [
+    "dim",
+    "redim",
+    "typeof",
+    "map",
+    "function"
+   ],
+   "since": "2.4.0",
    "hidden": false
   },
   {
@@ -3663,12 +3691,60 @@
       }
      ],
      "grammar": "B256DIM variable_a '=' expr"
+    },
+    {
+     "context": "statement",
+     "syntax": "dim variable as type_name",
+     "parens": "none",
+     "params": [
+      {
+       "name": "variable",
+       "type": "variable"
+      }
+     ],
+     "grammar": "B256DIM variable_a B256AS B256VARIABLE"
+    },
+    {
+     "context": "statement",
+     "syntax": "dim variable array_size as type_name",
+     "parens": "none",
+     "params": [
+      {
+       "name": "variable",
+       "type": "variable"
+      },
+      {
+       "name": "array_size",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256DIM variable_a expr B256AS B256VARIABLE"
+    },
+    {
+     "context": "statement",
+     "syntax": "dim variable(rows, columns) as type_name",
+     "parens": "none",
+     "params": [
+      {
+       "name": "variable",
+       "type": "variable"
+      },
+      {
+       "name": "array_size",
+       "type": "integer"
+      },
+      {
+       "name": "expression",
+       "type": "any"
+      }
+     ],
+     "grammar": "B256DIM variable_a args_ee B256AS B256VARIABLE"
     }
    ],
    "noArgsColonRule": false,
    "doc": "dim",
    "summary": "Returns a newly created single dimensional array of length integer or a 2 dimensional array that can be addressed by row and column.",
-   "description": "Returns a newly created single dimensional array of length integer or a 2 dimensional array that can be addressed by row and column. Every element is given a starting value, so that it may be read straight away: a variable whose name ends in $ is filled with the empty string, and any other variable with the whole number 0. You may add the fill option to fill all of the elements with a single value of your own instead.\\ The first element of an array has an index of 0 (zero). Indexes range from 0 to length-1.",
+   "description": "Returns a newly created single dimensional array of length integer or a 2 dimensional array that can be addressed by row and column. Every element is given a starting value, so that it may be read straight away: a variable whose name ends in $ is filled with the empty string, and any other variable with the whole number 0. You may add the fill option to fill all of the elements with a single value of your own instead.\\ The first element of an array has an index of 0 (zero). Indexes range from 0 to length-1. Add AS TypeName to make a record, or an array of records, of a type declared with TYPE.",
    "example": "dim z = {1, 2, 3, 4, 5}\nprint z[0] + \" \" + z[4]",
    "seeAlso": [
     "arraybase",
@@ -3678,6 +3754,7 @@
     "map",
     "mat",
     "redim",
+    "type",
     "typeof",
     "unassign",
     "variablewatch"
@@ -4180,6 +4257,35 @@
     "throwerror"
    ],
    "since": "1.0.0.2",
+   "hidden": false
+  },
+  {
+   "name": "end type",
+   "token": "B256ENDTYPE",
+   "spellings": [
+    "end type",
+    "endtype"
+   ],
+   "match": "end[ \t]*type",
+   "kind": "statement",
+   "category": "variables",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "end type",
+     "parens": "none",
+     "params": [],
+     "grammar": "B256ENDTYPE"
+    }
+   ],
+   "closes": [
+    "type"
+   ],
+   "noArgsColonRule": true,
+   "doc": "type",
+   "summary": "Ends a block started by TYPE.",
+   "description": "Ends a record type declaration started by TYPE. See Type.",
    "hidden": false
   },
   {
@@ -14708,12 +14814,60 @@
       }
      ],
      "grammar": "B256REDIM variable_a args_ee B256FILL expr"
+    },
+    {
+     "context": "statement",
+     "syntax": "redim array_variable as type_name",
+     "parens": "none",
+     "params": [
+      {
+       "name": "array_variable",
+       "type": "array"
+      }
+     ],
+     "grammar": "B256REDIM array_element B256AS B256VARIABLE"
+    },
+    {
+     "context": "statement",
+     "syntax": "redim array_variable integer as type_name",
+     "parens": "none",
+     "params": [
+      {
+       "name": "array_variable",
+       "type": "array"
+      },
+      {
+       "name": "integer",
+       "type": "any"
+      }
+     ],
+     "grammar": "B256REDIM variable_a expr B256AS B256VARIABLE"
+    },
+    {
+     "context": "statement",
+     "syntax": "redim array_variable(rows, columns) as type_name",
+     "parens": "none",
+     "params": [
+      {
+       "name": "array_variable",
+       "type": "array"
+      },
+      {
+       "name": "integer",
+       "type": "any"
+      },
+      {
+       "name": "expression",
+       "type": "any"
+      }
+     ],
+     "grammar": "B256REDIM variable_a args_ee B256AS B256VARIABLE"
     }
    ],
    "noArgsColonRule": false,
    "doc": "redim",
    "summary": "Re-sizes a previously created array, preserving data.",
-   "description": "Re-sizes a previously created array, preserving data. If an array is enlarged the new elements are given a starting value, so that they may be read straight away: the empty string for a variable whose name ends in $, and the whole number 0 for any other variable. Add the fill clause to give them a starting value of your own instead. Either way the fill reaches only the new elements, so the values already in the array always survive. If an array is reduced in size the elements trimmed from the end are lost.",
+   "description": "Re-sizes a previously created array, preserving data. If an array is enlarged the new elements are given a starting value, so that they may be read straight away: the empty string for a variable whose name ends in $, and the whole number 0 for any other variable. Add the fill clause to give them a starting value of your own instead. Either way the fill reaches only the new elements, so the values already in the array always survive. If an array is reduced in size the elements trimmed from the end are lost. For an array of records add AS TypeName: the new elements are fresh records of that type.",
    "seeAlso": [
     "arraybase",
     "arraylength",
@@ -14722,6 +14876,7 @@
     "fill",
     "map",
     "mat",
+    "type",
     "typeof",
     "unassign",
     "variablewatch"
@@ -20020,6 +20175,44 @@
    "hidden": false
   },
   {
+   "name": "type",
+   "token": "B256TYPEDEF",
+   "spellings": [
+    "type"
+   ],
+   "match": "type",
+   "kind": "statement",
+   "category": "variables",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "type type_name",
+     "parens": "none",
+     "params": [],
+     "grammar": "B256TYPEDEF"
+    }
+   ],
+   "block": {
+    "end": "end type",
+    "middle": []
+   },
+   "noArgsColonRule": false,
+   "doc": "type",
+   "summary": "Declares a record type: a named group of fields that one variable can hold together.",
+   "description": "Declares a record type: a named group of fields that one variable can hold together. List the field names between TYPE and END TYPE, one or more to a line, separated by commas. A field whose name ends in $ starts as the empty string, any other field as 0. A TYPE must be declared at the top level of the program, before it is used, and only once. Make a record with DIM name AS TypeName, an array of records with DIM name[size] AS TypeName, or a fresh record with the constructor TypeName(). Read and write a field with a dot: name.field. Assigning a record copies it.",
+   "example": "type Particle\n\tx, y\n\tname$\nend type\ndim p as Particle\np.x = 10\np.name$ = \"dot\"\nprint p\ndim swarm[100] as Particle\nswarm[5].y += 2",
+   "seeAlso": [
+    "dim",
+    "redim",
+    "typeof",
+    "map",
+    "function"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
    "name": "type_array",
    "token": "B256TYPE_ARRAY",
    "spellings": [
@@ -20072,6 +20265,21 @@
     "type_map"
    ],
    "match": "type_map",
+   "kind": "constant",
+   "group": "type",
+   "category": "constants",
+   "module": null,
+   "noArgsColonRule": false,
+   "doc": "typeofconstants",
+   "hidden": false
+  },
+  {
+   "name": "type_record",
+   "token": "B256TYPE_RECORD",
+   "spellings": [
+    "type_record"
+   ],
+   "match": "type_record",
    "kind": "constant",
    "group": "type",
    "category": "constants",
@@ -20153,6 +20361,7 @@
    "noArgsColonRule": false,
    "doc": "typeof",
    "summary": "Returns a number representing the type of value that was passed.",
+   "description": "Returns a number representing the type of value that was passed: TYPE_UNASSIGNED, TYPE_INT, TYPE_FLOAT, TYPE_STRING, TYPE_ARRAY, TYPE_REF, TYPE_MAP or TYPE_RECORD.",
    "example": "print typeof(a)\nprint typeof(1)\nprint typeof(42.345)\nprint typeof(\"stuff\")\ndim b(99)\nprint typeof(b)",
    "seeAlso": [
     "arraybase",
@@ -20162,6 +20371,7 @@
     "fill",
     "map",
     "redim",
+    "type",
     "unassign",
     "variablewatch"
    ],

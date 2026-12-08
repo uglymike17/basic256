@@ -30,16 +30,18 @@
 class QTextDocument;
 
 // Something the program itself defines: a label, a function or subroutine,
-// or a variable - in the program or in a file it INCLUDEs.
+// a record type or a variable - in the program or in a file it INCLUDEs.
 struct ProgramSymbol {
-	enum Kind { Label, Function, Subroutine, Variable };
+	enum Kind { Label, Function, Subroutine, Variable, RecordType };
 	Kind kind = Variable;
 	QString name;			// as first written; BASIC256 names ignore case
 	QStringList params;		// functions and subroutines ("ref(a)" kept as written)
 	QString summary;		// from the comment written just above a function or subroutine
 	QString file;			// "" = the program being edited, else the included file's full path
 	int line = 0;			// 1-based, in that file
-	int endLine = 0;		// functions and subroutines: their END line, 0 if it is missing
+	int endLine = 0;		// functions, subroutines and record types: their END line, 0 if it is missing
+	QStringList fields;		// record types: the field names, as written
+	QString recordType;		// variables: the record type given in DIM ... AS or by Type(), "" = not known
 	QString scope;			// variables: the function or subroutine they belong to, "" = main program
 	bool global = false;	// variables named in a GLOBAL statement
 	bool assigned = false;	// variables: seen being given a value (=, +=, FOR, INPUT, DIM...)

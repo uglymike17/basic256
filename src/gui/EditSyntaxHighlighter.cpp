@@ -60,7 +60,14 @@ void EditSyntaxHighlighter::initFormats() {
 }
 
 void EditSyntaxHighlighter::highlightBlock(const QString &text) {
-	const QVector<CodeToken> tokens = CodeTokenizer::tokenize(text);
+	// StateTypeBody: the line ends inside TYPE ... END TYPE, so the next
+	// line's words are field names (QSyntaxHighlighter rehighlights the
+	// lines below whenever the state changes). The breakpoint bit is kept.
+	const int previous = previousBlockState();
+	const int own = currentBlockState();
+	bool typeBody = previous != -1 && (previous & StateTypeBody);
+	const QVector<CodeToken> tokens = CodeTokenizer::tokenize(text, &typeBody);
+	setCurrentBlockState((own != -1 ? (own & StateBreakpoint) : 0) | (typeBody ? StateTypeBody : 0));
 	for (const CodeToken &t : tokens) {
 		switch (t.type) {
 			case CodeToken::Keyword:	setFormat(t.start, t.length, m_keywordFmt); break;

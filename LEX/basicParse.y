@@ -3770,16 +3770,18 @@ fieldassign:
 				addOp(OP_CONCATENATE);
 				addIntIntOp(OP_ARR_FSET, v, $1);
 			}
-			/* a.b.c = ... is not in this version: the error says what to do */
-			| fieldaccess B256FIELD fieldassignop {
-				errorcode = COMPERR_FIELDCHAINASSIGN;
-				return -1;
-			}
-			;
-
-fieldassignop:
-			'=' | B256ADD1 | B256SUB1 | B256ADDEQUAL | B256SUBEQUAL | B256MULEQUAL
-			| B256DIVEQUAL | B256AMPEQUAL | B256SEMICOLONEQUAL
+			/* a.b.c = ... is not in this version: the error says what to do.
+			   Raised as soon as the operator is read, so the right hand side
+			   is never compiled. */
+			| fieldaccess B256FIELD '=' { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
+			| fieldaccess B256FIELD B256ADD1 { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
+			| fieldaccess B256FIELD B256SUB1 { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
+			| fieldaccess B256FIELD B256ADDEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
+			| fieldaccess B256FIELD B256SUBEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
+			| fieldaccess B256FIELD B256MULEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
+			| fieldaccess B256FIELD B256DIVEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
+			| fieldaccess B256FIELD B256AMPEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
+			| fieldaccess B256FIELD B256SEMICOLONEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
 			;
 
 /* assign an entire array in one statement */

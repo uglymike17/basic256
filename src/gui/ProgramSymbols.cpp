@@ -82,7 +82,13 @@ public:
 	void line(const QString &text, int lineNumber) {
 		m_line = lineNumber;
 		m_text = text;
-		m_tokens = CodeTokenizer::tokenize(text);
+		const bool wasTypeBody = m_typeBody;
+		m_tokens = CodeTokenizer::tokenize(text, &m_typeBody);
+		if (wasTypeBody || m_typeBody) {
+			typeLine();
+			m_comment.clear();
+			return;
+		}
 
 		QString comment = commentOnly(text, m_tokens);
 		if (!comment.isNull()) {
@@ -138,6 +144,40 @@ public:
 	QStringList includes;
 
 private:
+	// a line of TYPE ... END TYPE: the name on the TYPE line, field names
+	// on the others
+	void typeLine() {
+		for (int k = 0; k < m_tokens.size(); k++) {
+			const CodeToken &t = m_tokens.at(k);
+			if (t.type == CodeToken::Comment) break;
+			if (isToken(t, "B256TYPEDEF")) {
+				if (k + 1 >= m_tokens.size() || m_tokens.at(k + 1).type != CodeToken::Identifier) return;
+				ProgramSymbol s;
+				s.kind = ProgramSymbol::RecordType;
+				s.name = word(k + 1);
+				s.file = m_file;
+				s.line = m_line;
+				s.summary = summaryFrom(m_comment, s.name);
+				m_types.insert(s.name.toLower());
+				m_openType = m_symbols.size();
+				m_symbols.append(s);
+				k++;
+			} else if (isToken(t, "B256ENDTYPE")) {
+				if (m_openType >= 0) m_symbols[m_openType].endLine = m_line;
+				m_openType = -1;
+				return;
+			} else if (t.type == CodeToken::Identifier && m_openType >= 0) {
+				m_symbols[m_openType].fields << word(k);
+			}
+		}
+	}
+
+	// a word written after a dot is a field, never a variable
+	bool isField(int k) const {
+		const int s = m_tokens.at(k).start;
+		return s > 0 && m_masked.at(s - 1) == QLatin1Char('.');
+	}
+
 	int end(int k) const { return m_tokens.at(k).start + m_tokens.at(k).length; }
 
 	QString gapBefore(int k) const {
@@ -158,7 +198,8 @@ private:
 	bool isIdent(int k, int last) const {
 		// a module function's name (tk_button, ma_sum) is coloured as one, but
 		// to the lexer it is a name like any other
-		return k < last && (m_tokens.at(k).type == CodeToken::Identifier || m_tokens.at(k).type == CodeToken::Module);
+		return k < last && (m_tokens.at(k).type == CodeToken::Identifier || m_tokens.at(k).type == CodeToken::Module)
+			&& !isField(k);
 	}
 
 	QString word(int k) const { return m_text.mid(m_tokens.at(k).start, m_tokens.at(k).length); }
@@ -236,8 +277,17 @@ private:
 		} else if (kw == QLatin1String("B256FOR") || kw == QLatin1String("B256DIM")
 				|| kw == QLatin1String("B256REDIM")) {
 			if (isIdent(first + 1, last)) {
-				addVariable(word(first + 1), true, kw != QLatin1String("B256FOR"));
+				const int v = addVariable(word(first + 1), true, kw != QLatin1String("B256FOR"));
 				done.insert(first + 1);
+				// DIM p AS Particle, DIM swarm[100] AS Particle
+				for (int k = first + 2; k + 1 < last; k++) {
+					if (!isToken(m_tokens.at(k), "B256AS")) continue;
+					if (isIdent(k + 1, last)) {
+						m_symbols[v].recordType = word(k + 1);
+						done.insert(k + 1);
+					}
+					break;
+				}
 			}
 		} else if (kw == QLatin1String("B256FOREACH")) {
 			for (int k = first + 1; k < last && !isToken(m_tokens.at(k), "B256IN"); k++) {
@@ -274,8 +324,12 @@ private:
 				"^\\s*(\\[[^\\]]*\\]\\s*)*(=|\\+=|-=|\\*=|/=|&=|;=|\\+\\+|--)"));
 			bool isAssign = prefixStep || assign.match(m_masked.mid(end(target))).hasMatch();
 			if (isAssign) {
-				addVariable(word(target), true, nextChar(target) == QLatin1Char('['));
+				const int v = addVariable(word(target), true, nextChar(target) == QLatin1Char('['));
 				done.insert(target);
+				// p = Particle(), the constructor of a type the program declares
+				static const QRegularExpression ctor(QStringLiteral("^\\s*=\\s*([A-Za-z][A-Za-z0-9_$]*)\\s*\\(\\s*\\)"));
+				QRegularExpressionMatch m = ctor.match(m_masked.mid(end(target)));
+				if (m.hasMatch() && m_types.contains(m.captured(1).toLower())) m_symbols[v].recordType = m.captured(1);
 			}
 		}
 
@@ -297,14 +351,15 @@ private:
 		m_symbols.append(s);
 	}
 
-	void addVariable(const QString &name, bool assigned, bool array) {
+	// index of the variable's symbol
+	int addVariable(const QString &name, bool assigned, bool array) {
 		const QString key = m_scope.toLower() + QLatin1Char('\n') + name.toLower();
 		auto it = m_variables.find(key);
 		if (it != m_variables.end()) {
 			ProgramSymbol &s = m_symbols[it.value()];
 			s.assigned |= assigned;
 			s.array |= array;
-			return;
+			return it.value();
 		}
 		ProgramSymbol s;
 		s.kind = ProgramSymbol::Variable;
@@ -316,6 +371,7 @@ private:
 		s.array = array;
 		m_variables.insert(key, m_symbols.size());
 		m_symbols.append(s);
+		return m_symbols.size() - 1;
 	}
 
 	QString m_file;
@@ -326,6 +382,9 @@ private:
 	QStringList m_comment;				// comment lines just above
 	QString m_scope;					// function or subroutine being read
 	int m_open = -1;					// its index in m_symbols
+	bool m_typeBody = false;			// the line starts inside TYPE ... END TYPE
+	int m_openType = -1;				// that record type's index in m_symbols
+	QSet<QString> m_types;				// lower-case names of the record types so far
 	QVector<ProgramSymbol> m_symbols;
 	QHash<QString, int> m_variables;	// scope \n lower-case name -> index
 	QSet<QString> m_globals;

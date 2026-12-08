@@ -33,18 +33,21 @@ struct CompletionContext {
 		Label,			// after GOTO or GOSUB
 		Subroutine,		// after CALL
 		LabelOrSubroutine,	// after ONERROR
-		Variable		// after NEXT, GLOBAL or REDIM
+		Variable,		// after NEXT, GLOBAL or REDIM
+		Field,			// after "name." or "name[i].": a field of a record
+		TypeName		// after DIM ... AS or REDIM ... AS: a record type
 	};
 	Where where = None;
 	int prefixStart = 0;	// column where the word being typed starts
 	QString prefix;			// the word typed so far (may be empty)
+	QString owner;			// Field: the variable before the dot ("" when it is itself a field)
 	QString indent;			// the line's leading blanks, for snippets
 };
 
 struct CompletionItem {
 	enum Kind {
 		Keyword, Statement, Function, Constant, Operator, Snippet,
-		UserFunction, UserSubroutine, Label, Variable
+		UserFunction, UserSubroutine, Label, Variable, RecordType, Field
 	};
 	Kind kind = Keyword;
 	QString key;		// what the typed prefix is matched against

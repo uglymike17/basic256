@@ -127,7 +127,7 @@ void CodeCompleter::keyPressAfter(QKeyEvent *e) {
 	if (!EditorAssist::instance().autoComplete()) return;		// Ctrl+Space only
 	if (e->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) return;
 	const QString t = e->text();
-	if (t.size() == 1 && (isWordChar(t.at(0)) || t.at(0) == QLatin1Char(' '))) open(false);
+	if (t.size() == 1 && (isWordChar(t.at(0)) || t.at(0) == QLatin1Char(' ') || t.at(0) == QLatin1Char('.'))) open(false);
 }
 
 void CodeCompleter::open(bool manual) {
@@ -141,7 +141,8 @@ void CodeCompleter::open(bool manual) {
 		// a short word does not open the list, except where only names of the
 		// program fit: GOTO |, CALL |
 		const bool names = ctx.where == CompletionContext::Label || ctx.where == CompletionContext::Subroutine
-			|| ctx.where == CompletionContext::LabelOrSubroutine;
+			|| ctx.where == CompletionContext::LabelOrSubroutine || ctx.where == CompletionContext::Field
+			|| ctx.where == CompletionContext::TypeName;
 		if (ctx.prefix.size() < AUTO_PREFIX && !(names && ctx.prefix.isEmpty())) return;
 	}
 

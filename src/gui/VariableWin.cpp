@@ -18,6 +18,7 @@
 #include "DataElement.h"
 #include "MainWindow.h"
 #include "EditorTheme.h"
+#include "RecordTypes.h"
 
 extern MainWindow * mainwin;
 
@@ -40,6 +41,7 @@ VariableWin::VariableWin () {
     tr_arrayType = tr("Type: Array");
     tr_referenceType = tr("Type: Reference");
     tr_mapType = tr("Type: Map");
+    tr_recordType = tr("Type: Record");
     tr_unknownType = tr("?");
     applyTheme();
 }
@@ -126,6 +128,27 @@ void VariableWin::setTypeAndValue(QTreeWidgetItem *r, DataElement *d) {
 				var = QStringLiteral("[") + QString::number(d->mapLength()) + QStringLiteral("]");
 				r->setText(COLUMNVALUE, var);
 				r->setData(COLUMNVALUE, Qt::UserRole + 1, var); //to do:00level+var
+				break;
+			}
+			case T_RECORD:{
+				// the type's name, and a row for each field, in the order the
+				// TYPE lists them. The field rows are rebuilt with the record
+				// and never kept in rows, so nothing can point at them later.
+				const RecordTypeInfo *info = RecordRegistry::type(d->rec->typeIndex);
+				r->setText(COLUMNTYPE, QStringLiteral("R"));
+				r->setData(COLUMNTYPE, Qt::ToolTipRole, tr_recordType);
+				var = info ? info->name : tr_unknownType;
+				r->setText(COLUMNVALUE, var);
+				r->setData(COLUMNVALUE, Qt::UserRole + 1, var);
+				const QString base = r->text(COLUMNNAME);
+				for (int f = 0; f < (int) d->rec->fields.size(); f++) {
+					QTreeWidgetItem *c = new TreeWidgetItem();
+					const QString field = (info && f < (int) info->fieldNames.size()) ? info->fieldNames[f] : QStringLiteral("?");
+					c->setText(COLUMNNAME, base + QLatin1Char('.') + field);
+					c->setData(COLUMNNAME, Qt::UserRole + 1, f);
+					r->addChild(c);
+					setTypeAndValue(c, &d->rec->fields[f]);
+				}
 				break;
 			}
 		   default:{

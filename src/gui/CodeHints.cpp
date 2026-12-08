@@ -347,6 +347,21 @@ QString CodeHints::hoverHtml(const QString &line, int column, int lineNo,
 
 	QString name = line.mid(t.start, t.length);
 	if (t.type == CodeToken::Label) name.chop(1);		// "start:"
+
+	// a field: "p.x" - which record types have it
+	if (t.start > 0 && line.at(t.start - 1) == QLatin1Char('.')) {
+		QStringList types;
+		for (const ProgramSymbol &r : visible) {
+			if (r.kind != ProgramSymbol::RecordType) continue;
+			for (const QString &f : r.fields) {
+				if (f.compare(name, Qt::CaseInsensitive) == 0) types << r.name;
+			}
+		}
+		if (types.isEmpty()) return QString();
+		return para(QStringLiteral("<b>") + name.toHtmlEscaped() + QStringLiteral("</b> — ")
+			+ tr("field of %1").arg(types.join(QStringLiteral(", "))).toHtmlEscaped());
+	}
+
 	const ProgramSymbol *s = findSymbol(visible, name, false);
 	if (!s) return QString();
 	QString html;
@@ -365,8 +380,15 @@ QString CodeHints::hoverHtml(const QString &line, int column, int lineNo,
 		html = para(QStringLiteral("<b>") + s->name.toHtmlEscaped() + QStringLiteral("</b> — ")
 			+ tr("label, %1").arg(whereDefined(*s)).toHtmlEscaped());
 		break;
+	case ProgramSymbol::RecordType:
+		html = para(QStringLiteral("<b>") + s->name.toHtmlEscaped() + QStringLiteral("</b> — ")
+			+ tr("record type, %1").arg(whereDefined(*s)).toHtmlEscaped());
+		html += para(code(s->fields.join(QStringLiteral(", ")).toHtmlEscaped()), QStringLiteral("margin-top:3px"));
+		if (!s->summary.isEmpty()) html += para(s->summary.toHtmlEscaped(), QStringLiteral("margin-top:3px"));
+		break;
 	case ProgramSymbol::Variable: {
 		QString what = s->array ? tr("array") : tr("variable");
+		if (!s->recordType.isEmpty()) what = s->array ? tr("array of %1").arg(s->recordType) : tr("record of type %1").arg(s->recordType);
 		if (s->global) what = tr("global %1").arg(what);
 		else if (!s->scope.isEmpty()) what = tr("%1 of %2").arg(what, s->scope);
 		html = para(QStringLiteral("<b>") + s->name.toHtmlEscaped() + QStringLiteral("</b> — ") + what.toHtmlEscaped());

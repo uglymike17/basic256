@@ -42,7 +42,13 @@ namespace CodeTokenizer {
 	// Tokens in order. Blanks and punctuation are left out, and so are the
 	// one-character operators the language metadata does not describe (+ - * /
 	// = < > ( ) ,); the others ("+=", ">=", "\", "|") are Operator tokens.
-	QVector<CodeToken> tokenize(const QString &line);
+	//
+	// typeBody carries the state of a record declaration from line to line:
+	// between "type Name" and "end type" every word is a field name, as in the
+	// lexer's TYPEBODY state. Pass it in set when the line starts inside a
+	// declaration; it comes back set when the line ends inside one. Without
+	// it each line is read on its own.
+	QVector<CodeToken> tokenize(const QString &line, bool *typeBody = nullptr);
 
 	// The token under (or ending at) column, or one with length 0 if none.
 	CodeToken tokenAt(const QString &line, int column);

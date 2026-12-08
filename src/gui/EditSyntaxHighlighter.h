@@ -31,6 +31,11 @@ class EditSyntaxHighlighter : public QSyntaxHighlighter
 public:
     EditSyntaxHighlighter(QTextDocument *parent = 0);
 
+    // A block's user state is shared: BasicEdit keeps a breakpoint in one bit,
+    // the highlighter whether the line ends inside TYPE ... END TYPE in
+    // another (-1, Qt's "never set", means neither).
+    enum BlockState { StateBreakpoint = 1, StateTypeBody = 2 };
+
     // Take the colours from the current EditorTheme and repaint.
     void applyTheme();
 
