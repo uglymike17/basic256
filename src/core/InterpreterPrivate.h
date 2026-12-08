@@ -55,6 +55,7 @@
 #include "basicParse.tab.h"
 #include "WordCodes.h"
 #include "CompileErrors.h"
+#include "RecordTypes.h"
 #include "Interpreter.h"
 #include "MediaPath.h"
 #include "md5.h"
@@ -96,6 +97,7 @@ extern "C" {
 	extern int *symtableaddresstype;	// associated address type
 	extern int *symtableaddressargs;	// number of arguments expected by function/subroutine
 	extern int numsyms;				// number of symbols
+	extern int errorsymbol;			// symbol named by the last compile error, or -1
 
 	// arrays to return warnings from compiler
 	// defined in basicParse.y

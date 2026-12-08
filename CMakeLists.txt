@@ -77,6 +77,7 @@ set(SOURCES_CORE
     src/core/opensimplex.cpp
     src/core/MediaLoader.cpp
     src/core/MediaPath.cpp
+    src/core/RecordTypes.cpp
     src/core/Sleeper.cpp
     src/core/Sound.cpp
     src/core/SpriteLayer.cpp
@@ -108,6 +109,8 @@ set(HEADERS_CORE
     src/core/opensimplex.h
     src/core/MediaLoader.h
     src/core/MediaPath.h
+    src/core/RecordTypeTable.h
+    src/core/RecordTypes.h
     src/core/Sleeper.h
     src/core/Sound.h
     src/core/SpriteLayer.h

@@ -1,5 +1,6 @@
 #include "DataElement.h"
 #include "Settings.h"
+#include "RecordTypes.h"
 
 #include <string>
 
@@ -57,7 +58,7 @@ void DataElement::init() {
 	// initialize dataelement common stuff
 	e=0;
 	type = T_UNASSIGNED;
-	arr = NULL;		// arr and map share their storage - one clear does both
+	arr = NULL;		// arr, map and rec share their storage - one clear does all
 }
 
 DataElement::DataElement() {
@@ -93,6 +94,34 @@ DataElement::DataElement(double d) {
 DataElement::DataElement(DataElement *de) {
 	init();
 	copy(de);
+}
+
+DataElement::DataElement(const DataElement &source) {
+	// not init(): that also clears the pending error, and a vector copying
+	// its elements must not do that behind the interpreter's back
+	type = T_UNASSIGNED;
+	arr = NULL;
+	copy(const_cast<DataElement *>(&source));
+}
+
+DataElement::DataElement(DataElement &&source) noexcept {
+	type = source.type;
+	level = source.level;
+	intval = source.intval;		// the union: covers floatval too
+	arr = source.arr;			// the union: covers map and rec too
+	stringval.swap(source.stringval);
+	source.type = T_UNASSIGNED;
+	source.arr = NULL;
+}
+
+DataElement &DataElement::operator=(const DataElement &source) {
+	if (this != &source) copy(const_cast<DataElement *>(&source));
+	return *this;
+}
+
+DataElement &DataElement::operator=(DataElement &&source) noexcept {
+	if (this != &source) stealFrom(&source);
+	return *this;
 }
 
 DataElement::~DataElement() {
@@ -139,6 +168,20 @@ fprintf(stderr,"de copy map source len %d\n",source->map->data.size());
 						map = new DataElementMap;
 					for (std::map<std::string, DataElement*>::iterator it = source->map->data.begin(); it != source->map->data.end(); it++ ) {
 						mapSetData(it->first, it->second);
+					}
+				}
+				break;
+			case T_RECORD:
+				{
+					// a record is copied whole, like an array - the copy and
+					// the original never share a field
+					if (!rec)
+						rec = new DataElementRecord;
+					rec->typeIndex = source->rec->typeIndex;
+					int i = (int) source->rec->fields.size();
+					rec->fields.resize(i);
+					while(i-- > 0) {
+						rec->fields[i].copy(&source->rec->fields[i]);
 					}
 				}
 				break;
@@ -203,6 +246,13 @@ void DataElement::clear() {
 				map = NULL;
 			}
 			break;
+		case T_RECORD:
+			if (rec) {
+				// the vector destroys the fields, nested values included
+				delete(rec);
+				rec = NULL;
+			}
+			break;
 	}
 	type = T_UNASSIGNED;
 }
@@ -233,6 +283,10 @@ QString DataElement::debug() {
 	if(type==T_STRING) return("string(" + stringval + ") ");
 	if(type==T_ARRAY) return("array(" + QString::number(intval) + ")");
 	if(type==T_MAP) return("MAP("+ QString::number(map->data.size()) + ")");
+	if(type==T_RECORD) {
+		const RecordTypeInfo *info = RecordRegistry::type(rec->typeIndex);
+		return("RECORD(" + (info ? info->name : QString::number(rec->typeIndex)) + ")");
+	}
 	if(type==T_UNASSIGNED) return("unused ");
 	return("badtype(" + QString::number(type) + ")");
 }
@@ -415,4 +469,52 @@ bool DataElement::mapKey(QString qkey){
 		e = ERROR_NOTMAP;
 	}
 	return false;
+}
+
+void DataElement::recordNew(int typeIndex) {
+	clear();
+	rec = new DataElementRecord;
+	rec->typeIndex = typeIndex;
+	type = T_RECORD;
+	const RecordTypeInfo *info = RecordRegistry::type(typeIndex);
+	if (info) {
+		const int n = (int) info->fieldNames.size();
+		rec->fields.resize(n);
+		for (int f = 0; f < n; f++) {
+			// the default follows the DIM fill rule: "" for a name ending in $
+			DataElement &d = rec->fields[f];
+			if (RecordRegistry::isStringField(info->fieldNames[f])) {
+				d.type = T_STRING;
+			} else {
+				d.type = T_INT;
+				d.intval = 0;
+			}
+		}
+	}
+}
+
+DataElement* DataElement::recordGetField(int fieldSymbol) {
+	// DO NOT DELETE ****** THE FIELD INSIDE THE RECORD
+	if (type == T_RECORD) {
+		const int f = RecordRegistry::fieldIndex(rec->typeIndex, fieldSymbol);
+		if (f >= 0 && f < (int) rec->fields.size()) {
+			return &rec->fields[f];
+		}
+		e = ERROR_RECORDFIELD;
+	} else {
+		e = ERROR_NOTRECORD;
+	}
+	return NULL;
+}
+
+void DataElement::recordSetField(int fieldSymbol, DataElement *d) {
+	// the value is copied in - d still belongs to the caller
+	DataElement *field = recordGetField(fieldSymbol);
+	if (field) field->copy(d);
+}
+
+int DataElement::recordTypeIndex() {
+	if (type == T_RECORD) return rec->typeIndex;
+	e = ERROR_NOTRECORD;
+	return -1;
 }

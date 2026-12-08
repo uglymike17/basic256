@@ -40,6 +40,7 @@
 	#include "../src/core/CompileErrors.h"
 	#include "../src/core/ErrorCodes.h"
 	#include "../src/core/Version.h"
+	#include "../src/core/RecordTypeTable.h"
 
 
 	#define SYMTABLESIZE 2000
@@ -50,6 +51,7 @@
 	extern char *yytext;
 	int yyerror(const char *);
 	int errorcode;
+	int errorsymbol = -1;	// the symbol a compile error is about (a TYPE or field name), or -1
 	extern int column;
 	extern int linenumber;
 	extern char *lexingfilename;
@@ -233,6 +235,22 @@
 		ncallargpending = 0;
 		ncallrefcandidates = 0;
 		nrefparams = 0;
+	}
+
+	// TYPE ... END TYPE declarations - see src/core/RecordTypeTable.h
+	struct recordtype *recordtypes = NULL;
+	int numrecordtypes = 0;
+	int maxrecordtypes = 0;
+
+	void clearRecordTypes() {
+		int t;
+		for (t = 0; t < numrecordtypes; t++) {
+			free(recordtypes[t].fieldsymbols);
+		}
+		free(recordtypes);
+		recordtypes = NULL;
+		numrecordtypes = 0;
+		maxrecordtypes = 0;
 	}
 
 	// compiler workings - store in array so that interperter can display all of them
@@ -484,6 +502,7 @@
 		free(callrefcandidates); callrefcandidates = NULL; maxcallrefcandidates = 0;
 		free(refparams); refparams = NULL; maxrefparams = 0;
 		clearRefArguments();
+		clearRecordTypes();
 		maxwordoffset = 0;
 
 		while(include_filenames_counter>0){
@@ -494,6 +513,7 @@
 
 	int initializeBasicParse() {
 		int f;
+		clearRecordTypes();
 		maxsymtable = 2048;
 		symtable = malloc(maxsymtable * sizeof(char*));
 		if(symtable)

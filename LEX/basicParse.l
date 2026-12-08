@@ -65,6 +65,7 @@ extern void addStringOp(int, char*);
 extern int yyparse();
 //extern YYLTYPE yylloc;
 extern int errorcode;
+extern int errorsymbol;
 extern int wordOffset;
 extern int functionDefSymbol;
 extern int subroutineDefSymbol;
@@ -1585,6 +1586,7 @@ int basicParse(char *code) {
 	column = 0;
 	bracedepth = 0;
 	errorcode = COMPERR_NONE;
+	errorsymbol = -1;
 	functionDefSymbol = -1;
 	subroutineDefSymbol = -1;
 	

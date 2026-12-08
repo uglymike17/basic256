@@ -43,6 +43,17 @@ class DataElementMap
         std::map<std::string, DataElement*> data;
 };
 
+// A record - one value of a TYPE ... END TYPE.  The fields live in the vector
+// in declaration order, by value, for the same reason the elements of an
+// array do.  typeIndex says which type it is; the names of the type and of
+// its fields are in RecordRegistry (RecordTypes.h).
+class DataElementRecord
+{
+    public:
+        int typeIndex;
+        std::vector<DataElement> fields;
+};
+
 class DataElement
 {
 	public:
@@ -52,8 +63,8 @@ class DataElement
 		// array.  (72 rather than the 48 the members suggest at a glance:
 		// Qt6's QString is three words, not one.)
 		// The type field says which member of each union is the live
-		// one: T_INT/T_REF use intval, T_FLOAT uses floatval, T_ARRAY uses arr
-		// and T_MAP uses map.  level is only meaningful for a T_REF, which
+		// one: T_INT/T_REF use intval, T_FLOAT uses floatval, T_ARRAY uses arr,
+		// T_MAP uses map and T_RECORD uses rec.  level is only meaningful for a T_REF, which
 		// also uses intval, so it stays a member of its own - it costs nothing
 		// because it sits in the padding that follows type.
 		int type;	// type from BasicTypes.h
@@ -66,6 +77,7 @@ class DataElement
 		union {
 			DataElementArray *arr;
 			DataElementMap *map;
+			DataElementRecord *rec;
 		};
 
 
@@ -77,6 +89,16 @@ class DataElement
 		DataElement(qint64);
 		DataElement(int);
 		DataElement(DataElement *);
+		// Copying an element copies what it holds, and moving one hands it
+		// over.  The elements of an array and the fields of a record live by
+		// value in a std::vector, which copies or moves them whenever it
+		// grows (REDIM); without these the compiler's member-wise copy would
+		// share the pointer to a nested array, map or record between the old
+		// element and the new, and destroying the old one would free it.
+		DataElement(const DataElement &);
+		DataElement(DataElement &&) noexcept;
+		DataElement &operator=(const DataElement &);
+		DataElement &operator=(DataElement &&) noexcept;
 
 		// DataElements are created and destroyed constantly - every stack push
 		// and pop of the interpreter is one - so the raw blocks are recycled
@@ -111,6 +133,15 @@ class DataElement
 		void mapUnassign(QString);
 		int mapLength();
 		bool mapKey(QString);
+
+		// records: recordNew() makes this element a fresh record of the type
+		// with every field at its default (0, or "" for a name ending in $).
+		// recordGetField() hands back the field itself - DO NOT DELETE - or
+		// NULL, with the error set to ERROR_NOTRECORD or ERROR_RECORDFIELD.
+		void recordNew(int typeIndex);
+		DataElement* recordGetField(int fieldSymbol);
+		void recordSetField(int fieldSymbol, DataElement *);
+		int recordTypeIndex();
 		
 		static int getError();
 		static int getError(int);

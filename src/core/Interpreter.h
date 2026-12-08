@@ -191,6 +191,7 @@ class Interpreter : public QThread
 		// the message for a COMPWARNING_* / COMPERR_* code (errorColumn: for syntax errors)
 		static QString compileWarningText(int warning);
 		static QString compileErrorText(int result, int errorColumn);
+		static QString errorSymbolName();
 		void initialize();
 		bool isRunning();
 		bool isStopped();

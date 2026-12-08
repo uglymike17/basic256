@@ -141,6 +141,7 @@ bool Error::isFatal(int errornumber) {
 QString Error::getErrorMessage(char **symtable) {
 	// get the error message for the current error
 	QString errormessage("");
+	QString extratext = extra;
 	switch(e) {
 		case ERROR_NOSUCHLABEL:
 			errormessage = tr("No such label %VARNAME%");
@@ -511,6 +512,24 @@ QString Error::getErrorMessage(char **symtable) {
 		case ERROR_HSV:
 			errormessage = tr("HSV needs a hue from 0 to 360, and saturation, value and alpha from 0 to 100");
 			break;
+		case ERROR_NOTRECORD:
+			errormessage = tr("Variable %VARNAME% is not a record");
+			break;
+		case ERROR_RECORDFIELD:
+			// the extra text is "type<TAB>field" - see Interpreter::recordFieldError()
+			{
+				const QString type = extra.section(QLatin1Char('\t'), 0, 0);
+				const QString field = extra.section(QLatin1Char('\t'), 1, 1);
+				errormessage = tr("Record of type %1 has no field %2").arg(type, field);
+				extratext = QString();
+			}
+			break;
+		case ERROR_RECORDOPERATION:
+			errormessage = tr("Records cannot be compared, used in arithmetic or turned into text");
+			break;
+		case ERROR_RECORDSERIALIZE:
+			errormessage = tr("Records cannot be serialized yet");
+			break;
 
 
 
@@ -589,7 +608,7 @@ QString Error::getErrorMessage(char **symtable) {
 	}
 	//
 	// append extra if needed
-	if (extra!="") errormessage += " (" + extra + ")";
+	if (extratext!="") errormessage += " (" + extratext + ")";
 	//
 	return errormessage;
 }

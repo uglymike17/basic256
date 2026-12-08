@@ -1212,6 +1212,39 @@ QString Interpreter::compileErrorText(int result, int errorColumn) {
 	case COMPERR_SORTOPTION:
 		msg += tr("SORT option repeated, or both ASCENDING and DESCENDING given");
 		break;
+	case COMPERR_FIELDUNKNOWN:
+		msg += tr("No TYPE declares a field named %1").arg(errorSymbolName());
+		break;
+	case COMPERR_TYPEUNKNOWN:
+		msg += tr("%1 is not a TYPE declared before this line").arg(errorSymbolName());
+		break;
+	case COMPERR_TYPENOTTOPLEVEL:
+		msg += tr("TYPE must be declared on its own, outside any FUNCTION, SUBROUTINE, IF or loop");
+		break;
+	case COMPERR_TYPEREDEFINED:
+		msg += tr("The name %1 is already used by a TYPE, FUNCTION, SUBROUTINE or label").arg(errorSymbolName());
+		break;
+	case COMPERR_FIELDDUPLICATE:
+		msg += tr("Field %1 is declared twice in this TYPE").arg(errorSymbolName());
+		break;
+	case COMPERR_TYPEEMPTY:
+		msg += tr("TYPE %1 has no fields").arg(errorSymbolName());
+		break;
+	case COMPERR_TYPESTATEMENT:
+		msg += tr("Only field names, separated by commas, can be written inside a TYPE");
+		break;
+	case COMPERR_FIELDCHAINASSIGN:
+		msg += tr("Assign to a nested field by copying the inner record out, changing it and assigning it back");
+		break;
+	case COMPERR_TYPENOEND:
+		msg += tr("TYPE without matching END TYPE statement");
+		break;
+	case COMPERR_ENDTYPE:
+		msg += tr("END TYPE without matching TYPE");
+		break;
+	case COMPERR_RECORDARGS:
+		msg += tr("Record constructors take no arguments in this version");
+		break;
 
 	default:
 		if(errorColumn==0) {
@@ -1221,6 +1254,15 @@ QString Interpreter::compileErrorText(int result, int errorColumn) {
 		}
 	}
 	return msg;
+}
+
+QString Interpreter::errorSymbolName() {
+	// the name the parser blamed for the last compile error (a TYPE or field
+	// name) - read before freeBasicParse() takes the symbol table away
+	if (errorsymbol >= 0 && errorsymbol < numsyms && symtable && symtable[errorsymbol]) {
+		return QString::fromUtf8(symtable[errorsymbol]);
+	}
+	return QStringLiteral("?");
 }
 
 int Interpreter::compileProgram(char *code) {
@@ -1272,6 +1314,9 @@ int Interpreter::compileProgram(char *code) {
 		status = R_STOPPED;
 		return -1;
 	}
+
+	// the TYPE declarations, kept for as long as the records of this run live
+	RecordRegistry::loadFromParser();
 
 	currentLine = 1;
 	return 0;
