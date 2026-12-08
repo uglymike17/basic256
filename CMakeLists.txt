@@ -466,8 +466,8 @@ endif()
 # Branches are named like "v2.1.Alpha04Qt6" -- strip the leading "v" to get
 # the "2.1.Alpha04Qt6" version string. Anything that doesn't look like a
 # version branch (main, a detached-HEAD SHA, a feature branch, git not
-# found, ...) shows the name below. On the v2.4.Alpha line that is
-# "2.4.Alpha", so every build of this tree reads as the alpha, however it
+# found, ...) shows the name below. On the v2.4.Beta line that is
+# "2.4.Beta", so every build of this tree reads as the beta, however it
 # was checked out; when this line is merged into main for a release, set it
 # to the released number (e.g. "2.4.0"). Spelled out rather than derived
 # from "${PROJECT_VERSION}" (2.4.0, numeric only): build_installer_Windows.ps1
@@ -475,7 +475,7 @@ endif()
 # string here or the installer would be labelled with the variable name.
 # That script parses this exact set() line so the installer label cannot
 # drift from the About box; keep the two in lockstep.
-set(BASIC256_MAIN_DISPLAY_VERSION "2.4.Alpha")
+set(BASIC256_MAIN_DISPLAY_VERSION "2.4.Beta")
 if(BASIC256_BUILD_BRANCH MATCHES "^[vV][0-9]")
     string(REGEX REPLACE "^[vV]" "" BASIC256_BUILD_VERSION "${BASIC256_BUILD_BRANCH}")
 else()

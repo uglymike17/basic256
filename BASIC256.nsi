@@ -23,7 +23,7 @@
  ; VERSION is passed in from the CI build via "makensis /DVERSION=...",
  ; The hardcoded fallback below is only used for ad-hoc local makensis runs.
  !ifndef VERSION
-     !define VERSION "2.4.Alpha"
+     !define VERSION "2.4.Beta"
  !endif
  ; the date makensis is run, so every build carries its own
  !define /date VERSIONDATE "%Y-%m-%d"

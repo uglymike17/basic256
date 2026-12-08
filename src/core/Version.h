@@ -23,7 +23,7 @@
 // is only the fallback for builds that don't go through CMake's derivation
 // (e.g. an IDE opening this header directly without a configure step).
 #ifndef VERSION
-#define VERSION "2.4.Alpha"
+#define VERSION "2.4.Beta"
 #endif
 // What the language's version function returns, encoded as
 // major*1000000 + minor*10000 + patch*100 + sub, so 2.0.0.11 = 2000011 and
@@ -31,7 +31,7 @@
 // exactly this scheme), so keep it in step with VERSIONPRODUCT below.
 //
 // Unlike VERSION above, this does NOT follow the branch name: a program
-// asking version() on a 2.4 alpha build should be told 2.4.0, so these two
+// asking version() on a 2.4 beta build should be told 2.4.0, so these two
 // are bumped by hand when a new patch line opens.
 #define VERSIONSIGNATURE  2040000
 #define VERSIONPRODUCT 2,4,0,0
