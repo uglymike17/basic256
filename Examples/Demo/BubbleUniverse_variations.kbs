@@ -1,7 +1,8 @@
 #******************************************************************************
-# Bubble Universe - Paul Dunn's SpecBAS demo
-# https://github.com/ZXDunny/SpecBAS-Demos/blob/master/Graphics/bubble_universe
-# ported to Processing by Toby Nelson and then ported to Basic256 by UglyMike
+# Bubble Universe - Based on yuruyurau's demo from feb 2020 (p5.js tweet contest)
+# https://x.com/yuruyurau/status/1226846058728177665
+# ported by Paul Dunn as a SpecBAS demo, then ported to Processing by Toby Nelson 
+# and finally ported to Basic256 by UglyMike
 # Too make in run fast and nice, I use step 2 in the loop and add some transparence
 # Now with variations of the original Bubble Univers
 # Program expects keystrokes, so will not work on tablets
