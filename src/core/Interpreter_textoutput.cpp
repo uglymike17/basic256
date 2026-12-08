@@ -154,7 +154,15 @@ void Interpreter::execTextOutputOp(int opcode) {
 			int n = stack->popInt();
 			QString p = "";
 			for (int i =0; i<n; i++) {
-				QString s = stack->popQString();
+				QString s;
+				if (stack->peekType() == T_RECORD) {
+					// a record prints as Type{field=value, ...}
+					DataElement *d = stack->popDE();			// RELEASE
+					s = convert->getPrintString(d);
+					delete d;
+				} else {
+					s = stack->popQString();
+				}
 				if (i>0) {
 					// add blanks to 14 character tab stop
 					while(s.length()%14!=0) {

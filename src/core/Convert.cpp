@@ -1,5 +1,6 @@
 #include "Convert.h"
 #include "Error.h"
+#include "RecordTypes.h"
 
 #include <string>
 #include <QRegularExpression>
@@ -64,6 +65,9 @@ int Convert::getBool(DataElement *d) {
 			return ((d->floatval < -EPSILON || d->floatval > EPSILON)?1:0);
 		} else if (d->type == T_STRING) {
 			return ((d->stringval.length()!=0)?1:0);
+		} else if (d->type == T_RECORD) {
+			e = ERROR_RECORDOPERATION;
+			return 0;
 		} else {
 			// anything else  = false
 			e = ERROR_BOOLEANCONV;
@@ -105,6 +109,9 @@ qint64 Convert::getLong(DataElement *d) {
 			} else {
 				e = ERROR_NUMBERCONV;
 			}
+		} else if (d->type == T_RECORD) {
+			// a record is not a number - say so rather than "unable to convert"
+			e = ERROR_RECORDOPERATION;
 		} else{
 			e = ERROR_NUMBERCONV;
 		}
@@ -134,6 +141,8 @@ double Convert::getFloat(DataElement *d) {
 			}else {
 				e = ERROR_NUMBERCONV;
 			}
+		} else if (d->type == T_RECORD) {
+			e = ERROR_RECORDOPERATION;
 		} else {
 			e = ERROR_NUMBERCONV;
 		}
@@ -248,10 +257,50 @@ QString Convert::getString(DataElement *d, int ddigits) {
 					}
 				}
 			}
+		} else if (d->type == T_RECORD) {
+			// only PRINT and STRING() write a record out (getPrintString);
+			// "text" + record and the like are refused
+			e = ERROR_RECORDOPERATION;
 		} else {
 			e = ERROR_STRINGCONV;
 		}
 	}
+	return s;
+}
+
+QString Convert::getPrintString(DataElement *d) {
+	if (!d || d->type != T_RECORD) return getString(d);
+	const RecordTypeInfo *info = RecordRegistry::type(d->rec->typeIndex);
+	QString s = info ? info->name : QStringLiteral("?");
+	s += QLatin1Char('{');
+	const int n = (int) d->rec->fields.size();
+	for (int f = 0; f < n; f++) {
+		if (f > 0) s += QStringLiteral(", ");
+		s += (info && f < (int) info->fieldNames.size()) ? info->fieldNames[f] : QStringLiteral("?");
+		s += QLatin1Char('=');
+		DataElement *v = &d->rec->fields[f];
+		switch (v->type) {
+			case T_STRING:
+				s += QLatin1Char('"') + v->stringval + QLatin1Char('"');
+				break;
+			case T_INT:
+			case T_FLOAT:
+				s += getString(v);
+				break;
+			case T_RECORD:
+				s += getPrintString(v);
+				break;
+			case T_ARRAY:
+				s += QStringLiteral("[array]");
+				break;
+			case T_MAP:
+				s += QStringLiteral("[map]");
+				break;
+			default:
+				break;		// unassigned - nothing after the =
+		}
+	}
+	s += QLatin1Char('}');
 	return s;
 }
 

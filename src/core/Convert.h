@@ -44,6 +44,9 @@ class Convert
 		double getFloat(DataElement*);
 		QString getString(DataElement*);
 		QString getString(DataElement*, int);
+		// PRINT and STRING() of any value: a record is written out as
+		// Type{field=value, name$="text"}; anything else as getString()
+		QString getPrintString(DataElement*);
 		double getMusicalNote(DataElement*);
 		int getBool(DataElement*);
 		QPolygonF *getPolygonF(DataElement*);

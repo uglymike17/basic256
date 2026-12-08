@@ -3153,7 +3153,14 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 				break;
 
 				case OP_STRING: {
-					stack->pushQString(stack->popQString());
+					if (stack->peekType() == T_RECORD) {
+						// STRING() of a record is what PRINT shows
+						DataElement *d = stack->popDE();			// RELEASE
+						stack->pushQString(convert->getPrintString(d));
+						delete d;
+					} else {
+						stack->pushQString(stack->popQString());
+					}
 				}
 				break;
 
@@ -4608,6 +4615,12 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 								}
 							}
 						stack->pushQString(stuff);
+						}
+						break;
+						case T_RECORD:
+						{
+							error->q(ERROR_RECORDSERIALIZE);
+							stack->pushQString(QString());
 						}
 						break;
 						default:
