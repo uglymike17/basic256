@@ -46,6 +46,7 @@
 
 #include <string.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 
 extern int numifs;
@@ -96,6 +97,11 @@ char *lexingfilename;
 // the token.
 int bracedepth = 0;
 
+// Set while the lexer is inside the body of a TYPE ... END TYPE declaration
+// (the TYPEBODY start condition), so that yyerror() can blame a syntax error
+// there on what may be written in a TYPE rather than call it a syntax error.
+int typebodyopen = 0;
+
 #define MAX_INCLUDE_DEPTH 10
 YY_BUFFER_STATE include_stack[MAX_INCLUDE_DEPTH];
 int include_linenumber[MAX_INCLUDE_DEPTH];
@@ -125,6 +131,9 @@ void unputcolon();
 %x INCLUDE
 %x INCLUDE_FILE
 %s LINEINDENT
+ /* the body of a TYPE ... END TYPE: only field names, commas and remarks,
+    and every name is a field name, keywords included (see the rules) */
+%x TYPEBODY
 
 constinteger [0-9]+
 constdecimal [0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?
@@ -147,6 +156,7 @@ acos [Aa][Cc][Oo][Ss]
 alert [Aa][Ll][Ee][Rr][Tt]
 and [Aa][Nn][Dd]
 arc [Aa][Rr][Cc]
+as [Aa][Ss]
 asc [Aa][Ss][Cc]
 ascending [Aa][Ss][Cc][Ee][Nn][Dd][Ii][Nn][Gg]
 arrayadd [Aa][Rr][Rr][Aa][Yy][Aa][Dd][Dd]
@@ -213,6 +223,7 @@ endcase [Ee][Nn][Dd][ \t]*[Cc][Aa][Ss][Ee]
 endfunction [Ee][Nn][Dd][ \t]*[Ff][Uu][Nn][Cc][Tt][Ii][Oo][Nn]
 endif [Ee][Nn][Dd][ \t]*[Ii][Ff]
 endsubroutine [Ee][Nn][Dd][ \t]*[Ss][Uu][Bb][Rr][Oo][Uu][Tt][Ii][Nn][Ee]
+endtype [Ee][Nn][Dd][ \t]*[Tt][Yy][Pp][Ee]
 endtry [Ee][Nn][Dd][ \t]*[Tt][Rr][Yy]
 endwhile [Ee][Nn][Dd][ \t]*[Ww][Hh][Ii][Ll][Ee]
 error_argumentcount [Ee][Rr][Rr][Oo][Rr][_][Aa][Rr][Gg][Uu][Mm][Ee][Nn][Tt][Cc][Oo][Uu][Nn][Tt]
@@ -599,9 +610,11 @@ type_array [Tt][Yy][Pp][Ee][_][Aa][Rr][Rr][Aa][Yy]
 type_float [Tt][Yy][Pp][Ee][_][Ff][Ll][Oo][Aa][Tt]
 type_int [Tt][Yy][Pp][Ee][_][Ii][Nn][Tt]([Ee][Gg][Ee][Rr])?
 type_map [Tt][Yy][Pp][Ee][_][Mm][Aa][Pp]
+type_record [Tt][Yy][Pp][Ee][_][Rr][Ee][Cc][Oo][Rr][Dd]
 type_ref [Tt][Yy][Pp][Ee][_][Rr][Ee][Ff]
 type_string [Tt][Yy][Pp][Ee][_][Ss][Tt][Rr][Ii][Nn][Gg]
 type_unassigned [Tt][Yy][Pp][Ee][_][Uu][Nn][Aa][Ss][Ss][Ii][Gg][Nn][Ee][Dd]
+typedef ^[ \t]*[Tt][Yy][Pp][Ee][ \t]+[a-zA-Z][a-zA-Z0-9_\$]*
 typeof [Tt][Yy][Pp][Ee][Oo][Ff]
 unassign [Uu][Nn][Aa][Ss][Ss][Ii][Gg][Nn]
 unit [Uu][Nn][Ii][Tt]
@@ -712,6 +725,7 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {arraybase}					{ count(); return B256ARRAYBASE; }
 {asc}						{ count(); return B256ASC; }
 {ascending}					{ count(); return B256ASCENDING; }
+{as}						{ count(); return B256AS; }
 {assigned}					{ count(); return B256ASSIGNED; }
 {asin}						{ count(); return B256ASIN; }
 {atan}						{ count(); return B256ATAN; }
@@ -1004,6 +1018,7 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {type_float}				{ count(); return B256TYPE_FLOAT; }
 {type_int}					{ count(); return B256TYPE_INT; }
 {type_map}					{ count(); return B256TYPE_MAP; }
+{type_record}				{ count(); return B256TYPE_RECORD; }
 {type_ref}					{ count(); return B256TYPE_REF; }
 {type_string}				{ count(); return B256TYPE_STRING; }
 {type_unassigned}			{ count(); return B256TYPE_UNASSIGNED; }
@@ -1092,6 +1107,8 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {endif}":"					{ count(); unputcolon(); return B256ENDIF; }
 {endsubroutine}				{ count(); return B256ENDSUBROUTINE; }
 {endsubroutine}":"			{ count(); unputcolon(); return B256ENDSUBROUTINE; }
+ /* END TYPE outside a TYPE body - always an error, which the grammar reports */
+{endtype}					{ count(); return B256ENDTYPE; }
 {endtry}					{ count(); return B256ENDTRY; }
 {endtry}":"					{ count(); unputcolon(); return B256ENDTRY; }
 {endwhile}					{ count(); return B256ENDWHILE; }
@@ -1356,11 +1373,58 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 	return B256LABEL;
 }
 	
+	/* TYPE Name - starts a record type declaration.  Only the whole pattern at
+	 * the start of a line is a declaration, so "type" is still an ordinary
+	 * name everywhere else (type = 3, type[i], print type).  The body that
+	 * follows is lexed in the TYPEBODY state until END TYPE.
+	 */
+{typedef} {
+	char *c;
+	count();
+	// the name is the identifier at the end of the match
+	c = yytext + strlen(yytext);
+	while (c > yytext && (isalnum((unsigned char) c[-1]) || c[-1] == '_' || c[-1] == '$')) c--;
+	yylval.number = getSymbol(c);
+	typebodyopen = 1;
+	BEGIN(TYPEBODY);
+	return B256TYPEDEF;
+}
+
+	/* .name straight after a value is a record field.  A number needs a digit
+	 * after its point, so .x can never be the tail of one, and a keyword after
+	 * the point (p.color) is matched here as one longer token, so it is a
+	 * field name too.
+	 */
+"."{variable} {
+	count();
+	yylval.number = getSymbol(yytext + 1);
+	return B256FIELD;
+}
+
 {variable} {
 	count();
 	yylval.number = getSymbol(yytext);
 	return B256VARIABLE;
 }
+
+ /* the body of a TYPE: END TYPE closes it, every name is a field name */
+<TYPEBODY>{endtype} {
+	count();
+	typebodyopen = 0;
+	BEGIN(INITIAL);
+	return B256ENDTYPE;
+}
+<TYPEBODY>{remalt}			{ count(); return B256REM; }
+<TYPEBODY>{rem}				{ count(); return B256REM; }
+<TYPEBODY>{variable} {
+	count();
+	yylval.number = getSymbol(yytext);
+	return B256FIELDNAME;
+}
+<TYPEBODY>","				{ count(); return ','; }
+<TYPEBODY>"\n"				{ return '\n'; }
+<TYPEBODY>{whitespace}		{ count(); }
+<TYPEBODY>.					{ column++; return yytext[0]; }
 
 
 "\n"	{
@@ -1531,6 +1595,16 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 		//yy_delete_buffer( YY_CURRENT_BUFFER );
 	} else {
 
+		// a TYPE left open at the end of an included file: report it as such
+		// (returned as -1, the end of input, so the parser keeps the error)
+		if (typebodyopen) {
+			typebodyopen = 0;
+			BEGIN(INITIAL);
+			linenumber = testIfOnTable(numincludes);
+			errorcode = COMPERR_TYPENOEND;
+			return -1;
+		}
+
 		// check for unclosed if and other structures
 		if (testIfOnTable(numincludes)!=-1) {
 			linenumber = testIfOnTable(numincludes);
@@ -1587,6 +1661,7 @@ int basicParse(char *code) {
 	bracedepth = 0;
 	errorcode = COMPERR_NONE;
 	errorsymbol = -1;
+	typebodyopen = 0;
 	functionDefSymbol = -1;
 	subroutineDefSymbol = -1;
 	

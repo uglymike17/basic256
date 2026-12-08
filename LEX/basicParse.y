@@ -115,6 +115,7 @@
 	#define IFTABLETYPECASE 10
 	#define IFTABLETYPESUBROUTINE 11
 	#define IFTABLETYPEINTERNAL 12
+	#define IFTABLETYPETYPE 13
 
 
 	// store the function variables here during a function definition
@@ -242,6 +243,14 @@
 	int numrecordtypes = 0;
 	int maxrecordtypes = 0;
 
+	int currenttypeindex = -1;		// the TYPE whose body is being read, or -1
+	extern int typebodyopen;		// the lexer is in a TYPE body (basicParse.l)
+
+	// every field symbol any TYPE declares so far - a field name used after a
+	// dot must be one of them (COMPERR_FIELDUNKNOWN)
+	int *declaredfields = NULL;
+	int ndeclaredfields = 0, maxdeclaredfields = 0;
+
 	void clearRecordTypes() {
 		int t;
 		for (t = 0; t < numrecordtypes; t++) {
@@ -251,6 +260,55 @@
 		recordtypes = NULL;
 		numrecordtypes = 0;
 		maxrecordtypes = 0;
+		free(declaredfields);
+		declaredfields = NULL;
+		ndeclaredfields = 0;
+		maxdeclaredfields = 0;
+		currenttypeindex = -1;
+	}
+
+	// the type index of a TYPE name, or -1 if the symbol is not one
+	int findRecordType(int symbol) {
+		int t;
+		for (t = 0; t < numrecordtypes; t++) {
+			if (recordtypes[t].namesymbol == symbol) return t;
+		}
+		return -1;
+	}
+
+	int isDeclaredField(int symbol) {
+		int f;
+		for (f = 0; f < ndeclaredfields; f++) {
+			if (declaredfields[f] == symbol) return 1;
+		}
+		return 0;
+	}
+
+	int newRecordType(int symbol) {
+		recordtypes = growArray(recordtypes, &maxrecordtypes, numrecordtypes + 1, sizeof(struct recordtype));
+		recordtypes[numrecordtypes].namesymbol = symbol;
+		recordtypes[numrecordtypes].nfields = 0;
+		recordtypes[numrecordtypes].maxfields = 0;
+		recordtypes[numrecordtypes].fieldsymbols = NULL;
+		return numrecordtypes++;
+	}
+
+	// add a field to the TYPE being declared - 0, or the compile error
+	int addRecordField(int symbol) {
+		struct recordtype *rt;
+		int f;
+		if (currenttypeindex < 0) return COMPERR_TYPESTATEMENT;
+		rt = &recordtypes[currenttypeindex];
+		for (f = 0; f < rt->nfields; f++) {
+			if (rt->fieldsymbols[f] == symbol) return COMPERR_FIELDDUPLICATE;
+		}
+		rt->fieldsymbols = growArray(rt->fieldsymbols, &rt->maxfields, rt->nfields + 1, sizeof(int));
+		rt->fieldsymbols[rt->nfields++] = symbol;
+		if (!isDeclaredField(symbol)) {
+			declaredfields = growArray(declaredfields, &maxdeclaredfields, ndeclaredfields + 1, sizeof(int));
+			declaredfields[ndeclaredfields++] = symbol;
+		}
+		return 0;
 	}
 
 	// compiler workings - store in array so that interperter can display all of them
@@ -386,6 +444,7 @@
 				if (iftabletype[numifs-1]==IFTABLETYPEBEGINCASE) return COMPERR_BEGINCASENOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPECASE) return COMPERR_CASENOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPESUBROUTINE) return COMPERR_SUBROUTINENOEND;
+				if (iftabletype[numifs-1]==IFTABLETYPETYPE) return COMPERR_TYPENOEND;
 			}
 		}
 		return 0;
@@ -1096,6 +1155,14 @@
 %token <string> B256OCTCONST
 %token <number> B256VARIABLE
 %token <number> B256LABEL
+/* records: TYPE name (the name's symbol), a field name in a TYPE body, and
+   .field after a value (the field's symbol) */
+%token <number> B256TYPEDEF
+%token <number> B256FIELDNAME
+%token <number> B256FIELD
+%token B256ENDTYPE
+%token B256AS
+%token B256TYPE_RECORD
 
 
 %right ','
@@ -1530,6 +1597,7 @@ expr_constants:
 	| B256TYPE_FLOAT args_none { addIntOp(OP_PUSHINT, T_FLOAT); }
 	| B256TYPE_INT args_none { addIntOp(OP_PUSHINT, T_INT); }
 	| B256TYPE_MAP args_none { addIntOp(OP_PUSHINT, T_MAP); }
+	| B256TYPE_RECORD args_none { addIntOp(OP_PUSHINT, T_RECORD); }
 	| B256TYPE_REF args_none { addIntOp(OP_PUSHINT, T_REF); }
 	| B256TYPE_STRING args_none { addIntOp(OP_PUSHINT, T_STRING); }
 	| B256TYPE_UNASSIGNED args_none { addIntOp(OP_PUSHINT, T_UNASSIGNED); }
@@ -2677,6 +2745,7 @@ statement:
 	| endstmt
 	| endsubroutinestmt
 	| endtrystmt
+	| endtypestmt
 	| endwhilestmt
 	| exitdostmt
 	| exitforstmt
@@ -2787,6 +2856,8 @@ statement:
 	| textfontstmt
 	| throwerrorstmt
 	| trystmt
+	| typedefstmt
+	| typefieldstmt
 	| unassignstmt
 	| unloadstmt
 	| untilstmt
@@ -5001,6 +5072,69 @@ endsubroutinestmt:
 		}
 		;
 
+/* TYPE name ... END TYPE - a record type.  It declares and emits nothing
+   but the line numbers: the lexer reads the body in its TYPEBODY state, where
+   every name is a B256FIELDNAME, and the fields go into recordtypes. */
+typedefstmt:
+	B256TYPEDEF {
+		if (numifs>0 || functionDefSymbol != -1 || subroutineDefSymbol != -1) {
+			errorcode = COMPERR_TYPENOTTOPLEVEL;
+			return -1;
+		}
+		// the name must not be a label, FUNCTION, SUBROUTINE or another TYPE
+		if (symtableaddress[$1] != -1) {
+			errorsymbol = $1;
+			errorcode = COMPERR_TYPEREDEFINED;
+			return -1;
+		}
+		currenttypeindex = newRecordType($1);
+		// -2: taken, but no address - a GOTO or CALL to it still fails
+		symtableaddress[$1] = -2;
+		symtableaddresstype[$1] = ADDRESSTYPE_RECORDTYPE;
+		newIf(linenumber, IFTABLETYPETYPE, -1);
+	}
+	;
+
+typefieldstmt:
+	typefields
+	;
+
+typefields:
+	B256FIELDNAME {
+		int err = addRecordField($1);
+		if (err) {
+			errorsymbol = $1;
+			errorcode = err;
+			return -1;
+		}
+	}
+	| typefields ',' B256FIELDNAME {
+		int err = addRecordField($3);
+		if (err) {
+			errorsymbol = $3;
+			errorcode = err;
+			return -1;
+		}
+	}
+	;
+
+endtypestmt:
+	B256ENDTYPE {
+		if (numifs>0 && iftabletype[numifs-1]==IFTABLETYPETYPE && currenttypeindex >= 0) {
+			if (recordtypes[currenttypeindex].nfields == 0) {
+				errorsymbol = recordtypes[currenttypeindex].namesymbol;
+				errorcode = COMPERR_TYPEEMPTY;
+				return -1;
+			}
+			currenttypeindex = -1;
+			numifs--;
+		} else {
+			errorcode = COMPERR_ENDTYPE;
+			return -1;
+		}
+	}
+	;
+
 regexminimalstmt:
 	B256REGEXMINIMAL expr {
 		addOp(OP_REGEXMINIMAL);
@@ -5168,6 +5302,8 @@ arraybasestmt:
 int
 yyerror(const char *msg) {
         (void) msg;
-        errorcode = COMPERR_SYNTAX;
+        // inside a TYPE body the only thing that can be wrong is writing
+        // something other than field names there
+        errorcode = typebodyopen ? COMPERR_TYPESTATEMENT : COMPERR_SYNTAX;
 	return -1;
 }
