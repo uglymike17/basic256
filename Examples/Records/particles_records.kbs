@@ -14,6 +14,7 @@ type Particle
 end type
 
 n = 300			# how many particles
+batch = 5		# how many leave the fountain each frame
 gravity = 0.15
 graphsize 600, 400
 fastgraphics
@@ -30,17 +31,25 @@ subroutine launch(ref(swarm), i)
 	swarm[i].age = 0
 end subroutine
 
-for i = 0 to n - 1
-	call launch(swarm, i)
-next i
+# the first particle leaves at once
+call launch(swarm, 0)
+live = 1		# how many particles have left so far
 
 # PRINT shows a record with its type and every field
 print swarm[0]
 
 while key = 0
 	framerate 60
+	# the rest follow a small batch per frame, so they leave, and fall back,
+	# at different times instead of all together
+	for b = 1 to batch
+		if live < n then
+			call launch(swarm, live)
+			live++
+		end if
+	next b
 	clg black
-	for i = 0 to n - 1
+	for i = 0 to live - 1
 		# a dot and the name of the field: read it, change it, store it back
 		swarm[i].vy += gravity
 		swarm[i].x += swarm[i].vx
