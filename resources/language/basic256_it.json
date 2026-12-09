@@ -2170,6 +2170,14 @@
     "end try"
    ]
   },
+  "type": {
+   "summary": "Dichiara un tipo record: un gruppo di campi con nome che una sola variabile può contenere insieme.",
+   "formats": [
+    "type NomeTipo",
+    "    nome_campo, nome_campo ...",
+    "end type"
+   ]
+  },
   "typeof": {
    "summary": "Restituisce un numero che rappresenta il tipo del valore passato.",
    "formats": [

@@ -2176,6 +2176,14 @@
     "end try"
    ]
   },
+  "type": {
+   "summary": "Deklariert einen Datensatztyp: eine benannte Gruppe von Feldern, die eine Variable zusammen aufnehmen kann.",
+   "formats": [
+    "type Typname",
+    "    feldname, feldname ...",
+    "end type"
+   ]
+  },
   "typeof": {
    "summary": "Gibt eine Zahl zurück, die für den Typ des übergebenen Werts steht.",
    "formats": [

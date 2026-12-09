@@ -1956,6 +1956,14 @@
     "end try"
    ]
   },
+  "type": {
+   "summary": "Declareert een recordtype: een benoemde groep velden die één variabele samen kan bevatten.",
+   "formats": [
+    "type TypeNaam",
+    "    veldnaam, veldnaam ...",
+    "end type"
+   ]
+  },
   "typeof": {
    "summary": "Geeft een getal terug dat het type voorstelt van de waarde die je meegaf.",
    "formats": [

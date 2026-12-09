@@ -1938,6 +1938,14 @@
     "end try"
    ]
   },
+  "type": {
+   "summary": "Déclare un type d'enregistrement : un groupe nommé de champs qu'une seule variable peut contenir ensemble.",
+   "formats": [
+    "type NomType",
+    "    nom_champ, nom_champ ...",
+    "end type"
+   ]
+  },
   "typeof": {
    "summary": "Retourne un nombre qui représente le type de la valeur passée.",
    "formats": [
