@@ -2170,6 +2170,14 @@
     "end try"
    ]
   },
+  "type": {
+   "summary": "Declara um tipo de registo: um grupo de campos com nome que uma única variável pode guardar em conjunto.",
+   "formats": [
+    "type NomeTipo",
+    "    nome_campo, nome_campo ...",
+    "end type"
+   ]
+  },
   "typeof": {
    "summary": "Devolve um número que representa o tipo do valor passado.",
    "formats": [

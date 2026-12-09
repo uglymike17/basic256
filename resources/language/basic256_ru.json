@@ -1908,6 +1908,14 @@
     "end try"
    ]
   },
+  "type": {
+   "summary": "Объявляет тип записи: именованную группу полей, которые одна переменная может хранить вместе.",
+   "formats": [
+    "type ИмяТипа",
+    "    имя_поля, имя_поля ...",
+    "end type"
+   ]
+  },
   "typeof": {
    "summary": "Returns a number representing the type of value that was passed.",
    "formats": [
