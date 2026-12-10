@@ -184,6 +184,8 @@ SNIPPETS = [
      "body": "begin case\n\tcase ${1:condition}\n\t\t$2\n\telse\n\t\t$0\nend case"},
     {"trigger": "try",         "label": "try … catch … end try",
      "body": "try\n\t$1\ncatch\n\tprint lasterrormessage\n\t$0\nend try"},
+    {"trigger": "type",        "label": "type … end type",
+     "body": "type ${1:Name}\n\t${2:x, y}\nend type"},
 ]
 
 # Where each module is documented
