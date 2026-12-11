@@ -324,6 +324,10 @@ QString Interpreter::opname(int op) {
 	case OP_VAR_FSET : return QString("OP_VAR_FSET");
 	case OP_ARR_FGET : return QString("OP_ARR_FGET");
 	case OP_ARR_FSET : return QString("OP_ARR_FSET");
+	case OP_VAR_FPGET : return QString("OP_VAR_FPGET");
+	case OP_VAR_FPSET : return QString("OP_VAR_FPSET");
+	case OP_ARR_FPGET : return QString("OP_ARR_FPGET");
+	case OP_ARR_FPSET : return QString("OP_ARR_FPSET");
 	case OP_REFRESH : return QString("OP_REFRESH");
 	case OP_REGEXMINIMAL : return QString("OP_REGEXMINIMAL");
 	case OP_REPLACE : return QString("OP_REPLACE");
@@ -590,6 +594,21 @@ DataElement *Interpreter::recordField(DataElement *rec, int field, int var, int 
 			// a link further down a chain, a.b.c: there is no variable to name
 			error->q(ERROR_NOTRECORD, QStringLiteral(".") + RecordRegistry::fieldName(field));
 		}
+	}
+	return f;
+}
+
+void Interpreter::popFieldPath(QVector<int> &links) {
+	int n = stack->popInt();
+	if (n < 0) n = 0;
+	links.resize(n);
+	for (int l = n - 1; l >= 0; l--) links[l] = stack->popInt();
+}
+
+DataElement *Interpreter::recordFieldPath(DataElement *rec, int field, const QVector<int> &links, int var, int x, int y) {
+	DataElement *f = recordField(rec, field, var, x, y);		// DONT RELEASE
+	for (int l = 0; f && l < links.size(); l++) {
+		f = recordField(f, links[l], -1);
 	}
 	return f;
 }
@@ -1280,9 +1299,6 @@ QString Interpreter::compileErrorText(int result, int errorColumn) {
 		break;
 	case COMPERR_TYPESTATEMENT:
 		msg += tr("Only field names, separated by commas, can be written inside a TYPE");
-		break;
-	case COMPERR_FIELDCHAINASSIGN:
-		msg += tr("Assign to a nested field by copying the inner record out, changing it and assigning it back");
 		break;
 	case COMPERR_TYPENOEND:
 		msg += tr("TYPE without matching END TYPE statement");
@@ -2092,6 +2108,71 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 					QString key;
 					DataElement *el = recordElement(i, row, col, r, c, key);		// DONT RELEASE
 					DataElement *f = el ? recordField(el, i2, i, r>=0?r+arraybase:-1, c>=0?c+arraybase:-1) : NULL;
+					if (f) {
+						f->copy(e);
+						if (r >= 0) {
+							watchvariable(debugMode, i, r, c);
+						} else {
+							watchvariable(debugMode, i, key);
+						}
+					}
+				}
+				break;
+
+				// a.b.c - i is the variable, i2 its field, the rest of the
+				// path is on the stack.  Read and written in place, like the
+				// single field opcodes above.
+				case OP_VAR_FPGET: {
+					QVector<int> links;
+					popFieldPath(links);
+					DataElement *f = recordFieldPath(variables->getData(i), i2, links, i);		// DONT RELEASE
+					if (f && DataElement::getType(f)!=T_UNASSIGNED) {
+						stack->pushDE(f);
+					} else {
+						stack->pushUnassigned();
+					}
+				}
+				break;
+
+				case OP_VAR_FPSET: {
+					QVector<int> links;
+					popFieldPath(links);
+					DataElement *e = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *f = recordFieldPath(variables->getData(i), i2, links, i);		// DONT RELEASE
+					if (f) {
+						f->copy(e);
+						watchvariable(debugMode, i);
+					}
+				}
+				break;
+
+				case OP_ARR_FPGET: {
+					QVector<int> links;
+					popFieldPath(links);
+					DataElement *col = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *row = stack->popDEborrow();		// DO NOT RELEASE
+					int r = -1, c = -1;
+					QString key;
+					DataElement *el = recordElement(i, row, col, r, c, key);		// DONT RELEASE
+					DataElement *f = el ? recordFieldPath(el, i2, links, i, r>=0?r+arraybase:-1, c>=0?c+arraybase:-1) : NULL;
+					if (f && DataElement::getType(f)!=T_UNASSIGNED) {
+						stack->pushDE(f);
+					} else {
+						stack->pushUnassigned();
+					}
+				}
+				break;
+
+				case OP_ARR_FPSET: {
+					QVector<int> links;
+					popFieldPath(links);
+					DataElement *e = stack->popDEborrow();			// DO NOT RELEASE
+					DataElement *col = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *row = stack->popDEborrow();		// DO NOT RELEASE
+					int r = -1, c = -1;
+					QString key;
+					DataElement *el = recordElement(i, row, col, r, c, key);		// DONT RELEASE
+					DataElement *f = el ? recordFieldPath(el, i2, links, i, r>=0?r+arraybase:-1, c>=0?c+arraybase:-1) : NULL;
 					if (f) {
 						f->copy(e);
 						if (r >= 0) {
