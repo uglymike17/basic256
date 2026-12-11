@@ -144,6 +144,82 @@ recw.player = recpl
 call n("nested read chain", recw.player.x, 42)
 call n("a field can hold a record", typeof(recw.player), TYPE_RECORD)
 
+# --- assigning through a chain of fields -----------------------------------
+recw.player.x = 7
+call n("chain =", recw.player.x, 7)
+recw.player.x += 3
+call n("chain +=", recw.player.x, 10)
+recw.player.x -= 4
+call n("chain -= keeps the order", recw.player.x, 6)
+recw.player.x *= 5
+call n("chain *=", recw.player.x, 30)
+recw.player.x /= 6
+call n("chain /= keeps the order", recw.player.x, 5)
+recw.player.x++
+call n("chain ++", recw.player.x, 6)
+recw.player.x--
+call n("chain --", recw.player.x, 5)
+recw.player.y = 6
+recw.player.y &= 3
+call n("chain &=", recw.player.y, 2)
+recw.player.name$ = "p"
+recw.player.name$ += "q"
+recw.player.name$ ;= "r"
+call s("chain string += and ;=", recw.player.name$, "pqr")
+let recw.player.vx = 9
+call n("LET with a chain", recw.player.vx, 9)
+call n("chain leaves the other fields alone", recw.score, 0)
+recpl = recw.player
+recw.player.x = 1
+call n("chain writes the record, not a copy taken before", recpl.x, 5)
+
+# three records deep
+type Game
+	world
+end type
+dim recg as Game
+recg.world = recw
+recg.world.player.vy = 12
+recg.world.player.vy += 1
+call n("chain three deep", recg.world.player.vy, 13)
+call n("three deep leaves the source alone", recw.player.vy, 0)
+
+# an array or map element at the start of the chain
+dim recwa[3] as World
+recwa[1].player = Particle()
+recwa[1].player.x = 4
+recwa[1].player.x *= 3
+recwa[1].player.x++
+call n("array element chain", recwa[1].player.x, 13)
+reci = 2
+recwa[reci].player = Particle()
+recwa[reci].player.y -= 8
+call n("array element chain with an index variable", recwa[reci].player.y, -8)
+call n("array chain leaves the other elements alone", recwa[1].player.y, 0)
+map recwm
+recwm["k"] = World()
+recwm["k"].player = Particle()
+recwm["k"].player.name$ = "m"
+recwm["k"].player.name$ += "n"
+call s("map element chain", recwm["k"].player.name$, "mn")
+
+# a link that is not a record, or a field its type has not
+recerr = 0
+try
+	recw.score.x = 1
+catch
+	recerr = lasterror
+end try
+call n("chain through a number", recerr, 142)
+recerr = 0
+try
+	recw.player.color = 1
+catch
+	recerr = lasterror
+end try
+call n("chain to a field the type has not", recerr, 143)
+recw.player.x = 0
+
 # --- functions: by value and by ref() ---------------------------------------
 function recbump(z)
 	z.x = z.x + 100

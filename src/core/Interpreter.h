@@ -353,6 +353,11 @@ class Interpreter : public QThread
 		// the element of an array or map the ARR_F opcodes address, or NULL
 		// with the error queued; r and c come back for the watch window
 		DataElement *recordElement(int var, DataElement *row, DataElement *col, int &r, int &c, QString &key);
+		// pop the links of a field path (count on top) for the FP opcodes
+		void popFieldPath(QVector<int> &links);
+		// rec.field then down the links: the field itself, or NULL with the
+		// error queued
+		DataElement *recordFieldPath(DataElement *rec, int field, const QVector<int> &links, int var, int x = -1, int y = -1);
 		void watchallvariables();
 		bool skipWatch();
 		void debugWait(bool);

@@ -551,6 +551,55 @@
 		return ti;
 	}
 
+	// a.b.c = ...: the field path of the assignment being compiled.  The
+	// first field goes in the opcode with the variable, the rest are pushed
+	// as numbers, then how many of them there are, so the field is read and
+	// written where it lives.  Only a statement starts a path and its right
+	// hand side cannot hold another one, so one path at a time is enough.
+	int fieldpathvar = -1;		// the variable
+	int fieldpathfirst = -1;	// its field
+	int fieldpathisarr = 0;		// 1: var[r,c].first, the indexes are on the stack
+	int *fieldpathlinks = NULL;	// the second and later fields
+	int nfieldpathlinks = 0, maxfieldpathlinks = 0;
+
+	void startFieldPath(int var, int first, int isarr) {
+		fieldpathvar = var;
+		fieldpathfirst = first;
+		fieldpathisarr = isarr;
+		nfieldpathlinks = 0;
+	}
+
+	void addFieldPathLink(int field) {
+		fieldpathlinks = growArray(fieldpathlinks, &maxfieldpathlinks, nfieldpathlinks + 1, sizeof(int));
+		fieldpathlinks[nfieldpathlinks++] = field;
+	}
+
+	void clearFieldPath() {
+		free(fieldpathlinks);
+		fieldpathlinks = NULL;
+		nfieldpathlinks = 0;
+		maxfieldpathlinks = 0;
+	}
+
+	// push the path's links and their count, then read (get) or write the field
+	void addFieldPathOp(int get) {
+		int l;
+		for (l = 0; l < nfieldpathlinks; l++) addIntOp(OP_PUSHINT, fieldpathlinks[l]);
+		addIntOp(OP_PUSHINT, nfieldpathlinks);
+		if (fieldpathisarr) {
+			addIntIntOp(get ? OP_ARR_FPGET : OP_ARR_FPSET, fieldpathvar, fieldpathfirst);
+		} else {
+			addIntIntOp(get ? OP_VAR_FPGET : OP_VAR_FPSET, fieldpathvar, fieldpathfirst);
+		}
+	}
+
+	// a.b.c op= ...: push the field's old value, the array indexes kept below
+	// it for the write that follows
+	void addFieldPathOld() {
+		if (fieldpathisarr) addOp(OP_STACKDUP2);
+		addFieldPathOp(1);
+	}
+
 	#define INTERNALSYMBOLEXIT 0 //at the end of the loop - all done
 	#define INTERNALSYMBOLCONTINUE 1 //at the test of the loop
         #define INTERNALSYMBOLTOP 2 // at the top of the loop - all done
@@ -585,6 +634,7 @@
 		free(refparams); refparams = NULL; maxrefparams = 0;
 		clearRefArguments();
 		clearRecordTypes();
+		clearFieldPath();
 		maxwordoffset = 0;
 
 		while(include_filenames_counter>0){
@@ -1562,6 +1612,25 @@ fieldaccess:
 	| fieldaccess B256FIELD {
 		CHECKFIELD($2);
 		addIntOp(OP_FIELD_GET, $2);
+	}
+	;
+
+/* the target of a.b.c = ... (two fields or more): emits nothing, the path
+   is kept by startFieldPath/addFieldPathLink for the assignment's opcodes */
+fieldpath:
+	varfield B256FIELD {
+		CHECKFIELD($2);
+		startFieldPath(varnumber[--nvarnumber], $1, 0);
+		addFieldPathLink($2);
+	}
+	| arrfield B256FIELD {
+		CHECKFIELD($2);
+		startFieldPath(varnumber[--nvarnumber], $1, 1);
+		addFieldPathLink($2);
+	}
+	| fieldpath B256FIELD {
+		CHECKFIELD($2);
+		addFieldPathLink($2);
 	}
 	;
 
@@ -3770,18 +3839,48 @@ fieldassign:
 				addOp(OP_CONCATENATE);
 				addIntIntOp(OP_ARR_FSET, v, $1);
 			}
-			/* a.b.c = ... is not in this version: the error says what to do.
-			   Raised as soon as the operator is read, so the right hand side
-			   is never compiled. */
-			| fieldaccess B256FIELD '=' { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
-			| fieldaccess B256FIELD B256ADD1 { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
-			| fieldaccess B256FIELD B256SUB1 { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
-			| fieldaccess B256FIELD B256ADDEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
-			| fieldaccess B256FIELD B256SUBEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
-			| fieldaccess B256FIELD B256MULEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
-			| fieldaccess B256FIELD B256DIVEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
-			| fieldaccess B256FIELD B256AMPEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
-			| fieldaccess B256FIELD B256SEMICOLONEQUAL { errorcode = COMPERR_FIELDCHAINASSIGN; return -1; }
+			/* a.b.c = ...: the field is written where it lives, however deep.
+			   For op= the old value is pushed before the right hand side is
+			   compiled, so no operator needs its operands swapped. */
+			| fieldpath '=' expr {
+				addFieldPathOp(0);
+			}
+			| fieldpath B256ADD1 {
+				addFieldPathOld();
+				addIntOp(OP_PUSHINT,1);
+				addOp(OP_ADD);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256SUB1 {
+				addFieldPathOld();
+				addIntOp(OP_PUSHINT,-1);
+				addOp(OP_ADD);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256ADDEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_ADD);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256SUBEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_SUB);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256MULEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_MUL);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256DIVEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_DIV);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256AMPEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_BINARYAND);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256SEMICOLONEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_CONCATENATE);
+				addFieldPathOp(0);
+			}
 			;
 
 /* assign an entire array in one statement */

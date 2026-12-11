@@ -70,7 +70,7 @@
 #define COMPERR_FIELDDUPLICATE          54
 #define COMPERR_TYPEEMPTY               55
 #define COMPERR_TYPESTATEMENT           56
-#define COMPERR_FIELDCHAINASSIGN        57
+// 57 is free: it was COMPERR_FIELDCHAINASSIGN, before a.b.c = ... compiled
 #define COMPERR_TYPENOEND               58
 #define COMPERR_ENDTYPE                 59
 #define COMPERR_RECORDARGS              60

@@ -13,7 +13,7 @@ type Particle
 	age		# frames since it left the fountain
 end type
 
-n = 300			# how many particles
+n = 500			# how many particles
 batch = 5		# how many leave the fountain each frame
 gravity = 0.15
 graphsize 600, 400
