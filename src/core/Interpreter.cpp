@@ -4075,6 +4075,11 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 					// borrowed: both are read by compare() before anything is pushed
 					DataElement *two = stack->popDEborrow();		// DO NOT RELEASE
 					DataElement *one = stack->popDEborrow();		// DO NOT RELEASE
+					if (DataElement::getType(one)==T_RECORD || DataElement::getType(two)==T_RECORD) {
+						bool same = convert->equal(one,two);
+						stack->pushBool(same);
+						break;
+					}
 					int ans = convert->compare(one,two);
 					stack->pushBool(ans==0);
 				}
@@ -4084,6 +4089,11 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 					// borrowed: both are read by compare() before anything is pushed
 					DataElement *two = stack->popDEborrow();		// DO NOT RELEASE
 					DataElement *one = stack->popDEborrow();		// DO NOT RELEASE
+					if (DataElement::getType(one)==T_RECORD || DataElement::getType(two)==T_RECORD) {
+						bool same = convert->equal(one,two);
+						stack->pushBool(!same);
+						break;
+					}
 					int ans = convert->compare(one,two);
 					stack->pushBool(ans!=0);
 				}

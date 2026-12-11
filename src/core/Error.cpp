@@ -530,7 +530,7 @@ QString Error::getErrorMessage(char **symtable) {
 			}
 			break;
 		case ERROR_RECORDOPERATION:
-			errormessage = tr("Records cannot be compared, used in arithmetic or turned into text");
+			errormessage = tr("Records can only be compared with = and <>, and cannot be used in arithmetic or turned into text");
 			break;
 		case ERROR_RECORDSERIALIZE:
 			errormessage = tr("Records cannot be serialized yet");
