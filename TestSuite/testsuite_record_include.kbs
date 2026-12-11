@@ -248,6 +248,38 @@ call s("string() of a record", string(recp), 'Particle{x=14, y=0, vx=2, vy=0, na
 recb.size = 0.5
 call s("string() with a float field", string(recb), 'Box{color=5, size=0.5, step=2}')
 
+# --- = and <> compare records field by field ----------------------------------
+type Vec
+	x
+	y
+end type
+dim reca as Vec
+dim recv as Vec
+reca.x = 3 : reca.y = 4
+recv.x = 3 : recv.y = 4
+if reca = recv then recz = "same" else recz = "different"
+call s("records with equal fields are =", recz, "same")
+call boolean("records with equal fields are not <>", not (reca <> recv))
+recv.y = 5
+call boolean("records with a different field are not =", not (reca = recv))
+call boolean("records with a different field are <>", reca <> recv)
+recv.y = 4.0
+call boolean("fields compare like = does, 4 = 4.0", reca = recv)
+call boolean("fresh records of one type are =", Vec() = Vec())
+call boolean("a copy is =", reca = reca)
+recq = recp
+call boolean("a copy of a record with a string field is =", recq = recp)
+recq.name$ = "zzz"
+call boolean("a different string field is <>", recq <> recp)
+dim recn1 as World
+dim recn2 as World
+recn1.player = Particle() : recn2.player = Particle()
+recn1.player.x = 2 : recn2.player.x = 2
+call boolean("records holding equal records are =", recn1 = recn2)
+recn2.player.x = 3
+call boolean("records holding different records are <>", recn1 <> recn2)
+call boolean("records of different types are <>", reca <> Box())
+
 # --- records are not numbers or text ----------------------------------------
 recerr = 0
 try
@@ -258,11 +290,18 @@ end try
 call n("arithmetic on a record is an error", recerr, 144)
 recerr = 0
 try
-	if recp = recq then recz = 1
+	if recp < recq then recz = 1
 catch
 	recerr = lasterror
 end try
-call n("comparing records is an error", recerr, 144)
+call n("ordering records is an error", recerr, 144)
+recerr = 0
+try
+	if recp = 1 then recz = 1
+catch
+	recerr = lasterror
+end try
+call n("comparing a record with a number is an error", recerr, 144)
 recerr = 0
 try
 	recz = serialize(recp)

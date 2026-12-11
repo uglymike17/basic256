@@ -697,8 +697,8 @@ Please check your printer settings.</source>
         <translation>%1 प्रकार के रिकॉर्ड में %2 नाम का कोई फ़ील्ड नहीं है</translation>
     </message>
     <message>
-        <source>Records cannot be compared, used in arithmetic or turned into text</source>
-        <translation>रिकॉर्ड की तुलना नहीं की जा सकती, न उन्हें गणना में उपयोग किया जा सकता है, न टेक्स्ट में बदला जा सकता है</translation>
+        <source>Records can only be compared with = and &lt;&gt;, and cannot be used in arithmetic or turned into text</source>
+        <translation>रिकॉर्ड की तुलना केवल = और &lt;&gt; से की जा सकती है, और उन्हें न गणना में उपयोग किया जा सकता है, न टेक्स्ट में बदला जा सकता है</translation>
     </message>
     <message>
         <source>Records cannot be serialized yet</source>

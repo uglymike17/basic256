@@ -343,6 +343,46 @@ int Convert::compare(DataElement *one, DataElement* two) {
 	}
 }
 
+bool Convert::equal(DataElement *one, DataElement *two) {
+	if (!one || !two) return false;
+	const int t1 = one->type, t2 = two->type;
+	if (t1 == T_RECORD || t2 == T_RECORD) {
+		if (t1 != t2) {
+			// a record and something else: as before, not a comparison
+			e = ERROR_RECORDOPERATION;
+			return false;
+		}
+		if (one->rec->typeIndex != two->rec->typeIndex) return false;
+		const size_t n = one->rec->fields.size();
+		if (n != two->rec->fields.size()) return false;
+		for (size_t f = 0; f < n; f++) {
+			if (!equal(&one->rec->fields[f], &two->rec->fields[f])) return false;
+		}
+		return true;
+	}
+	if (t1 == T_ARRAY || t2 == T_ARRAY) {
+		if (t1 != t2) return false;
+		if (one->arr->xdim != two->arr->xdim || one->arr->ydim != two->arr->ydim) return false;
+		const size_t n = one->arr->data.size();
+		if (n != two->arr->data.size()) return false;
+		for (size_t i = 0; i < n; i++) {
+			if (!equal(&one->arr->data[i], &two->arr->data[i])) return false;
+		}
+		return true;
+	}
+	if (t1 == T_MAP || t2 == T_MAP) {
+		if (t1 != t2) return false;
+		if (one->map->data.size() != two->map->data.size()) return false;
+		for (const auto &kv : one->map->data) {
+			auto it = two->map->data.find(kv.first);
+			if (it == two->map->data.end() || !equal(kv.second, it->second)) return false;
+		}
+		return true;
+	}
+	if (t1 == T_UNASSIGNED || t2 == T_UNASSIGNED) return t1 == t2;
+	return compare(one, two) == 0;
+}
+
 QPolygonF *Convert::getPolygonF(DataElement *d) {
 	// returns a QPolygonF - used in several graphics OPcodes
 	QPolygonF *poly = new QPolygonF();
