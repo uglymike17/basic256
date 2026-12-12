@@ -28,7 +28,11 @@ TARGET_ARCH="${TARGET_ARCH:-$(uname -m)}"
 MACOS_DEPLOYMENT_TARGET="${MACOS_DEPLOYMENT_TARGET:-15.0}"
 
 echo "==> Installing Qt6 via Homebrew..."
-brew install qt
+# --overwrite: the runner images ship a python.org Python whose links sit in
+# /usr/local/bin. When Homebrew installs its own Python as a Qt dependency
+# (python@3.15 on the Intel image), linking it collides with those and plain
+# `brew install` exits 1 even though everything built.
+brew install --overwrite qt
 
 # Homebrew's prefix is architecture-dependent -- /opt/homebrew on Apple Silicon,
 # /usr/local on Intel -- so ask brew instead of hardcoding either one. This is
