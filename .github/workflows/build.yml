@@ -80,11 +80,17 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
+    # Not on macOS: nothing there uses it, and on the Intel image (Homebrew in
+    # /usr/local) setup-python's python.org install links python3.15 & co. into
+    # /usr/local/bin. Homebrew's python@3.15, a Qt dependency, then fails to
+    # link, skips its post-install (no pip), and gobject-introspection -- and
+    # with it `brew install qt` -- fails.
     - name: Install Python
+      if: runner.os != 'macOS'
       uses: actions/setup-python@v6
       with:
         python-version: '3.x'
-  
+
     # ---------------------------
     # Linux x86_64 Build
     # ---------------------------
