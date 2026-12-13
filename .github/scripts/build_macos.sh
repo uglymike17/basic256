@@ -15,9 +15,9 @@ TARGET_ARCH="${TARGET_ARCH:-$(uname -m)}"
 # every time GitHub advances its runner labels.
 #
 # 15.0 matches what the app actually needs. Qt's own libraries declare 14.0,
-# but macdeployqt also copies in Homebrew dependencies built for the runner
-# image -- libpcre2 and the virtual-keyboard plugin both require 15 -- and the
-# bundle is only as portable as its least portable library. Declaring 14 here
+# but on Apple Silicon (Homebrew Qt) macdeployqt also copies in Homebrew
+# dependencies built for the runner image -- libpcre2 and the virtual-keyboard
+# plugin both require 15 -- and the bundle is only as portable as its least portable library. Declaring 14 here
 # would give an app that launches on 14 and then dies when dyld reaches one of
 # those, which is a worse failure than an honest "requires macOS 15".
 #
@@ -27,25 +27,45 @@ TARGET_ARCH="${TARGET_ARCH:-$(uname -m)}"
 # see the bundled-library check at the end of package_macos.sh.
 MACOS_DEPLOYMENT_TARGET="${MACOS_DEPLOYMENT_TARGET:-15.0}"
 
-# The Intel runner image ships a python.org Python whose python3.15, pip3.15,
-# idle3.15 ... are symlinked into /usr/local/bin, which is also Homebrew's
-# prefix there. Homebrew builds python@3.15 (a Qt dependency) from source on
-# Intel, cannot link it over those files, and so never sets up its pip; then
-# gobject-introspection runs `python3.15 -m pip` and `brew install qt` fails.
-# Removing the python.org links first lets python@3.15 link normally. Only on
-# CI: on someone's own Mac those links are theirs.
-if [ -n "${GITHUB_ACTIONS:-}" ] && [ "$(brew --prefix)" = "/usr/local" ]; then
-    echo "==> Removing python.org symlinks from /usr/local/bin..."
-    find /usr/local/bin -lname '*/Library/Frameworks/Python.framework/*' -print -delete
+# Where Qt comes from. Apple Silicon uses Homebrew. Intel uses Qt's official
+# prebuilt packages via aqtinstall, like the Linux and Windows builds: Homebrew
+# no longer builds bottles for Intel macOS (Tier 3), so `brew install qt` there
+# compiles all of Qt and its dependencies -- LLVM, z3, the WebEngine/Node.js
+# stack -- from source and runs into the 6-hour job limit. Set QT_SOURCE=brew
+# or QT_SOURCE=aqt to override the per-architecture default.
+QT_VERSION="${QT_VERSION:-6.11.1}"
+if [ "${TARGET_ARCH}" = "x86_64" ]; then
+    QT_SOURCE="${QT_SOURCE:-aqt}"
+else
+    QT_SOURCE="${QT_SOURCE:-brew}"
 fi
 
-echo "==> Installing Qt6 via Homebrew..."
-brew install qt
-
-# Homebrew's prefix is architecture-dependent -- /opt/homebrew on Apple Silicon,
-# /usr/local on Intel -- so ask brew instead of hardcoding either one. This is
-# what lets one script serve both macOS matrix entries.
-QT_PREFIX="$(brew --prefix qt)"
+if [ "${QT_SOURCE}" = "aqt" ]; then
+    echo "==> Installing official Qt ${QT_VERSION} via aqtinstall..."
+    # A venv of its own: the image's python3 may be "externally managed"
+    # (PEP 668) and refuse a plain pip install.
+    QT_ROOT="${RUNNER_TEMP:-${PWD}/.qt}/Qt"
+    AQT_VENV="${RUNNER_TEMP:-${PWD}/.qt}/aqt-venv"
+    python3 -m venv "${AQT_VENV}"
+    "${AQT_VENV}/bin/python" -m pip install --quiet aqtinstall
+    # Official macOS Qt is universal (arm64 + x86_64), installed as "macos".
+    "${AQT_VENV}/bin/aqt" install-qt mac desktop "${QT_VERSION}" clang_64 \
+        -m qtmultimedia qtserialport qtspeech -O "${QT_ROOT}"
+    # Discover the installed subdir rather than assuming its name (aqt has
+    # renamed it before: clang_64 -> macos).
+    QT_PREFIX="$(find "${QT_ROOT}/${QT_VERSION}" -mindepth 1 -maxdepth 1 -type d | head -n1)"
+    if [ ! -x "${QT_PREFIX}/bin/macdeployqt" ]; then
+        echo "aqtinstall did not produce a usable Qt under ${QT_ROOT}/${QT_VERSION}" >&2
+        find "${QT_ROOT}" -maxdepth 3 >&2 || true
+        exit 1
+    fi
+else
+    echo "==> Installing Qt6 via Homebrew..."
+    brew install qt
+    # Homebrew's prefix is architecture-dependent -- /opt/homebrew on Apple
+    # Silicon, /usr/local on Intel -- so ask brew instead of hardcoding either.
+    QT_PREFIX="$(brew --prefix qt)"
+fi
 echo "==> Qt prefix: ${QT_PREFIX}"
 
 # Export into the current shell so the CMake call below finds Qt right now...
