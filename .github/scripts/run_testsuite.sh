@@ -69,6 +69,16 @@ if [ "${EXIT_CODE}" -ne 0 ]; then
     FAILED=1
 fi
 
+# A crash (killed by a signal: exit code 128+N) leaves nothing in the log to
+# go on, so on macOS run it again under lldb for a backtrace, with Qt's plugin
+# loading traced too -- a startup crash is most often a plugin problem.
+if [ "${EXIT_CODE}" -ge 128 ] && [ "$(uname -s)" = "Darwin" ] && command -v lldb >/dev/null 2>&1; then
+    echo "==> Crash: re-running under lldb for a backtrace..."
+    ( cd "${TESTSUITE_DIR}" && QT_DEBUG_PLUGINS=1 lldb --batch \
+        -o run -k "thread backtrace all" -k quit \
+        -- "${BASIC256_BIN}" -s testsuite_ci.kbs ) 2>&1 | tail -n 300 || true
+fi
+
 if grep -qw "fail" "${LOG_FILE}"; then
     echo "==> FAIL: at least one test assertion printed 'fail'"
     FAILED=1
