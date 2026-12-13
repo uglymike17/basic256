@@ -80,9 +80,9 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    # Not on macOS: nothing there uses it. (The Intel image's own python.org
-    # Python also collides with Homebrew's python@3.15 in /usr/local/bin;
-    # build_macos.sh removes those links before `brew install qt`.)
+    # Not on macOS: nothing there needs a particular Python. (The Intel
+    # build's aqtinstall runs in a venv of the image's own python3; see
+    # build_macos.sh.)
     - name: Install Python
       if: runner.os != 'macOS'
       uses: actions/setup-python@v6
@@ -171,6 +171,10 @@ jobs:
     - name: Build macOS (${{ matrix.arch }})
       if: runner.os == 'macOS'
       shell: bash
+      # Normally well under 15 minutes. The bound makes a Qt install that
+      # falls back to compiling from source fail fast instead of running
+      # into the 6-hour job limit.
+      timeout-minutes: 45
       env:
         ARTIFACT_NAME: ${{ matrix.artifact_name }}.zip
         TARGET_ARCH: ${{ matrix.arch }}
