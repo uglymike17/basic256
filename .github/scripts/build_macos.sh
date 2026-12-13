@@ -27,6 +27,18 @@ TARGET_ARCH="${TARGET_ARCH:-$(uname -m)}"
 # see the bundled-library check at the end of package_macos.sh.
 MACOS_DEPLOYMENT_TARGET="${MACOS_DEPLOYMENT_TARGET:-15.0}"
 
+# The Intel runner image ships a python.org Python whose python3.15, pip3.15,
+# idle3.15 ... are symlinked into /usr/local/bin, which is also Homebrew's
+# prefix there. Homebrew builds python@3.15 (a Qt dependency) from source on
+# Intel, cannot link it over those files, and so never sets up its pip; then
+# gobject-introspection runs `python3.15 -m pip` and `brew install qt` fails.
+# Removing the python.org links first lets python@3.15 link normally. Only on
+# CI: on someone's own Mac those links are theirs.
+if [ -n "${GITHUB_ACTIONS:-}" ] && [ "$(brew --prefix)" = "/usr/local" ]; then
+    echo "==> Removing python.org symlinks from /usr/local/bin..."
+    find /usr/local/bin -lname '*/Library/Frameworks/Python.framework/*' -print -delete
+fi
+
 echo "==> Installing Qt6 via Homebrew..."
 brew install qt
 
