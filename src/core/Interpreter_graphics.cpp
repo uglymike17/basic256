@@ -23,6 +23,19 @@
 
 #include "InterpreterPrivate.h"
 
+// QImage::mirrored() is deprecated in favour of flipped(), which only
+// exists from Qt 6.9 on, so older Qt builds keep mirrored()
+static QImage flippedImage(const QImage &img, bool horizontal, bool vertical) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
+	Qt::Orientations o;
+	if (horizontal) o |= Qt::Horizontal;
+	if (vertical) o |= Qt::Vertical;
+	return img.flipped(o);
+#else
+	return img.mirrored(horizontal, vertical);
+#endif
+}
+
 void Interpreter::execGraphicsOp(int opcode) {
 	switch(opcode) {
 
@@ -1464,6 +1477,7 @@ void Interpreter::execGraphicsOp(int opcode) {
 			switch (nr){
 			case 4:
 				o = stack->popDouble();
+				[[fallthrough]];
 			case 3:
 				y = stack->popInt();
 				x = stack->popInt();
@@ -1478,6 +1492,7 @@ void Interpreter::execGraphicsOp(int opcode) {
 				break;
 			case 6:
 				o = stack->popDouble();
+				[[fallthrough]];
 			case 5:
 				h = stack->popInt();
 				w = stack->popInt();
@@ -1490,7 +1505,7 @@ void Interpreter::execGraphicsOp(int opcode) {
 					painter->setRenderHint(QPainter::SmoothPixmapTransform,imageSmooth);
 					if(o!=1.0) painter->setOpacity(o);
 					if(w<0 || h<0){
-						painter->drawImage(QRectF(x,y,w<0?w*-1:w,h<0?h*-1:h), images[id]->mirrored(w<0, h<0), QRectF(0,0,images[id]->width(),images[id]->height()));
+						painter->drawImage(QRectF(x,y,w<0?w*-1:w,h<0?h*-1:h), flippedImage(*images[id], w<0, h<0), QRectF(0,0,images[id]->width(),images[id]->height()));
 					}else{
 						painter->drawImage(QRectF(x,y,w,h), *images[id], QRectF(0,0,images[id]->width(),images[id]->height()));
 					}
@@ -1511,7 +1526,7 @@ void Interpreter::execGraphicsOp(int opcode) {
 			bool w = stack->popBool();
 			QString id = stack->popQString();
 			if (images.contains(id)){
-				QImage tmp = QImage(images[id]->mirrored(w, h));
+				QImage tmp = QImage(flippedImage(*images[id], w, h));
 				if(id==drawto){
 					painter->end();
 					images[id]->swap(tmp);
@@ -1557,10 +1572,13 @@ void Interpreter::execGraphicsOp(int opcode) {
 			switch(nr){
 				case 6  :
 				   o = stack->popDouble();
+				   [[fallthrough]];
 				case 5  :
 				   r = stack->popDouble();
+				   [[fallthrough]];
 				case 4  :
 				   s = stack->popDouble();
+				   [[fallthrough]];
 				case 3 :
 				   y = stack->popDouble();
 				   x = stack->popDouble();

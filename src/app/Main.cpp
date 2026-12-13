@@ -341,7 +341,7 @@ int main(int argc, char *argv[]) {
 #ifdef WIN32
     qtTranslator.load("qt_" + localecode);
 #else
-    qtTranslator.load("qt_" + localecode, QLibraryInfo::location(QLibraryInfo::TranslationsPath));
+    qtTranslator.load("qt_" + localecode, QLibraryInfo::path(QLibraryInfo::TranslationsPath));
 #endif
     qapp.installTranslator(&qtTranslator);
 

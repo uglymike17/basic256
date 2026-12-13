@@ -1004,7 +1004,7 @@ void BasicEdit::lineNumberAreaMouseClickEvent(QMouseEvent *event) {
 	// line 0 ... (n-1) of what was clicked
 	while(block.isValid()) {
 		bottom += blockBoundingRect(block).height();
-		if (event->y() < bottom) {
+		if (event->position().y() < bottom) {
             if(event->button() == Qt::LeftButton){
                 //keep breakPoints list update for debug running mode
                 if(hasBreakPoint(block)){
@@ -1025,7 +1025,7 @@ void BasicEdit::lineNumberAreaMouseClickEvent(QMouseEvent *event) {
                     contextMenu.addAction ( tr("Set breakpoint at line") + " " + QString::number(line+1), this , SLOT (toggleBreakPoint()) );
                 QAction *act = contextMenu.addAction ( tr("Clear all breakpoints") , this , SLOT (clearBreakPoints()) );
                 act->setEnabled(isBreakPoint());
-                contextMenu.exec (event->globalPos());
+                contextMenu.exec (event->globalPosition().toPoint());
             }
             return;
         }
@@ -1034,7 +1034,7 @@ void BasicEdit::lineNumberAreaMouseClickEvent(QMouseEvent *event) {
 	}
     QMenu contextMenu(this);
     contextMenu.addAction ( tr("Clear all breakpoints") , this , SLOT (clearBreakPoints()) );
-    contextMenu.exec (event->globalPos());
+    contextMenu.exec (event->globalPosition().toPoint());
 }
 
 void BasicEdit::toggleBreakPoint(){

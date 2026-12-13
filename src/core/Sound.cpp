@@ -132,7 +132,12 @@ void Sound::play() {
 					fadeTimer.start(SOUNDFADEMS, this);
 				}
 			}
+#if QT_VERSION < QT_VERSION_CHECK(6, 11, 0)
 			if(audio->error()!=QAudio::NoError && audio->error()!=QAudio::UnderrunError){
+#else
+			// Qt 6.11 deprecated UnderrunError: it is never emitted
+			if(audio->error()!=QAudio::NoError){
+#endif
 				isStopping=true;
 				if(*error)(*error)->q(WARNING_SOUNDERROR);
 				audio->disconnect(this);
