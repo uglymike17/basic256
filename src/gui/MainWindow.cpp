@@ -384,7 +384,7 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     runact->setShortcut(Qt::Key_F5);
     editmenu->addSeparator();
     debugact = runmenu->addAction(basicIcons->debugIcon, QObject::tr("&Debug"));
-    debugact->setShortcut(Qt::Key_F5 + Qt::CTRL);
+    debugact->setShortcut(Qt::CTRL | Qt::Key_F5);
     stepact = runmenu->addAction(basicIcons->stepIcon, QObject::tr("S&tep"));
     stepact->setShortcut(Qt::Key_F11);
     stepact->setEnabled(false);
@@ -393,16 +393,16 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     stepoveract->setShortcut(Qt::Key_F10);
     stepoveract->setEnabled(false);
     stepoutact = runmenu->addAction(QObject::tr("Step O&ut"));
-    stepoutact->setShortcut(Qt::Key_F11 + Qt::SHIFT);
+    stepoutact->setShortcut(Qt::SHIFT | Qt::Key_F11);
     stepoutact->setEnabled(false);
     bpact = runmenu->addAction(basicIcons->breakIcon, QObject::tr("Run &to"));
-    bpact->setShortcut(Qt::Key_F11 + Qt::CTRL);
+    bpact->setShortcut(Qt::CTRL | Qt::Key_F11);
     bpact->setEnabled(false);
     pauseact = runmenu->addAction(basicIcons->pauseIcon, QObject::tr("&Pause"));
     pauseact->setShortcut(Qt::Key_F6);
     pauseact->setEnabled(false);
     stopact = runmenu->addAction(basicIcons->stopIcon, QObject::tr("&Stop"));
-    stopact->setShortcut(Qt::Key_F5 + Qt::SHIFT);
+    stopact->setShortcut(Qt::SHIFT | Qt::Key_F5);
     stopact->setEnabled(false);
     runmenu->addSeparator();
     clearbreakpointsact = runmenu->addAction(basicIcons->clearIcon, QObject::tr("&Clear all breakpoints"));
