@@ -96,6 +96,29 @@ The browser runs inside a sandbox, so some desktop features are unavailable:
 
 ## What's new
 
+### BASIC256 2.4
+
+#### 🧱 Records
+- **`TYPE` … `END TYPE`:** Declares a record type and its fields; a field ending in `$` starts as `""`, any other as 0. `DIM p AS Particle` makes a record, `DIM swarm[100] AS Particle` an array of records, `REDIM` enlarges it with fresh records, and `Particle()` gives a new record in an expression.
+- **Fields:** Read and written with a dot and every assignment operator — `p.x = 10`, `swarm[i].vy += 0.1`, `swarm[i].age++`, `m["hero"].x`. Records can hold records, and `w.player.x = 1` changes the field inside, however deep.
+- **Whole Records:** Assigning a record copies it, and so does passing it to a function or subroutine unless the parameter is `ref()`. `PRINT` and `STRING()` show it as `Particle{x=10, y=0, name$="dot"}`, `TYPEOF` gives the new `TYPE_RECORD`, and `=` and `<>` compare two records field by field.
+- **Checked Early:** An undeclared field, an unknown type after `AS` or a malformed `TYPE` stops the program from compiling; a missing field or a dot after something that is not a record at run time is an error `TRY`/`CATCH` can catch. `type` stays free as a variable name.
+- **Example & Benchmark:** `Examples/Records/particles_records.kbs` keeps a particle fountain in an array of records, and `TestSuite/Benchmark` times the same update on parallel arrays and on records.
+
+#### ✍️ Editor Help
+- **Completion List:** While you type, a list offers the words that fit where the cursor is — statements and templates at the start of a statement, functions, constants and your variables inside one, labels after `GOTO`/`GOSUB`, subroutines after `CALL`, a record's fields after a dot and record types after `AS`. It opens after two letters or with Ctrl+Space; templates write a whole `IF`, `FOR`, `WHILE`, `DO`, `FUNCTION`, `SUBROUTINE`, `BEGIN CASE`, `TRY` or `TYPE` block.
+- **Hints:** Typing a call shows how the statement or function is written, with the value being typed in bold (Ctrl+Shift+Space at any time); your own functions and subroutines are described by the comment above them. Resting the mouse on a word says what it is. Descriptions are in the IDE's language where the help pages are translated.
+- **Live Checking:** Errors are underlined in red and warnings in orange while you type — every compile error a Run would report, plus a `GOTO`, `GOSUB` or `CALL` to nothing, an unknown function, a module function whose module is not included, and the wrong number of values for your own functions and subroutines.
+- **Colouring & F1:** Keywords are coloured from the same list F1 uses, so a variable such as `mid$` is no longer coloured as `MID`, and module functions are shown in italics. F1 finds the right page however a keyword is written (`colour`, `end case`, `input integer`, `error_divzero`, module functions). Three switches under *Preferences/User/Editor* turn completion, hints and checking off.
+- **Variable Watch:** Shows a record as `R` with its type's name and a row for each field.
+
+#### ⚙️ Fixes
+- **`REDIM`:** Enlarging an array that holds maps no longer crashes BASIC256.
+
+#### 📦 Platform
+- **Linux x86_64:** The AppImage and tar.gz no longer carry a second, older copy of FFmpeg beside Qt's own, which makes them much smaller.
+- **macOS:** Both apps, for Apple Silicon and Intel, are built with Qt 6.12.1. The Intel app still needs macOS 15 (Sequoia).
+
 ### BASIC256 2.3.3
 
 #### 🐞 Debugger
