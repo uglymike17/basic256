@@ -13,7 +13,7 @@ choco install winflexbison3 -y
 # Revert to a plain `pip install aqtinstall` once a release contains it.
 python -m pip install "git+https://github.com/miurahr/aqtinstall.git@8c3695d4a4e1ceabf6a74dc6c79681656dc6b74b"
 
-$qtVersion = "6.11.1"
+$qtVersion = "6.12.1"
 $qtArch = "win64_msvc2022_64"
 $qtBaseDir = "$env:GITHUB_WORKSPACE\$qtVersion"
 $qtDir = "$qtBaseDir\msvc2022_64"
