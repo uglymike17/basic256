@@ -7,6 +7,10 @@
 	* REDIM of an array that holds maps no longer crashes BASIC-256.
 	* New example Records/particles_records.kbs, a particle fountain kept in an array of records.
 	* The benchmark in TestSuite/Benchmark times the same particle update on parallel arrays and on an array of records.
+	* The hints and completion list describe TYPE in German, French, Hindi, Italian, Dutch, Portuguese and Russian too, not only in English and Spanish.
+	* The Linux x86_64 AppImage and tar.gz no longer carry a second, older copy of FFmpeg beside Qt's own, which makes them much smaller. Sound plays as before.
+	* Both macOS apps, for Apple Silicon and for Intel, are built with Qt 6.12.1. The Intel app still needs macOS 15 (Sequoia).
+	* Examples/Demo/BubbleUniverse_variations.kbs credits yuruyurau's original 2020 Bubble Universe demo, before the SpecBAS and Processing ports it was based on.
 
 2026-12-06 M. Vilain <uglymike17@gmail.com>
 	* F1 opens the help page for the word under the cursor in the language the IDE is shown in, for Dutch, French, German, Hindi, Italian, Portuguese, Russian and Spanish, as doc.basic256.org now has every keyword page in each of them. Any other language still opens the English page.
