@@ -34,10 +34,10 @@ MACOS_DEPLOYMENT_TARGET="${MACOS_DEPLOYMENT_TARGET:-15.0}"
 # compiles all of Qt and its dependencies -- LLVM, z3, the WebEngine/Node.js
 # stack -- from source and runs into the 6-hour job limit.) Set QT_SOURCE=brew
 # to build against Homebrew's Qt instead, e.g. by hand on a Mac that has it.
-# 6.12.1, not the 6.11.1 the Linux/Windows builds use: official 6.11.1 on
-# Intel crashes in its Cocoa plugin the first time a cursor is set
-# (setOverrideCursor -> QImage::toCGImage -> CGColorSpaceGetType, bad
-# access), which MainWindow::loadFile does on every start.
+# 6.12.1, the version every desktop build uses. (Official 6.11.1 on Intel
+# crashed in its Cocoa plugin the first time a cursor was set --
+# setOverrideCursor -> QImage::toCGImage -> CGColorSpaceGetType, bad
+# access -- which MainWindow::loadFile does on every start.)
 QT_VERSION="${QT_VERSION:-6.12.1}"
 QT_SOURCE="${QT_SOURCE:-aqt}"
 
