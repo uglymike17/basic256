@@ -403,7 +403,7 @@ jobs:
         bash .github/scripts/run_testsuite_flagsoff.sh build/basic256
 
   wasm:
-    # Phase 4: first WebAssembly build. Emscripten 4.0.7 (Qt 6.11.1's
+    # Phase 4: first WebAssembly build. Emscripten 5.0.5 (Qt 6.12.1's
     # pinned version) + Qt's wasm_multithread SDK, all six BASIC256_ENABLE_*
     # flags OFF (mirrors the flags-off dress rehearsal above, but for real --
     # the wasm Qt SDK doesn't ship Sql/SerialPort/PrintSupport/TextToSpeech
@@ -411,7 +411,7 @@ jobs:
     # TestSuite gate yet; the smoke test at the end opens the assembled site
     # in headless Chromium and fails if a few ?run= examples do not start
     # cleanly, which also keeps a broken site from reaching pages-deploy.
-    name: WASM Phase 4 build (Emscripten 4.0.7 + Qt 6.11.1 wasm_multithread)
+    name: WASM Phase 4 build (Emscripten 5.0.5 + Qt 6.12.1 wasm_multithread)
     runs-on: ubuntu-22.04
     steps:
     - name: Checkout
