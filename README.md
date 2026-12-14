@@ -117,7 +117,7 @@ The browser runs inside a sandbox, so some desktop features are unavailable:
 
 #### 📦 Platform
 - **Linux x86_64:** The AppImage and tar.gz no longer carry a second, older copy of FFmpeg beside Qt's own, which makes them much smaller.
-- **macOS:** Both apps, for Apple Silicon and Intel, are built with Qt 6.12.1. The Intel app still needs macOS 15 (Sequoia).
+- **Qt 6.12.1:** Every build — Windows, Linux, Raspberry Pi, macOS (Apple Silicon and Intel) and the browser version — is made with Qt 6.12.1. The Intel Mac app still needs macOS 15 (Sequoia).
 
 ### BASIC256 2.3.3
 
