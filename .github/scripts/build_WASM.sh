@@ -13,7 +13,7 @@ sudo apt update || true
 sudo apt install -y build-essential cmake flex bison
 
 # -------------------------------------------------------------------
-# Emscripten SDK -- pinned to 4.0.7, the exact version Qt 6.11.1's
+# Emscripten SDK -- pinned to 5.0.5, the exact version Qt 6.12.1's
 # WebAssembly binaries were built with. Qt does not guarantee ABI
 # compatibility across emsdk versions, so this is a deliberate pin to the
 # Qt-matched version, not just "latest".
@@ -22,14 +22,14 @@ if [ ! -d "$HOME/emsdk" ]; then
     git clone https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
 fi
 pushd "$HOME/emsdk"
-./emsdk install 4.0.7
-./emsdk activate 4.0.7
+./emsdk install 5.0.5
+./emsdk activate 5.0.5
 # shellcheck disable=SC1091
 source ./emsdk_env.sh
 popd
 
 # -------------------------------------------------------------------
-# Qt 6.11.1: the WASM target SDK (wasm_multithread -- the multithreaded
+# Qt 6.12.1: the WASM target SDK (wasm_multithread -- the multithreaded
 # build is required, see RULE 2/the interpreter's QThread) plus a
 # same-version desktop host Qt (QT_HOST_PATH -- moc/rcc/uic/lrelease run
 # on the host, not in the browser). --autodesktop installs the host Qt
@@ -40,20 +40,20 @@ popd
 # correction) since every BASIC256_ENABLE_* flag below is OFF.
 # -------------------------------------------------------------------
 python3 -m pip install aqtinstall
-aqt install-qt all_os wasm 6.11.1 wasm_multithread -m qtmultimedia --autodesktop
+aqt install-qt all_os wasm 6.12.1 wasm_multithread -m qtmultimedia --autodesktop
 
 # Discover the actual installed subdirs rather than assuming exact names --
 # aqt has a history of adjusting directory names per-arch (see
 # build_Linux_x86.sh's own note on this), and this is the *first* time this
 # repo has installed a wasm + host Qt pair, so don't hardcode "gcc_64" /
 # "wasm_multithread" as literal directory names.
-QT_WASM_DIR="$(find "$GITHUB_WORKSPACE/6.11.1" -mindepth 1 -maxdepth 1 -type d -iname '*wasm*' | head -n1)"
-QT_HOST_DIR="$(find "$GITHUB_WORKSPACE/6.11.1" -mindepth 1 -maxdepth 1 -type d -not -iname '*wasm*' | head -n1)"
+QT_WASM_DIR="$(find "$GITHUB_WORKSPACE/6.12.1" -mindepth 1 -maxdepth 1 -type d -iname '*wasm*' | head -n1)"
+QT_HOST_DIR="$(find "$GITHUB_WORKSPACE/6.12.1" -mindepth 1 -maxdepth 1 -type d -not -iname '*wasm*' | head -n1)"
 echo "Resolved QT_WASM_DIR=$QT_WASM_DIR"
 echo "Resolved QT_HOST_DIR=$QT_HOST_DIR"
 if [ -z "$QT_WASM_DIR" ] || [ -z "$QT_HOST_DIR" ]; then
-    echo "Failed to resolve Qt wasm/host install directories under $GITHUB_WORKSPACE/6.11.1" >&2
-    find "$GITHUB_WORKSPACE/6.11.1" -mindepth 1 -maxdepth 1 -type d >&2
+    echo "Failed to resolve Qt wasm/host install directories under $GITHUB_WORKSPACE/6.12.1" >&2
+    find "$GITHUB_WORKSPACE/6.12.1" -mindepth 1 -maxdepth 1 -type d >&2
     exit 1
 fi
 
