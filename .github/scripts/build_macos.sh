@@ -15,7 +15,7 @@ TARGET_ARCH="${TARGET_ARCH:-$(uname -m)}"
 # every time GitHub advances its runner labels.
 #
 # 15.0 matches what the app actually needs. Qt's own libraries declare 14.0,
-# but on Apple Silicon (Homebrew Qt) macdeployqt also copies in Homebrew
+# but with Homebrew Qt (QT_SOURCE=brew) macdeployqt also copies in Homebrew
 # dependencies built for the runner image -- libpcre2 and the virtual-keyboard
 # plugin both require 15 -- and the bundle is only as portable as its least portable library. Declaring 14 here
 # would give an app that launches on 14 and then dies when dyld reaches one of
@@ -27,23 +27,19 @@ TARGET_ARCH="${TARGET_ARCH:-$(uname -m)}"
 # see the bundled-library check at the end of package_macos.sh.
 MACOS_DEPLOYMENT_TARGET="${MACOS_DEPLOYMENT_TARGET:-15.0}"
 
-# Where Qt comes from. Apple Silicon uses Homebrew. Intel uses Qt's official
-# prebuilt packages via aqtinstall, like the Linux and Windows builds: Homebrew
-# no longer builds bottles for Intel macOS (Tier 3), so `brew install qt` there
+# Where Qt comes from. Both Mac builds use Qt's official prebuilt packages via
+# aqtinstall, like the Linux and Windows builds, so the Qt version is pinned
+# here rather than being whatever Homebrew ships that day. (Homebrew no longer
+# builds bottles for Intel macOS (Tier 3) anyway, so `brew install qt` there
 # compiles all of Qt and its dependencies -- LLVM, z3, the WebEngine/Node.js
-# stack -- from source and runs into the 6-hour job limit. Set QT_SOURCE=brew
-# or QT_SOURCE=aqt to override the per-architecture default.
+# stack -- from source and runs into the 6-hour job limit.) Set QT_SOURCE=brew
+# to build against Homebrew's Qt instead, e.g. by hand on a Mac that has it.
 # 6.12.1, not the 6.11.1 the Linux/Windows builds use: official 6.11.1 on
 # Intel crashes in its Cocoa plugin the first time a cursor is set
 # (setOverrideCursor -> QImage::toCGImage -> CGColorSpaceGetType, bad
-# access), which MainWindow::loadFile does on every start. 6.12.1 is also
-# what Apple Silicon gets from Homebrew, so both Mac builds share one Qt.
+# access), which MainWindow::loadFile does on every start.
 QT_VERSION="${QT_VERSION:-6.12.1}"
-if [ "${TARGET_ARCH}" = "x86_64" ]; then
-    QT_SOURCE="${QT_SOURCE:-aqt}"
-else
-    QT_SOURCE="${QT_SOURCE:-brew}"
-fi
+QT_SOURCE="${QT_SOURCE:-aqt}"
 
 if [ "${QT_SOURCE}" = "aqt" ]; then
     echo "==> Installing official Qt ${QT_VERSION} via aqtinstall..."
