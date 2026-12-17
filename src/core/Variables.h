@@ -31,6 +31,16 @@ class Variable
 };
 
 
+// One call level of Variables: a slot per symbol, NULL until the level uses
+// it, and the list of the slots it has used.  A return deletes only those and
+// leaves the table empty for the next call at the same depth, so a call costs
+// what it uses rather than the size of the symbol table.
+struct VariableLevel
+{
+	Variable **vars;
+	std::vector<int> touched;
+};
+
 class Variables: public QObject
 {
 	Q_OBJECT
@@ -78,7 +88,9 @@ class Variables: public QObject
 		int real_level;
 		int numsyms;		// size of the symbol table
 		int recurselevel;
-		std::vector<Variable**> varmap;
+		std::vector<VariableLevel> levels;	// index = recurse level; levels below keeplevels outlive their calls
+		int keeplevels;		// how many levels keep their table after a return
+		bool levelIsEmpty(const VariableLevel &);
 		bool *isglobal;
 		void clearvariable(Variable *);
 		static int e;		// error number thrown - will be 0 if no error
