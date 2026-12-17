@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <new>
 #include <thread>
+#include <utility>
 
 // manage storage of variables
 
@@ -131,8 +132,22 @@ void Variable::releasePool() {
 // * Variables contain the individual variable(s) for the recursion level *
 // ************************************************************************
 
+// A return keeps its level's table for the next call at that depth, up to
+// KEEP_LEVELS levels, and fewer when the symbol table is big: the tables kept
+// are at most KEEP_SLOTS slots in all (16 MB with 8-byte pointers).  Deeper
+// levels are made on the way in and freed on the way out, as every level
+// used to be, so one deep recursion does not hold its memory for the rest of
+// the run.
+namespace {
+	const int KEEP_LEVELS = 1024;
+	const int KEEP_SLOTS = 2 * 1024 * 1024;
+}
+
 Variables::Variables(int n) :  numsyms(n){
 	// n is the size of the symbol table
+	keeplevels = KEEP_LEVELS;
+	if (numsyms > 0 && KEEP_SLOTS / numsyms < keeplevels) keeplevels = KEEP_SLOTS / numsyms;
+	if (keeplevels < 1) keeplevels = 1;	// level 0, the main program, is always kept
     recurselevel = -1;
     increaserecurse(); // go to recurse level 0 (main level)
 	isglobal = new bool[numsyms];
@@ -149,7 +164,11 @@ Variables::~Variables() {
 	while(recurselevel >= 0) {
 		decreaserecurse();
 	}
-	varmap.resize(0);
+	// and the tables the returns kept for reuse
+	for (size_t l = 0; l < levels.size(); l++) {
+		delete[] levels[l].vars;
+	}
+	levels.clear();
 	delete[] isglobal;
 	// every Variable of the run is gone - give the pool's memory back
 	Variable::releasePool();
@@ -158,12 +177,14 @@ Variables::~Variables() {
 QString Variables::debug() {
 	// return a string representing the variables
 	QString s("");
-	if(!varmap.empty()) {
+	if(!levels.empty()) {
 		for(int i=0;i<=recurselevel;i++) {
 			s += QStringLiteral("recurse Level ") + QString::number(i) + "\n";
 			for(int j=0; j < numsyms; j++) {
 				s += QStringLiteral(" varnum ") + QString::number(j) + QStringLiteral(" ") ;
-				s += varmap[i][j]->data->debug();
+				// a slot the level never used has no Variable
+				Variable *v = levels[i].vars[j];
+				s += v ? v->data->debug() : DataElement().debug();
 				s += "\n";
 			}
 			s += "\n";
@@ -172,23 +193,36 @@ QString Variables::debug() {
 	return s;
 }
 
+bool Variables::levelIsEmpty(const VariableLevel &l) {
+	// for assert() only: no Variable left in a level about to be reused
+	if (!l.touched.empty()) return false;
+	for (int i = 0; i < numsyms; i++) {
+		if (l.vars[i]) return false;
+	}
+	return true;
+}
+
 void Variables::increaserecurse() {
-	// initialize a new recurse level
-	// create a new Variable for each symbol at this recurse level
-	// wasteful for the labels and jump points but vector is so fast
-	// to access an element it does not matter	recurselevel++;
+	// enter a new recurse level: a table with a slot per symbol, all NULL -
+	// the Variables themselves are made as the level uses them (getAt)
 	if (recurselevel>=MAX_RECURSE_LEVELS) {
-		recurselevel--;
+		// too deep: stay at the current level, so that the error unwinds
+		// from where the program really is
 		e = ERROR_MAXRECURSE;
 	} else {
 		recurselevel++;
-		varmap.resize(recurselevel+1);
-		varmap[recurselevel] = new Variable*[numsyms];
-		int i=numsyms;
-		while(i-- > 0) {
-			varmap[recurselevel][i] = NULL;
+		if (recurselevel < (int) levels.size()) {
+			// a depth reached before: decreaserecurse() left its table empty
+			assert(levelIsEmpty(levels[recurselevel]) && "reused call level is not empty");
+		} else {
+			VariableLevel l;
+			l.vars = new Variable*[numsyms];
+			int i=numsyms;
+			while(i-- > 0) {
+				l.vars[i] = NULL;
+			}
+			levels.push_back(std::move(l));
 		}
-
 	}
 }
 
@@ -197,15 +231,25 @@ int Variables::getrecurse() {
 }
 
 void Variables::decreaserecurse() {
+	// leave the current recurse level: delete the Variables it made (back to
+	// the pool, with everything they held) and empty its table again
 	if (recurselevel>=0) {
-		int i=numsyms;
-		while(i-- > 0) {
-			if (varmap[recurselevel][i]) delete varmap[recurselevel][i];
+		VariableLevel &l = levels[recurselevel];
+		for (size_t t = 0; t < l.touched.size(); t++) {
+			const int varnum = l.touched[t];
+			delete l.vars[varnum];
+			l.vars[varnum] = NULL;
 		}
-		delete[] varmap[recurselevel];
+		l.touched.clear();		// keeps its capacity for the next call
+		if (recurselevel >= keeplevels) {
+			// too deep to keep - always the last level, as every deeper one
+			// has already gone the same way
+			assert(recurselevel + 1 == (int) levels.size() && "call levels out of step");
+			delete[] l.vars;
+			levels.pop_back();
+		}
 		// return back to prev variable context
 		recurselevel--;
-		varmap.resize(recurselevel+1);
 	}
 }
 
@@ -232,10 +276,12 @@ Variable* Variables::getAt(int varnum, int level) {
 	// need for variable window too
 	Variable *v;
 	if(isglobal[varnum]) level = 0;
-	v = varmap[level][varnum];
+	VariableLevel &l = levels[level];
+	v = l.vars[varnum];
 	if (not v) {
 		v = new Variable();
-		varmap[level][varnum] = v;
+		l.vars[varnum] = v;
+		l.touched.push_back(varnum);	// for decreaserecurse() to clear
 	}
 	return v;
 }
@@ -253,7 +299,7 @@ Variable* Variables::peekAt(int varnum, int level) {
 	if (varnum < 0 || varnum >= numsyms) return NULL;
 	if (isglobal[varnum]) level = 0;
 	if (level < 0 || level > recurselevel) return NULL;
-	return varmap[level][varnum];
+	return levels[level].vars[varnum];
 }
 
 int Variables::count() {
@@ -266,7 +312,7 @@ bool Variables::isAssignedAt(int varnum, int level) {
 	// only reported at level 0, where it really lives
 	if (level < 0 || level > recurselevel || varnum < 0 || varnum >= numsyms) return false;
 	if (level > 0 && isglobal[varnum]) return false;
-	Variable *v = varmap[level][varnum];
+	Variable *v = levels[level].vars[varnum];
 	return v && DataElement::getType(v->data) != T_UNASSIGNED;
 }
 
@@ -321,7 +367,7 @@ void Variables::setData(int varnum, std::string s) {
 
 void Variables::unassign(int varnum) {
 	//unassign true variable, not the reference (unlink)
-	Variable *v = varmap[(recurselevel==0||isglobal[varnum])?0:recurselevel][varnum];
+	Variable *v = levels[(recurselevel==0||isglobal[varnum])?0:recurselevel].vars[varnum];
 	v->data->clear();
 }
 

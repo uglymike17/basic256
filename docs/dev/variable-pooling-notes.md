@@ -141,17 +141,18 @@ for would fire in that case. The clean fix is a non-creating lookup for the
 watch window (it should never create variables anyway); that is a change to
 the watch window and is left for the user to decide.
 
-### Problems found on the way (not fixed, outside this work)
+### Problems found on the way
 
 * `Interpreter::watchvariable()` (Interpreter.cpp:545, 561, 577), following a
   REF chain, calls `variables->getAt(i, level)` with the *original* symbol `i`
   instead of the REF's target `varnum`. It can create a stray `Variable` for
   `i` at the caller's level, and stops following a chain of two or more REFs
-  at the wrong place.
+  at the wrong place. Not fixed.
 * `Variables::debug()` (Variables.cpp:59), used by the undocumented
   `debuginfo`, dereferences every slot of every level without checking for
   `NULL`, so it crashes on any slot that was never touched, which is nearly
-  all of them.
+  all of them. (Fixed in Phase 2, which had to rewrite that line anyway.)
+* `UNASSIGN` of a never-used variable crashes (section 7). Not fixed.
 
 ## 2. Benchmark cases
 
@@ -408,3 +409,150 @@ moves consistently from round to round.
   almost all of its call overhead. That is Phase 2's job.
 * `Interpreter::watchvariable()`'s REF loop bug (section 1) is still there;
   it runs on the interpreter thread, so it does not trip the new assert.
+
+## 7. Phase 2: recurse-level reuse
+
+### What changed
+
+* `Variables` keeps a `std::vector<VariableLevel>`, one entry per call level.
+  A `VariableLevel` is the old slot table (`Variable *vars[numsyms]`, NULL
+  until used) plus `touched`, a `std::vector<int>` of the slots the level has
+  filled. (`VariableLevel` is a struct of its own beside the class because
+  moc refuses a nested class in a `Q_OBJECT` class; the member is `vars`
+  because `slots` is a Qt keyword.)
+* `getAt()`, the only place a `Variable` is made, adds the slot to its
+  level's `touched` list. A GLOBAL is made at level 0 and listed there.
+* `decreaserecurse()` deletes only the `Variable`s in `touched` (back to the
+  Phase 1 pool, with whatever they held), sets those slots back to NULL and
+  clears `touched` (`clear()`, so it keeps its capacity). The table stays for
+  the next call at the same depth.
+* `increaserecurse()` at a depth reached before reuses the table: no
+  allocation and no pass over it. Only a new depth allocates and fills a
+  table with NULL, as every call used to.
+* A call now costs what it uses, not the size of the program's symbol table.
+* **Cap:** levels from `keeplevels` up free their table on return and are
+  made again next time, exactly as before Phase 2, so one deep recursion does
+  not hold its memory for the rest of the run. `keeplevels` is 1,024, or
+  fewer for a big symbol table so that the kept tables stay under 2 Mi slots
+  (16 MB): 2,097,152 / numsyms when that is smaller, at least 1 (level 0).
+  Every level above `keeplevels` is always the last entry of the vector
+  (deeper ones have already returned); Debug builds assert it.
+* Debug builds also assert, on every reuse, that the level has no `Variable`
+  left (a pass over the table, so Debug calls cost O(numsyms) again; Release
+  builds skip it).
+* `~Variables` frees the kept tables after unwinding every level.
+* `Variables::debug()` (the undocumented `debuginfo`) checks for an empty slot
+  instead of dereferencing it; it used to crash on any unused slot.
+
+### A fix found on the way: the max-recursion error
+
+`increaserecurse()` did `recurselevel--` when the 1,048,576-level limit was
+hit, although it had not incremented. It was left over from older code that
+incremented first and then checked (the old comment ended in
+`recurselevel++;`). The old code put up with it, leaking one level; Phase 2
+cannot, since "the deepest level is the last entry" would be off by one and
+a later call would reuse a freed table. It now leaves `recurselevel` alone,
+so the error unwinds from the level the program is really at. Checked with a
+program that recurses without end inside TRY, twice: both builds catch error
+-6 "Maximum levels of recursion exceeded" both times and recurse 3,000 deep
+normally afterwards; the Debug build runs it through all the asserts.
+
+### Trap tests
+
+Eighteen new checks at the end of `TestSuite/testsuite_function_include.kbs`,
+using `assigned()` so they work whatever the "variable not assigned"
+preference is. They pass on the Phase 1 build and on Phase 2:
+
+* a call at a reused depth, one and two levels down, starts with no
+  variables and no arrays of its own;
+* after an error inside a call caught by the caller's TRY, and after an
+  ONERROR handler that returns into the call, the next call starts empty;
+* references to a call's own local from the calls it makes, the same in a
+  reused level, and a reference passed on through two levels to the main
+  program;
+* a GLOBAL kept across 50 calls, and a main-program variable a call shadows
+  with a local left untouched;
+* RETURN from inside FOR and WHILE, then more calls at the same depth;
+* recursion 5,000 deep, twice (past the kept levels: made and freed), and a
+  shallow call after it that starts empty.
+
+`END` inside a function and an uncaught runtime error both end the run,
+where `~Variables` unwinds every level; there is nothing left to reuse, so
+they are covered by every program that ends that way.
+
+### Results
+
+Three builds run interleaved (baseline, Phase 1, Phase 2), five rounds
+(`docs/dev/variable-pooling-phase2-ab.csv`); speedups are against the
+baseline:
+
+| case | baseline (ms) | Phase 1 (ms) | Phase 2 (ms) | Phase 1 | Phase 2 | checksum |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| fib_rec | 982 | 878 | 553 | 1.12x | 1.78x | match |
+| ackermann | 1307 | 1086 | 930 | 1.20x | 1.41x | match |
+| sub_calls | 798 | 647 | 539 | 1.23x | 1.48x | match |
+| array_locals | 1480 | 1459 | 1440 | 1.01x | 1.03x | match |
+| ref_params | 955 | 813 | 656 | 1.17x | 1.46x | match |
+| function calls (benchmark.kbs) | 358 | 308 | 97 | 1.16x | 3.69x | - |
+| subroutine calls (benchmark.kbs) | 349 | 296 | 89 | 1.18x | 3.92x | - |
+| recursion (fibonacci 21) (benchmark.kbs) | 26 | 23 | 7 | 1.13x | 3.71x | - |
+| the other 54 benchmark.kbs cases | | | | | 0.92x - 1.14x, see below | - |
+
+The benchmark.kbs call lines gain far more than callbench.kbs because
+benchmark.kbs has 260 symbols and callbench.kbs 49: the old cost grew with
+the symbol table, the new one does not. The cases without calls stay within
+noise: the ones furthest out take under 30 ms, where 1 ms is 3-30% (MAT ADD
+11 -> 12, putslice 4 -> 3), or are text output lines, which measure nothing
+under `-s` (see the Benchmark README).
+
+The same point, on the padded programs from section 4 (Release, three runs
+each):
+
+| program | Phase 1 (ms) | Phase 2 (ms) |
+| --- | --- | --- |
+| fib(30) | 690 688 691 | 548 550 550 |
+| fib(30) + 1,000 unused names | 4574 4520 4518 | 555 555 544 |
+| sub_calls | 594 597 636 | 573 561 585 |
+| sub_calls + 1,000 unused names | 2144 2226 2127 | 574 579 549 |
+
+With Phase 2 the 1,000 extra names cost nothing.
+
+Memory: after `deep(200000)` returns (two locals a level), the process is
+back to 83 MB with Phase 1 and 88 MB with Phase 2, below what it was at the
+start of the run in both. Recursing to the 1,048,576-level limit peaks at
+446 MB with Phase 1 and 500 MB with Phase 2: each level now carries its
+`touched` list (one small allocation per new level) beside its table.
+
+The timings were measured before the max-recursion fix above, which only
+changes the error path; the final build was checked again with the TestSuite
+and the padded programs.
+
+### Verification
+
+* **Release** (final build, with the max-recursion fix): no new warnings;
+  CI TestSuite passed, 1,400 checks (1,382 + the 18 new ones);
+  `run_bench.ps1 -Runs 5 -Baseline` against the Phase 0 baseline
+  (`docs/dev/variable-pooling-phase2.csv`): every checksum matches, fib_rec
+  1.87x, ackermann 1.43x, sub_calls 1.53x, array_locals 1.04x, ref_params
+  1.42x, benchmark.kbs function/subroutine calls 3.80x/4.12x, recursion 3.86x.
+* **Debug**: CI TestSuite passed, 1,400 checks, and no assertion fired (every
+  reused level empty, levels in step, one thread per pool, no live Variable
+  at release); `callbench.kbs` printed the five baseline checksums; the
+  endless-recursion program ran to the limit twice and recovered.
+* **AddressSanitizer** (MSVC, as in Phase 1): `callbench.kbs` checksums,
+  CI TestSuite 1,400 passes, `deep(200000)` and the 1,000-name fib program,
+  with no ASan report. The tables and `touched` lists are ordinary heap
+  memory, so unlike the Phase 1 pool ASan does see them: a reused table freed
+  too early or read past its end would have been reported.
+* **The trap tests** also pass on the Phase 1 build, so they test behaviour
+  that did not change.
+* **Not done here**: GCC, Clang, MinGW and Emscripten. Standard C++17 only
+  (`std::vector`, `assert`), no `#ifdef`. CI builds them on push (Phase 3).
+
+### Known problems left alone
+
+* `UNASSIGN` of a variable that has never been used crashes BASIC-256
+  (access violation in `Variables::unassign()`, which dereferences the empty
+  slot). It does so on the baseline too; Phase 2 does not change it. A
+  one-line fix (`if (v)`) is possible but is outside this work.
+* `Interpreter::watchvariable()`'s REF loop bug (section 1).
