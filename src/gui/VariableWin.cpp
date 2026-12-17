@@ -191,7 +191,9 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level, int
 	QString parentname, childname;
 
 	if(*variables){
-		Variable *v = (*variables)->getAt(varnum, level);
+		// look, never create: this runs on the GUI thread
+		Variable *v = (*variables)->peekAt(varnum, level);
+		if (!v) return;
 		parentname = QString::number(level) + QStringLiteral(" - ") + symtable[varnum];
 		// see if v is on the list and change value or add
 		parentItem = rows.value(parentname);
@@ -225,7 +227,9 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level, QSt
 	QString parentname, childname;
 
 	if(*variables){
-		Variable *v = (*variables)->getAt(varnum, level);
+		// look, never create: this runs on the GUI thread
+		Variable *v = (*variables)->peekAt(varnum, level);
+		if (!v) return;
 		parentname = QString::number(level) + QStringLiteral(" - ") + symtable[varnum];
 		// see if v is on the list and change value or add
 		parentItem = rows.value(parentname);
@@ -258,7 +262,14 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level) {
 	QString name;
 
 	if(*variables){
-		Variable *v = (*variables)->getAt(varnum, level);
+		// look, never create: this runs on the GUI thread, and only the
+		// interpreter thread may make Variables.  A variable with nothing in
+		// it yet (a never-assigned variable passed by reference) is shown as
+		// unassigned, as it was when this used to make an empty one.
+		Variable *v = (*variables)->peekAt(varnum, level);
+		DataElement unassigned;
+		unassigned.level = level;
+		DataElement *d = v ? v->data : &unassigned;
 		name = QString::number(level) + QStringLiteral(" - ") + symtable[varnum];
 
 		// see if v is on the list and change value or add
@@ -268,12 +279,13 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level) {
 			// create a new one
 			rowItem = new TreeWidgetItem();
 			rowItem->setText(COLUMNNAME, name);
-			QString id = QString("%1").arg(v->data->level, 7, 10, QChar('0')) + symtable[varnum];
+			QString id = QString("%1").arg(d->level, 7, 10, QChar('0')) + symtable[varnum];
 			rowItem->setData(COLUMNNAME, Qt::UserRole + 1, id);
 			addTopLevelItem(rowItem);
 			rows.insert(name, rowItem);
 		}
-		setTypeAndValue(rowItem, v->data);
+		setTypeAndValue(rowItem, d);
+		if (!v) return;
 		//
 		// if an array set initial values if any
 		if (v->data->type==T_ARRAY) {

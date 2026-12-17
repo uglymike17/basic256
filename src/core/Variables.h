@@ -17,6 +17,17 @@ class Variable
 		~Variable();
 
 		DataElement *data;
+
+		// Every FUNCTION and SUBROUTINE call makes a Variable for each
+		// parameter and local it touches and frees them all on return, so
+		// the memory is recycled through a free list instead of going back to
+		// the allocator each time - the same idea as DataElement's.  Unlike
+		// DataElement's it hands blocks out of chunks, and the chunks are kept
+		// until releasePool(), which ~Variables calls once a run's variables
+		// are all gone.  Construction and destruction are untouched.
+		static void* operator new(std::size_t);
+		static void operator delete(void*, std::size_t) noexcept;
+		static void releasePool();
 };
 
 
@@ -38,6 +49,7 @@ class Variables: public QObject
 		Variable* get(int);
 		Variable* getAt(int, int);
 		Variable* getAt(int);
+		Variable* peekAt(int, int);	// like getAt but never creates one: NULL if there is none
 		DataElement *getData(int);
 		int count();				// size of the symbol table (one slot per symbol)
 		bool isAssignedAt(int, int);	// does this level hold a value for the variable (never creates one)

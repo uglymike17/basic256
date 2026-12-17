@@ -1,6 +1,12 @@
 #include "Variables.h"
 #include <QDebug>
 
+#include <atomic>
+#include <cassert>
+#include <cstddef>
+#include <new>
+#include <thread>
+
 // manage storage of variables
 
 // variables are limited to types (defined in Types.h):
@@ -20,6 +26,104 @@ Variable::Variable() {
 
 Variable::~Variable() {
 	delete(data);
+}
+
+// The Variable pool.
+//
+// Blocks come from chunks of VAR_POOL_CHUNK, so filling the pool costs one
+// system allocation per chunk rather than one per Variable.  A freed block
+// goes onto an intrusive free list (the next pointer lives in the block
+// itself) and is handed out again by the next new.  Nothing is given back
+// during a run; releasePool() frees every chunk once no Variable is alive,
+// which ~Variables arranges at the end of each run, so running a program
+// again and again in the IDE does not grow the memory.
+//
+// Only the interpreter thread makes and frees Variables: the variable window
+// on the GUI thread looks at them through peekAt(), which never creates one.
+// Debug builds check that.  The lists are thread_local all the same, like
+// DataElement's, so a stray allocation from another thread could never
+// corrupt the interpreter's list - its blocks would simply stay in their own
+// thread's chunks.
+namespace {
+	const int VAR_POOL_CHUNK = 256;
+
+	union VarBlock {
+		VarBlock *next;
+		alignas(Variable) unsigned char bytes[sizeof(Variable)];
+	};
+
+	// chunk header - padded so the blocks after it keep the strictest alignment
+	struct alignas(std::max_align_t) VarChunk {
+		VarChunk *next;
+	};
+
+	thread_local VarBlock *var_free = nullptr;
+	thread_local VarChunk *var_chunks = nullptr;
+	thread_local long var_live = 0;		// Variables handed out and not yet freed
+
+	// the thread that owns the pool from its first allocation to releasePool()
+	std::atomic<std::thread::id> var_owner{std::thread::id()};
+
+	// for assert() only: true if the calling thread is the one using the pool
+	[[maybe_unused]] bool varPoolThreadOk() {
+		std::thread::id none;
+		const std::thread::id me = std::this_thread::get_id();
+		if (var_owner.compare_exchange_strong(none, me)) return true;
+		return none == me;	// on failure none holds the owner
+	}
+}
+
+void* Variable::operator new(std::size_t size) {
+	// nothing derives from Variable today, but operator new is inherited -
+	// only serve the size the blocks are made for
+	if (size != sizeof(Variable)) return ::operator new(size);
+	assert(varPoolThreadOk() && "Variable made outside the interpreter thread");
+	if (!var_free) {
+		unsigned char *raw = static_cast<unsigned char*>(::operator new(sizeof(VarChunk) + VAR_POOL_CHUNK * sizeof(VarBlock)));
+		VarChunk *chunk = new (raw) VarChunk;
+		chunk->next = var_chunks;
+		var_chunks = chunk;
+		VarBlock *blocks = reinterpret_cast<VarBlock*>(raw + sizeof(VarChunk));
+		for (int k = VAR_POOL_CHUNK - 1; k >= 0; k--) {
+			VarBlock *b = new (&blocks[k]) VarBlock;
+			b->next = var_free;
+			var_free = b;
+		}
+	}
+	VarBlock *b = var_free;
+	var_free = b->next;
+	var_live++;
+	return b;
+}
+
+void Variable::operator delete(void *p, std::size_t size) noexcept {
+	if (!p) return;
+	if (size != sizeof(Variable)) {
+		::operator delete(p);
+		return;
+	}
+	assert(varPoolThreadOk() && "Variable freed outside the interpreter thread");
+	VarBlock *b = new (p) VarBlock;
+	b->next = var_free;
+	var_free = b;
+	var_live--;
+}
+
+void Variable::releasePool() {
+	// give every chunk back - only safe once no Variable is alive, since a
+	// live one sits inside a chunk.  Every Variable belongs to a Variables
+	// and ~Variables deletes them all before calling this, so a non-zero
+	// count is a leak: debug builds stop on it, release builds keep the
+	// chunks (memory held, nothing freed under a live object).
+	assert(var_live == 0 && "Variables still alive when the pool is released");
+	if (var_live != 0) return;
+	while (var_chunks) {
+		VarChunk *c = var_chunks;
+		var_chunks = c->next;
+		::operator delete(static_cast<void*>(c));
+	}
+	var_free = nullptr;
+	var_owner.store(std::thread::id());
 }
 
 
@@ -47,6 +151,8 @@ Variables::~Variables() {
 	}
 	varmap.resize(0);
 	delete[] isglobal;
+	// every Variable of the run is gone - give the pool's memory back
+	Variable::releasePool();
 }
 
 QString Variables::debug() {
@@ -137,6 +243,17 @@ Variable* Variables::getAt(int varnum, int level) {
 Variable* Variables::getAt(int varnum) {
 	// get variable without recurse from this level
 	return getAt(varnum, recurselevel);
+}
+
+Variable* Variables::peekAt(int varnum, int level) {
+	// the variable at this level without following a REF, like getAt(), but
+	// NULL when there is none instead of making one.  For the variable window,
+	// which runs on the GUI thread: only the interpreter thread may make
+	// Variables (see the pool above).
+	if (varnum < 0 || varnum >= numsyms) return NULL;
+	if (isglobal[varnum]) level = 0;
+	if (level < 0 || level > recurselevel) return NULL;
+	return varmap[level][varnum];
 }
 
 int Variables::count() {
