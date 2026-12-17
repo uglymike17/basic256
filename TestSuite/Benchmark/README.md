@@ -100,3 +100,15 @@ A few lines come in pairs on purpose, because the pair is the interesting part:
   flowing pane keeps every line it has ever been given and the grid keeps none,
   so they are given different numbers of lines and their rates are separate
   numbers rather than a comparison.
+
+## callbench.kbs
+
+`callbench.kbs` is a smaller companion for work on the interpreter itself. It
+times user `FUNCTION` and `SUBROUTINE` calls only (recursion, Ackermann, a
+small subroutine, a function with a local array, parameters passed by
+reference) and prints a checksum after each case, so a faster build that
+computes something different shows up at once. It has no scale setting and
+prints no table; run it the same way as `benchmark.kbs`. The developer
+scripts `.github/scripts/run_bench.ps1` and `run_bench.sh` in the source tree
+run both programs several times, keep the median of each case and compare
+the checksums with an earlier run.
