@@ -294,4 +294,117 @@ requested debug assert would fire. Options:
   thread ever allocates; then add the assert;
 * or keep the watch window as it is and leave the assert out.
 
-Waiting for a decision before Phase 1.
+Decided 2026-12-17: the first. Done in Phase 1.
+
+## 6. Phase 1: Variable pooling
+
+### What changed
+
+* `Variable` has class-level `operator new(std::size_t)` and
+  `operator delete(void*, std::size_t)` (Variables.h). A request for any
+  other size than `sizeof(Variable)` goes to the global operators, so a future
+  subclass is safe. No call site changed.
+* The blocks come from chunks of 256, so the pool calls the system allocator
+  once per 256 Variables. A freed block goes on an intrusive free list.
+  Nothing goes back to the system during a run.
+* `Variable::releasePool()` frees every chunk. `~Variables` calls it after it
+  has deleted every level, so each run starts and ends with an empty pool and
+  running a program again and again in the IDE does not grow the memory. It
+  only frees when the live count is zero (a live `Variable` sits inside a
+  chunk); a non-zero count would be a leak, and Debug builds assert on it.
+* Destructors still run: deleting a pooled `Variable` deletes its
+  `DataElement`, and with it any array, map, record or string.
+* The free list, chunk list and live count are `thread_local`, like
+  `DataElement`'s, so no locks. Debug builds assert that one thread makes and
+  frees Variables from the pool's first allocation until `releasePool()`
+  (the owner is a `std::atomic<std::thread::id>`). Release builds compile the
+  check away (`assert`).
+* The watch window no longer creates variables: `Variables::peekAt()` is
+  `getAt()` without the create, returning `NULL` for an empty slot, and the
+  three `VariableWin::varWinAssign()` slots use it. An empty slot is shown as
+  unassigned, exactly as the empty `Variable` the old code made showed.
+  `TestSuite/testsuite_variablewatch.kbs` (a manual Debug-run test) has a new
+  last section for this case.
+* No `#ifdef`, no compiler extension: `<atomic>`, `<thread>`, `<cassert>`,
+  `alignas` and placement `new` only.
+
+### Why not one template for both pools
+
+The plan suggested turning `DataElement`'s pool into a template shared by both
+classes. The two pools cannot share a policy without changing
+`DataElement`'s behaviour, which the plan rules out:
+
+* `DataElement`s are made on the GUI thread too and freed on the interpreter
+  thread (and the other way round), so its blocks cross threads. A chunked
+  pool that frees its chunks at the end of a run would free blocks another
+  thread's list still holds. That is why `DataElement`'s pool gives single
+  blocks back to the system past a cap of 4,096 and never frees chunks.
+* `Variable`s are now made and freed on one thread only, so chunks and a
+  release at the end of the run are safe for them.
+
+So `DataElement`'s pool is untouched, and the `Variable` pool lives in
+`Variables.cpp` the same way `DataElement`'s lives in `DataElement.cpp`.
+
+### Results
+
+`docs/dev/variable-pooling-phase1.csv` is the plain `run_bench.ps1 -Runs 5`
+result. Because a median from five runs taken ten minutes after the baseline
+picked up a drift of +-10% on cases this change cannot touch (insertion sort,
+map lookup, array indexing), the baseline was rebuilt and the two builds were
+then run **interleaved**, baseline and Phase 1 alternately, five rounds each
+(`docs/dev/variable-pooling-phase1-ab.csv`). That comparison is the one to
+believe:
+
+| case | baseline (ms) | Phase 1 (ms) | speedup | checksum |
+| --- | ---: | ---: | ---: | --- |
+| fib_rec | 1018 | 868 | 1.17x | match |
+| ackermann | 1351 | 1122 | 1.20x | match |
+| sub_calls | 808 | 672 | 1.20x | match |
+| array_locals | 1529 | 1498 | 1.02x | match |
+| ref_params | 984 | 835 | 1.18x | match |
+| function calls (benchmark.kbs) | 359 | 310 | 1.16x | - |
+| subroutine calls (benchmark.kbs) | 372 | 301 | 1.24x | - |
+| recursion (fibonacci 21) (benchmark.kbs) | 27 | 23 | 1.17x | - |
+| the other 54 benchmark.kbs cases | | | 0.95x - 1.06x, see below | - |
+
+Every case that makes no call is within +-6% of 1.00x, the noise of the
+machine, apart from a few that take under 40 ms, where one millisecond is
+3-30% (map lookup 38 -> 34, graphics line 9 -> 10, putslice 4 -> 3). None
+moves consistently from round to round.
+
+### Verification
+
+* **Release** (MSVC 2022, `/O2`): builds with no new warnings; CI TestSuite
+  (`run_testsuite.ps1`) passed, 1,382 checks; checksums as above.
+* **Debug** (`/Od`, asserts on): builds; CI TestSuite passed, 1,382 checks,
+  and no assertion fired, so every run's pool had one thread and ended with
+  no live `Variable`; `callbench.kbs` printed the five baseline checksums.
+* **Watch window**, Debug build in the IDE: a Debug run of the new last
+  section of `testsuite_variablewatch.kbs` (`call testrefunset(neverset)`
+  with `neverset` never assigned) stepped with F11 shows
+  `0 - neverset ?` and `1 - r REF 0 - neverset` on entry,
+  `0 - neverset I 5` after `r = 5`, and level 1 gone after the return,
+  as the test's comments say. No assertion.
+* **AddressSanitizer**: there is no Linux machine here for Valgrind, so MSVC's
+  `/fsanitize=address` stood in (a RelWithDebInfo build in a separate folder,
+  not part of the repository). `callbench.kbs` printed the five checksums and
+  the CI TestSuite passed, with no ASan report. Note what that does and does
+  not cover: ASan sees the chunks and everything else on the heap (overruns,
+  use after free, double free), but it cannot see a use after free *inside*
+  the pool, since a freed `Variable` stays in its chunk until the end of the
+  run. The Debug-build live-count assert covers leaks of `Variable`s; there is
+  no check for a dangling `Variable*` held across a return. None is held
+  today: `getAt()` and `get()` results are used at once and never stored.
+* **Not done here**: GCC, Clang, MinGW and Emscripten builds. The code uses
+  only standard C++17 and the same `thread_local` free-list pattern
+  `DataElement` has used on every target since its pool went in; CI will
+  build them when the branch is pushed.
+
+### Still to note for Phase 2
+
+* Phase 1 removed most of the `new Variable()` cost, the smaller part of a
+  call. The two `numsyms`-long loops and the slot-table allocation per call
+  (section 4) are untouched, so a program with a big symbol table still pays
+  almost all of its call overhead. That is Phase 2's job.
+* `Interpreter::watchvariable()`'s REF loop bug (section 1) is still there;
+  it runs on the interpreter thread, so it does not trip the new assert.

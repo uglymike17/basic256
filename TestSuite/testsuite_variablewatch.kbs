@@ -8,6 +8,7 @@
 # Modification History
 # date		programmer	version        description
 # 20160215	j.m.reneau	1.99.99.18     original coding
+# 20261217	m.vilain	2.4.0          never-assigned variable passed by reference
 
 a = 99
 b = {1,2,3}
@@ -122,3 +123,29 @@ unassign c
 # 0 - a        ?
 # 0 - b        ?
 # 0 - c        ?
+
+# a variable that has never been given a value, passed by reference: the
+# window shows it as unassigned without making it (only the interpreter
+# makes variables - 20261217)
+subroutine testrefunset(ref(r))
+## right now there should be
+# 0 - a        ?
+# 0 - b        ?
+# 0 - c        ?
+# 0 - neverset ?
+# 1 - r        REF 0 - neverset
+r = 5
+## right now there should be
+# 0 - a        ?
+# 0 - b        ?
+# 0 - c        ?
+# 0 - neverset I 5
+# 1 - r        REF 0 - neverset
+end subroutine
+call testrefunset(neverset)
+
+## right now there should be
+# 0 - a        ?
+# 0 - b        ?
+# 0 - c        ?
+# 0 - neverset I 5
