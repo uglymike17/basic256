@@ -105,11 +105,20 @@ The browser runs inside a sandbox, so some desktop features are unavailable:
 - **Checked Early:** An undeclared field, an unknown type after `AS` or a malformed `TYPE` stops the program from compiling; a missing field or a dot after something that is not a record at run time is an error `TRY`/`CATCH` can catch. `type` stays free as a variable name.
 - **Example & Benchmark:** `Examples/Records/particles_records.kbs` keeps a particle fountain in an array of records, and `TestSuite/Benchmark` times the same update on parallel arrays and on records.
 
+#### 🔀 ELSEIF
+- **`ELSEIF condition THEN`:** Any number of `ELSEIF` branches can come between a block `IF … THEN` and its `ELSE`. Only the first branch whose condition is true runs, and a condition is only evaluated when every one above it was false. `ELSEIF` is one word: `ELSE` followed by `IF` on the same line is still an `ELSE`.
+- **Checked Early:** `ELSEIF` without an `IF`, after the `ELSE` of its `IF`, or inside a one-line `IF … THEN` stops the program from compiling. `elseif` is now a keyword, so it can no longer be a variable name.
+
+#### ⚡ Faster Calls
+- **Functions & Subroutines:** Calling your own functions and subroutines is faster, up to four times as fast in a long program: a call no longer costs more the more names the program uses, and the memory for its variables is recycled.
+- **Call Benchmark:** `TestSuite/Benchmark/callbench.kbs` times only function and subroutine calls and prints a checksum after each, so two builds can be compared for speed and for giving the same answers.
+
 #### ✍️ Editor Help
-- **Completion List:** While you type, a list offers the words that fit where the cursor is — statements and templates at the start of a statement, functions, constants and your variables inside one, labels after `GOTO`/`GOSUB`, subroutines after `CALL`, a record's fields after a dot and record types after `AS`. It opens after two letters or with Ctrl+Space; templates write a whole `IF`, `FOR`, `WHILE`, `DO`, `FUNCTION`, `SUBROUTINE`, `BEGIN CASE`, `TRY` or `TYPE` block.
+- **Completion List:** While you type, a list offers the words that fit where the cursor is — statements and templates at the start of a statement, functions, constants and your variables inside one, labels after `GOTO`/`GOSUB`, subroutines after `CALL`, a record's fields after a dot and record types after `AS`. It opens after two letters or with Ctrl+Space; templates write a whole `IF` (with or without `ELSEIF`), `FOR`, `WHILE`, `DO`, `FUNCTION`, `SUBROUTINE`, `BEGIN CASE`, `TRY` or `TYPE` block.
 - **Hints:** Typing a call shows how the statement or function is written, with the value being typed in bold (Ctrl+Shift+Space at any time); your own functions and subroutines are described by the comment above them. Resting the mouse on a word says what it is. Descriptions are in the IDE's language where the help pages are translated.
 - **Live Checking:** Errors are underlined in red and warnings in orange while you type — every compile error a Run would report, plus a `GOTO`, `GOSUB` or `CALL` to nothing, an unknown function, a module function whose module is not included, and the wrong number of values for your own functions and subroutines.
 - **Colouring & F1:** Keywords are coloured from the same list F1 uses, so a variable such as `mid$` is no longer coloured as `MID`, and module functions are shown in italics. F1 finds the right page however a keyword is written (`colour`, `end case`, `input integer`, `error_divzero`, module functions). Three switches under *Preferences/User/Editor* turn completion, hints and checking off.
+- **Beautify:** *Edit/Beautify* puts `ELSEIF` level with its `IF`, `ELSE` and `END IF`, and indents the fields between `TYPE` and `END TYPE`.
 - **Variable Watch:** Shows a record as `R` with its type's name and a row for each field.
 
 #### ⚙️ Fixes
