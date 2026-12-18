@@ -41,6 +41,12 @@
 #include "Constants.h"
 #include "EditorTheme.h"
 #include "EditSyntaxHighlighter.h"
+#include "CodeTokenizer.h"
+#include "LanguageMetadata.h"
+#include "ProgramSymbols.h"
+#include "CodeCompleter.h"
+#include "CodeHinter.h"
+#include "ProgramDiagnostics.h"
 
 extern int guiState;
 
@@ -89,8 +95,53 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
         connect(action, SIGNAL(triggered()), this, SLOT(actionWasTriggered()));
         highlightCurrentLine();
     }
+
+    // what the program defines, for completion and hints; INCLUDEs are
+    // looked for in the folder of the saved file
+    symbols = new ProgramSymbols(document(), this);
+    symbols->setFolderProvider([this]() {
+        return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
+    });
+
+    // the completion list, only where the program can be edited
+    if (guiState != GUISTATEAPP) {
+        completer = new CodeCompleter(this, symbols);
+        connect(completer, &CodeCompleter::hint, this, &BasicEdit::changeStatusBar);
+        // parameter hints and hover tips; "abs(|)" from the list shows its hint at once
+        hinter = new CodeHinter(this, symbols);
+        connect(completer, &CodeCompleter::inserted, hinter, &CodeHinter::autoTrigger);
+    }
+
+    // the live check: underlines what the parser and the name checks find
+    if (guiState == GUISTATENORMAL) {
+        diagnostics = new ProgramDiagnostics(document(), symbols, this);
+        // the parser's tables belong to a running or paused program
+        diagnostics->setCompileAllowed([this]() { return runState == RUNSTATESTOP; });
+        diagnostics->setFolderProvider([this]() {
+            return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
+        });
+        // a line is not marked while it is being typed - "circle 10," is
+        // not finished yet - only once the cursor has left it
+        connect(this, &QPlainTextEdit::cursorPositionChanged, this, [this]() {
+            if (editingLine >= 0 && textCursor().blockNumber() != editingLine) {
+                editingLine = -1;
+                highlightCurrentLine();
+            }
+        });
+        connect(completer, &CodeCompleter::inserted, this, [this]() { editingLine = textCursor().blockNumber(); });
+        connect(diagnostics, &ProgramDiagnostics::updated, this, &BasicEdit::highlightCurrentLine);
+        connect(diagnostics, &ProgramDiagnostics::updated, this, &BasicEdit::cursorMove);
+        hinter->setDiagnosticProvider([this](int line, int column) {
+            const Diagnostic *d = hideDiagnostic(line) ? nullptr : diagnostics->at(line, column);
+            return d ? QPair<bool, QString>(d->error, d->text) : QPair<bool, QString>(false, QString());
+        });
+    }
 }
 
+
+bool BasicEdit::hideDiagnostic(int line) const {
+    return editingLine >= 0 && line - 1 == editingLine && textCursor().blockNumber() == editingLine;
+}
 
 BasicEdit::~BasicEdit() {
     if (breakPoints) {
@@ -114,8 +165,12 @@ void BasicEdit::setFont(QFont f) {
 void
 BasicEdit::cursorMove() {
 	QTextCursor t(textCursor());
-	emit(changeStatusBar(tr("Line: ") + QString::number(t.blockNumber()+1)
-		+ tr(" Character: ") + QString::number(t.positionInBlock())));
+	QString status = tr("Line: ") + QString::number(t.blockNumber()+1)
+		+ tr(" Character: ") + QString::number(t.positionInBlock());
+	// what the live check found on this line, if anything
+	const Diagnostic *d = diagnostics && !hideDiagnostic(t.blockNumber() + 1) ? diagnostics->onLine(t.blockNumber() + 1) : nullptr;
+	if (d) status += QStringLiteral("   ") + QChar(0x2014) + QStringLiteral("   ") + (d->error ? tr("Error: ") : tr("Warning: ")) + d->text;
+	emit(changeStatusBar(status));
 }
 
 void
@@ -173,6 +228,9 @@ BasicEdit::goToLine(int newLine) {
 void
 BasicEdit::keyPressEvent(QKeyEvent *e) {
 	e->accept();
+	const int revision = document()->revision();
+	if (completer && completer->keyPressBefore(e)) return;
+	if (hinter && hinter->keyPressBefore(e)) return;
     //Autoindent new line as previous one
 	if (e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter){
 		QPlainTextEdit::keyPressEvent(e);
@@ -193,6 +251,11 @@ BasicEdit::keyPressEvent(QKeyEvent *e) {
 	}else{
 		QPlainTextEdit::keyPressEvent(e);
 	}
+	if (completer) completer->keyPressAfter(e);
+	if (hinter) hinter->keyPressAfter(e);
+	// typing in a line: its problems wait until the cursor leaves it
+	if (diagnostics && document()->revision() != revision)
+		editingLine = textCursor().blockNumber();
 }
 
 
@@ -413,6 +476,7 @@ void BasicEdit::beautifyProgram() {
 	bool decreaseIndent = false;
 	bool increaseIndentDouble = false;
 	bool decreaseIndentDouble = false;
+	bool inTypeBody = false;		// between TYPE Name and END TYPE every word is a field name
 	QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 	program = this->document()->toPlainText();
 	lines = program.split(QRegularExpression("\\n"));
@@ -422,6 +486,13 @@ void BasicEdit::beautifyProgram() {
         if(line.isEmpty()){
             // label - empty line no indent
             indentThisLine = false;
+        } else if (inTypeBody) {
+			// a field line, even one whose field is called next, do or else, as
+			// the lexer sees it: only END TYPE ends the block
+			if (line.contains(QRegularExpression("^end\\s*type\\b", QRegularExpression::CaseInsensitiveOption))) {
+				decreaseIndent = true;
+				inTypeBody = false;
+			}
         } else if (line.contains(QRegularExpression("^\\S+[:]"))) {
 			// label - one line no indent
 			indentThisLine = false;
@@ -436,6 +507,10 @@ void BasicEdit::beautifyProgram() {
 			decreaseIndent = true;
 		} else if (line.contains(QRegularExpression("^if\\s.+\\sthen\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
 			// if/then (NOTHING FOLLOWING) - indent next (block of code)
+			increaseIndent = true;
+		} else if (line.contains(QRegularExpression("^elseif\\s.+\\sthen\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
+			// elseif/then - level with its if: come out of block and start new block
+			decreaseIndent = true;
 			increaseIndent = true;
 		} else if (line.contains(QRegularExpression("^else\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
 			// else - come out of block and start new block
@@ -484,6 +559,12 @@ void BasicEdit::beautifyProgram() {
 		} else if (line.contains(QRegularExpression("^end\\s*case\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
 			// end case double reduce
 			decreaseIndentDouble = true;
+		} else if (line.contains(QRegularExpression("^type[ \\t]+[a-z][a-z0-9_$]*\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
+			// type name - the fields that follow are its block (the same
+			// "type Name" at the start of a line that the lexer takes as a
+			// declaration; type = 3, typeface or types[1] are not)
+			increaseIndent = true;
+			inTypeBody = true;
 		} else if (line.contains(QRegularExpression("^case\\s.+\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
 			// case expression - indent one line
 			decreaseIndent = true;
@@ -618,16 +699,14 @@ void BasicEdit::replaceString(QString from, QString to, bool reverse, bool cases
 	}
 }
 
-QString BasicEdit::getCurrentWord() {
-    // get the cursor and find the current word on this line
-    // anything but letters delimits
-    QString w;
+QString BasicEdit::getCurrentDocPage() {
+    // the same tokens the highlighter colours, so "end if", "colour",
+    // "darkgrey" or "tk_button" find their own page, not one named after the
+    // letters around the cursor
     QTextCursor t(textCursor());
-    QTextBlock b(t.block());
-    w = b.text();
-    w = w.left(w.indexOf(QRegularExpression("[^a-zA-Z0-9]"),t.positionInBlock()));
-    w = w.mid(w.lastIndexOf(QRegularExpression("[^a-zA-Z0-9]"))+1);
-    return w;
+    CodeToken tok = CodeTokenizer::tokenAt(t.block().text(), t.positionInBlock());
+    if (!tok.entry || tok.entry->hidden) return QString();
+    return tok.entry->doc;
 }
 
 int BasicEdit::lineNumberAreaWidth() {
@@ -833,6 +912,24 @@ void BasicEdit::highlightCurrentLine() {
             }
         }
     }
+    // wavy underlines under what the live check found
+    if (diagnostics) {
+        for (const Diagnostic &d : diagnostics->diagnostics()) {
+            if (hideDiagnostic(d.line)) continue;
+            const QTextBlock b = document()->findBlockByNumber(d.line - 1);
+            if (!b.isValid()) continue;
+            QTextEdit::ExtraSelection mark;
+            mark.format.setUnderlineStyle(QTextCharFormat::WaveUnderline);
+            mark.format.setUnderlineColor(d.error ? QColor(230, 40, 40) : QColor(230, 150, 0));
+            const int start = qMin(d.start, b.length() - 1);
+            int length = d.length > 0 ? d.length : b.length() - 1 - start;
+            if (length <= 0) length = 1;	// an empty line: mark where it is
+            mark.cursor = QTextCursor(b);
+            mark.cursor.setPosition(b.position() + start);
+            mark.cursor.setPosition(qMin(b.position() + start + length, b.position() + b.length() - 1), QTextCursor::KeepAnchor);
+            extraSelections.append(mark);
+        }
+    }
     setExtraSelections(extraSelections);
 }
 
@@ -881,7 +978,7 @@ void BasicEdit::lineNumberAreaPaintEvent(QPaintEvent *event) {
                 painter.fillRect(0,top,lineNumberArea->width(),bottom-top-(blockNumber==lastBlockNumber?3:0), EditorTheme::current().gutterHover);
 
             // Draw breakpoints
-            if (block.userState()==STATEBREAKPOINT) {
+            if (hasBreakPoint(block)) {
                     painter.setBrush(EditorTheme::current().breakpoint);
                     painter.setPen(EditorTheme::current().breakpoint);
                     int w = lineNumberArea->width();
@@ -925,28 +1022,28 @@ void BasicEdit::lineNumberAreaMouseClickEvent(QMouseEvent *event) {
 	// line 0 ... (n-1) of what was clicked
 	while(block.isValid()) {
 		bottom += blockBoundingRect(block).height();
-		if (event->y() < bottom) {
+		if (event->position().y() < bottom) {
             if(event->button() == Qt::LeftButton){
                 //keep breakPoints list update for debug running mode
-                if(block.userState()==STATEBREAKPOINT){
-                    block.setUserState(STATECLEAR);
+                if(hasBreakPoint(block)){
+                    setBreakPoint(block, false);
                     if (breakPoints->contains(line))
                         breakPoints->removeAt(breakPoints->indexOf(line,0));
                 }else{
-                    block.setUserState(STATEBREAKPOINT);
+                    setBreakPoint(block, true);
                     breakPoints->append(line);
                 }
                 lineNumberArea->repaint();
             }else if(event->button() == Qt::RightButton){
                 rightClickBlockNumber = line;
                 QMenu contextMenu(this);
-                if(block.userState()==STATEBREAKPOINT)
+                if(hasBreakPoint(block))
                     contextMenu.addAction ( tr("Remove breakpoint from line") + " " + QString::number(line+1), this , SLOT (toggleBreakPoint()) );
                 else
                     contextMenu.addAction ( tr("Set breakpoint at line") + " " + QString::number(line+1), this , SLOT (toggleBreakPoint()) );
                 QAction *act = contextMenu.addAction ( tr("Clear all breakpoints") , this , SLOT (clearBreakPoints()) );
                 act->setEnabled(isBreakPoint());
-                contextMenu.exec (event->globalPos());
+                contextMenu.exec (event->globalPosition().toPoint());
             }
             return;
         }
@@ -955,7 +1052,7 @@ void BasicEdit::lineNumberAreaMouseClickEvent(QMouseEvent *event) {
 	}
     QMenu contextMenu(this);
     contextMenu.addAction ( tr("Clear all breakpoints") , this , SLOT (clearBreakPoints()) );
-    contextMenu.exec (event->globalPos());
+    contextMenu.exec (event->globalPosition().toPoint());
 }
 
 void BasicEdit::toggleBreakPoint(){
@@ -975,12 +1072,12 @@ void BasicEdit::toggleBreakPoint(){
     if(block.isValid()){
         if(block.blockNumber()==rightClickBlockNumber){
             //keep breakPoints list update for debug running mode
-            if(block.userState()==STATEBREAKPOINT){
-                block.setUserState(STATECLEAR);
+            if(hasBreakPoint(block)){
+                setBreakPoint(block, false);
                 if (breakPoints->contains(rightClickBlockNumber))
                     breakPoints->removeAt(breakPoints->indexOf(rightClickBlockNumber,0));
             }else{
-                block.setUserState(STATEBREAKPOINT);
+                setBreakPoint(block, true);
                 breakPoints->append(rightClickBlockNumber);
             }
             lineNumberArea->repaint();
@@ -989,11 +1086,22 @@ void BasicEdit::toggleBreakPoint(){
     rightClickBlockNumber=-1;
 }
 
+bool BasicEdit::hasBreakPoint(const QTextBlock &block) {
+    const int s = block.userState();
+    return s != -1 && (s & EditSyntaxHighlighter::StateBreakpoint);
+}
+
+void BasicEdit::setBreakPoint(QTextBlock block, bool on) {
+    int s = block.userState();
+    if (s == -1) s = 0;
+    block.setUserState(on ? (s | EditSyntaxHighlighter::StateBreakpoint) : (s & ~EditSyntaxHighlighter::StateBreakpoint));
+}
+
 void BasicEdit::clearBreakPoints() {
     // remove all breakpoints
     QTextBlock b(document()->firstBlock());
     while (b.isValid()){
-        b.setUserState(STATECLEAR);
+        setBreakPoint(b, false);
         b = b.next();
     }
     breakPoints->clear();
@@ -1004,7 +1112,7 @@ bool BasicEdit::isBreakPoint() {
     // check if there are breakpoints to be cleared (usefull to update menu)
     QTextBlock b(document()->firstBlock());
     while (b.isValid()){
-        if(b.userState()==STATEBREAKPOINT)
+        if(hasBreakPoint(b))
             return true;
         b = b.next();
     }
@@ -1015,7 +1123,7 @@ void BasicEdit::updateBreakPointsList() {
     breakPoints->clear();
     QTextBlock b(document()->firstBlock());
     while (b.isValid()){
-        if(b.userState()==STATEBREAKPOINT)
+        if(hasBreakPoint(b))
             breakPoints->append(b.blockNumber());
         b = b.next();
     }
@@ -1136,6 +1244,8 @@ void BasicEdit::setEditorRunState(int state){
         }
         //setDisabled(!(state==RUNSTATESTOP&&guiState==GUISTATENORMAL));
         highlightCurrentLine();
+        // a check skipped during the run can be made now
+        if (diagnostics && state == RUNSTATESTOP) diagnostics->schedule();
     }
 }
 

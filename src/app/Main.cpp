@@ -44,6 +44,7 @@
 
 #include "Settings.h"
 #include "Version.h"
+#include "LanguageMetadata.h"
 #include "MainWindow.h"
 #include "MenuIndicatorStyle.h"
 #include "BasicEdit.h"
@@ -340,7 +341,7 @@ int main(int argc, char *argv[]) {
 #ifdef WIN32
     qtTranslator.load("qt_" + localecode);
 #else
-    qtTranslator.load("qt_" + localecode, QLibraryInfo::location(QLibraryInfo::TranslationsPath));
+    qtTranslator.load("qt_" + localecode, QLibraryInfo::path(QLibraryInfo::TranslationsPath));
 #endif
     qapp.installTranslator(&qtTranslator);
 
@@ -353,6 +354,9 @@ int main(int argc, char *argv[]) {
     if (!ok) ok = kbTranslator.load("basic256_" + localecode, "/usr/local/share/basic256/");  // alternative location
 #endif
     qapp.installTranslator(&kbTranslator);
+    // the keyword summaries in completion and hints follow the IDE's language,
+    // but only where the IDE itself is translated (WASM stays English)
+    if (!kbTranslator.isEmpty()) LanguageMetadata::setLanguage(localecode);
 
     MainWindow mainwin(nullptr, Qt::WindowFlags(), localecode, guimode, fullScreen);
     mainwin.setObjectName( "mainwin" );
@@ -397,6 +401,8 @@ int main(int argc, char *argv[]) {
                 // in the player modes (no editor is shown), but ?mode=ide/edit
                 // would come up as an IDE with no document at all.
                 mw->newProgram();
+                WasmLaunch::consoleLog(WasmLaunch::ConsoleLevel::Error,
+                    QStringLiteral("unable to load the program requested in the page address (%1)").arg(title));
                 // RULE 2: exec() never returns on the WASM main thread, so the
                 // box has to be shown non-modally.
                 QMessageBox *msgBox = new QMessageBox(mw);

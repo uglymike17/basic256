@@ -1,0 +1,6 @@
+# compile error test: a record constructor given arguments
+# expect: COMPILE ERROR on line 6: Record constructors take no arguments in this version.
+type Particle
+	x, y
+end type
+p = Particle(1, 2)

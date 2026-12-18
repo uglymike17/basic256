@@ -1,0 +1,7 @@
+# compile error test: ELSE IF (two words) is not ELSEIF, and stays the syntax error it always was
+# expect: COMPILE ERROR on line 6: Syntax error around character 7.
+a = 2
+if a = 1 then
+	print 1
+else if a = 2 then print 2
+end if

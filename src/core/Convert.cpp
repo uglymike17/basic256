@@ -1,5 +1,6 @@
 #include "Convert.h"
 #include "Error.h"
+#include "RecordTypes.h"
 
 #include <string>
 #include <QRegularExpression>
@@ -64,6 +65,9 @@ int Convert::getBool(DataElement *d) {
 			return ((d->floatval < -EPSILON || d->floatval > EPSILON)?1:0);
 		} else if (d->type == T_STRING) {
 			return ((d->stringval.length()!=0)?1:0);
+		} else if (d->type == T_RECORD) {
+			e = ERROR_RECORDOPERATION;
+			return 0;
 		} else {
 			// anything else  = false
 			e = ERROR_BOOLEANCONV;
@@ -105,6 +109,9 @@ qint64 Convert::getLong(DataElement *d) {
 			} else {
 				e = ERROR_NUMBERCONV;
 			}
+		} else if (d->type == T_RECORD) {
+			// a record is not a number - say so rather than "unable to convert"
+			e = ERROR_RECORDOPERATION;
 		} else{
 			e = ERROR_NUMBERCONV;
 		}
@@ -134,6 +141,8 @@ double Convert::getFloat(DataElement *d) {
 			}else {
 				e = ERROR_NUMBERCONV;
 			}
+		} else if (d->type == T_RECORD) {
+			e = ERROR_RECORDOPERATION;
 		} else {
 			e = ERROR_NUMBERCONV;
 		}
@@ -248,10 +257,50 @@ QString Convert::getString(DataElement *d, int ddigits) {
 					}
 				}
 			}
+		} else if (d->type == T_RECORD) {
+			// only PRINT and STRING() write a record out (getPrintString);
+			// "text" + record and the like are refused
+			e = ERROR_RECORDOPERATION;
 		} else {
 			e = ERROR_STRINGCONV;
 		}
 	}
+	return s;
+}
+
+QString Convert::getPrintString(DataElement *d) {
+	if (!d || d->type != T_RECORD) return getString(d);
+	const RecordTypeInfo *info = RecordRegistry::type(d->rec->typeIndex);
+	QString s = info ? info->name : QStringLiteral("?");
+	s += QLatin1Char('{');
+	const int n = (int) d->rec->fields.size();
+	for (int f = 0; f < n; f++) {
+		if (f > 0) s += QStringLiteral(", ");
+		s += (info && f < (int) info->fieldNames.size()) ? info->fieldNames[f] : QStringLiteral("?");
+		s += QLatin1Char('=');
+		DataElement *v = &d->rec->fields[f];
+		switch (v->type) {
+			case T_STRING:
+				s += QLatin1Char('"') + v->stringval + QLatin1Char('"');
+				break;
+			case T_INT:
+			case T_FLOAT:
+				s += getString(v);
+				break;
+			case T_RECORD:
+				s += getPrintString(v);
+				break;
+			case T_ARRAY:
+				s += QStringLiteral("[array]");
+				break;
+			case T_MAP:
+				s += QStringLiteral("[map]");
+				break;
+			default:
+				break;		// unassigned - nothing after the =
+		}
+	}
+	s += QLatin1Char('}');
 	return s;
 }
 
@@ -292,6 +341,46 @@ int Convert::compare(DataElement *one, DataElement* two) {
 	} else {
 		return 0;
 	}
+}
+
+bool Convert::equal(DataElement *one, DataElement *two) {
+	if (!one || !two) return false;
+	const int t1 = one->type, t2 = two->type;
+	if (t1 == T_RECORD || t2 == T_RECORD) {
+		if (t1 != t2) {
+			// a record and something else: as before, not a comparison
+			e = ERROR_RECORDOPERATION;
+			return false;
+		}
+		if (one->rec->typeIndex != two->rec->typeIndex) return false;
+		const size_t n = one->rec->fields.size();
+		if (n != two->rec->fields.size()) return false;
+		for (size_t f = 0; f < n; f++) {
+			if (!equal(&one->rec->fields[f], &two->rec->fields[f])) return false;
+		}
+		return true;
+	}
+	if (t1 == T_ARRAY || t2 == T_ARRAY) {
+		if (t1 != t2) return false;
+		if (one->arr->xdim != two->arr->xdim || one->arr->ydim != two->arr->ydim) return false;
+		const size_t n = one->arr->data.size();
+		if (n != two->arr->data.size()) return false;
+		for (size_t i = 0; i < n; i++) {
+			if (!equal(&one->arr->data[i], &two->arr->data[i])) return false;
+		}
+		return true;
+	}
+	if (t1 == T_MAP || t2 == T_MAP) {
+		if (t1 != t2) return false;
+		if (one->map->data.size() != two->map->data.size()) return false;
+		for (const auto &kv : one->map->data) {
+			auto it = two->map->data.find(kv.first);
+			if (it == two->map->data.end() || !equal(kv.second, it->second)) return false;
+		}
+		return true;
+	}
+	if (t1 == T_UNASSIGNED || t2 == T_UNASSIGNED) return t1 == t2;
+	return compare(one, two) == 0;
 }
 
 QPolygonF *Convert::getPolygonF(DataElement *d) {

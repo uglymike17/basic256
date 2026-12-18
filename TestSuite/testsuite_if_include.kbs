@@ -106,3 +106,259 @@ call n("1 and 1",1 and 1, 1)
 # test not
 call n("not 0",not 0, 1)
 call n("not 1",not 1, 0)
+
+# ELSEIF - more branches of one block IF (2.4)
+global eilog$
+
+# only the first true branch runs, later true ones do not
+ei = 1
+eir = 0
+if ei > 0 then
+	eir = 1
+elseif ei >= 1 then
+	eir = 2
+elseif ei = 1 then
+	eir = 3
+else
+	eir = 4
+end if
+call n("elseif first true branch", eir, 1)
+
+# a middle elseif is taken
+ei = 5
+if ei = 1 then
+	eir = 1
+elseif ei = 5 then
+	eir = 2
+elseif ei > 2 then
+	eir = 3
+else
+	eir = 4
+end if
+call n("elseif middle branch", eir, 2)
+
+# no condition true, else runs
+ei = 9
+if ei = 1 then
+	eir = 1
+elseif ei = 2 then
+	eir = 2
+else
+	eir = 4
+end if
+call n("elseif none true, else runs", eir, 4)
+
+# no condition true and no else: nothing runs, carries on after end if
+eir = 0
+if ei = 1 then
+	eir = 1
+elseif ei = 2 then
+	eir = 2
+end if
+eir = eir + 10
+call n("elseif none true, no else", eir, 10)
+
+# one elseif and five elseifs, no else
+eis = 0
+for ei = 0 to 2
+	if ei = 0 then
+		eis = eis + 1
+	elseif ei = 1 then
+		eis = eis + 10
+	end if
+next ei
+call n("elseif one elseif, no else", eis, 11)
+eis = 0
+for ei = 0 to 7
+	if ei = 0 then
+		eis = eis + 1
+	elseif ei = 1 then
+		eis = eis + 2
+	elseif ei = 2 then
+		eis = eis + 4
+	elseif ei = 3 then
+		eis = eis + 8
+	elseif ei = 4 then
+		eis = eis + 16
+	elseif ei = 5 then
+		eis = eis + 32
+	end if
+next ei
+call n("elseif five elseifs, no else", eis, 63)
+
+# a condition is only evaluated when every one above it was false
+function eiseen(v, tag$)
+	eilog$ = eilog$ + tag$
+	return v
+end function
+eilog$ = ""
+if eiseen(false, "a") then
+	eir = 1
+elseif eiseen(true, "b") then
+	eir = 2
+elseif eiseen(true, "c") then
+	eir = 3
+else
+	eir = 4
+end if
+call s("elseif short circuit, conditions evaluated", eilog$, "ab")
+call n("elseif short circuit, branch", eir, 2)
+eilog$ = ""
+if eiseen(true, "a") then
+	eir = 1
+elseif eiseen(true, "b") then
+	eir = 2
+end if
+call s("elseif not evaluated after a true IF", eilog$, "a")
+
+# nested in an elseif branch and in an else branch
+eis = 0
+for ei = 1 to 3
+	for ej = 1 to 3
+		if ei = 1 then
+			eis = eis + 1
+		elseif ei = 2 then
+			if ej = 1 then
+				eis = eis + 10
+			elseif ej = 2 then
+				eis = eis + 100
+			else
+				eis = eis + 1000
+			endif
+		else
+			if ej = 1 then
+				eis = eis + 10000
+			elseif ej = 3 then
+				eis = eis + 100000
+			end if
+		end if
+	next ej
+next ei
+call n("elseif nested in elseif and else", eis, 111113)
+
+# EXIT FOR and CONTINUE FOR from an elseif branch
+eis = 0
+for ei = 1 to 10
+	if ei = 2 then
+		eis = eis + 1
+	elseif ei = 3 then
+		continue for
+	elseif ei = 6 then
+		exit for
+	else
+		eis = eis + 100
+	end if
+	eis = eis + 1000
+next ei
+call n("elseif exit for and continue for", eis, 4301)
+
+# in a WHILE loop
+eis = 0
+ei = 0
+while ei < 6
+	ei = ei + 1
+	if ei mod 3 = 0 then
+		eis = eis + 1
+	elseif ei mod 3 = 1 then
+		eis = eis + 10
+	else
+		eis = eis + 100
+	end if
+end while
+call n("elseif in while", eis, 222)
+
+# RETURN from inside an elseif branch of a function
+function eisign(v)
+	if v < 0 then
+		return -1
+	elseif v = 0 then
+		return 0
+	elseif v < 10 then
+		return 1
+	end if
+	return 99
+end function
+call n("elseif return in function (negative)", eisign(-5), -1)
+call n("elseif return in function (zero)", eisign(0), 0)
+call n("elseif return in function (small)", eisign(3), 1)
+call n("elseif return in function (none true)", eisign(50), 99)
+
+# RETURN from inside an elseif branch of a subroutine
+subroutine eiclassify(v)
+	if v = 1 then
+		eilog$ = eilog$ + "one "
+	elseif v = 2 then
+		eilog$ = eilog$ + "two "
+		return
+	else
+		eilog$ = eilog$ + "many "
+	end if
+	eilog$ = eilog$ + "| "
+end subroutine
+eilog$ = ""
+for ei = 1 to 3
+	call eiclassify(ei)
+next ei
+call s("elseif return in subroutine", eilog$, "one | two many | ")
+
+# keyword case and both spellings of END IF
+ei = 3
+If ei = 1 Then
+	eir = 1
+ElseIf ei = 2 Then
+	eir = 2
+ELSEIF ei = 3 THEN
+	eir = 3
+EndIf
+call n("elseif mixed case, endif", eir, 3)
+ei = 2
+if ei = 1 then
+	eir = 1
+elseif ei = 2 then
+	eir = 2
+End If
+call n("elseif end if", eir, 2)
+
+# a block IF on one line with colons
+ei = 2
+if ei = 1 then : eir = 1 : elseif ei = 2 then : eir = 2 : else : eir = 3 : end if
+call n("elseif on one line with colons", eir, 2)
+
+# elseif is a keyword, a longer name is still a variable
+elseifcount = 7
+call n("elseif as part of a variable name", elseifcount, 7)
+
+# ELSE followed by a one line IF is still ELSE, not ELSEIF (without the
+# colon, "else if" is a syntax error, as it always was)
+ei = 2
+eir = 0
+if ei = 1 then
+	eir = 1
+else : if ei = 2 then eir = 2
+end if
+call n("else then one line if", eir, 2)
+
+# the one line forms are unchanged
+ei = 2
+if ei = 2 then eir = 5 else eir = 6
+call n("one line if then else", eir, 5)
+if ei = 3 then eir = 7
+call n("one line if then", eir, 5)
+
+# an error in an elseif condition is reported on the elseif line
+try
+	eir = 1 / 0
+catch
+	eiline = lasterrorline
+end try
+eiz = 0
+try
+	if eiz = 1 then
+		eir = 1
+	elseif 1 / eiz > 0 then
+		eir = 2
+	end if
+catch
+	eir = lasterrorline - eiline
+end try
+call n("elseif condition error line", eir, 8)

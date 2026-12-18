@@ -3,6 +3,7 @@
 # Modification History
 # date		programmer	description
 # 2017????	j.m.reneau	split from main testsuite
+# 20261217	m.vilain	calls must start empty when their level is reused
 
 currentsuite = "function"
 
@@ -85,3 +86,114 @@ function refdecltwice(ref(v))
    v = v * 2
    return v
 end function
+
+# Call levels are reused: a return clears only the variables its call made
+# and keeps the level for the next call at the same depth (20261217). Every
+# call must still start with no variables of its own, whatever the last call
+# at that depth did or how it ended.
+function lvlleft(doset)
+   if doset then
+      lvlvar = 42
+      dim lvlarr(5)
+   end if
+   return assigned(lvlvar) * 10 + assigned(lvlarr)
+end function
+
+function lvlouter(doset)
+   return lvlleft(doset)
+end function
+
+call n("a call sees the locals it set", lvlleft(true), 11)
+call n("the next call at that depth starts with none", lvlleft(false), 0)
+call n("one level deeper, a call sees its locals", lvlouter(true), 11)
+call n("one level deeper, the next call starts with none", lvlouter(false), 0)
+call n("and the first level is still empty", lvlleft(false), 0)
+
+# a call that ends in an error caught by the caller's TRY
+function lvlfail(doset)
+   if doset then
+      lvlfailvar = 7
+      throwerror 9999
+   end if
+   return assigned(lvlfailvar)
+end function
+
+try
+   lvlr = lvlfail(true)
+catch
+   lvlr = -1
+end try
+call n("an error in a call is caught by the caller", lvlr, -1)
+call n("the next call does not see the failed call's local", lvlfail(false), 0)
+
+# the same with ONERROR, whose handler returns into the call
+goto lvlskiptrap
+lvltrap:
+return
+lvlskiptrap:
+onerror lvltrap
+lvlr = lvlfail(true)
+offerror
+call n("after ONERROR the call still returns", lvlr, 1)
+call n("and the next call starts with none", lvlfail(false), 0)
+
+# references into a reused level, and passed on through one
+subroutine lvlbump(ref(v))
+   v = v + 1
+end subroutine
+
+subroutine lvlpass(ref(w))
+   call lvlbump(w)
+end subroutine
+
+function lvlrefs(start)
+   lvlmine = start
+   call lvlbump(lvlmine)
+   call lvlpass(lvlmine)
+   return lvlmine
+end function
+
+call n("references to a call's own local", lvlrefs(5), 7)
+call n("the same in the reused level", lvlrefs(10), 12)
+lvltop = 1
+call lvlpass(lvltop)
+call lvlpass(lvltop)
+call n("a reference passed on twice reaches the main program", lvltop, 3)
+
+# GLOBAL variables and the main program's own are never cleared
+global lvlcount
+lvlcount = 0
+lvlshadow = 99
+subroutine lvlcountup()
+   lvlcount = lvlcount + 1
+   lvlshadow = lvlcount
+end subroutine
+for lvlk = 1 to 50
+   call lvlcountup()
+next lvlk
+call n("a GLOBAL kept across 50 calls", lvlcount, 50)
+call n("a main program variable a call shadows is untouched", lvlshadow, 99)
+
+# leaving a call early, from inside loops
+function lvlearly(lvlstop)
+   for lvlj = 1 to 10
+      while true
+         if lvlj = lvlstop then return lvlj * 100
+         exit while
+      end while
+   next lvlj
+   return -1
+end function
+call n("RETURN from inside FOR and WHILE", lvlearly(3), 300)
+call n("again, at the same depth", lvlearly(5), 500)
+call n("and a call that finishes its loop", lvlearly(20), -1)
+
+# deep recursion: past the levels that are kept, made and freed each time
+function lvldeep(lvldepth)
+   lvlhere = lvldepth
+   if lvldepth = 0 then return 0
+   return lvldeep(lvldepth - 1) + 1 + lvlhere - lvldepth
+end function
+call n("recursion 5000 deep", lvldeep(5000), 5000)
+call n("recursion 5000 deep a second time", lvldeep(5000), 5000)
+call n("a shallow call after it starts with none", lvlleft(false), 0)

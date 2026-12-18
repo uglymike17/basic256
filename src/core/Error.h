@@ -43,6 +43,7 @@ class Error
 		void q(int, int);			// with variable
 		void q(int, int, int, int);	// with array variable and dimensions
 		void q(int, QString);		// with extra text
+		void q(int, int, int, int, QString);	// all of them (records name the variable and add type and field)
 		
 		void deq();
 
@@ -56,7 +57,6 @@ class Error
  		int typeconverror;
  		int varnotassignederror;
  		
- 		void q(int, int, int, int, QString);
 
 };
 

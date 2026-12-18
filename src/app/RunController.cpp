@@ -106,6 +106,7 @@ SoundSystem *sound;
 // call the extern "C" EMSCRIPTEN_KEEPALIVE export directly, typeof-guarded.
 #include <emscripten.h>
 #include <emscripten/em_js.h>
+#include "WasmLaunch.h"
 
 EM_JS(void, wasmSay, (const char* utf8), {
     var text = UTF8ToString(utf8);
@@ -584,6 +585,9 @@ RunController::startRun() {
 		if (replacewin) replacewin->close();
 		startGuiHeartbeat();
 		i->start();
+#ifdef Q_OS_WASM
+		WasmLaunch::consoleLog(WasmLaunch::ConsoleLevel::Log, "run started: " + currentEditor->title);
+#endif
 	 }
 }
 
@@ -627,6 +631,13 @@ void RunController::outputError(QString text) {
 		mainWindowsVisible(2,true);
 		outwin->outputText(text, EditorTheme::current().outputError);
 	}
+#ifdef Q_OS_WASM
+	// The Text Output window is drawn on a canvas; the console is where a
+	// test or the developer tools can see the message. The WASM build is
+	// English only, so the untranslated prefixes tell warnings from errors.
+	WasmLaunch::consoleLog(text.startsWith(QStringLiteral("WARNING")) || text.startsWith(QStringLiteral("COMPILE WARNING"))
+		? WasmLaunch::ConsoleLevel::Warn : WasmLaunch::ConsoleLevel::Error, text);
+#endif
 	waitCond->wakeAll();
 	mymutex->unlock();
 }
@@ -774,6 +785,9 @@ void RunController::stopRunFinalized(bool ok) {
 	mainwin->setRunState(RUNSTATESTOP);
 	mainwin->ifGuiStateClose(ok);
 	i->setStatus(R_STOPPED);
+#ifdef Q_OS_WASM
+	WasmLaunch::consoleLog(WasmLaunch::ConsoleLevel::Log, ok ? QStringLiteral("run ended") : QStringLiteral("run ended with an error"));
+#endif
 }
 
 void RunController::showOnlineDocumentation() {
@@ -793,15 +807,17 @@ QString RunController::documentationLanguage() {
 
 void RunController::showOnlineContextDocumentation() {
 	if(editwin){
-		QString w = editwin->getCurrentWord();
 		// doc.basic256.org fronts the Basic256-Docs Docusaurus site, serving the
-		// same pages at the root (no /Basic256-Docs/ base path). Per-keyword
-		// pages live at /docs/<language>/<keyword> with case-sensitive, lowercase
-		// file names, so lower-case the word under the cursor. Empty word -> home.
-		if(w.isEmpty()){
+		// same pages at the root (no /Basic256-Docs/ base path). Pages live at
+		// /docs/<language>/<page>; which page belongs to the word under the
+		// cursor comes from the language metadata (so "colour" opens color,
+		// "end case" opens case and "red" the colour constants). A variable,
+		// a label or a blank opens the home page rather than a missing one.
+		QString page = editwin->getCurrentDocPage();
+		if(page.isEmpty()){
 			QDesktopServices::openUrl(QUrl("https://doc.basic256.org"));
 		}else{
-			QDesktopServices::openUrl(QUrl("https://doc.basic256.org/docs/" + documentationLanguage() + "/" + w.toLower()));
+			QDesktopServices::openUrl(QUrl("https://doc.basic256.org/docs/" + documentationLanguage() + "/" + page));
 		}
 	}
 }

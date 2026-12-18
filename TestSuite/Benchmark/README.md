@@ -78,7 +78,8 @@ one- and two-dimensional array reads and writes, an insertion sort, the
 `SORT` statement on numbers, strings and a two-dimensional table, `MAT`
 add/transpose/multiply/invert, the `DOT`/`CROSS`/`NORM`/`UNIT` vector
 operators, string concatenation, search, replace, slicing, case conversion and
-number conversion, map insert and lookup, `NOISE` in one and two dimensions,
+number conversion, map insert and lookup, a particle update on parallel
+arrays and on an array of records, `NOISE` in one and two dimensions,
 `RAND`, file output and input, database insert and select, `PLOT`/`LINE`/
 `RECT`/`CIRCLE`/`STAMP`, `GETSLICE`/`PUTSLICE`, whole-frame drawing with
 `REFRESH`, sprite placement, collision and movement, and text output to both
@@ -87,6 +88,9 @@ the flowing pane and a `TEXTSCREEN` character grid.
 A few lines come in pairs on purpose, because the pair is the interesting part:
 
 * **`for`/`next` against `while`** -- the same count, two loop constructs.
+* **particle update on parallel arrays against an array of records** -- the
+  same 10,000 particles moved the same way, their numbers kept in four arrays
+  or together in one record each (`TYPE` ... `END TYPE`).
 * **graphics drawing against graphics frames** -- the cost of the drawing
   itself, then the cost of showing it with `REFRESH` every pass.
 * **database insert committing every row against one transaction** -- a commit
@@ -96,3 +100,15 @@ A few lines come in pairs on purpose, because the pair is the interesting part:
   flowing pane keeps every line it has ever been given and the grid keeps none,
   so they are given different numbers of lines and their rates are separate
   numbers rather than a comparison.
+
+## callbench.kbs
+
+`callbench.kbs` is a smaller companion for work on the interpreter itself. It
+times user `FUNCTION` and `SUBROUTINE` calls only (recursion, Ackermann, a
+small subroutine, a function with a local array, parameters passed by
+reference) and prints a checksum after each case, so a faster build that
+computes something different shows up at once. It has no scale setting and
+prints no table; run it the same way as `benchmark.kbs`. The developer
+scripts `.github/scripts/run_bench.ps1` and `run_bench.sh` in the source tree
+run both programs several times, keep the median of each case and compare
+the checksums with an earlier run.

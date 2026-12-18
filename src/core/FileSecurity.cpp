@@ -195,7 +195,7 @@ FileSecurity::allowPath(const QString &path, const QString &what) {
 	QString resolved = resolvePath(path);
 
 	// Windows and macOS compare paths without regard to case
-#if defined(Q_OS_WIN) || defined(Q_OS_MAC)
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
 	const Qt::CaseSensitivity cs = Qt::CaseInsensitive;
 #else
 	const Qt::CaseSensitivity cs = Qt::CaseSensitive;

@@ -125,6 +125,14 @@ Please check your printer settings.</source>
         <source>File permissions problem or file open by another process.</source>
         <translation>फ़ाइल अनुमति की समस्या है या फ़ाइल किसी दूसरी प्रक्रिया ने खोल रखी है।</translation>
     </message>
+    <message>
+        <source>Error: </source>
+        <translation>त्रुटि: </translation>
+    </message>
+    <message>
+        <source>Warning: </source>
+        <translation>चेतावनी: </translation>
+    </message>
 </context>
 <context>
     <name>Error</name>
@@ -676,6 +684,26 @@ Please check your printer settings.</source>
         <source>User thrown error number</source>
         <translation>उपयोगकर्ता द्वारा फेंकी गई त्रुटि संख्या</translation>
     </message>
+    <message>
+        <source>Variable %VARNAME% is not a record</source>
+        <translation>चर %VARNAME% रिकॉर्ड नहीं है</translation>
+    </message>
+    <message>
+        <source>Value is not a record</source>
+        <translation>मान रिकॉर्ड नहीं है</translation>
+    </message>
+    <message>
+        <source>Record of type %1 has no field %2</source>
+        <translation>%1 प्रकार के रिकॉर्ड में %2 नाम का कोई फ़ील्ड नहीं है</translation>
+    </message>
+    <message>
+        <source>Records can only be compared with = and &lt;&gt;, and cannot be used in arithmetic or turned into text</source>
+        <translation>रिकॉर्ड की तुलना केवल = और &lt;&gt; से की जा सकती है, और उन्हें न गणना में उपयोग किया जा सकता है, न टेक्स्ट में बदला जा सकता है</translation>
+    </message>
+    <message>
+        <source>Records cannot be serialized yet</source>
+        <translation>रिकॉर्ड को अभी सीरियलाइज़ नहीं किया जा सकता</translation>
+    </message>
 </context>
 <context>
     <name>Interpreter</name>
@@ -940,6 +968,62 @@ Please check your printer settings.</source>
     <message>
         <source>save an image to</source>
         <translation>छवि सहेजना</translation>
+    </message>
+    <message>
+        <source>No TYPE declares a field named %1</source>
+        <translation>किसी भी TYPE में %1 नाम का फ़ील्ड घोषित नहीं है</translation>
+    </message>
+    <message>
+        <source>%1 is not a TYPE declared before this line</source>
+        <translation>%1 इस पंक्ति से पहले घोषित कोई TYPE नहीं है</translation>
+    </message>
+    <message>
+        <source>TYPE must be declared on its own, outside any FUNCTION, SUBROUTINE, IF or loop</source>
+        <translation>TYPE को अलग से घोषित करना होगा, किसी भी FUNCTION, SUBROUTINE, IF या लूप के बाहर</translation>
+    </message>
+    <message>
+        <source>The name %1 is already used by a TYPE, FUNCTION, SUBROUTINE or label</source>
+        <translation>%1 नाम पहले से किसी TYPE, FUNCTION, SUBROUTINE या लेबल का है</translation>
+    </message>
+    <message>
+        <source>Field %1 is declared twice in this TYPE</source>
+        <translation>इस TYPE में फ़ील्ड %1 दो बार घोषित है</translation>
+    </message>
+    <message>
+        <source>TYPE %1 has no fields</source>
+        <translation>TYPE %1 में कोई फ़ील्ड नहीं है</translation>
+    </message>
+    <message>
+        <source>Only field names, separated by commas, can be written inside a TYPE</source>
+        <translation>TYPE के अंदर केवल फ़ील्ड के नाम लिखे जा सकते हैं, अल्पविराम से अलग करके</translation>
+    </message>
+    <message>
+        <source>Assign to a nested field by copying the inner record out, changing it and assigning it back</source>
+        <translation>अंदर के रिकॉर्ड का फ़ील्ड बदलने के लिए अंदर का रिकॉर्ड बाहर कॉपी करें, उसे बदलें और फिर वापस असाइन करें</translation>
+    </message>
+    <message>
+        <source>TYPE without matching END TYPE statement</source>
+        <translation>मेल खाते END TYPE स्टेटमेंट के बिना TYPE</translation>
+    </message>
+    <message>
+        <source>END TYPE without matching TYPE</source>
+        <translation>मेल खाते TYPE के बिना END TYPE</translation>
+    </message>
+    <message>
+        <source>Record constructors take no arguments in this version</source>
+        <translation>इस संस्करण में रिकॉर्ड कंस्ट्रक्टर कोई आर्ग्युमेंट नहीं लेते</translation>
+    </message>
+    <message>
+        <source>ELSEIF without matching IF</source>
+        <translation>मेल खाते IF के बिना ELSEIF</translation>
+    </message>
+    <message>
+        <source>ELSEIF after ELSE in the same IF</source>
+        <translation>उसी IF में ELSE के बाद ELSEIF</translation>
+    </message>
+    <message>
+        <source>ELSEIF can only follow an IF that has THEN at the end of the line</source>
+        <translation>ELSEIF केवल ऐसे IF के बाद आ सकता है जिसकी पंक्ति THEN पर समाप्त होती है</translation>
     </message>
 </context>
 <context>
@@ -1390,6 +1474,22 @@ Please check your printer settings.</source>
     <message>
         <source>Do you really want to delete persistent settings for all programs?</source>
         <translation>क्या आप सच में सभी प्रोग्रामों की स्थायी सेटिंग हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Editor</source>
+        <translation>संपादक</translation>
+    </message>
+    <message>
+        <source>Show the completion list while typing (Ctrl+Space shows it any time)</source>
+        <translation>टाइप करते समय पूर्णता सूची दिखाएँ (Ctrl+Space इसे कभी भी दिखाता है)</translation>
+    </message>
+    <message>
+        <source>Show parameter hints and tips under the mouse (Ctrl+Shift+Space shows a hint any time)</source>
+        <translation>पैरामीटर संकेत और माउस के नीचे सुझाव दिखाएँ (Ctrl+Shift+Space कभी भी संकेत दिखाता है)</translation>
+    </message>
+    <message>
+        <source>Check the program while typing and underline its errors</source>
+        <translation>टाइप करते समय प्रोग्राम जाँचें और उसकी त्रुटियों को रेखांकित करें</translation>
     </message>
 </context>
 <context>
@@ -2059,6 +2159,202 @@ Please check your printer settings.</source>
     <message>
         <source>?</source>
         <translation>?</translation>
+    </message>
+    <message>
+        <source>Type: Record</source>
+        <translation>प्रकार: रिकॉर्ड</translation>
+    </message>
+</context>
+<context>
+    <name>CodeCompletion</name>
+    <message>
+        <source>statement</source>
+        <translation>स्टेटमेंट</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>फ़ंक्शन</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>स्थिरांक</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>ऑपरेटर</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>कीवर्ड</translation>
+    </message>
+    <message>
+        <source>template</source>
+        <translation>टेम्पलेट</translation>
+    </message>
+    <message>
+        <source>label</source>
+        <translation>लेबल</translation>
+    </message>
+    <message>
+        <source>subroutine</source>
+        <translation>सबरूटीन</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>चर</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>ऐरे</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>ग्लोबल %1</translation>
+    </message>
+    <message>
+        <source>record type</source>
+        <translation>रिकॉर्ड प्रकार</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>%1 का फ़ील्ड</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>%1 का ऐरे</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHints</name>
+    <message>
+        <source>statement</source>
+        <translation>स्टेटमेंट</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>फ़ंक्शन</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>स्थिरांक</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>ऑपरेटर</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>कीवर्ड</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>चर</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>ऐरे</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>ग्लोबल %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%2 का %1</translation>
+    </message>
+    <message>
+        <source>%1, line %2</source>
+        <translation>%1, पंक्ति %2</translation>
+    </message>
+    <message>
+        <source>line %1</source>
+        <translation>पंक्ति %1</translation>
+    </message>
+    <message>
+        <source>function, %1</source>
+        <translation>फ़ंक्शन, %1</translation>
+    </message>
+    <message>
+        <source>subroutine, %1</source>
+        <translation>सबरूटीन, %1</translation>
+    </message>
+    <message>
+        <source>label, %1</source>
+        <translation>लेबल, %1</translation>
+    </message>
+    <message>
+        <source>first used on %1</source>
+        <translation>पहली बार उपयोग: %1</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>%1 का फ़ील्ड</translation>
+    </message>
+    <message>
+        <source>record type, %1</source>
+        <translation>रिकॉर्ड प्रकार, %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>%1 का ऐरे</translation>
+    </message>
+    <message>
+        <source>record of type %1</source>
+        <translation>%1 प्रकार का रिकॉर्ड</translation>
+    </message>
+</context>
+<context>
+    <name>CodeDiagnostics</name>
+    <message>
+        <source>%1 arguments</source>
+        <translation>%1 आर्ग्युमेंट</translation>
+    </message>
+    <message>
+        <source>1 argument</source>
+        <translation>1 आर्ग्युमेंट</translation>
+    </message>
+    <message>
+        <source>%1 takes %2, not %3</source>
+        <translation>%1 को %2 चाहिए, %3 नहीं</translation>
+    </message>
+    <message>
+        <source>%1 is a function: use its value in an expression instead of CALL</source>
+        <translation>%1 एक फ़ंक्शन है: CALL के बजाय इसके मान को किसी एक्सप्रेशन में उपयोग करें</translation>
+    </message>
+    <message>
+        <source>%1 is a subroutine: run it with CALL %1(...)</source>
+        <translation>%1 एक सबरूटीन है: इसे CALL %1(...) से चलाएँ</translation>
+    </message>
+    <message>
+        <source>In included file &apos;%1&apos;, line %2: %3</source>
+        <translation>शामिल की गई फ़ाइल &apos;%1&apos;, पंक्ति %2: %3</translation>
+    </message>
+    <message>
+        <source>There is no function called %1</source>
+        <translation>%1 नाम का कोई फ़ंक्शन नहीं है</translation>
+    </message>
+    <message>
+        <source>There is no label called %1</source>
+        <translation>%1 नाम का कोई लेबल नहीं है</translation>
+    </message>
+    <message>
+        <source>There is no label or subroutine called %1</source>
+        <translation>%1 नाम का कोई लेबल या सबरूटीन नहीं है</translation>
+    </message>
+    <message>
+        <source>There is no subroutine called %1</source>
+        <translation>%1 नाम का कोई सबरूटीन नहीं है</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHinter</name>
+    <message>
+        <source>Error:</source>
+        <translation>त्रुटि:</translation>
+    </message>
+    <message>
+        <source>Warning:</source>
+        <translation>चेतावनी:</translation>
     </message>
 </context>
 </TS>

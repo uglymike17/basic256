@@ -44,11 +44,19 @@ class Convert
 		double getFloat(DataElement*);
 		QString getString(DataElement*);
 		QString getString(DataElement*, int);
+		// PRINT and STRING() of any value: a record is written out as
+		// Type{field=value, name$="text"}; anything else as getString()
+		QString getPrintString(DataElement*);
 		double getMusicalNote(DataElement*);
 		int getBool(DataElement*);
 		QPolygonF *getPolygonF(DataElement*);
 
 		int compare(DataElement*, DataElement*);
+		// = and <> when a record is involved: two records are equal when
+		// they are of the same type and every field is equal, the way =
+		// compares the fields' values (so 3 = 3.0); a field holding a
+		// record, array or map is compared the same way, element by element
+		bool equal(DataElement*, DataElement*);
 		int compareFloats(double, double);
 
 		static int getError() {

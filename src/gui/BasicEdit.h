@@ -31,6 +31,11 @@
 
 #include "ViewWidgetIFace.h"
 
+class CodeCompleter;
+class CodeHinter;
+class ProgramDiagnostics;
+class ProgramSymbols;
+
 class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 {
 	Q_OBJECT
@@ -46,7 +51,10 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 		static bool isInExamples(const QString &file);
 		void findString(QString, bool, bool, bool);
         void replaceString(QString, QString, bool, bool, bool, bool);
-		QString getCurrentWord();
+		// docs page for the keyword, constant or module function under the
+		// cursor ("case", "colorconstants", "modules#the-math-module"), or ""
+		// when the cursor is on anything else
+		QString getCurrentDocPage();
 		void lineNumberAreaPaintEvent(QPaintEvent *event);
         void lineNumberAreaMouseClickEvent(QMouseEvent *event);
         void lineNumberAreaMouseWheelEvent(QWheelEvent *event);
@@ -60,6 +68,9 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         QString filename;
         QString path;
         QAction *action;
+        // labels, functions, subroutines and variables the program defines
+        // (and the files it includes), kept up to date as it is edited
+        ProgramSymbols *programSymbols() const { return symbols; }
         void setTitle(QString newTitle);
         void dropEvent(QDropEvent *event);
         void dragEnterEvent(QDragEnterEvent *event);
@@ -112,8 +123,18 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         void resizeEvent(QResizeEvent *event);
 
 	private:
-		const int STATECLEAR = -1;
-		const int STATEBREAKPOINT = 1;
+		ProgramSymbols *symbols;
+		CodeCompleter *completer = nullptr;
+		CodeHinter *hinter = nullptr;
+		ProgramDiagnostics *diagnostics = nullptr;
+		// line being typed in (0-based block), whose problems wait until the
+		// cursor leaves it; -1 = none
+		int editingLine = -1;
+		bool hideDiagnostic(int line) const;
+		// the breakpoint is one bit of the block's user state, which the
+		// syntax highlighter shares (EditSyntaxHighlighter::BlockState)
+		static bool hasBreakPoint(const QTextBlock &block);
+		static void setBreakPoint(QTextBlock block, bool on);
 		int currentLine;
 		int startPos;
 		int linePos;

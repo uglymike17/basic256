@@ -318,6 +318,16 @@ QString Interpreter::opname(int op) {
 	case OP_READLINE : return QString("OP_READLINE");
 	case OP_RECT : return QString("OP_RECT");
 	case OP_REDIM : return QString("OP_REDIM");
+	case OP_REC_NEW : return QString("OP_REC_NEW");
+	case OP_FIELD_GET : return QString("OP_FIELD_GET");
+	case OP_VAR_FGET : return QString("OP_VAR_FGET");
+	case OP_VAR_FSET : return QString("OP_VAR_FSET");
+	case OP_ARR_FGET : return QString("OP_ARR_FGET");
+	case OP_ARR_FSET : return QString("OP_ARR_FSET");
+	case OP_VAR_FPGET : return QString("OP_VAR_FPGET");
+	case OP_VAR_FPSET : return QString("OP_VAR_FPSET");
+	case OP_ARR_FPGET : return QString("OP_ARR_FPGET");
+	case OP_ARR_FPSET : return QString("OP_ARR_FPSET");
 	case OP_REFRESH : return QString("OP_REFRESH");
 	case OP_REGEXMINIMAL : return QString("OP_REGEXMINIMAL");
 	case OP_REPLACE : return QString("OP_REPLACE");
@@ -568,6 +578,63 @@ void Interpreter::watchvariable(bool doit, int i, QString k) {
 		}
 		emit(varWinAssign(&variables, varnum, level, k));
 	}
+}
+
+DataElement *Interpreter::recordField(DataElement *rec, int field, int var, int x, int y) {
+	DataElement *f = rec ? rec->recordGetField(field) : NULL;		// DONT RELEASE
+	if (!f) {
+		const int err = DataElement::getError(true);
+		if (err == ERROR_RECORDFIELD) {
+			// "type<TAB>field" - Error::getErrorMessage() builds the sentence
+			const RecordTypeInfo *info = RecordRegistry::type(rec->recordTypeIndex());
+			error->q(ERROR_RECORDFIELD, var, x, y, (info ? info->name : QStringLiteral("?")) + QLatin1Char('\t') + RecordRegistry::fieldName(field));
+		} else if (var >= 0) {
+			error->q(ERROR_NOTRECORD, var, x, y, QString());
+		} else {
+			// a link further down a chain, a.b.c: there is no variable to name
+			error->q(ERROR_NOTRECORD, QStringLiteral(".") + RecordRegistry::fieldName(field));
+		}
+	}
+	return f;
+}
+
+void Interpreter::popFieldPath(QVector<int> &links) {
+	int n = stack->popInt();
+	if (n < 0) n = 0;
+	links.resize(n);
+	for (int l = n - 1; l >= 0; l--) links[l] = stack->popInt();
+}
+
+DataElement *Interpreter::recordFieldPath(DataElement *rec, int field, const QVector<int> &links, int var, int x, int y) {
+	DataElement *f = recordField(rec, field, var, x, y);		// DONT RELEASE
+	for (int l = 0; f && l < links.size(); l++) {
+		f = recordField(f, links[l], -1);
+	}
+	return f;
+}
+
+DataElement *Interpreter::recordElement(int var, DataElement *row, DataElement *col, int &r, int &c, QString &key) {
+	// mirrors OP_ARR_GET: arraybase, clamping, and the map key from col
+	DataElement *vdata = variables->getData(var);			// DONT RELEASE
+	DataElement *el = NULL;
+	switch (DataElement::getType(vdata)) {
+		case T_ARRAY:
+			c = convert->getInt(col) - arraybase;
+			r = convert->getInt(row) - arraybase;
+			if (c<0) c=0;
+			if (r<0) r=0;
+			el = vdata->arrayGetData(r, c);		// DONT RELEASE
+			if (DataElement::getError()) {error->q(DataElement::getError(true),var,r+arraybase,c+arraybase);}
+			break;
+		case T_MAP:
+			key = convert->getString(col);
+			el = vdata->mapGetData(key);			// DONT RELEASE
+			if (DataElement::getError()) {error->q(DataElement::getError(true),var);}
+			break;
+		default:
+			error->q(ERROR_ARRAYORMAPEXPR);
+	}
+	return el;
 }
 
 void Interpreter::watchdecurse(bool doit) {
@@ -1059,6 +1126,218 @@ void Interpreter::decreaserecurse() {
 }
 
 
+// The text of a compile warning or error, without "COMPILE ERROR on line n: "
+// and the full stop - shared with the editor's own check (ProgramCheck).
+QString Interpreter::compileWarningText(int warning) {
+	QString msg;
+	switch(warning) {
+	case COMPWARNING_MAXIMUMWARNINGS:
+		msg += tr("The maximum number of compiler warnings have been displayed");
+		break;
+	case COMPWARNING_DEPRECATED_FORM:
+		msg += tr("Statement format has been deprecated. It is recommended that you reauthor");
+		break;
+	case COMPWARNING_DEPRECATED_REF:
+		msg += tr("You should use REF() when passing arguments, not in the SUBROUTINE/FUNCTION definition");
+		break;
+
+	default:
+		msg += tr("Unknown compiler warning #") + QString::number(warning);
+	}
+	return msg;
+}
+
+QString Interpreter::compileErrorText(int result, int errorColumn) {
+	QString msg;
+	switch(result) {
+	case COMPERR_FUNCTIONGOTO:
+		msg += tr("You may not define a label or use a GOTO or GOSUB statement in a FUNCTION/SUBROUTINE declaration");
+		break;
+	case COMPERR_GLOBALNOTHERE:
+		msg += tr("You may not define GLOBAL variable(s) inside an IF, loop, TRY, CATCH, or FUNCTION/SUBROUTINE");
+		break;
+	case COMPERR_FUNCTIONNOTHERE:
+		msg += tr("You may not define a FUNCTION/SUBROUTINE inside an IF, loop, TRY, CATCH, or other FUNCTION/SUBROUTINE");
+		break;
+	case COMPERR_ENDFUNCTION:
+		msg += tr("END FUNCTION without matching FUNCTION");
+		break;
+	case COMPERR_ENDSUBROUTINE:
+		msg += tr("END SUBROUTINE without matching SUBROUTINE");
+		break;
+	case COMPERR_FUNCTIONNOEND:
+		msg += tr("FUNCTION without matching END FUNCTION statement");
+		break;
+	case COMPERR_SUBROUTINENOEND:
+		msg += tr("SUBROUTINE without matching END SUBROUTINE statement");
+		break;
+	case COMPERR_FORNOEND:
+		msg += tr("FOR without matching NEXT statement");
+		break;
+	case COMPERR_WHILENOEND:
+		msg += tr("WHILE without matching END WHILE statement");
+		break;
+	case COMPERR_DONOEND:
+		msg += tr("DO without matching UNTIL statement");
+		break;
+	case COMPERR_ELSENOEND:
+		msg += tr("ELSE without matching END IF or END CASE statement");
+		break;
+	case COMPERR_IFNOEND:
+		msg += tr("IF without matching END IF or ELSE statement");
+		break;
+	case COMPERR_UNTIL:
+		msg += tr("UNTIL without matching DO");
+		break;
+	case COMPERR_ENDWHILE:
+		msg += tr("END WHILE without matching WHILE");
+		break;
+	case COMPERR_ELSE:
+		msg += tr("ELSE without matching IF");
+		break;
+	case COMPERR_ELSEIF:
+		msg += tr("ELSEIF without matching IF");
+		break;
+	case COMPERR_ELSEIFAFTERELSE:
+		msg += tr("ELSEIF after ELSE in the same IF");
+		break;
+	case COMPERR_ELSEIFONELINE:
+		msg += tr("ELSEIF can only follow an IF that has THEN at the end of the line");
+		break;
+	case COMPERR_ENDIF:
+		msg += tr("END IF without matching IF");
+		break;
+	case COMPERR_NEXT:
+		msg += tr("NEXT without matching FOR");
+		break;
+	case COMPERR_RETURNVALUE:
+		msg += tr("RETURN with a value is only valid inside a FUNCTION");
+		break;
+	case COMPERR_CONTINUEDO:
+		msg += tr("CONTINUE DO without matching DO");
+		break;
+	case COMPERR_CONTINUEFOR:
+		msg += tr("CONTINUE DO without matching DO");
+		break;
+	case COMPERR_CONTINUEWHILE:
+		msg += tr("CONTINUE WHILE without matching WHILE");
+		break;
+	case COMPERR_EXITDO:
+		msg += tr("EXIT DO without matching DO");
+		break;
+	case COMPERR_EXITFOR:
+		msg += tr("EXIT FOR without matching FOR");
+		break;
+	case COMPERR_EXITWHILE:
+		msg += tr("EXIT WHILE without matching WHILE");
+		break;
+	case COMPERR_INCLUDEFILE:
+		msg += tr("Unable to open INCLUDE file");
+		break;
+	case COMPERR_INCLUDEDEPTH:
+		msg += tr("Maximum depth of INCLUDE files");
+		break;
+	case COMPERR_TRYNOEND:
+		msg += tr("TRY without matching CATCH statement");
+		break;
+	case COMPERR_CATCH:
+		msg += tr("CATCH without matching TRY statement");
+		break;
+	case COMPERR_CATCHNOEND:
+		msg += tr("CATCH without matching ENDTRY statement");
+		break;
+	case COMPERR_ENDTRY:
+		msg += tr("ENDTRY without matching CATCH statement");
+		break;
+	case COMPERR_ENDBEGINCASE:
+		msg += tr("CASE without matching BEGIN CASE statement");
+		break;
+	case COMPERR_ENDENDCASEBEGIN:
+		msg += tr("END CASE without matching BEGIN CASE statement");
+		break;
+	case COMPERR_ENDENDCASE:
+		msg += tr("END CASE without matching CASE statement");
+		break;
+	case COMPERR_BEGINCASENOEND:
+		msg += tr("BEGIN CASE without matching END CASE statement");
+		break;
+	case COMPERR_CASENOEND:
+		msg += tr("CASE without next CASE or matching END CASE statement");
+		break;
+	case COMPERR_LABELREDEFINED:
+		msg += tr("Labels, functions and subroutines must have a unique name");
+		break;
+	case COMPERR_NEXTWRONGFOR:
+		msg += tr("Variable in NEXT does not match FOR");
+		break;
+	case COMPERR_INCLUDEMAX:
+		msg += tr("Maximum number of INCLUDE files");
+		break;
+	case COMPERR_INCLUDENOTALONE:
+		msg += tr("INCLUDE must be placed in a separate line");
+		break;
+	case COMPERR_INCLUDENOFILE:
+		msg += tr("No file specified for INCLUDE");
+		break;
+	case COMPERR_ONERRORCALL:
+		msg += tr("Cannot pass arguments to a SUBROUTINE used by ONERROR statement");
+		break;
+	case COMPERR_NUMBERTOOLARGE:
+		msg += tr("Number too large");
+		break;
+	case COMPERR_SORTOPTION:
+		msg += tr("SORT option repeated, or both ASCENDING and DESCENDING given");
+		break;
+	case COMPERR_FIELDUNKNOWN:
+		msg += tr("No TYPE declares a field named %1").arg(errorSymbolName());
+		break;
+	case COMPERR_TYPEUNKNOWN:
+		msg += tr("%1 is not a TYPE declared before this line").arg(errorSymbolName());
+		break;
+	case COMPERR_TYPENOTTOPLEVEL:
+		msg += tr("TYPE must be declared on its own, outside any FUNCTION, SUBROUTINE, IF or loop");
+		break;
+	case COMPERR_TYPEREDEFINED:
+		msg += tr("The name %1 is already used by a TYPE, FUNCTION, SUBROUTINE or label").arg(errorSymbolName());
+		break;
+	case COMPERR_FIELDDUPLICATE:
+		msg += tr("Field %1 is declared twice in this TYPE").arg(errorSymbolName());
+		break;
+	case COMPERR_TYPEEMPTY:
+		msg += tr("TYPE %1 has no fields").arg(errorSymbolName());
+		break;
+	case COMPERR_TYPESTATEMENT:
+		msg += tr("Only field names, separated by commas, can be written inside a TYPE");
+		break;
+	case COMPERR_TYPENOEND:
+		msg += tr("TYPE without matching END TYPE statement");
+		break;
+	case COMPERR_ENDTYPE:
+		msg += tr("END TYPE without matching TYPE");
+		break;
+	case COMPERR_RECORDARGS:
+		msg += tr("Record constructors take no arguments in this version");
+		break;
+
+	default:
+		if(errorColumn==0) {
+			msg += tr("Syntax error around beginning line");
+		} else {
+			msg += tr("Syntax error around character ") + QString::number(errorColumn);
+		}
+	}
+	return msg;
+}
+
+QString Interpreter::errorSymbolName() {
+	// the name the parser blamed for the last compile error (a TYPE or field
+	// name) - read before freeBasicParse() takes the symbol table away
+	if (errorsymbol >= 0 && errorsymbol < numsyms && symtable && symtable[errorsymbol]) {
+		return QString::fromUtf8(symtable[errorsymbol]);
+	}
+	return QStringLiteral("?");
+}
+
 int Interpreter::compileProgram(char *code) {
 	if (initializeBasicParse() != 0) {
 		emit(outputError(tr("COMPILE ERROR") + QStringLiteral(": ") + tr("Out of memory") + QStringLiteral(".\n")));
@@ -1082,20 +1361,7 @@ int Interpreter::compileProgram(char *code) {
 			gotowarning = false;
 		}
 		msg += tr(" on line ") + QString::number(parsewarningtablelinenumber[i]) + QStringLiteral(": ");
-		switch(parsewarningtable[i]) {
-			case COMPWARNING_MAXIMUMWARNINGS:
-				msg += tr("The maximum number of compiler warnings have been displayed");
-				break;
-			case COMPWARNING_DEPRECATED_FORM:
-				msg += tr("Statement format has been deprecated. It is recommended that you reauthor");
-				break;
-			case COMPWARNING_DEPRECATED_REF:
-				msg += tr("You should use REF() when passing arguments, not in the SUBROUTINE/FUNCTION definition");
-				break;
-
-			default:
-				msg += tr("Unknown compiler warning #") + QString::number(parsewarningtable[i]);
-		}
+		msg += compileWarningText(parsewarningtable[i]);
 		msg += QStringLiteral(".\n");
 		emit(outputError(msg));
 		//
@@ -1112,144 +1378,7 @@ int Interpreter::compileProgram(char *code) {
 			gotoerror = false;
 		}
 		msg += tr(" on line ") + QString::number(linenumber) + QStringLiteral(": ");
-		switch(result) {
-			case COMPERR_FUNCTIONGOTO:
-				msg += tr("You may not define a label or use a GOTO or GOSUB statement in a FUNCTION/SUBROUTINE declaration");
-				break;
-			case COMPERR_GLOBALNOTHERE:
-				msg += tr("You may not define GLOBAL variable(s) inside an IF, loop, TRY, CATCH, or FUNCTION/SUBROUTINE");
-				break;
-			case COMPERR_FUNCTIONNOTHERE:
-				msg += tr("You may not define a FUNCTION/SUBROUTINE inside an IF, loop, TRY, CATCH, or other FUNCTION/SUBROUTINE");
-				break;
-			case COMPERR_ENDFUNCTION:
-				msg += tr("END FUNCTION without matching FUNCTION");
-				break;
-			case COMPERR_ENDSUBROUTINE:
-				msg += tr("END SUBROUTINE without matching SUBROUTINE");
-				break;
-			case COMPERR_FUNCTIONNOEND:
-				msg += tr("FUNCTION without matching END FUNCTION statement");
-				break;
-			case COMPERR_SUBROUTINENOEND:
-				msg += tr("SUBROUTINE without matching END SUBROUTINE statement");
-				break;
-			case COMPERR_FORNOEND:
-				msg += tr("FOR without matching NEXT statement");
-				break;
-			case COMPERR_WHILENOEND:
-				msg += tr("WHILE without matching END WHILE statement");
-				break;
-			case COMPERR_DONOEND:
-				msg += tr("DO without matching UNTIL statement");
-				break;
-			case COMPERR_ELSENOEND:
-				msg += tr("ELSE without matching END IF or END CASE statement");
-				break;
-			case COMPERR_IFNOEND:
-				msg += tr("IF without matching END IF or ELSE statement");
-				break;
-			case COMPERR_UNTIL:
-				msg += tr("UNTIL without matching DO");
-				break;
-			case COMPERR_ENDWHILE:
-				msg += tr("END WHILE without matching WHILE");
-				break;
-			case COMPERR_ELSE:
-				msg += tr("ELSE without matching IF");
-				break;
-			case COMPERR_ENDIF:
-				msg += tr("END IF without matching IF");
-				break;
-			case COMPERR_NEXT:
-				msg += tr("NEXT without matching FOR");
-				break;
-			case COMPERR_RETURNVALUE:
-				msg += tr("RETURN with a value is only valid inside a FUNCTION");
-				break;
-			case COMPERR_CONTINUEDO:
-				msg += tr("CONTINUE DO without matching DO");
-				break;
-			case COMPERR_CONTINUEFOR:
-				msg += tr("CONTINUE DO without matching DO");
-				break;
-			case COMPERR_CONTINUEWHILE:
-				msg += tr("CONTINUE WHILE without matching WHILE");
-				break;
-			case COMPERR_EXITDO:
-				msg += tr("EXIT DO without matching DO");
-				break;
-			case COMPERR_EXITFOR:
-				msg += tr("EXIT FOR without matching FOR");
-				break;
-			case COMPERR_EXITWHILE:
-				msg += tr("EXIT WHILE without matching WHILE");
-				break;
-			case COMPERR_INCLUDEFILE:
-				msg += tr("Unable to open INCLUDE file");
-				break;
-			case COMPERR_INCLUDEDEPTH:
-				msg += tr("Maximum depth of INCLUDE files");
-				break;
-			case COMPERR_TRYNOEND:
-				msg += tr("TRY without matching CATCH statement");
-				break;
-			case COMPERR_CATCH:
-				msg += tr("CATCH without matching TRY statement");
-				break;
-			case COMPERR_CATCHNOEND:
-				msg += tr("CATCH without matching ENDTRY statement");
-				break;
-			case COMPERR_ENDTRY:
-				msg += tr("ENDTRY without matching CATCH statement");
-				break;
-			case COMPERR_ENDBEGINCASE:
-				msg += tr("CASE without matching BEGIN CASE statement");
-				break;
-			case COMPERR_ENDENDCASEBEGIN:
-				msg += tr("END CASE without matching BEGIN CASE statement");
-				break;
-			case COMPERR_ENDENDCASE:
-				msg += tr("END CASE without matching CASE statement");
-				break;
-			case COMPERR_BEGINCASENOEND:
-				msg += tr("BEGIN CASE without matching END CASE statement");
-				break;
-			case COMPERR_CASENOEND:
-				msg += tr("CASE without next CASE or matching END CASE statement");
-				break;
-			case COMPERR_LABELREDEFINED:
-				msg += tr("Labels, functions and subroutines must have a unique name");
-				break;
-			case COMPERR_NEXTWRONGFOR:
-				msg += tr("Variable in NEXT does not match FOR");
-				break;
-			case COMPERR_INCLUDEMAX:
-				msg += tr("Maximum number of INCLUDE files");
-				break;
-			case COMPERR_INCLUDENOTALONE:
-				msg += tr("INCLUDE must be placed in a separate line");
-				break;
-			case COMPERR_INCLUDENOFILE:
-				msg += tr("No file specified for INCLUDE");
-				break;
-			case COMPERR_ONERRORCALL:
-				msg += tr("Cannot pass arguments to a SUBROUTINE used by ONERROR statement");
-				break;
-			case COMPERR_NUMBERTOOLARGE:
-				msg += tr("Number too large");
-				break;
-			case COMPERR_SORTOPTION:
-				msg += tr("SORT option repeated, or both ASCENDING and DESCENDING given");
-				break;
-
-			default:
-				if(column==0) {
-					msg += tr("Syntax error around beginning line");
-				} else {
-					msg += tr("Syntax error around character ") + QString::number(column);
-				}
-		}
+		msg += compileErrorText(result, column);
 		msg += QStringLiteral(".\n");
 		emit(outputError(msg));
 
@@ -1258,6 +1387,9 @@ int Interpreter::compileProgram(char *code) {
 		status = R_STOPPED;
 		return -1;
 	}
+
+	// the TYPE declarations, kept for as long as the records of this run live
+	RecordRegistry::loadFromParser();
 
 	currentLine = 1;
 	return 0;
@@ -1934,6 +2066,133 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 				}
 				break;
 
+				// record fields - i is the variable, i2 the field's symbol.  The
+				// field is read or written where it lives, so a field of an
+				// array element costs no copy of the record around it.
+				case OP_VAR_FGET: {
+					DataElement *f = recordField(variables->getData(i), i2, i);		// DONT RELEASE
+					if (!f) {
+						stack->pushUnassigned();
+					} else if (DataElement::getType(f)==T_UNASSIGNED) {
+						error->q(ERROR_VARNOTASSIGNED,i);
+						stack->pushUnassigned();
+					} else {
+						stack->pushDE(f);
+					}
+				}
+				break;
+
+				case OP_VAR_FSET: {
+					DataElement *e = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *f = recordField(variables->getData(i), i2, i);		// DONT RELEASE
+					if (f) {
+						f->copy(e);
+						watchvariable(debugMode, i);
+					}
+				}
+				break;
+
+				case OP_ARR_FGET: {
+					// borrowed: both are read before anything is pushed
+					DataElement *col = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *row = stack->popDEborrow();		// DO NOT RELEASE
+					int r = -1, c = -1;
+					QString key;
+					DataElement *el = recordElement(i, row, col, r, c, key);		// DONT RELEASE
+					DataElement *f = el ? recordField(el, i2, i, r>=0?r+arraybase:-1, c>=0?c+arraybase:-1) : NULL;
+					if (f && DataElement::getType(f)!=T_UNASSIGNED) {
+						stack->pushDE(f);
+					} else {
+						stack->pushUnassigned();
+					}
+				}
+				break;
+
+				case OP_ARR_FSET: {
+					// borrowed: nothing is pushed before the last read of them
+					DataElement *e = stack->popDEborrow();			// DO NOT RELEASE
+					DataElement *col = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *row = stack->popDEborrow();		// DO NOT RELEASE
+					int r = -1, c = -1;
+					QString key;
+					DataElement *el = recordElement(i, row, col, r, c, key);		// DONT RELEASE
+					DataElement *f = el ? recordField(el, i2, i, r>=0?r+arraybase:-1, c>=0?c+arraybase:-1) : NULL;
+					if (f) {
+						f->copy(e);
+						if (r >= 0) {
+							watchvariable(debugMode, i, r, c);
+						} else {
+							watchvariable(debugMode, i, key);
+						}
+					}
+				}
+				break;
+
+				// a.b.c - i is the variable, i2 its field, the rest of the
+				// path is on the stack.  Read and written in place, like the
+				// single field opcodes above.
+				case OP_VAR_FPGET: {
+					QVector<int> links;
+					popFieldPath(links);
+					DataElement *f = recordFieldPath(variables->getData(i), i2, links, i);		// DONT RELEASE
+					if (f && DataElement::getType(f)!=T_UNASSIGNED) {
+						stack->pushDE(f);
+					} else {
+						stack->pushUnassigned();
+					}
+				}
+				break;
+
+				case OP_VAR_FPSET: {
+					QVector<int> links;
+					popFieldPath(links);
+					DataElement *e = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *f = recordFieldPath(variables->getData(i), i2, links, i);		// DONT RELEASE
+					if (f) {
+						f->copy(e);
+						watchvariable(debugMode, i);
+					}
+				}
+				break;
+
+				case OP_ARR_FPGET: {
+					QVector<int> links;
+					popFieldPath(links);
+					DataElement *col = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *row = stack->popDEborrow();		// DO NOT RELEASE
+					int r = -1, c = -1;
+					QString key;
+					DataElement *el = recordElement(i, row, col, r, c, key);		// DONT RELEASE
+					DataElement *f = el ? recordFieldPath(el, i2, links, i, r>=0?r+arraybase:-1, c>=0?c+arraybase:-1) : NULL;
+					if (f && DataElement::getType(f)!=T_UNASSIGNED) {
+						stack->pushDE(f);
+					} else {
+						stack->pushUnassigned();
+					}
+				}
+				break;
+
+				case OP_ARR_FPSET: {
+					QVector<int> links;
+					popFieldPath(links);
+					DataElement *e = stack->popDEborrow();			// DO NOT RELEASE
+					DataElement *col = stack->popDEborrow();		// DO NOT RELEASE
+					DataElement *row = stack->popDEborrow();		// DO NOT RELEASE
+					int r = -1, c = -1;
+					QString key;
+					DataElement *el = recordElement(i, row, col, r, c, key);		// DONT RELEASE
+					DataElement *f = el ? recordFieldPath(el, i2, links, i, r>=0?r+arraybase:-1, c>=0?c+arraybase:-1) : NULL;
+					if (f) {
+						f->copy(e);
+						if (r >= 0) {
+							watchvariable(debugMode, i, r, c);
+						} else {
+							watchvariable(debugMode, i, key);
+						}
+					}
+				}
+				break;
+
 				// add additional optype var_var here
 
 			}
@@ -2528,6 +2787,28 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 				}
 				break;
 
+				case OP_REC_NEW: {
+					// a fresh record of type i - DIM ... AS, REDIM ... AS and T()
+					DataElement d;
+					d.recordNew(i);
+					stack->pushDE(&d);
+				}
+				break;
+
+				case OP_FIELD_GET: {
+					// field i of the record on the stack - the second and later
+					// links of a chain such as world.player.x
+					DataElement *d = stack->popDE();			// RELEASE
+					DataElement *f = recordField(d, i, -1);		// DONT RELEASE
+					if (f && DataElement::getType(f)!=T_UNASSIGNED) {
+						stack->pushDE(f);
+					} else {
+						stack->pushUnassigned();
+					}
+					delete d;
+				}
+				break;
+
 
 				}
 
@@ -2962,7 +3243,14 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 				break;
 
 				case OP_STRING: {
-					stack->pushQString(stack->popQString());
+					if (stack->peekType() == T_RECORD) {
+						// STRING() of a record is what PRINT shows
+						DataElement *d = stack->popDE();			// RELEASE
+						stack->pushQString(convert->getPrintString(d));
+						delete d;
+					} else {
+						stack->pushQString(stack->popQString());
+					}
 				}
 				break;
 
@@ -3796,6 +4084,11 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 					// borrowed: both are read by compare() before anything is pushed
 					DataElement *two = stack->popDEborrow();		// DO NOT RELEASE
 					DataElement *one = stack->popDEborrow();		// DO NOT RELEASE
+					if (DataElement::getType(one)==T_RECORD || DataElement::getType(two)==T_RECORD) {
+						bool same = convert->equal(one,two);
+						stack->pushBool(same);
+						break;
+					}
 					int ans = convert->compare(one,two);
 					stack->pushBool(ans==0);
 				}
@@ -3805,6 +4098,11 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 					// borrowed: both are read by compare() before anything is pushed
 					DataElement *two = stack->popDEborrow();		// DO NOT RELEASE
 					DataElement *one = stack->popDEborrow();		// DO NOT RELEASE
+					if (DataElement::getType(one)==T_RECORD || DataElement::getType(two)==T_RECORD) {
+						bool same = convert->equal(one,two);
+						stack->pushBool(!same);
+						break;
+					}
 					int ans = convert->compare(one,two);
 					stack->pushBool(ans!=0);
 				}
@@ -4417,6 +4715,12 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 								}
 							}
 						stack->pushQString(stuff);
+						}
+						break;
+						case T_RECORD:
+						{
+							error->q(ERROR_RECORDSERIALIZE);
+							stack->pushQString(QString());
 						}
 						break;
 						default:

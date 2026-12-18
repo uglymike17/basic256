@@ -79,6 +79,13 @@
 	// other IDE preferences
 	#define SETTINGSIDEWARNOVERWRITE "IDE/WarnOverwrite"
 	#define SETTINGSIDEWARNOVERWRITEDEFAULT true
+	// editor help while typing (EditorAssist)
+	#define SETTINGSIDEAUTOCOMPLETE "IDE/AutoComplete"
+	#define SETTINGSIDEAUTOCOMPLETEDEFAULT true
+	#define SETTINGSIDEHINTS "IDE/Hints"
+	#define SETTINGSIDEHINTSDEFAULT true
+	#define SETTINGSIDELIVECHECK "IDE/LiveCheck"
+	#define SETTINGSIDELIVECHECKDEFAULT true
 
     // startup
     #define SETTINGSWINDOWSRESTORE "Startup/Restore"

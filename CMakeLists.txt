@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(basic256 VERSION 2.3.3 LANGUAGES C CXX)
+project(basic256 VERSION 2.4.0 LANGUAGES C CXX)
 
 # Force C++17 standard 
 set(CMAKE_CXX_STANDARD 17)
@@ -64,6 +64,7 @@ set(SOURCES_CORE
     src/core/GraphicsBuffer.cpp
     src/core/Interpreter.cpp
     src/core/Interpreter_arrays.cpp
+    src/core/ProgramCheck.cpp
     src/core/Interpreter_database.cpp
     src/core/Interpreter_files.cpp
     src/core/Interpreter_graphics.cpp
@@ -76,6 +77,7 @@ set(SOURCES_CORE
     src/core/opensimplex.cpp
     src/core/MediaLoader.cpp
     src/core/MediaPath.cpp
+    src/core/RecordTypes.cpp
     src/core/Sleeper.cpp
     src/core/Sound.cpp
     src/core/SpriteLayer.cpp
@@ -101,11 +103,14 @@ set(HEADERS_CORE
     src/core/FileSecurity.h
     src/core/GraphicsBuffer.h
     src/core/Interpreter.h
+    src/core/ProgramCheck.h
     src/core/InterpreterPrivate.h
     src/core/md5.h
     src/core/opensimplex.h
     src/core/MediaLoader.h
     src/core/MediaPath.h
+    src/core/RecordTypeTable.h
+    src/core/RecordTypes.h
     src/core/Sleeper.h
     src/core/Sound.h
     src/core/SpriteLayer.h
@@ -129,12 +134,21 @@ set(SOURCES_GUI
     src/gui/BasicOutputPane.cpp
     src/gui/BasicOutputGrid.cpp
     src/gui/BasicWidget.cpp
+    src/gui/CodeCompleter.cpp
+    src/gui/CodeCompletion.cpp
+    src/gui/CodeHinter.cpp
+    src/gui/CodeHints.cpp
+    src/gui/CodeTokenizer.cpp
     src/gui/EditSyntaxHighlighter.cpp
+    src/gui/EditorAssist.cpp
     src/gui/EditorTheme.cpp
+    src/gui/LanguageMetadata.cpp
     src/gui/LineNumberArea.cpp
     src/gui/MainWindow.cpp
     src/gui/MenuIndicatorStyle.cpp
     src/gui/PreferencesWin.cpp
+    src/gui/ProgramDiagnostics.cpp
+    src/gui/ProgramSymbols.cpp
     src/gui/ReplaceWin.cpp
     src/gui/VariableWin.cpp
     src/gui/ViewWidgetIFace.cpp
@@ -149,12 +163,21 @@ set(HEADERS_GUI
     src/gui/BasicOutputPane.h
     src/gui/BasicOutputGrid.h
     src/gui/BasicWidget.h
+    src/gui/CodeCompleter.h
+    src/gui/CodeCompletion.h
+    src/gui/CodeHinter.h
+    src/gui/CodeHints.h
+    src/gui/CodeTokenizer.h
     src/gui/EditSyntaxHighlighter.h
+    src/gui/EditorAssist.h
     src/gui/EditorTheme.h
+    src/gui/LanguageMetadata.h
     src/gui/LineNumberArea.h
     src/gui/MainWindow.h
     src/gui/MenuIndicatorStyle.h
     src/gui/PreferencesWin.h
+    src/gui/ProgramDiagnostics.h
+    src/gui/ProgramSymbols.h
     src/gui/ReplaceWin.h
     src/gui/Settings.h
     src/gui/VariableWin.h
@@ -442,16 +465,17 @@ endif()
 
 # Branches are named like "v2.1.Alpha04Qt6" -- strip the leading "v" to get
 # the "2.1.Alpha04Qt6" version string. Anything that doesn't look like a
-# version branch (main, a detached-HEAD SHA, git not found, ...) shows the
-# name below: main is the branch the public builds come from, and it now
-# carries released 2.3.3, so it reads as the release and no longer as a
-# beta. Spelled out rather than written as "${PROJECT_VERSION}", which
-# happens to hold the same 2.3.3: build_installer_Windows.ps1 recovers this
-# value by regex over the file, so it has to be a literal string here or the
-# installer would be labelled with the unexpanded variable name.
+# version branch (main, a detached-HEAD SHA, a feature branch, git not
+# found, ...) shows the name below: main is the branch the public builds
+# come from, and it now carries released 2.4.0, so it reads as the release
+# and no longer as a beta. Spelled out rather than written as
+# "${PROJECT_VERSION}", which happens to hold the same 2.4.0:
+# build_installer_Windows.ps1 recovers this value by regex over the file, so
+# it has to be a literal string here or the installer would be labelled with
+# the unexpanded variable name.
 # That script parses this exact set() line so the installer label cannot
 # drift from the About box; keep the two in lockstep.
-set(BASIC256_MAIN_DISPLAY_VERSION "2.3.3")
+set(BASIC256_MAIN_DISPLAY_VERSION "2.4.0")
 if(BASIC256_BUILD_BRANCH MATCHES "^[vV][0-9]")
     string(REGEX REPLACE "^[vV]" "" BASIC256_BUILD_VERSION "${BASIC256_BUILD_BRANCH}")
 else()

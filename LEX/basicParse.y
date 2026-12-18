@@ -40,6 +40,7 @@
 	#include "../src/core/CompileErrors.h"
 	#include "../src/core/ErrorCodes.h"
 	#include "../src/core/Version.h"
+	#include "../src/core/RecordTypeTable.h"
 
 
 	#define SYMTABLESIZE 2000
@@ -50,6 +51,7 @@
 	extern char *yytext;
 	int yyerror(const char *);
 	int errorcode;
+	int errorsymbol = -1;	// the symbol a compile error is about (a TYPE or field name), or -1
 	extern int column;
 	extern int linenumber;
 	extern char *lexingfilename;
@@ -98,8 +100,15 @@
 	int iftableid[IFTABLESIZE];			// used to store a sequential number for this if - unique label creation
 	int iftableincludes[IFTABLESIZE];			// used to store the include depth of the code
 	unsigned int iftablevariable[IFTABLESIZE];			// store the variable in a FOR to check at NEXT
+	// IF/ELSEIF/ELSE: iftableid is the label a false condition jumps to (the
+	// "next" label, a new one for each ELSEIF); iftableendid is the label every
+	// branch jumps to when it is done, made at the first ELSEIF (-1 until then,
+	// so IF/ELSE/END IF compile exactly as they always have)
+	int iftableendid[IFTABLESIZE];
+	int iftablemultiline[IFTABLESIZE];		// IF: THEN ended the statement (a block IF, which ELSEIF may follow)
 	int numifs = 0;
 	int nextifid;
+	int linemarkoffset = -1;	// where programnewline put the current line's OP_CURRLINE
 
 	#define IFTABLETYPEIF 1
 	#define IFTABLETYPEELSE 2
@@ -113,6 +122,8 @@
 	#define IFTABLETYPECASE 10
 	#define IFTABLETYPESUBROUTINE 11
 	#define IFTABLETYPEINTERNAL 12
+	#define IFTABLETYPETYPE 13
+	#define IFTABLETYPEELSEIF 14
 
 
 	// store the function variables here during a function definition
@@ -235,6 +246,83 @@
 		nrefparams = 0;
 	}
 
+	// TYPE ... END TYPE declarations - see src/core/RecordTypeTable.h
+	struct recordtype *recordtypes = NULL;
+	int numrecordtypes = 0;
+	int maxrecordtypes = 0;
+
+	int currenttypeindex = -1;		// the TYPE whose body is being read, or -1
+	extern int typebodyopen;		// the lexer is in a TYPE body (basicParse.l)
+
+	// every field symbol any TYPE declares so far - a field name used after a
+	// dot must be one of them (COMPERR_FIELDUNKNOWN)
+	int *declaredfields = NULL;
+	int ndeclaredfields = 0, maxdeclaredfields = 0;
+
+	void clearRecordTypes() {
+		int t;
+		for (t = 0; t < numrecordtypes; t++) {
+			free(recordtypes[t].fieldsymbols);
+		}
+		free(recordtypes);
+		recordtypes = NULL;
+		numrecordtypes = 0;
+		maxrecordtypes = 0;
+		free(declaredfields);
+		declaredfields = NULL;
+		ndeclaredfields = 0;
+		maxdeclaredfields = 0;
+		currenttypeindex = -1;
+	}
+
+	// the type index of a TYPE name, or -1 if the symbol is not one
+	int findRecordType(int symbol) {
+		int t;
+		for (t = 0; t < numrecordtypes; t++) {
+			if (recordtypes[t].namesymbol == symbol) return t;
+		}
+		return -1;
+	}
+
+	int isDeclaredField(int symbol) {
+		int f;
+		for (f = 0; f < ndeclaredfields; f++) {
+			if (declaredfields[f] == symbol) return 1;
+		}
+		return 0;
+	}
+
+	// a field name after a dot must be declared by some TYPE above it - the
+	// compiler cannot know the type of the record, but it can catch a typo
+	#define CHECKFIELD(sym) if (!isDeclaredField(sym)) { errorsymbol = (sym); errorcode = COMPERR_FIELDUNKNOWN; return -1; }
+
+	int newRecordType(int symbol) {
+		recordtypes = growArray(recordtypes, &maxrecordtypes, numrecordtypes + 1, sizeof(struct recordtype));
+		recordtypes[numrecordtypes].namesymbol = symbol;
+		recordtypes[numrecordtypes].nfields = 0;
+		recordtypes[numrecordtypes].maxfields = 0;
+		recordtypes[numrecordtypes].fieldsymbols = NULL;
+		return numrecordtypes++;
+	}
+
+	// add a field to the TYPE being declared - 0, or the compile error
+	int addRecordField(int symbol) {
+		struct recordtype *rt;
+		int f;
+		if (currenttypeindex < 0) return COMPERR_TYPESTATEMENT;
+		rt = &recordtypes[currenttypeindex];
+		for (f = 0; f < rt->nfields; f++) {
+			if (rt->fieldsymbols[f] == symbol) return COMPERR_FIELDDUPLICATE;
+		}
+		rt->fieldsymbols = growArray(rt->fieldsymbols, &rt->maxfields, rt->nfields + 1, sizeof(int));
+		rt->fieldsymbols[rt->nfields++] = symbol;
+		if (!isDeclaredField(symbol)) {
+			declaredfields = growArray(declaredfields, &maxdeclaredfields, ndeclaredfields + 1, sizeof(int));
+			declaredfields[ndeclaredfields++] = symbol;
+		}
+		return 0;
+	}
+
 	// compiler workings - store in array so that interperter can display all of them
 	int parsewarningtable[PARSEWARNINGTABLESIZE];
 	int parsewarningtablelinenumber[PARSEWARNINGTABLESIZE];
@@ -336,6 +424,8 @@
 			iftabletype[j] = -1;
 			iftableid[j] = -1;
 			iftableincludes[j] = -1;
+			iftableendid[j] = -1;
+			iftablemultiline[j] = 0;
 		}
 		numifs = 0;
 		nextifid = 0;
@@ -358,6 +448,7 @@
 		if (numifs >=1 ) {
 			if (iftableincludes[numifs-1]>=includelevel) {
 				if (iftabletype[numifs-1]==IFTABLETYPEIF) return COMPERR_IFNOEND;
+				if (iftabletype[numifs-1]==IFTABLETYPEELSEIF) return COMPERR_IFNOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPEELSE) return COMPERR_ELSENOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPEDO) return COMPERR_DONOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPEWHILE) return COMPERR_WHILENOEND;
@@ -368,6 +459,7 @@
 				if (iftabletype[numifs-1]==IFTABLETYPEBEGINCASE) return COMPERR_BEGINCASENOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPECASE) return COMPERR_CASENOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPESUBROUTINE) return COMPERR_SUBROUTINENOEND;
+				if (iftabletype[numifs-1]==IFTABLETYPETYPE) return COMPERR_TYPENOEND;
 			}
 		}
 		return 0;
@@ -379,6 +471,8 @@
 		iftableid[numifs] = nextifid;
 		iftableincludes[numifs] = numincludes;
 		iftablevariable[numifs] = variable;
+		iftableendid[numifs] = -1;
+		iftablemultiline[numifs] = 0;
 		nextifid++;
 		numifs++;
 		return numifs - 1;
@@ -451,6 +545,74 @@
 		addIntOp(OP_ARRAYFILL, v);
 	}
 
+	// DIM/REDIM ... AS T: fill the array just dimensioned with fresh records of
+	// type ti, every element its own copy.  mode as in addDefaultFill.
+	void addRecordFill(int v, int ti, int mode) {
+		addIntOp(OP_REC_NEW, ti);
+		addIntOp(OP_PUSHINT, mode);
+		addIntOp(OP_ARRAYFILL, v);
+	}
+
+	// the record type a DIM ... AS or T() names - an action that gets -1 back
+	// returns -1 itself, the error having been set
+	int recordTypeNamed(int symbol) {
+		int ti = findRecordType(symbol);
+		if (ti < 0) {
+			errorsymbol = symbol;
+			errorcode = COMPERR_TYPEUNKNOWN;
+		}
+		return ti;
+	}
+
+	// a.b.c = ...: the field path of the assignment being compiled.  The
+	// first field goes in the opcode with the variable, the rest are pushed
+	// as numbers, then how many of them there are, so the field is read and
+	// written where it lives.  Only a statement starts a path and its right
+	// hand side cannot hold another one, so one path at a time is enough.
+	int fieldpathvar = -1;		// the variable
+	int fieldpathfirst = -1;	// its field
+	int fieldpathisarr = 0;		// 1: var[r,c].first, the indexes are on the stack
+	int *fieldpathlinks = NULL;	// the second and later fields
+	int nfieldpathlinks = 0, maxfieldpathlinks = 0;
+
+	void startFieldPath(int var, int first, int isarr) {
+		fieldpathvar = var;
+		fieldpathfirst = first;
+		fieldpathisarr = isarr;
+		nfieldpathlinks = 0;
+	}
+
+	void addFieldPathLink(int field) {
+		fieldpathlinks = growArray(fieldpathlinks, &maxfieldpathlinks, nfieldpathlinks + 1, sizeof(int));
+		fieldpathlinks[nfieldpathlinks++] = field;
+	}
+
+	void clearFieldPath() {
+		free(fieldpathlinks);
+		fieldpathlinks = NULL;
+		nfieldpathlinks = 0;
+		maxfieldpathlinks = 0;
+	}
+
+	// push the path's links and their count, then read (get) or write the field
+	void addFieldPathOp(int get) {
+		int l;
+		for (l = 0; l < nfieldpathlinks; l++) addIntOp(OP_PUSHINT, fieldpathlinks[l]);
+		addIntOp(OP_PUSHINT, nfieldpathlinks);
+		if (fieldpathisarr) {
+			addIntIntOp(get ? OP_ARR_FPGET : OP_ARR_FPSET, fieldpathvar, fieldpathfirst);
+		} else {
+			addIntIntOp(get ? OP_VAR_FPGET : OP_VAR_FPSET, fieldpathvar, fieldpathfirst);
+		}
+	}
+
+	// a.b.c op= ...: push the field's old value, the array indexes kept below
+	// it for the write that follows
+	void addFieldPathOld() {
+		if (fieldpathisarr) addOp(OP_STACKDUP2);
+		addFieldPathOp(1);
+	}
+
 	#define INTERNALSYMBOLEXIT 0 //at the end of the loop - all done
 	#define INTERNALSYMBOLCONTINUE 1 //at the test of the loop
         #define INTERNALSYMBOLTOP 2 // at the top of the loop - all done
@@ -484,6 +646,8 @@
 		free(callrefcandidates); callrefcandidates = NULL; maxcallrefcandidates = 0;
 		free(refparams); refparams = NULL; maxrefparams = 0;
 		clearRefArguments();
+		clearRecordTypes();
+		clearFieldPath();
 		maxwordoffset = 0;
 
 		while(include_filenames_counter>0){
@@ -494,6 +658,7 @@
 
 	int initializeBasicParse() {
 		int f;
+		clearRecordTypes();
 		maxsymtable = 2048;
 		symtable = malloc(maxsymtable * sizeof(char*));
 		if(symtable)
@@ -514,6 +679,7 @@
 		unsigned int t=maxwordoffset;
 		while(t>0) wordCode[--t] = 0;
 		wordOffset = 0;
+		linemarkoffset = -1;
 		linenumber = 1;
 
 		listlen = 0;
@@ -617,6 +783,7 @@
 %token B256EDITVISIBLE
 %token B256ELLIPSE
 %token B256ELSE
+%token B256ELSEIF
 %token B256END
 %token B256ENDCASE
 %token B256ENDFUNCTION
@@ -1076,6 +1243,17 @@
 %token <string> B256OCTCONST
 %token <number> B256VARIABLE
 %token <number> B256LABEL
+/* records: TYPE name (the name's symbol), a field name in a TYPE body, and
+   .field after a value (the field's symbol) */
+%token <number> B256TYPEDEF
+%token <number> B256FIELDNAME
+%token <number> B256FIELD
+%token B256ENDTYPE
+%token B256AS
+%token B256TYPE_RECORD
+
+/* varfield/arrfield: the field's symbol; the variable is on varnumber[] */
+%type <number> varfield arrfield
 
 
 %right ','
@@ -1123,6 +1301,7 @@ programnewline:
 	'\n' {
 		linenumber++;
 		column=0;
+		linemarkoffset = wordOffset;
 		addIntOp(OP_CURRLINE, filenumber * 0x1000000 + linenumber);
 	}
 	;
@@ -1418,6 +1597,57 @@ expr:
 	| array_element {
 		addIntOp(OP_ARR_GET, varnumber[--nvarnumber]);
 	}
+	| fieldaccess
+	;
+
+/* record fields: p.x, a[i].x, m["k"].x, and reading down a chain w.p.x.
+   varfield and arrfield emit nothing themselves - the field is read or
+   written by one opcode once the statement knows which it is, so the record
+   is never copied to reach one of its fields. */
+varfield:
+	variable B256FIELD {
+		CHECKFIELD($2);
+		$$ = $2;
+	}
+	;
+
+arrfield:
+	array_element B256FIELD {
+		CHECKFIELD($2);
+		$$ = $2;
+	}
+	;
+
+fieldaccess:
+	varfield {
+		addIntIntOp(OP_VAR_FGET, varnumber[--nvarnumber], $1);
+	}
+	| arrfield {
+		addIntIntOp(OP_ARR_FGET, varnumber[--nvarnumber], $1);
+	}
+	| fieldaccess B256FIELD {
+		CHECKFIELD($2);
+		addIntOp(OP_FIELD_GET, $2);
+	}
+	;
+
+/* the target of a.b.c = ... (two fields or more): emits nothing, the path
+   is kept by startFieldPath/addFieldPathLink for the assignment's opcodes */
+fieldpath:
+	varfield B256FIELD {
+		CHECKFIELD($2);
+		startFieldPath(varnumber[--nvarnumber], $1, 0);
+		addFieldPathLink($2);
+	}
+	| arrfield B256FIELD {
+		CHECKFIELD($2);
+		startFieldPath(varnumber[--nvarnumber], $1, 1);
+		addFieldPathLink($2);
+	}
+	| fieldpath B256FIELD {
+		CHECKFIELD($2);
+		addFieldPathLink($2);
+	}
 	;
 
 
@@ -1455,16 +1685,28 @@ expr_multi:
 expr_function:
 	variable '(' callexprlist ')' {
 		// function call with arguments
+		if (symtableaddresstype[varnumber[nvarnumber-1]] == ADDRESSTYPE_RECORDTYPE) {
+			// T(...) - a record constructor takes no arguments (yet)
+			errorsymbol = varnumber[nvarnumber-1];
+			errorcode = COMPERR_RECORDARGS;
+			return -1;
+		}
 		addIntOp(OP_PUSHINT, listlen); //push number of arguments passed to compare with FUNCTION definition
 		addIntOp(OP_CALLFUNCTION, varnumber[--nvarnumber]);
 		callArguments(varnumber[nvarnumber], listlen);
 		addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
 	}
 	| variable '(' ')' {
-		// function call without arguments
-		addIntOp(OP_PUSHINT, 0); //push number of arguments passed to compare with FUNCTION definition
-		addIntOp(OP_CALLFUNCTION, varnumber[--nvarnumber]);
-		addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
+		int v = varnumber[--nvarnumber];
+		if (symtableaddresstype[v] == ADDRESSTYPE_RECORDTYPE) {
+			// T() - a fresh record of a TYPE declared above
+			addIntOp(OP_REC_NEW, findRecordType(v));
+		} else {
+			// function call without arguments
+			addIntOp(OP_PUSHINT, 0); //push number of arguments passed to compare with FUNCTION definition
+			addIntOp(OP_CALLFUNCTION, v);
+			addIntOp(OP_RESTORELINE, filenumber * 0x1000000 + linenumber);
+		}
 	}
 
 	;
@@ -1510,6 +1752,7 @@ expr_constants:
 	| B256TYPE_FLOAT args_none { addIntOp(OP_PUSHINT, T_FLOAT); }
 	| B256TYPE_INT args_none { addIntOp(OP_PUSHINT, T_INT); }
 	| B256TYPE_MAP args_none { addIntOp(OP_PUSHINT, T_MAP); }
+	| B256TYPE_RECORD args_none { addIntOp(OP_PUSHINT, T_RECORD); }
 	| B256TYPE_REF args_none { addIntOp(OP_PUSHINT, T_REF); }
 	| B256TYPE_STRING args_none { addIntOp(OP_PUSHINT, T_STRING); }
 	| B256TYPE_UNASSIGNED args_none { addIntOp(OP_PUSHINT, T_UNASSIGNED); }
@@ -2396,6 +2639,12 @@ expr_numeric:
 	| B256ASSIGNED '(' array_element ')' {
 		addIntOp(OP_ARR_ASSIGNED, varnumber[--nvarnumber]);
 	}
+	| B256ASSIGNED '(' fieldaccess ')' {
+		// a field reads as unassigned only after an error; ask its type
+		addOp(OP_TYPEOF);
+		addIntOp(OP_PUSHINT, T_UNASSIGNED);
+		addOp(OP_NEQUAL);
+	}
 	| variable array_size {
 		addIntOp(OP_ALEN, varnumber[--nvarnumber]);
 	}
@@ -2650,6 +2899,7 @@ statement:
 	| setgraphstmt
 	| editvisiblestmt
 	| ellipsestmt
+	| elseifstmt
 	| elsestmt
 	| endcasestmt
 	| endfunctionstmt
@@ -2657,6 +2907,7 @@ statement:
 	| endstmt
 	| endsubroutinestmt
 	| endtrystmt
+	| endtypestmt
 	| endwhilestmt
 	| exitdostmt
 	| exitforstmt
@@ -2674,7 +2925,11 @@ statement:
 	| windowstmt
 	| graphvisiblestmt
 	| graphtoolbarvisiblestmt
-	| ifstmt
+	| ifstmt {
+		// THEN ended the statement, so this is a block IF (END IF to come),
+		// not the one line form: only a block IF can have ELSEIF
+		iftablemultiline[numifs-1] = 1;
+	}
 	| ifthenstmt
 	| ifthenelsestmt
 	| imageautocropstmt
@@ -2767,6 +3022,8 @@ statement:
 	| textfontstmt
 	| throwerrorstmt
 	| trystmt
+	| typedefstmt
+	| typefieldstmt
 	| unassignstmt
 	| unloadstmt
 	| untilstmt
@@ -2860,6 +3117,54 @@ dostmt: 	B256DO {
 	}
 	;
 
+elseifstmt:	B256ELSEIF {
+		// ELSEIF condition THEN: one more branch of the block IF on top of the
+		// iftable.  The branch above is done, so it jumps to the end label of
+		// the whole IF; a false condition above comes here, to test this one.
+		if (numifs>0) {
+			if ((iftabletype[numifs-1]==IFTABLETYPEIF && iftablemultiline[numifs-1])
+					|| iftabletype[numifs-1]==IFTABLETYPEELSEIF) {
+				if (iftableendid[numifs-1] < 0) iftableendid[numifs-1] = nextifid++;
+				const int endlabel = getInternalSymbol(iftableendid[numifs-1],INTERNALSYMBOLEXIT);
+				const int linecode = filenumber * 0x1000000 + linenumber;
+				if (linemarkoffset == wordOffset - 2 && wordCode[linemarkoffset] == OP_CURRLINE
+						&& wordCode[linemarkoffset+1] == linecode) {
+					// ELSEIF starts the line: the jump takes the place of the
+					// line's OP_CURRLINE, so a branch that has run goes straight
+					// to the end, and the debugger stops on this line only when
+					// its condition is tested
+					wordOffset -= 2;
+				}
+				addIntOp(OP_GOTO, endlabel);
+				symtableaddress[getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLEXIT)] = wordOffset;
+				addIntOp(OP_CURRLINE, linecode);
+			} else if (iftabletype[numifs-1]==IFTABLETYPEIF) {
+				// the IF of a one line IF ... THEN statement
+				errorcode = COMPERR_ELSEIFONELINE;
+				return -1;
+			} else if (iftabletype[numifs-1]==IFTABLETYPEELSE
+					&& !(numifs>1 && iftabletype[numifs-2]==IFTABLETYPEBEGINCASE)) {
+				// the ELSE of an IF (a CASE ELSE has BEGIN CASE under it)
+				errorcode = COMPERR_ELSEIFAFTERELSE;
+				return -1;
+			} else {
+				errorcode = testIfOnTableError(numincludes);
+				linenumber = testIfOnTable(numincludes);
+				return -1;
+			}
+		} else {
+			errorcode = COMPERR_ELSEIF;
+			return -1;
+		}
+	} expr B256THEN {
+		//
+		// branch to the next ELSEIF, ELSE or END IF if false
+		iftableid[numifs-1] = nextifid++;
+		iftabletype[numifs-1] = IFTABLETYPEELSEIF;
+		addIntOp(OP_BRANCH, getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLEXIT));
+	}
+	;
+
 elsestmt:	B256ELSE {
 		//
 		// create jump around from end of the THEN to end of the ELSE
@@ -2874,6 +3179,15 @@ elsestmt:	B256ELSE {
 				//
 				// put new if on the frame for the else
 				newIf(linenumber, IFTABLETYPEELSE, -1);
+			} else if (iftabletype[numifs-1]==IFTABLETYPEELSEIF) {
+				//
+				// as after an IF, but the ELSE also carries the end label the
+				// ELSEIF branches jump to, for END IF to resolve
+				symtableaddress[getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLEXIT)] = wordOffset;
+				int endid = iftableendid[numifs-1];
+				numifs--;
+				newIf(linenumber, IFTABLETYPEELSE, -1);
+				iftableendid[numifs-1] = endid;
 			} else if (iftabletype[numifs-1]==IFTABLETYPECASE) {
 				if (numifs>1) {
 					if (iftabletype[numifs-2]==IFTABLETYPEBEGINCASE) {
@@ -2942,10 +3256,14 @@ endifstmt:	B256ENDIF {
 				// in the wordcode array and then put the current wordcode address there
 				// - so we can jump over code
 				if (numifs>0) {
-					if (iftabletype[numifs-1]==IFTABLETYPEIF||iftabletype[numifs-1]==IFTABLETYPEELSE) {
+					if (iftabletype[numifs-1]==IFTABLETYPEIF||iftabletype[numifs-1]==IFTABLETYPEELSE
+							||iftabletype[numifs-1]==IFTABLETYPEELSEIF) {
 						//
-						// resolve the label on the if/else to the current location
+						// resolve the label on the if/elseif/else to the current location,
+						// and the end label the ELSEIF branches jump to, if there was one
 						symtableaddress[getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLEXIT)] = wordOffset;
+						if (iftableendid[numifs-1] >= 0)
+							symtableaddress[getInternalSymbol(iftableendid[numifs-1],INTERNALSYMBOLEXIT)] = wordOffset;
 						numifs--;
 					} else {
 						errorcode = testIfOnTableError(numincludes);
@@ -3103,9 +3421,11 @@ whilestmt: 		B256WHILE {
 letstmt:	B256LET assign
 			| B256LET arrayassign
 			| B256LET arrayelementassign
+			| B256LET fieldassign
 			| assign
 			| arrayassign
 			| arrayelementassign
+			| fieldassign
 			;
 
 mapstmt: 	B256MAP functionvariables {
@@ -3191,6 +3511,37 @@ dimstmt: 	B256DIM array_element {
 			| B256DIM variable_a '=' expr {
 				addIntOp(OP_VAR_SET, varnumber[--nvarnumber]);
 			}
+			/* DIM ... AS T - a record, or an array of records each its own copy */
+			| B256DIM variable_a B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($4);
+				if (ti < 0) return -1;
+				addIntOp(OP_REC_NEW, ti);
+				addIntOp(OP_VAR_SET, v);
+			}
+			| B256DIM array_element B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($4);
+				if (ti < 0) return -1;
+				addIntOp(OP_DIM, v);
+				addRecordFill(v, ti, 1);
+			}
+			| B256DIM variable_a expr B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($5);
+				if (ti < 0) return -1;
+				addIntOp(OP_PUSHINT, 1);
+				addOp(OP_STACKSWAP);
+				addIntOp(OP_DIM, v);
+				addRecordFill(v, ti, 1);
+			}
+			| B256DIM variable_a args_ee B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($5);
+				if (ti < 0) return -1;
+				addIntOp(OP_DIM, v);
+				addRecordFill(v, ti, 1);
+			}
 			| B256DIM variable_a B256FILL expr {
 				addIntOp(OP_PUSHINT, 1);
 				addIntOp(OP_ARRAYFILL, varnumber[--nvarnumber]);
@@ -3235,6 +3586,30 @@ redimstmt:	B256REDIM array_element {
 				addIntOp(OP_REDIM, varnumber[--nvarnumber]);
 				addIntOp(OP_PUSHINT, 0);		// just fill unassigned
 				addIntOp(OP_ARRAYFILL, varnumber[nvarnumber]);
+			}
+			/* REDIM ... AS T - only the new elements get fresh records */
+			| B256REDIM array_element B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($4);
+				if (ti < 0) return -1;
+				addIntOp(OP_REDIM, v);
+				addRecordFill(v, ti, 0);
+			}
+			| B256REDIM variable_a expr B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($5);
+				if (ti < 0) return -1;
+				addIntOp(OP_PUSHINT, 1);
+				addOp(OP_STACKSWAP);
+				addIntOp(OP_REDIM, v);
+				addRecordFill(v, ti, 0);
+			}
+			| B256REDIM variable_a args_ee B256AS B256VARIABLE {
+				int v = varnumber[--nvarnumber];
+				int ti = recordTypeNamed($5);
+				if (ti < 0) return -1;
+				addIntOp(OP_REDIM, v);
+				addRecordFill(v, ti, 0);
 			}
 			;
 
@@ -3400,6 +3775,196 @@ arrayelementassign:
 			}
 			;
 			
+/* assign to a record field - each alternative mirrors the matching one of
+   assign (for var.field) or arrayelementassign (for a[r,c].field), with the
+   field opcodes in place of OP_VAR_GET/SET and OP_ARR_GET/SET */
+fieldassign:
+			varfield '=' expr {
+				addIntIntOp(OP_VAR_FSET, varnumber[--nvarnumber], $1);
+			}
+			| varfield B256ADD1 {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addIntOp(OP_PUSHINT,1);
+				addOp(OP_ADD);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256SUB1 {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addIntOp(OP_PUSHINT,-1);
+				addOp(OP_ADD);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256ADDEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);			// old value first, so "x" += "y" is "xy"
+				addOp(OP_ADD);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256SUBEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);
+				addOp(OP_SUB);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256MULEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_MUL);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256DIVEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);
+				addOp(OP_DIV);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256AMPEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);
+				addOp(OP_BINARYAND);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| varfield B256SEMICOLONEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addIntIntOp(OP_VAR_FGET, v, $1);
+				addOp(OP_STACKSWAP);
+				addOp(OP_CONCATENATE);
+				addIntIntOp(OP_VAR_FSET, v, $1);
+			}
+			| arrfield '=' expr {
+				addIntIntOp(OP_ARR_FSET, varnumber[--nvarnumber], $1);
+			}
+			| arrfield B256ADD1 {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKDUP2);			// save indexes
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addIntOp(OP_PUSHINT,1);
+				addOp(OP_ADD);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256SUB1 {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKDUP2);			// save indexes
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addIntOp(OP_PUSHINT,-1);
+				addOp(OP_ADD);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256ADDEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);			// old value first, so "x" += "y" is "xy"
+				addOp(OP_ADD);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256SUBEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);
+				addOp(OP_SUB);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256MULEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_MUL);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256DIVEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);
+				addOp(OP_DIV);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256AMPEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);
+				addOp(OP_BINARYAND);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			| arrfield B256SEMICOLONEQUAL expr {
+				int v = varnumber[--nvarnumber];
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKDUP2);
+				addIntIntOp(OP_ARR_FGET, v, $1);
+				addOp(OP_STACKTOPTO2);
+				addOp(OP_STACKSWAP2);
+				addOp(OP_STACKSWAP);
+				addOp(OP_CONCATENATE);
+				addIntIntOp(OP_ARR_FSET, v, $1);
+			}
+			/* a.b.c = ...: the field is written where it lives, however deep.
+			   For op= the old value is pushed before the right hand side is
+			   compiled, so no operator needs its operands swapped. */
+			| fieldpath '=' expr {
+				addFieldPathOp(0);
+			}
+			| fieldpath B256ADD1 {
+				addFieldPathOld();
+				addIntOp(OP_PUSHINT,1);
+				addOp(OP_ADD);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256SUB1 {
+				addFieldPathOld();
+				addIntOp(OP_PUSHINT,-1);
+				addOp(OP_ADD);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256ADDEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_ADD);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256SUBEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_SUB);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256MULEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_MUL);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256DIVEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_DIV);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256AMPEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_BINARYAND);
+				addFieldPathOp(0);
+			}
+			| fieldpath B256SEMICOLONEQUAL { addFieldPathOld(); } expr {
+				addOp(OP_CONCATENATE);
+				addFieldPathOp(0);
+			}
+			;
+
 /* assign an entire array in one statement */
 arrayassign:
 			variable_a B256FILL expr {
@@ -4981,6 +5546,69 @@ endsubroutinestmt:
 		}
 		;
 
+/* TYPE name ... END TYPE - a record type.  It declares and emits nothing
+   but the line numbers: the lexer reads the body in its TYPEBODY state, where
+   every name is a B256FIELDNAME, and the fields go into recordtypes. */
+typedefstmt:
+	B256TYPEDEF {
+		if (numifs>0 || functionDefSymbol != -1 || subroutineDefSymbol != -1) {
+			errorcode = COMPERR_TYPENOTTOPLEVEL;
+			return -1;
+		}
+		// the name must not be a label, FUNCTION, SUBROUTINE or another TYPE
+		if (symtableaddress[$1] != -1) {
+			errorsymbol = $1;
+			errorcode = COMPERR_TYPEREDEFINED;
+			return -1;
+		}
+		currenttypeindex = newRecordType($1);
+		// -2: taken, but no address - a GOTO or CALL to it still fails
+		symtableaddress[$1] = -2;
+		symtableaddresstype[$1] = ADDRESSTYPE_RECORDTYPE;
+		newIf(linenumber, IFTABLETYPETYPE, -1);
+	}
+	;
+
+typefieldstmt:
+	typefields
+	;
+
+typefields:
+	B256FIELDNAME {
+		int err = addRecordField($1);
+		if (err) {
+			errorsymbol = $1;
+			errorcode = err;
+			return -1;
+		}
+	}
+	| typefields ',' B256FIELDNAME {
+		int err = addRecordField($3);
+		if (err) {
+			errorsymbol = $3;
+			errorcode = err;
+			return -1;
+		}
+	}
+	;
+
+endtypestmt:
+	B256ENDTYPE {
+		if (numifs>0 && iftabletype[numifs-1]==IFTABLETYPETYPE && currenttypeindex >= 0) {
+			if (recordtypes[currenttypeindex].nfields == 0) {
+				errorsymbol = recordtypes[currenttypeindex].namesymbol;
+				errorcode = COMPERR_TYPEEMPTY;
+				return -1;
+			}
+			currenttypeindex = -1;
+			numifs--;
+		} else {
+			errorcode = COMPERR_ENDTYPE;
+			return -1;
+		}
+	}
+	;
+
 regexminimalstmt:
 	B256REGEXMINIMAL expr {
 		addOp(OP_REGEXMINIMAL);
@@ -5148,6 +5776,8 @@ arraybasestmt:
 int
 yyerror(const char *msg) {
         (void) msg;
-        errorcode = COMPERR_SYNTAX;
+        // inside a TYPE body the only thing that can be wrong is writing
+        // something other than field names there
+        errorcode = typebodyopen ? COMPERR_TYPESTATEMENT : COMPERR_SYNTAX;
 	return -1;
 }

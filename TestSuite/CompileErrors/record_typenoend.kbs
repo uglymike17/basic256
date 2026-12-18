@@ -1,0 +1,4 @@
+# compile error test: a TYPE never closed
+# expect: COMPILE ERROR on line 3: TYPE without matching END TYPE statement.
+type Particle
+	x, y

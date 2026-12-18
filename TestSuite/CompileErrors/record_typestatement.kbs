@@ -1,0 +1,6 @@
+# compile error test: a statement inside a TYPE
+# expect: COMPILE ERROR on line 5: Only field names, separated by commas, can be written inside a TYPE.
+type Particle
+	x
+	print 1
+end type

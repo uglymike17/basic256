@@ -120,6 +120,14 @@
         <source>Replace completed.</source>
         <translation>Sostituzione completata.</translation>
     </message>
+    <message>
+        <source>Error: </source>
+        <translation>Errore: </translation>
+    </message>
+    <message>
+        <source>Warning: </source>
+        <translation>Avviso: </translation>
+    </message>
 </context>
 <context>
     <name>DocumentationWin</name>
@@ -849,6 +857,62 @@
         <source>Error in bytecode during label referencing at line </source>
         <translation>Errore nel bytecode durante referenziazione di una label alla riga </translation>
     </message>
+    <message>
+        <source>No TYPE declares a field named %1</source>
+        <translation>Nessun TYPE dichiara un campo di nome %1</translation>
+    </message>
+    <message>
+        <source>%1 is not a TYPE declared before this line</source>
+        <translation>%1 non è un TYPE dichiarato prima di questa riga</translation>
+    </message>
+    <message>
+        <source>TYPE must be declared on its own, outside any FUNCTION, SUBROUTINE, IF or loop</source>
+        <translation>Un TYPE va dichiarato a sé, fuori da qualsiasi FUNCTION, SUBROUTINE, IF o loop</translation>
+    </message>
+    <message>
+        <source>The name %1 is already used by a TYPE, FUNCTION, SUBROUTINE or label</source>
+        <translation>Il nome %1 è già usato da un TYPE, una FUNCTION, una SUBROUTINE o una label</translation>
+    </message>
+    <message>
+        <source>Field %1 is declared twice in this TYPE</source>
+        <translation>Il campo %1 è dichiarato due volte in questo TYPE</translation>
+    </message>
+    <message>
+        <source>TYPE %1 has no fields</source>
+        <translation>Il TYPE %1 non ha campi</translation>
+    </message>
+    <message>
+        <source>Only field names, separated by commas, can be written inside a TYPE</source>
+        <translation>All'interno di un TYPE si possono scrivere solo nomi di campi, separati da virgole</translation>
+    </message>
+    <message>
+        <source>Assign to a nested field by copying the inner record out, changing it and assigning it back</source>
+        <translation>Per assegnare un campo annidato, copiare fuori il record interno, modificarlo e riassegnarlo</translation>
+    </message>
+    <message>
+        <source>TYPE without matching END TYPE statement</source>
+        <translation>TYPE senza istruzione END TYPE corrispondente</translation>
+    </message>
+    <message>
+        <source>END TYPE without matching TYPE</source>
+        <translation>END TYPE senza TYPE corrispondente</translation>
+    </message>
+    <message>
+        <source>Record constructors take no arguments in this version</source>
+        <translation>In questa versione i costruttori di record non accettano argomenti</translation>
+    </message>
+    <message>
+        <source>ELSEIF without matching IF</source>
+        <translation>ELSEIF senza istruzione IF corrispondente</translation>
+    </message>
+    <message>
+        <source>ELSEIF after ELSE in the same IF</source>
+        <translation>ELSEIF dopo ELSE nello stesso IF</translation>
+    </message>
+    <message>
+        <source>ELSEIF can only follow an IF that has THEN at the end of the line</source>
+        <translation>ELSEIF può seguire solo un IF con THEN alla fine della riga</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -1312,6 +1376,22 @@
     <message>
         <source>Tabloid (279.4 x 431.8 mm)</source>
         <translation>Tabloid (279,4 x 431,8 mm)</translation>
+    </message>
+    <message>
+        <source>Editor</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Show the completion list while typing (Ctrl+Space shows it any time)</source>
+        <translation>Mostra l&apos;elenco di completamento durante la digitazione (Ctrl+Spazio lo mostra in qualsiasi momento)</translation>
+    </message>
+    <message>
+        <source>Show parameter hints and tips under the mouse (Ctrl+Shift+Space shows a hint any time)</source>
+        <translation>Mostra i suggerimenti sui parametri e sotto il mouse (Ctrl+Maiusc+Spazio mostra un suggerimento in qualsiasi momento)</translation>
+    </message>
+    <message>
+        <source>Check the program while typing and underline its errors</source>
+        <translation>Controlla il programma durante la digitazione e sottolinea gli errori</translation>
     </message>
 </context>
 <context>
@@ -1966,6 +2046,10 @@ Controllare le impostazione della stampante.</translation>
         <source>... %1 more not shown</source>
         <translation>... altri %1 non mostrati</translation>
     </message>
+    <message>
+        <source>Type: Record</source>
+        <translation>Tipo: record</translation>
+    </message>
 </context>
 <context>
     <name>SettingsBrowser</name>
@@ -1992,6 +2076,198 @@ Controllare le impostazione della stampante.</translation>
     <message>
         <source>Do you really want to delete selected persistent settings?</source>
         <translation>Vuoi davvero cancellare le impostazioni persistenti selezionate?</translation>
+    </message>
+</context>
+<context>
+    <name>CodeCompletion</name>
+    <message>
+        <source>statement</source>
+        <translation>istruzione</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>funzione</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>costante</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>operatore</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>parola chiave</translation>
+    </message>
+    <message>
+        <source>template</source>
+        <translation>modello</translation>
+    </message>
+    <message>
+        <source>label</source>
+        <translation>etichetta</translation>
+    </message>
+    <message>
+        <source>subroutine</source>
+        <translation>subroutine</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>variabile</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>array</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (globale)</translation>
+    </message>
+    <message>
+        <source>record type</source>
+        <translation>tipo record</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>campo di %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>array di %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHints</name>
+    <message>
+        <source>statement</source>
+        <translation>istruzione</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>funzione</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>costante</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>operatore</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>parola chiave</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>variabile</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>array</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (globale)</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 di %2</translation>
+    </message>
+    <message>
+        <source>%1, line %2</source>
+        <translation>%1, riga %2</translation>
+    </message>
+    <message>
+        <source>line %1</source>
+        <translation>riga %1</translation>
+    </message>
+    <message>
+        <source>function, %1</source>
+        <translation>funzione, %1</translation>
+    </message>
+    <message>
+        <source>subroutine, %1</source>
+        <translation>subroutine, %1</translation>
+    </message>
+    <message>
+        <source>label, %1</source>
+        <translation>etichetta, %1</translation>
+    </message>
+    <message>
+        <source>first used on %1</source>
+        <translation>usata la prima volta in %1</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>campo di %1</translation>
+    </message>
+    <message>
+        <source>record type, %1</source>
+        <translation>tipo record, %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>array di %1</translation>
+    </message>
+    <message>
+        <source>record of type %1</source>
+        <translation>record di tipo %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeDiagnostics</name>
+    <message>
+        <source>%1 arguments</source>
+        <translation>%1 argomenti</translation>
+    </message>
+    <message>
+        <source>1 argument</source>
+        <translation>1 argomento</translation>
+    </message>
+    <message>
+        <source>%1 takes %2, not %3</source>
+        <translation>%1 richiede %2, non %3</translation>
+    </message>
+    <message>
+        <source>%1 is a function: use its value in an expression instead of CALL</source>
+        <translation>%1 è una funzione: usa il suo valore in un&apos;espressione invece di CALL</translation>
+    </message>
+    <message>
+        <source>%1 is a subroutine: run it with CALL %1(...)</source>
+        <translation>%1 è una subroutine: eseguila con CALL %1(...)</translation>
+    </message>
+    <message>
+        <source>In included file &apos;%1&apos;, line %2: %3</source>
+        <translation>Nel file incluso &apos;%1&apos;, riga %2: %3</translation>
+    </message>
+    <message>
+        <source>There is no function called %1</source>
+        <translation>Non esiste una funzione chiamata %1</translation>
+    </message>
+    <message>
+        <source>There is no label called %1</source>
+        <translation>Non esiste un&apos;etichetta chiamata %1</translation>
+    </message>
+    <message>
+        <source>There is no label or subroutine called %1</source>
+        <translation>Non esiste un&apos;etichetta o una subroutine chiamata %1</translation>
+    </message>
+    <message>
+        <source>There is no subroutine called %1</source>
+        <translation>Non esiste una subroutine chiamata %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHinter</name>
+    <message>
+        <source>Error:</source>
+        <translation>Errore:</translation>
+    </message>
+    <message>
+        <source>Warning:</source>
+        <translation>Avviso:</translation>
     </message>
 </context>
 </TS>

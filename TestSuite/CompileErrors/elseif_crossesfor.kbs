@@ -1,0 +1,8 @@
+# compile error test: ELSEIF while a FOR inside the IF is still open
+# expect: COMPILE ERROR on line 5: FOR without matching NEXT statement.
+a = 1
+if a = 1 then
+	for i = 1 to 2
+elseif a = 2 then
+	next i
+end if

@@ -1,0 +1,129 @@
+# BASIC256 call benchmark
+#
+# Modification History
+# date		programmer	description
+# 20261217	m.vilain	original coding
+#
+# Times user FUNCTION and SUBROUTINE calls on their own, for work on the cost
+# of a call (variable storage, call levels). Each case prints its time as
+# ". name - Nms", the same as benchmark.kbs, and then a checksum line:
+#
+#   checksum name = value
+#
+# A change to the interpreter that makes a case faster but changes its
+# checksum has changed what programs compute, and is a failure. The checksums
+# are whole numbers, so they can be compared as text.
+#
+# Run it with no windows, five times, through .github/scripts/run_bench.ps1
+# (Windows) or run_bench.sh (Linux, macOS), which keep the median time of
+# each case and check that every run printed the same checksums.
+#
+# Unlike benchmark.kbs there is no scale setting: the counts are fixed so that
+# two runs are always directly comparable.
+
+global subtotal, reftotal
+
+print "BASIC256 call benchmark"
+print "version " + version + "   ostype " + ostype
+
+###################################################
+# fib_rec: plain recursion, one parameter per call
+###################################################
+
+function fib(n)
+   if n < 2 then return n
+   return fib(n - 1) + fib(n - 2)
+end function
+
+t = msec
+r = fib(30)
+print ". fib_rec - " + (msec - t) + "ms"
+print "checksum fib_rec = " + r
+
+###################################################
+# ackermann: deep recursion, two parameters per call
+###################################################
+
+function ack(m, n)
+   if m = 0 then return n + 1
+   if n = 0 then return ack(m - 1, 1)
+   return ack(m - 1, ack(m, n - 1))
+end function
+
+t = msec
+r = ack(3, 8)
+print ". ackermann - " + (msec - t) + "ms"
+print "checksum ackermann = " + r
+
+###################################################
+# sub_calls: a small subroutine, two parameters and three locals
+###################################################
+
+subroutine smallsub(a, b)
+   x = a + b
+   y = a * 2
+   z = y - x + b % 7
+   subtotal = (subtotal + z) % 1000000007
+end subroutine
+
+subtotal = 0
+t = msec
+for k = 1 to 1000000
+   call smallsub(k, k % 13)
+next k
+print ". sub_calls - " + (msec - t) + "ms"
+print "checksum sub_calls = " + subtotal
+
+###################################################
+# array_locals: a function that DIMs a local array on every call
+###################################################
+
+function localarray(base)
+   dim cells(100)
+   for j = 0 to 99
+      cells[j] = base + j
+   next j
+   s = 0
+   for j = 0 to 99 step 9
+      s = s + cells[j]
+   next j
+   return s
+end function
+
+r = 0
+t = msec
+for k = 1 to 100000
+   r = (r + localarray(k)) % 1000000007
+next k
+print ". array_locals - " + (msec - t) + "ms"
+print "checksum array_locals = " + r
+
+###################################################
+# ref_params: variables and arrays passed by reference
+###################################################
+
+subroutine bump(ref(v), ref(arr), i)
+   v = v + 1
+   arr[i] = arr[i] + v
+   reftotal = (reftotal + arr[i]) % 1000000007
+end subroutine
+
+function addvia(ref(p), q)
+   p = p + q
+   return p % 1000
+end function
+
+dim refcells(16)
+refv = 0
+refacc = 0
+reftotal = 0
+t = msec
+for k = 1 to 700000
+   call bump(refv, refcells, k % 16)
+   refacc = (refacc + addvia(refv, k % 5)) % 1000000007
+next k
+print ". ref_params - " + (msec - t) + "ms"
+print "checksum ref_params = " + ((reftotal + refacc + refv) % 1000000007)
+
+print "done"
+end

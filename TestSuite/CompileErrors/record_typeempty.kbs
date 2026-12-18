@@ -1,0 +1,4 @@
+# compile error test: a TYPE with no fields
+# expect: COMPILE ERROR on line 4: TYPE Particle has no fields.
+type Particle
+end type

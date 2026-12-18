@@ -171,11 +171,16 @@ void BasicOutput::dragEnterEvent(QDragEnterEvent *e){
 }
 
 void BasicOutput::dragMoveEvent (QDragMoveEvent *event){
-	QTextCursor t = cursorForPosition(event->pos());
+	QTextCursor t = cursorForPosition(event->position().toPoint());
 	if (t.position() >= inputPosition){
 		event->acceptProposedAction();
-		QDragMoveEvent move(event->pos(),event->dropAction(), event->mimeData(), event->mouseButtons(),
-			event->keyboardModifiers(), event->type());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 12, 0)
+		QDragMoveEvent move(event->position(),event->dropAction(), event->mimeData(), event->buttons(),
+			event->modifiers(), event->type());
+#else
+		QDragMoveEvent move(event->position().toPoint(),event->dropAction(), event->mimeData(), event->buttons(),
+			event->modifiers(), event->type());
+#endif
 		QTextEdit::dragMoveEvent(&move); // Call the parent function (show cursor and keep selection)
 	} else {
 		event->ignore();

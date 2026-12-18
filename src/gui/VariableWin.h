@@ -66,6 +66,7 @@ private:
 	QString tr_referenceType;
 	QString tr_arrayType;
 	QString tr_mapType;
+	QString tr_recordType;
 	QString tr_unknownType;
 };
 

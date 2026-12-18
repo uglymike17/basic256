@@ -52,6 +52,14 @@ EM_JS(int, wasmLaunchQuerySize, (), {
     return Module.__wasmLaunchQuery.length;
 });
 
+// One line to the developer console; level 0 log, 1 warn, 2 error.
+EM_JS(void, wasmConsoleWrite, (int level, const char *utf8), {
+    var text = "BASIC256: " + UTF8ToString(utf8);
+    if (level == 2) console.error(text);
+    else if (level == 1) console.warn(text);
+    else console.log(text);
+});
+
 // Copy the stashed query bytes into a C++-owned buffer.
 EM_JS(void, wasmLaunchQueryCopy, (int ptr, int len), {
     if (!Module.__wasmLaunchQuery) return;
@@ -369,6 +377,12 @@ void resolve(const Request &req, std::function<void(bool, QByteArray)> done) {
         done(false, QByteArray());
         return;
     }
+}
+
+void consoleLog(ConsoleLevel level, const QString &text) {
+    const QByteArray utf8 = text.trimmed().toUtf8();
+    wasmConsoleWrite(level == ConsoleLevel::Error ? 2 : level == ConsoleLevel::Warn ? 1 : 0,
+                     utf8.constData());
 }
 
 } // namespace WasmLaunch

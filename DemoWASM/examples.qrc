@@ -101,6 +101,7 @@
         <file>Physics/verlet rope part 3_chained.kbs</file>
         <file>Physics/verlet rope part 4_rope.kbs</file>
         <file>Physics/verlet rope part 5_collision.kbs</file>
+        <file>Records/particles_records.kbs</file>
         <file>Simulations/AnimatedBall.kbs</file>
         <file>Simulations/BouncingBall.kbs</file>
         <file>Simulations/Colliding3Balls.kbs</file>

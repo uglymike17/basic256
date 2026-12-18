@@ -1,0 +1,6 @@
+# compile error test: ELSEIF with no IF open
+# expect: COMPILE ERROR on line 4: ELSEIF without matching IF.
+a = 1
+elseif a = 1 then
+	print a
+end if

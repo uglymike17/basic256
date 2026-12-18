@@ -63,6 +63,20 @@
 #define COMPERR_ONERRORCALL             47
 #define COMPERR_NUMBERTOOLARGE          48
 #define COMPERR_SORTOPTION              49
+#define COMPERR_FIELDUNKNOWN            50
+#define COMPERR_TYPEUNKNOWN             51
+#define COMPERR_TYPENOTTOPLEVEL         52
+#define COMPERR_TYPEREDEFINED           53
+#define COMPERR_FIELDDUPLICATE          54
+#define COMPERR_TYPEEMPTY               55
+#define COMPERR_TYPESTATEMENT           56
+// 57 is free: it was COMPERR_FIELDCHAINASSIGN, before a.b.c = ... compiled
+#define COMPERR_TYPENOEND               58
+#define COMPERR_ENDTYPE                 59
+#define COMPERR_RECORDARGS              60
+#define COMPERR_ELSEIF                  61
+#define COMPERR_ELSEIFAFTERELSE         62
+#define COMPERR_ELSEIFONELINE           63
 
 
 

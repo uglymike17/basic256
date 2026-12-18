@@ -30,12 +30,12 @@ libasound2-dev espeak-ng libespeak-ng-dev libspeechd-dev speech-dispatcher
 # Official Qt for arm64 Linux via aqtinstall (host linux_arm64, available
 # from Qt 6.7). Same version and modules as build_Linux_x86.sh.
 python3 -m pip install aqtinstall
-aqt install-qt linux_arm64 desktop 6.11.1 linux_gcc_arm64 -m qtmultimedia qtserialport qtspeech
+aqt install-qt linux_arm64 desktop 6.12.1 linux_gcc_arm64 -m qtmultimedia qtserialport qtspeech
 
 # Discover the installed subdir rather than assuming its name (aqt strips
 # host prefixes from the arch when naming it), and export QT_DIR for the
 # packaging steps -- $GITHUB_ENV only takes effect from the next step.
-QT_DIR="$(find "$GITHUB_WORKSPACE/6.11.1" -mindepth 1 -maxdepth 1 -type d | head -n1)"
+QT_DIR="$(find "$GITHUB_WORKSPACE/6.12.1" -mindepth 1 -maxdepth 1 -type d | head -n1)"
 export QT_DIR
 echo "QT_DIR=$QT_DIR" >> "$GITHUB_ENV"
 echo "Resolved QT_DIR=$QT_DIR"

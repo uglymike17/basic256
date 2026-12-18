@@ -12,6 +12,10 @@
 # literal word "fail" and for the final "BASIC256_TESTSUITE_CI_PASSED"
 # marker, in addition to the exit code (which still catches a genuine
 # interpreter crash/script-load error).
+#
+# Then each program in TestSuite/CompileErrors must stop with exactly the
+# COMPILE ERROR its "# expect:" line names: compile errors cannot be caught
+# from inside a BASIC-256 program, so they are tested one program each.
 # ─────────────────────────────────────────────────────────────────────────────
 param(
     [Parameter(Mandatory = $true)]
@@ -63,6 +67,34 @@ if ($output -match "(?m)\bfail\b") {
 if ($output -notmatch "BASIC256_TESTSUITE_CI_PASSED") {
     Write-Host "==> FAIL: final 'BASIC256_TESTSUITE_CI_PASSED' marker not found (script stopped early)"
     $failed = $true
+}
+
+Write-Host "==> Checking the programs in TestSuite/CompileErrors"
+$errFile = Join-Path ([IO.Path]::GetTempPath()) ("basic256-compileerror-" + [Guid]::NewGuid() + ".txt")
+$outFile = "$errFile.out"
+try {
+    foreach ($f in Get-ChildItem (Join-Path $testSuiteDir "CompileErrors") -Filter *.kbs | Sort-Object Name) {
+        $expect = ""
+        foreach ($l in Get-Content $f.FullName) {
+            if ($l.StartsWith("# expect: ")) { $expect = $l.Substring(10).Trim(); break }
+        }
+        $p = Start-Process -FilePath $basic256FullPath -ArgumentList "-s", ('"' + $f.Name + '"') `
+            -WorkingDirectory $f.DirectoryName -RedirectStandardOutput $outFile -RedirectStandardError $errFile `
+            -NoNewWindow -PassThru -Wait
+        $got = (Get-Content $errFile, $outFile | Where-Object { $_ -match "COMPILE ERROR" } | Select-Object -First 1)
+        if ($null -eq $got) { $got = "" }
+        $got = $got.Trim()
+        if ($expect -ne "" -and $got -ceq $expect) {
+            Write-Host "pass  $($f.Name)"
+        } else {
+            Write-Host "FAIL  $($f.Name)"
+            Write-Host "      expected: $expect"
+            Write-Host "      got:      $got"
+            $failed = $true
+        }
+    }
+} finally {
+    Remove-Item $errFile, $outFile -ErrorAction SilentlyContinue
 }
 
 if ($failed) {

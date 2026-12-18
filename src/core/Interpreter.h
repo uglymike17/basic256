@@ -188,6 +188,10 @@ class Interpreter : public QThread
 		Interpreter(QLocale*, GraphicsBuffer*, BasicKeyboard*);
 		~Interpreter();
 		int compileProgram(char *);
+		// the message for a COMPWARNING_* / COMPERR_* code (errorColumn: for syntax errors)
+		static QString compileWarningText(int warning);
+		static QString compileErrorText(int result, int errorColumn);
+		static QString errorSymbolName();
 		void initialize();
 		bool isRunning();
 		bool isStopped();
@@ -343,6 +347,17 @@ class Interpreter : public QThread
 		void watchvariable(bool, int, int, int);
 		void watchvariable(bool, int, QString);
 		void watchdecurse(bool);
+		// the field of a record for the field opcodes, or NULL with the
+		// error queued; var, x and y only name the culprit in the message
+		DataElement *recordField(DataElement *rec, int field, int var, int x = -1, int y = -1);
+		// the element of an array or map the ARR_F opcodes address, or NULL
+		// with the error queued; r and c come back for the watch window
+		DataElement *recordElement(int var, DataElement *row, DataElement *col, int &r, int &c, QString &key);
+		// pop the links of a field path (count on top) for the FP opcodes
+		void popFieldPath(QVector<int> &links);
+		// rec.field then down the links: the field itself, or NULL with the
+		// error queued
+		DataElement *recordFieldPath(DataElement *rec, int field, const QVector<int> &links, int var, int x = -1, int y = -1);
 		void watchallvariables();
 		bool skipWatch();
 		void debugWait(bool);

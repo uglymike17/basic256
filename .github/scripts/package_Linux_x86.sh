@@ -58,11 +58,14 @@ set -euo pipefail
         cp $GLIB/libgstpbutils-1.0.so.*       Basic256/lib/ || true
         mkdir -p Basic256/gstreamer-1.0
         GSTPLUG="/usr/lib/x86_64-linux-gnu/gstreamer-1.0"
+        # Not libgstlibav: it links the system's FFmpeg 4.4, which would be
+        # bundled with all its codecs and a second ICU (about 150 MB). Qt
+        # Multimedia plays through its own FFmpeg (libffmpegmediaplugin.so).
         for p in libgstautodetect libgstaudioconvert libgstaudioresample \
           libgstplayback libgstalsa libgstpulseaudio libgstpipewire \
           libgstvolume libgstcoreelements \
           libgstwavparse libgstaudioparsers libgstmpegaudioparse \
-          libgstmpg123 libgstlibav libgstogg libgstvorbis libgstisomp4; do
+          libgstmpg123 libgstogg libgstvorbis libgstisomp4; do
           cp "$GSTPLUG/${p}.so" Basic256/gstreamer-1.0/ 2>/dev/null || true
         done
 

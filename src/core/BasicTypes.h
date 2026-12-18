@@ -12,4 +12,5 @@
 #define T_ARRAY			4
 #define T_REF			5
 #define T_MAP			6
+#define T_RECORD		7	// a TYPE ... END TYPE value (DataElementRecord)
 

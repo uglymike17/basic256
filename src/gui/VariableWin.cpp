@@ -18,6 +18,7 @@
 #include "DataElement.h"
 #include "MainWindow.h"
 #include "EditorTheme.h"
+#include "RecordTypes.h"
 
 extern MainWindow * mainwin;
 
@@ -40,6 +41,7 @@ VariableWin::VariableWin () {
     tr_arrayType = tr("Type: Array");
     tr_referenceType = tr("Type: Reference");
     tr_mapType = tr("Type: Map");
+    tr_recordType = tr("Type: Record");
     tr_unknownType = tr("?");
     applyTheme();
 }
@@ -128,6 +130,27 @@ void VariableWin::setTypeAndValue(QTreeWidgetItem *r, DataElement *d) {
 				r->setData(COLUMNVALUE, Qt::UserRole + 1, var); //to do:00level+var
 				break;
 			}
+			case T_RECORD:{
+				// the type's name, and a row for each field, in the order the
+				// TYPE lists them. The field rows are rebuilt with the record
+				// and never kept in rows, so nothing can point at them later.
+				const RecordTypeInfo *info = RecordRegistry::type(d->rec->typeIndex);
+				r->setText(COLUMNTYPE, QStringLiteral("R"));
+				r->setData(COLUMNTYPE, Qt::ToolTipRole, tr_recordType);
+				var = info ? info->name : tr_unknownType;
+				r->setText(COLUMNVALUE, var);
+				r->setData(COLUMNVALUE, Qt::UserRole + 1, var);
+				const QString base = r->text(COLUMNNAME);
+				for (int f = 0; f < (int) d->rec->fields.size(); f++) {
+					QTreeWidgetItem *c = new TreeWidgetItem();
+					const QString field = (info && f < (int) info->fieldNames.size()) ? info->fieldNames[f] : QStringLiteral("?");
+					c->setText(COLUMNNAME, base + QLatin1Char('.') + field);
+					c->setData(COLUMNNAME, Qt::UserRole + 1, f);
+					r->addChild(c);
+					setTypeAndValue(c, &d->rec->fields[f]);
+				}
+				break;
+			}
 		   default:{
 				r->setText(COLUMNTYPE, tr_unknownType);
 				r->setData(COLUMNTYPE, Qt::ToolTipRole, QStringLiteral(""));
@@ -168,7 +191,9 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level, int
 	QString parentname, childname;
 
 	if(*variables){
-		Variable *v = (*variables)->getAt(varnum, level);
+		// look, never create: this runs on the GUI thread
+		Variable *v = (*variables)->peekAt(varnum, level);
+		if (!v) return;
 		parentname = QString::number(level) + QStringLiteral(" - ") + symtable[varnum];
 		// see if v is on the list and change value or add
 		parentItem = rows.value(parentname);
@@ -202,7 +227,9 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level, QSt
 	QString parentname, childname;
 
 	if(*variables){
-		Variable *v = (*variables)->getAt(varnum, level);
+		// look, never create: this runs on the GUI thread
+		Variable *v = (*variables)->peekAt(varnum, level);
+		if (!v) return;
 		parentname = QString::number(level) + QStringLiteral(" - ") + symtable[varnum];
 		// see if v is on the list and change value or add
 		parentItem = rows.value(parentname);
@@ -235,7 +262,14 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level) {
 	QString name;
 
 	if(*variables){
-		Variable *v = (*variables)->getAt(varnum, level);
+		// look, never create: this runs on the GUI thread, and only the
+		// interpreter thread may make Variables.  A variable with nothing in
+		// it yet (a never-assigned variable passed by reference) is shown as
+		// unassigned, as it was when this used to make an empty one.
+		Variable *v = (*variables)->peekAt(varnum, level);
+		DataElement unassigned;
+		unassigned.level = level;
+		DataElement *d = v ? v->data : &unassigned;
 		name = QString::number(level) + QStringLiteral(" - ") + symtable[varnum];
 
 		// see if v is on the list and change value or add
@@ -245,12 +279,13 @@ void VariableWin::varWinAssign(Variables **variables, int varnum, int level) {
 			// create a new one
 			rowItem = new TreeWidgetItem();
 			rowItem->setText(COLUMNNAME, name);
-			QString id = QString("%1").arg(v->data->level, 7, 10, QChar('0')) + symtable[varnum];
+			QString id = QString("%1").arg(d->level, 7, 10, QChar('0')) + symtable[varnum];
 			rowItem->setData(COLUMNNAME, Qt::UserRole + 1, id);
 			addTopLevelItem(rowItem);
 			rows.insert(name, rowItem);
 		}
-		setTypeAndValue(rowItem, v->data);
+		setTypeAndValue(rowItem, d);
+		if (!v) return;
 		//
 		// if an array set initial values if any
 		if (v->data->type==T_ARRAY) {

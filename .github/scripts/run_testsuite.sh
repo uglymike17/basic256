@@ -13,6 +13,10 @@
 # literal word "fail" and for the final "BASIC256_TESTSUITE_CI_PASSED"
 # marker, in addition to the exit code (which still catches a genuine
 # interpreter crash/script-load error).
+#
+# Then each program in TestSuite/CompileErrors must stop with exactly the
+# COMPILE ERROR its "# expect:" line names: compile errors cannot be caught
+# from inside a BASIC-256 program, so they are tested one program each.
 # ─────────────────────────────────────────────────────────────────────────────
 set -uo pipefail
 
@@ -65,6 +69,16 @@ if [ "${EXIT_CODE}" -ne 0 ]; then
     FAILED=1
 fi
 
+# A crash (killed by a signal: exit code 128+N) leaves nothing in the log to
+# go on, so on macOS run it again under lldb for a backtrace, with Qt's plugin
+# loading traced too -- a startup crash is most often a plugin problem.
+if [ "${EXIT_CODE}" -ge 128 ] && [ "$(uname -s)" = "Darwin" ] && command -v lldb >/dev/null 2>&1; then
+    echo "==> Crash: re-running under lldb for a backtrace..."
+    ( cd "${TESTSUITE_DIR}" && QT_DEBUG_PLUGINS=1 lldb --batch \
+        -o run -k "thread backtrace all" -k quit \
+        -- "${BASIC256_BIN}" -s testsuite_ci.kbs ) 2>&1 | tail -n 300 || true
+fi
+
 if grep -qw "fail" "${LOG_FILE}"; then
     echo "==> FAIL: at least one test assertion printed 'fail'"
     FAILED=1
@@ -76,6 +90,21 @@ if ! grep -q "BASIC256_TESTSUITE_CI_PASSED" "${LOG_FILE}"; then
 fi
 
 rm -f "${LOG_FILE}"
+
+echo "==> Checking the programs in TestSuite/CompileErrors"
+for f in "${TESTSUITE_DIR}"/CompileErrors/*.kbs; do
+    name="$(basename "${f}")"
+    expect="$(grep -m1 '^# expect: ' "${f}" | tr -d '\r' | sed 's/^# expect: //')"
+    got="$(cd "${TESTSUITE_DIR}/CompileErrors" && "${BASIC256_BIN}" -s "${name}" 2>&1 </dev/null | tr -d '\r' | grep -m1 'COMPILE ERROR')"
+    if [ -n "${expect}" ] && [ "${got}" = "${expect}" ]; then
+        echo "pass  ${name}"
+    else
+        echo "FAIL  ${name}"
+        echo "      expected: ${expect}"
+        echo "      got:      ${got}"
+        FAILED=1
+    fi
+done
 
 if [ "${FAILED}" -ne 0 ]; then
     exit 1

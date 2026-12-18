@@ -118,6 +118,14 @@
         <source>Do you want wish to discard your changes?</source>
         <translation type="obsolete">Sollen die Änderungen verworfen werden?</translation>
     </message>
+    <message>
+        <source>Error: </source>
+        <translation>Fehler: </translation>
+    </message>
+    <message>
+        <source>Warning: </source>
+        <translation>Warnung: </translation>
+    </message>
 </context>
 <context>
     <name>DocumentationWin</name>
@@ -1282,6 +1290,22 @@
         <source>Tabloid (279.4 x 431.8 mm)</source>
         <translation>Tabloid (279,4 x 431,8 mm)</translation>
     </message>
+    <message>
+        <source>Editor</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Show the completion list while typing (Ctrl+Space shows it any time)</source>
+        <translation>Beim Tippen die Vervollständigungsliste zeigen (Strg+Leertaste zeigt sie jederzeit)</translation>
+    </message>
+    <message>
+        <source>Show parameter hints and tips under the mouse (Ctrl+Shift+Space shows a hint any time)</source>
+        <translation>Parameterhinweise und Tipps unter der Maus zeigen (Strg+Umschalt+Leertaste zeigt einen Hinweis jederzeit)</translation>
+    </message>
+    <message>
+        <source>Check the program while typing and underline its errors</source>
+        <translation>Das Programm beim Tippen prüfen und seine Fehler unterstreichen</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -2051,6 +2075,10 @@ Bitte die Drucker-Einstellungen überprüfen.</translation>
         <source>... %1 more not shown</source>
         <translation>... %1 weitere nicht angezeigt</translation>
     </message>
+    <message>
+        <source>Type: Record</source>
+        <translation>Typ: Record</translation>
+    </message>
 </context>
 <context>
     <name>SettingsBrowser</name>
@@ -2077,6 +2105,198 @@ Bitte die Drucker-Einstellungen überprüfen.</translation>
     <message>
         <source>Do you really want to delete selected persistent settings?</source>
         <translation>Wollen Sie die ausgewählten dauerhaften Einstellungen wirklich löschen?</translation>
+    </message>
+</context>
+<context>
+    <name>CodeCompletion</name>
+    <message>
+        <source>statement</source>
+        <translation>Anweisung</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>Funktion</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>Konstante</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>Operator</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>Schlüsselwort</translation>
+    </message>
+    <message>
+        <source>template</source>
+        <translation>Vorlage</translation>
+    </message>
+    <message>
+        <source>label</source>
+        <translation>Sprungmarke</translation>
+    </message>
+    <message>
+        <source>subroutine</source>
+        <translation>Unterprogramm</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>Variable</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>Array</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (global)</translation>
+    </message>
+    <message>
+        <source>record type</source>
+        <translation>Recordtyp</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>Feld von %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>Array von %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHints</name>
+    <message>
+        <source>statement</source>
+        <translation>Anweisung</translation>
+    </message>
+    <message>
+        <source>function</source>
+        <translation>Funktion</translation>
+    </message>
+    <message>
+        <source>constant</source>
+        <translation>Konstante</translation>
+    </message>
+    <message>
+        <source>operator</source>
+        <translation>Operator</translation>
+    </message>
+    <message>
+        <source>keyword</source>
+        <translation>Schlüsselwort</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>Variable</translation>
+    </message>
+    <message>
+        <source>array</source>
+        <translation>Array</translation>
+    </message>
+    <message>
+        <source>global %1</source>
+        <translation>%1 (global)</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 von %2</translation>
+    </message>
+    <message>
+        <source>%1, line %2</source>
+        <translation>%1, Zeile %2</translation>
+    </message>
+    <message>
+        <source>line %1</source>
+        <translation>Zeile %1</translation>
+    </message>
+    <message>
+        <source>function, %1</source>
+        <translation>Funktion, %1</translation>
+    </message>
+    <message>
+        <source>subroutine, %1</source>
+        <translation>Unterprogramm, %1</translation>
+    </message>
+    <message>
+        <source>label, %1</source>
+        <translation>Sprungmarke, %1</translation>
+    </message>
+    <message>
+        <source>first used on %1</source>
+        <translation>zuerst verwendet in %1</translation>
+    </message>
+    <message>
+        <source>field of %1</source>
+        <translation>Feld von %1</translation>
+    </message>
+    <message>
+        <source>record type, %1</source>
+        <translation>Recordtyp, %1</translation>
+    </message>
+    <message>
+        <source>array of %1</source>
+        <translation>Array von %1</translation>
+    </message>
+    <message>
+        <source>record of type %1</source>
+        <translation>Record vom Typ %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeDiagnostics</name>
+    <message>
+        <source>%1 arguments</source>
+        <translation>%1 Argumente</translation>
+    </message>
+    <message>
+        <source>1 argument</source>
+        <translation>1 Argument</translation>
+    </message>
+    <message>
+        <source>%1 takes %2, not %3</source>
+        <translation>%1 erwartet %2, nicht %3</translation>
+    </message>
+    <message>
+        <source>%1 is a function: use its value in an expression instead of CALL</source>
+        <translation>%1 ist eine Funktion: verwende ihren Wert in einem Ausdruck statt CALL</translation>
+    </message>
+    <message>
+        <source>%1 is a subroutine: run it with CALL %1(...)</source>
+        <translation>%1 ist ein Unterprogramm: rufe es mit CALL %1(...) auf</translation>
+    </message>
+    <message>
+        <source>In included file &apos;%1&apos;, line %2: %3</source>
+        <translation>In der eingebundenen Datei &apos;%1&apos;, Zeile %2: %3</translation>
+    </message>
+    <message>
+        <source>There is no function called %1</source>
+        <translation>Es gibt keine Funktion namens %1</translation>
+    </message>
+    <message>
+        <source>There is no label called %1</source>
+        <translation>Es gibt keine Sprungmarke namens %1</translation>
+    </message>
+    <message>
+        <source>There is no label or subroutine called %1</source>
+        <translation>Es gibt keine Sprungmarke und kein Unterprogramm namens %1</translation>
+    </message>
+    <message>
+        <source>There is no subroutine called %1</source>
+        <translation>Es gibt kein Unterprogramm namens %1</translation>
+    </message>
+</context>
+<context>
+    <name>CodeHinter</name>
+    <message>
+        <source>Error:</source>
+        <translation>Fehler:</translation>
+    </message>
+    <message>
+        <source>Warning:</source>
+        <translation>Warnung:</translation>
     </message>
 </context>
 </TS>
