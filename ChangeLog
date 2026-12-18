@@ -7,6 +7,7 @@
 	* New ELSEIF condition THEN for a block IF: any number of ELSEIF branches can come between IF ... THEN and the ELSE, if there is one. Only the first branch whose condition is true runs, and a condition is only evaluated when every one above it was false. ELSEIF is one word: ELSE followed by IF on the same line is still ELSE.
 	* ELSEIF without an IF, ELSEIF after the ELSE of its IF, and ELSEIF inside a one line IF ... THEN statement stop the program from compiling. elseif is now a keyword, so it can no longer be used as a variable name.
 	* The Edit window colours ELSEIF as a keyword, F1 on it opens its help page, and the completion list has an IF ... ELSEIF ... ELSE ... END IF template.
+	* Edit > Beautify puts ELSEIF level with its IF, ELSE and END IF, and indents the fields between TYPE Name and END TYPE.
 	* REDIM of an array that holds maps no longer crashes BASIC-256.
 	* Calling your own functions and subroutines is faster, up to four times as fast in a long program: a call no longer costs more the more names the program uses, and the memory for its variables is recycled.
 	* New example Records/particles_records.kbs, a particle fountain kept in an array of records.

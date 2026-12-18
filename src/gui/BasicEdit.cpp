@@ -476,6 +476,7 @@ void BasicEdit::beautifyProgram() {
 	bool decreaseIndent = false;
 	bool increaseIndentDouble = false;
 	bool decreaseIndentDouble = false;
+	bool inTypeBody = false;		// between TYPE Name and END TYPE every word is a field name
 	QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 	program = this->document()->toPlainText();
 	lines = program.split(QRegularExpression("\\n"));
@@ -485,6 +486,13 @@ void BasicEdit::beautifyProgram() {
         if(line.isEmpty()){
             // label - empty line no indent
             indentThisLine = false;
+        } else if (inTypeBody) {
+			// a field line, even one whose field is called next, do or else, as
+			// the lexer sees it: only END TYPE ends the block
+			if (line.contains(QRegularExpression("^end\\s*type\\b", QRegularExpression::CaseInsensitiveOption))) {
+				decreaseIndent = true;
+				inTypeBody = false;
+			}
         } else if (line.contains(QRegularExpression("^\\S+[:]"))) {
 			// label - one line no indent
 			indentThisLine = false;
@@ -499,6 +507,10 @@ void BasicEdit::beautifyProgram() {
 			decreaseIndent = true;
 		} else if (line.contains(QRegularExpression("^if\\s.+\\sthen\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
 			// if/then (NOTHING FOLLOWING) - indent next (block of code)
+			increaseIndent = true;
+		} else if (line.contains(QRegularExpression("^elseif\\s.+\\sthen\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
+			// elseif/then - level with its if: come out of block and start new block
+			decreaseIndent = true;
 			increaseIndent = true;
 		} else if (line.contains(QRegularExpression("^else\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
 			// else - come out of block and start new block
@@ -547,6 +559,12 @@ void BasicEdit::beautifyProgram() {
 		} else if (line.contains(QRegularExpression("^end\\s*case\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
 			// end case double reduce
 			decreaseIndentDouble = true;
+		} else if (line.contains(QRegularExpression("^type[ \\t]+[a-z][a-z0-9_$]*\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
+			// type name - the fields that follow are its block (the same
+			// "type Name" at the start of a line that the lexer takes as a
+			// declaration; type = 3, typeface or types[1] are not)
+			increaseIndent = true;
+			inTypeBody = true;
 		} else if (line.contains(QRegularExpression("^case\\s.+\\s*((#|(rem\\s)).*)?$", QRegularExpression::CaseInsensitiveOption))) {
 			// case expression - indent one line
 			decreaseIndent = true;
