@@ -250,6 +250,11 @@
    "body": "if ${1:condition} then\n\t$2\nelse\n\t$0\nend if"
   },
   {
+   "trigger": "ifelseif",
+   "label": "if … then … elseif … then … else … end if",
+   "body": "if ${1:condition} then\n\t$2\nelseif ${3:condition} then\n\t$4\nelse\n\t$0\nend if"
+  },
+  {
    "trigger": "for",
    "label": "for … next",
    "body": "for ${1:i} = ${2:1} to ${3:10}\n\t$0\nnext ${1:i}"
@@ -4032,6 +4037,36 @@
    "doc": "else",
    "summary": "Part of the If statement.",
    "description": "Part of the If statement. See If.",
+   "hidden": false
+  },
+  {
+   "name": "elseif",
+   "token": "B256ELSEIF",
+   "spellings": [
+    "elseif"
+   ],
+   "match": "elseif",
+   "kind": "statement",
+   "category": "control",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "elseif boolean_expression then",
+     "parens": "none",
+     "params": [
+      {
+       "name": "boolean_expression",
+       "type": "boolean"
+      }
+     ],
+     "grammar": "B256ELSEIF expr B256THEN"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "elseif",
+   "summary": "Part of the multi-line If statement: another condition to test when the ones above it were false.",
+   "description": "Part of the multi-line If statement. An If block can have any number of ElseIf condition Then branches before its optional Else; only the first branch whose condition is true runs, and a condition is only evaluated if every one above it was false. See If.",
    "hidden": false
   },
   {
@@ -8201,6 +8236,7 @@
    "block": {
     "end": "end if",
     "middle": [
+     "elseif",
      "else"
     ],
     "note": "only when THEN ends the line"
@@ -8208,7 +8244,7 @@
    "noArgsColonRule": false,
    "doc": "if",
    "summary": "A single line IF evaluates booleanexpr, when true the statement(s) following the then is executed, otherwise execution continues on the next line.",
-   "description": "A single line IF evaluates booleanexpr, when true the statement(s) following the then is executed, otherwise execution continues on the next line. There are also two forms of a multi-line if statement, one with a true block and one with a true and a false block of code to execute.",
+   "description": "A single line IF evaluates booleanexpr, when true the statement(s) following the then is executed, otherwise execution continues on the next line. There are also two forms of a multi-line if statement, one with a true block and one with a true and a false block of code to execute. A multi-line if can test further conditions with elseif boolean_expression then, before its else.",
    "example": "print \"Guess my letter - press a key\"\n# wait for the user to press a key\ndo\n  a = key\n  pause .01\nuntil a <> 0\n#\nif chr(a) = \"Z\" then\n   print \"Yippie, you pressed the Z key!!!\"\nelse\n   print \"darn, you pressed something else.\"\nend if\n#\nend",
    "seeAlso": [
     "case",

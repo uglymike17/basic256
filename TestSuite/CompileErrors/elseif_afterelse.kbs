@@ -1,0 +1,10 @@
+# compile error test: ELSEIF after the ELSE of the same IF
+# expect: COMPILE ERROR on line 8: ELSEIF after ELSE in the same IF.
+a = 1
+if a = 1 then
+	print 1
+else
+	print 2
+elseif a = 2 then
+	print 3
+end if

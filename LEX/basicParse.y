@@ -100,8 +100,15 @@
 	int iftableid[IFTABLESIZE];			// used to store a sequential number for this if - unique label creation
 	int iftableincludes[IFTABLESIZE];			// used to store the include depth of the code
 	unsigned int iftablevariable[IFTABLESIZE];			// store the variable in a FOR to check at NEXT
+	// IF/ELSEIF/ELSE: iftableid is the label a false condition jumps to (the
+	// "next" label, a new one for each ELSEIF); iftableendid is the label every
+	// branch jumps to when it is done, made at the first ELSEIF (-1 until then,
+	// so IF/ELSE/END IF compile exactly as they always have)
+	int iftableendid[IFTABLESIZE];
+	int iftablemultiline[IFTABLESIZE];		// IF: THEN ended the statement (a block IF, which ELSEIF may follow)
 	int numifs = 0;
 	int nextifid;
+	int linemarkoffset = -1;	// where programnewline put the current line's OP_CURRLINE
 
 	#define IFTABLETYPEIF 1
 	#define IFTABLETYPEELSE 2
@@ -116,6 +123,7 @@
 	#define IFTABLETYPESUBROUTINE 11
 	#define IFTABLETYPEINTERNAL 12
 	#define IFTABLETYPETYPE 13
+	#define IFTABLETYPEELSEIF 14
 
 
 	// store the function variables here during a function definition
@@ -416,6 +424,8 @@
 			iftabletype[j] = -1;
 			iftableid[j] = -1;
 			iftableincludes[j] = -1;
+			iftableendid[j] = -1;
+			iftablemultiline[j] = 0;
 		}
 		numifs = 0;
 		nextifid = 0;
@@ -438,6 +448,7 @@
 		if (numifs >=1 ) {
 			if (iftableincludes[numifs-1]>=includelevel) {
 				if (iftabletype[numifs-1]==IFTABLETYPEIF) return COMPERR_IFNOEND;
+				if (iftabletype[numifs-1]==IFTABLETYPEELSEIF) return COMPERR_IFNOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPEELSE) return COMPERR_ELSENOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPEDO) return COMPERR_DONOEND;
 				if (iftabletype[numifs-1]==IFTABLETYPEWHILE) return COMPERR_WHILENOEND;
@@ -460,6 +471,8 @@
 		iftableid[numifs] = nextifid;
 		iftableincludes[numifs] = numincludes;
 		iftablevariable[numifs] = variable;
+		iftableendid[numifs] = -1;
+		iftablemultiline[numifs] = 0;
 		nextifid++;
 		numifs++;
 		return numifs - 1;
@@ -666,6 +679,7 @@
 		unsigned int t=maxwordoffset;
 		while(t>0) wordCode[--t] = 0;
 		wordOffset = 0;
+		linemarkoffset = -1;
 		linenumber = 1;
 
 		listlen = 0;
@@ -769,6 +783,7 @@
 %token B256EDITVISIBLE
 %token B256ELLIPSE
 %token B256ELSE
+%token B256ELSEIF
 %token B256END
 %token B256ENDCASE
 %token B256ENDFUNCTION
@@ -1286,6 +1301,7 @@ programnewline:
 	'\n' {
 		linenumber++;
 		column=0;
+		linemarkoffset = wordOffset;
 		addIntOp(OP_CURRLINE, filenumber * 0x1000000 + linenumber);
 	}
 	;
@@ -2883,6 +2899,7 @@ statement:
 	| setgraphstmt
 	| editvisiblestmt
 	| ellipsestmt
+	| elseifstmt
 	| elsestmt
 	| endcasestmt
 	| endfunctionstmt
@@ -2908,7 +2925,11 @@ statement:
 	| windowstmt
 	| graphvisiblestmt
 	| graphtoolbarvisiblestmt
-	| ifstmt
+	| ifstmt {
+		// THEN ended the statement, so this is a block IF (END IF to come),
+		// not the one line form: only a block IF can have ELSEIF
+		iftablemultiline[numifs-1] = 1;
+	}
 	| ifthenstmt
 	| ifthenelsestmt
 	| imageautocropstmt
@@ -3096,6 +3117,54 @@ dostmt: 	B256DO {
 	}
 	;
 
+elseifstmt:	B256ELSEIF {
+		// ELSEIF condition THEN: one more branch of the block IF on top of the
+		// iftable.  The branch above is done, so it jumps to the end label of
+		// the whole IF; a false condition above comes here, to test this one.
+		if (numifs>0) {
+			if ((iftabletype[numifs-1]==IFTABLETYPEIF && iftablemultiline[numifs-1])
+					|| iftabletype[numifs-1]==IFTABLETYPEELSEIF) {
+				if (iftableendid[numifs-1] < 0) iftableendid[numifs-1] = nextifid++;
+				const int endlabel = getInternalSymbol(iftableendid[numifs-1],INTERNALSYMBOLEXIT);
+				const int linecode = filenumber * 0x1000000 + linenumber;
+				if (linemarkoffset == wordOffset - 2 && wordCode[linemarkoffset] == OP_CURRLINE
+						&& wordCode[linemarkoffset+1] == linecode) {
+					// ELSEIF starts the line: the jump takes the place of the
+					// line's OP_CURRLINE, so a branch that has run goes straight
+					// to the end, and the debugger stops on this line only when
+					// its condition is tested
+					wordOffset -= 2;
+				}
+				addIntOp(OP_GOTO, endlabel);
+				symtableaddress[getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLEXIT)] = wordOffset;
+				addIntOp(OP_CURRLINE, linecode);
+			} else if (iftabletype[numifs-1]==IFTABLETYPEIF) {
+				// the IF of a one line IF ... THEN statement
+				errorcode = COMPERR_ELSEIFONELINE;
+				return -1;
+			} else if (iftabletype[numifs-1]==IFTABLETYPEELSE
+					&& !(numifs>1 && iftabletype[numifs-2]==IFTABLETYPEBEGINCASE)) {
+				// the ELSE of an IF (a CASE ELSE has BEGIN CASE under it)
+				errorcode = COMPERR_ELSEIFAFTERELSE;
+				return -1;
+			} else {
+				errorcode = testIfOnTableError(numincludes);
+				linenumber = testIfOnTable(numincludes);
+				return -1;
+			}
+		} else {
+			errorcode = COMPERR_ELSEIF;
+			return -1;
+		}
+	} expr B256THEN {
+		//
+		// branch to the next ELSEIF, ELSE or END IF if false
+		iftableid[numifs-1] = nextifid++;
+		iftabletype[numifs-1] = IFTABLETYPEELSEIF;
+		addIntOp(OP_BRANCH, getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLEXIT));
+	}
+	;
+
 elsestmt:	B256ELSE {
 		//
 		// create jump around from end of the THEN to end of the ELSE
@@ -3110,6 +3179,15 @@ elsestmt:	B256ELSE {
 				//
 				// put new if on the frame for the else
 				newIf(linenumber, IFTABLETYPEELSE, -1);
+			} else if (iftabletype[numifs-1]==IFTABLETYPEELSEIF) {
+				//
+				// as after an IF, but the ELSE also carries the end label the
+				// ELSEIF branches jump to, for END IF to resolve
+				symtableaddress[getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLEXIT)] = wordOffset;
+				int endid = iftableendid[numifs-1];
+				numifs--;
+				newIf(linenumber, IFTABLETYPEELSE, -1);
+				iftableendid[numifs-1] = endid;
 			} else if (iftabletype[numifs-1]==IFTABLETYPECASE) {
 				if (numifs>1) {
 					if (iftabletype[numifs-2]==IFTABLETYPEBEGINCASE) {
@@ -3178,10 +3256,14 @@ endifstmt:	B256ENDIF {
 				// in the wordcode array and then put the current wordcode address there
 				// - so we can jump over code
 				if (numifs>0) {
-					if (iftabletype[numifs-1]==IFTABLETYPEIF||iftabletype[numifs-1]==IFTABLETYPEELSE) {
+					if (iftabletype[numifs-1]==IFTABLETYPEIF||iftabletype[numifs-1]==IFTABLETYPEELSE
+							||iftabletype[numifs-1]==IFTABLETYPEELSEIF) {
 						//
-						// resolve the label on the if/else to the current location
+						// resolve the label on the if/elseif/else to the current location,
+						// and the end label the ELSEIF branches jump to, if there was one
 						symtableaddress[getInternalSymbol(iftableid[numifs-1],INTERNALSYMBOLEXIT)] = wordOffset;
+						if (iftableendid[numifs-1] >= 0)
+							symtableaddress[getInternalSymbol(iftableendid[numifs-1],INTERNALSYMBOLEXIT)] = wordOffset;
 						numifs--;
 					} else {
 						errorcode = testIfOnTableError(numincludes);

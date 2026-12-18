@@ -218,6 +218,7 @@ do [Dd][Oo]
 editvisible [Ee][Dd][Ii][Tt][Vv][Ii][Ss][Ii][Bb][Ll][Ee]
 ellipse [Ee][Ll][Ll][Ii][Pp][Ss][Ee]
 else [Ee][Ll][Ss][Ee]
+elseif [Ee][Ll][Ss][Ee][Ii][Ff]
 end [Ee][Nn][Dd]
 endcase [Ee][Nn][Dd][ \t]*[Cc][Aa][Ss][Ee]
 endfunction [Ee][Nn][Dd][ \t]*[Ff][Uu][Nn][Cc][Tt][Ii][Oo][Nn]
@@ -1099,6 +1100,10 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {ellipse}					{ count(); return B256ELLIPSE; }
 {else}						{ count(); return B256ELSE; }
 {else}":"					{ count(); unputcolon(); return B256ELSE; }
+ /* one word only: "else if" stays ELSE followed by a single line IF.  The
+  * same length as {variable}, so this earlier rule wins the tie, and a
+  * longer name such as elseifcount is still a variable */
+{elseif}					{ count(); return B256ELSEIF; }
 {endcase}					{ count(); return B256ENDCASE; }
 {endcase}":"				{ count(); unputcolon(); return B256ENDCASE; }
 {endfunction}				{ count(); return B256ENDFUNCTION; }
