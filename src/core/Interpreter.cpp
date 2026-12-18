@@ -1195,6 +1195,15 @@ QString Interpreter::compileErrorText(int result, int errorColumn) {
 	case COMPERR_ELSE:
 		msg += tr("ELSE without matching IF");
 		break;
+	case COMPERR_ELSEIF:
+		msg += tr("ELSEIF without matching IF");
+		break;
+	case COMPERR_ELSEIFAFTERELSE:
+		msg += tr("ELSEIF after ELSE in the same IF");
+		break;
+	case COMPERR_ELSEIFONELINE:
+		msg += tr("ELSEIF can only follow an IF that has THEN at the end of the line");
+		break;
 	case COMPERR_ENDIF:
 		msg += tr("END IF without matching IF");
 		break;

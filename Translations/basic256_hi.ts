@@ -1013,6 +1013,18 @@ Please check your printer settings.</source>
         <source>Record constructors take no arguments in this version</source>
         <translation>इस संस्करण में रिकॉर्ड कंस्ट्रक्टर कोई आर्ग्युमेंट नहीं लेते</translation>
     </message>
+    <message>
+        <source>ELSEIF without matching IF</source>
+        <translation>मेल खाते IF के बिना ELSEIF</translation>
+    </message>
+    <message>
+        <source>ELSEIF after ELSE in the same IF</source>
+        <translation>उसी IF में ELSE के बाद ELSEIF</translation>
+    </message>
+    <message>
+        <source>ELSEIF can only follow an IF that has THEN at the end of the line</source>
+        <translation>ELSEIF केवल ऐसे IF के बाद आ सकता है जिसकी पंक्ति THEN पर समाप्त होती है</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>

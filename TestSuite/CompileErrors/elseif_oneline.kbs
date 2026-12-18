@@ -1,0 +1,4 @@
+# compile error test: ELSEIF in the statements of a one line IF
+# expect: COMPILE ERROR on line 4: ELSEIF can only follow an IF that has THEN at the end of the line.
+a = 1
+if a = 1 then print 1 : elseif a = 2 then print 2

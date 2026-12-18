@@ -901,6 +901,18 @@
         <source>Record constructors take no arguments in this version</source>
         <translation>In questa versione i costruttori di record non accettano argomenti</translation>
     </message>
+    <message>
+        <source>ELSEIF without matching IF</source>
+        <translation>ELSEIF senza istruzione IF corrispondente</translation>
+    </message>
+    <message>
+        <source>ELSEIF after ELSE in the same IF</source>
+        <translation>ELSEIF dopo ELSE nello stesso IF</translation>
+    </message>
+    <message>
+        <source>ELSEIF can only follow an IF that has THEN at the end of the line</source>
+        <translation>ELSEIF può seguire solo un IF con THEN alla fine della riga</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>

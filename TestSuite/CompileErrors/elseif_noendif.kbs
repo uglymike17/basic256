@@ -1,0 +1,7 @@
+# compile error test: IF ... ELSEIF never closed, reported on the IF line
+# expect: COMPILE ERROR on line 4: IF without matching END IF or ELSE statement.
+a = 1
+if a = 1 then
+	print 1
+elseif a = 2 then
+	print 2

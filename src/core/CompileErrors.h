@@ -74,6 +74,9 @@
 #define COMPERR_TYPENOEND               58
 #define COMPERR_ENDTYPE                 59
 #define COMPERR_RECORDARGS              60
+#define COMPERR_ELSEIF                  61
+#define COMPERR_ELSEIFAFTERELSE         62
+#define COMPERR_ELSEIFONELINE           63
 
 
 
