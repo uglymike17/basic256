@@ -600,10 +600,45 @@ the 1,000-element local array of every call (a `std::vector` inside the
 
 ### Benchmarks, Linux
 
-Not run yet. There is no Linux machine here (no WSL, no Docker), so a Linux
-run means a GitHub Actions job: a temporary workflow on a throwaway branch
-that builds the three commits on ubuntu-22.04 and ubuntu-24.04-arm and runs
-`run_bench.sh` interleaved, as above.
+There is no Linux machine here, so the same comparison ran in GitHub Actions
+(run 50277095692): a temporary workflow on a throwaway branch built the
+three commits one after another in one checkout (`git checkout <commit> --
+src`, then `cmake --build`; Variables.cpp was recompiled each time) with
+the CI build scripts (GCC, Qt 6.12.1) and ran `run_bench.sh` interleaved,
+five rounds, `QT_QPA_PLATFORM=offscreen`. Medians are in
+`docs/dev/variable-pooling-phase3-linux-x86_64.csv` (ubuntu-22.04) and
+`...-linux-arm64.csv` (ubuntu-24.04-arm). Every checksum matches on both.
+
+| Benchmark | x86_64 base / P1 / P2 (ms) | x86_64 speedup | ARM64 base / P1 / P2 (ms) | ARM64 speedup | Checksum match |
+| --- | --- | ---: | --- | ---: | --- |
+| fib\_rec | 994 / 896 / 808 | 1.23x | 766 / 662 / 492 | 1.56x | yes |
+| ackermann | 1417 / 1173 / 1205 | 1.18x | 1157 / 903 / 833 | 1.39x | yes |
+| sub\_calls | 845 / 771 / 757 | 1.12x | 615 / 544 / 500 | 1.23x | yes |
+| array\_locals | 2143 / 2087 / 2202 | 0.97x | 1306 / 1317 / 1378 | 0.95x | yes |
+| ref\_params | 1052 / 987 / 964 | 1.09x | 763 / 699 / 634 | 1.20x | yes |
+| function calls (benchmark.kbs) | 280 / 267 / 153 | 1.83x | 218 / 203 / 89 | 2.45x | - |
+| subroutine calls (benchmark.kbs) | 266 / 255 / 141 | 1.89x | 212 / 195 / 83 | 2.55x | - |
+| recursion, fibonacci 21 | 22 / 20 / 11 | 2.00x | 17 / 15 / 6 | 2.83x | - |
+| existing cases (others, 20 ms and up) | | 0.92x-1.10x, and see below | | 0.89x-1.05x | - |
+
+The gains are smaller than on Windows, mostly in Phase 1: glibc's `malloc`
+is cheaper for small blocks than the MSVC heap, so pooling `Variable` saves
+less. Phase 2's gain (no work per unused symbol) holds on both.
+
+Two results are not noise; each is the same in all five rounds:
+
+* **array_locals is 3-6% slower with Phase 2 on Linux** (x86_64 2202 vs
+  2087 ms for Phase 1, ARM64 1378 vs 1317), while on Windows it is level
+  (1456 vs 1446). The case is dominated by making and freeing a
+  1,000-element local array per call; Phase 2 changes when and in what order
+  a level's Variables go back, which glibc seems to like less here. Not
+  profiled (no Linux machine). A small regression on one case, against
+  1.1-2.8x gains on the call cases.
+* **string concatenation (grow by one) is 2.4x faster on Linux x86_64 from
+  Phase 1 on** (1,500 -> 620 ms; ARM64 and Windows unchanged). The string
+  code does not touch `Variable`, so this is an allocator side effect (with
+  `Variable` no longer coming from `malloc`, the growing string can likely
+  be extended in place), not a change in what runs.
 
 ### Examples compared with 2.3.3
 
@@ -687,7 +722,8 @@ the browser.
   relies on `Variables` being made and deleted on the interpreter thread,
   which the debug asserts check. A change that moved either to another
   thread would be caught in a Debug build, not in Release.
-* **Not done:** the Linux benchmark (see above), any MinGW build.
+* **Linux:** `array_locals` 3-6% slower with Phase 2 (see above).
+* **Not done:** any MinGW build (there is no MinGW job in CI).
 
 ### Ready for v2.4.Beta?
 
@@ -695,5 +731,5 @@ Behaviour is unchanged on every check: CI on all platforms, checksums, 284
 examples against 2.3.3, the trap tests, and repeated WASM runs that end
 the same as the pre-pooling build. In my view the three commits (290b4a3,
 391f7a1, 0d8ab0b) can move to `v2.4.Beta`, by cherry-pick since alpha and
-beta differ in the version files. The Linux numbers are the only open item,
-and they are about measuring, not about correctness.
+beta differ in the version files. The only performance cost found is the
+small `array_locals` regression on Linux.
