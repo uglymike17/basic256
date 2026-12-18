@@ -556,3 +556,144 @@ and the padded programs.
   slot). It does so on the baseline too; Phase 2 does not change it. A
   one-line fix (`if (v)`) is possible but is outside this work.
 * `Interpreter::watchvariable()`'s REF loop bug (section 1).
+
+## 8. Phase 3: verification on every platform
+
+### CI
+
+`v2.4.Alpha` at 0d8ab0b (Phases 0-2) was pushed on 2026-12-18. CI run
+50181780537 passed every job: Windows (MSVC), Linux x86_64 (GCC), Linux
+ARM64 (GCC), macOS Apple Silicon and Intel (Clang), both WASM jobs
+(Emscripten 5.0.5, and the all-flags-off rehearsal) and the language
+metadata check. Each desktop job runs the CI TestSuite (including the 18
+Phase 2 trap tests) and the original examples list. There is no MinGW job in
+CI, so MinGW was not built.
+
+### Benchmarks, Windows (MSVC Release)
+
+Baseline (290b4a3: f4139a8 plus the benchmark files), Phase 1 (391f7a1) and
+Phase 2 (0d8ab0b) run interleaved, five rounds, median of the five
+(`docs/dev/variable-pooling-phase3-windows.csv`, every run listed). Nothing
+else ran on the machine: an earlier pass done while a headless browser was
+busy gave the same medians with twice the spread, and was discarded.
+
+| Benchmark | Baseline (ms) | Phase 1 (ms) | Phase 2 (ms) | Speedup | Checksum match |
+| --- | ---: | ---: | ---: | ---: | --- |
+| fib\_rec | 984 | 843 | 559 | 1.76x | yes (832040) |
+| ackermann | 1318 | 1097 | 934 | 1.41x | yes (2045) |
+| sub\_calls | 803 | 639 | 552 | 1.45x | yes (997265741) |
+| array\_locals | 1483 | 1446 | 1456 | 1.02x | yes (59999580) |
+| ref\_params | 979 | 815 | 671 | 1.46x | yes (123047480) |
+| function calls (benchmark.kbs) | 366 | 313 | 100 | 3.66x | - |
+| subroutine calls (benchmark.kbs) | 356 | 296 | 91 | 3.91x | - |
+| recursion, fibonacci 21 (benchmark.kbs) | 26 | 24 | 7 | 3.71x | - |
+| existing cases (the other 54) | | | | 0.92x-1.14x | - |
+
+The checksums are also the ones in the Phase 0 baseline file. The 54 cases
+with no calls sit within noise; the ones furthest out take under 20 ms, where
+1 ms is 5-25% (string search 4 -> 5, putslice 5 -> 4, MAT INV 11 -> 12).
+These numbers agree with the Phase 2 measurements in section 7 to within 3%.
+
+`array_locals` gains little because its time goes into making and freeing
+the 1,000-element local array of every call (a `std::vector` inside the
+`DataElement`), which neither phase touches.
+
+### Benchmarks, Linux
+
+Not run yet. There is no Linux machine here (no WSL, no Docker), so a Linux
+run means a GitHub Actions job: a temporary workflow on a throwaway branch
+that builds the three commits on ubuntu-22.04 and ubuntu-24.04-arm and runs
+`run_bench.sh` interleaved, as above.
+
+### Examples compared with 2.3.3
+
+Every `.kbs` under `Examples/` and `DemoWASM/` (284 programs) ran headless
+(`basic256 -s`, empty stdin, 10 s limit, each build in its own copy of the
+folders) under four builds: the 2.3.3 Windows release twice, the
+pre-pooling baseline, and Phase 2. A program's stdout, stderr and exit status
+were compared.
+
+* 275 programs: identical under all four builds. 104 of them finish within
+  the limit: 71 normally, 33 with the same error as 2.3.3 (most stop at
+  `INPUT not supported in --silent mode`; a few old `testing/` programs end
+  in an error on purpose or have always failed, such as `test_slice` and
+  `global_array_test`, which do not compile in 2.3.3 either). The other 171
+  are animations and games still running at 10 s with no error, which is all
+  the comparison can say about them.
+* 7 programs: 2.3.3 differs from itself between two runs, because they print
+  random numbers or fetch a web page (`function_randint` in both folders,
+  `dice`, `random_one`, `binaryfileio`, `netgethomepage`, `netgoogle`).
+  Their Phase 2 output has the same form; `dice` differs only in FFmpeg's
+  decoder log lines on stderr.
+* 2 programs: `particles_records` in both folders. It uses `TYPE`, which
+  2.3.3 does not have (compile error); the baseline and Phase 2 both run it.
+  Not a pooling difference.
+* `BarnsleyFern` takes about 9 s under every build (9.3 s 2.3.3, 9.4 s
+  baseline, 8.9 s Phase 2, timed alone), so it falls either side of the 10 s
+  limit from run to run. Not a difference.
+
+Under `-s` nothing is drawn, so graphics output was not compared.
+
+**No difference comes from the pooling work.**
+
+### WASM: memory across repeated runs
+
+The CI WASM artifact of run 50181780537 was served locally with the
+COOP/COEP headers and driven in headless Chromium (Playwright). The program
+arrived through `?src=`, ran once on load, and was then run again with the
+Run button, with the IDE left open:
+
+    function deep(n)            # 30 x deep(2000), a local DIM on every level
+    dim a(100) ...              # then 100,000 CALLs of a one-line subroutine
+
+It printed the right sum (60030000) every time, with no console error.
+
+The wasm memory is 512 MB at start and may grow to 4 GB; it stayed at
+512 MB throughout, so the size alone says nothing. Before each run the test
+therefore called the module's `malloc` for 64 MB and noted where the block
+landed (then freed it), and counted the free 1 MB blocks below 480 MB.
+Memory that stays behind after a run pushes the first up and the second down.
+
+| program, build | 64 MB block, run 1 -> 40 | free 1 MB blocks, run 1 -> 40 |
+| --- | --- | --- |
+| recursion (deep 4000, no array), Phase 2 | +7.9 MB | 453 -> 445 |
+| same, pre-pooling build (f4139a8, CI run 49354511334) | +7.8 MB | 453 -> 445 |
+| loop only, no calls, either build | no change | no change |
+| 100,000 CALLs, no recursion, Phase 2 | no change | - |
+
+So about 200 KB stays behind after every run of a program that recurses,
+and it does so **just the same before the pooling work**: Phase 1's pool
+(released by `~Variables` on the interpreter thread) and Phase 2's kept
+levels add nothing to it. Calls without recursion leave nothing. The amount
+barely depends on the depth (about 145 KB a run for deep(1000), 210 KB for
+deep(4000), with or without the local array), so it is not one block per
+level. The cause was not found; `Interpreter` lives for the whole session
+(`RunController` makes it once), and its `forstacklevel` vector is only
+resized to the deepest level, so it is not that. It was measured only in
+the browser.
+
+### Risks, and what is left undone
+
+* **Pre-existing:** the WASM per-run memory loss after recursion above
+  (about 200 KB a run; a user would have to rerun a recursive program
+  thousands of times in one tab to notice). Worth its own investigation.
+* **Pre-existing:** `UNASSIGN` of a never-used variable crashes, and
+  `watchvariable()` follows a REF with the wrong index (sections 1 and 7).
+* **Phase 2 memory:** recursing to the 1,048,576-level limit peaks at
+  500 MB against 446 MB with Phase 1 (section 7). Up to
+  `keeplevels = min(1024, 2Mi / numsyms)` levels stay allocated until the
+  run ends; they are freed with `Variables` when it ends.
+* **Phase 1 pool:** `thread_local` and released from `~Variables`. It
+  relies on `Variables` being made and deleted on the interpreter thread,
+  which the debug asserts check. A change that moved either to another
+  thread would be caught in a Debug build, not in Release.
+* **Not done:** the Linux benchmark (see above), any MinGW build.
+
+### Ready for v2.4.Beta?
+
+Behaviour is unchanged on every check: CI on all platforms, checksums, 284
+examples against 2.3.3, the trap tests, and repeated WASM runs that end
+the same as the pre-pooling build. In my view the three commits (290b4a3,
+391f7a1, 0d8ab0b) can move to `v2.4.Beta`, by cherry-pick since alpha and
+beta differ in the version files. The Linux numbers are the only open item,
+and they are about measuring, not about correctness.
