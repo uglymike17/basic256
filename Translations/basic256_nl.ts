@@ -704,6 +704,10 @@
         <source>RETURN value type is not the same as FUNCTION on line </source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>The letter case of the include file name differs from the file on disk; this program will fail on Linux, Raspberry Pi and in the browser</source>
+        <translation>De hoofdletters en kleine letters van de naam van het ingevoegde bestand wijken af van het bestand op de schijf; dit programma werkt niet op Linux, op de Raspberry Pi en in de browser</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -714,6 +718,110 @@
     <message>
         <source>Do you want to discard your changes?</source>
         <translation>Wil u de aanpassingen negeren?</translation>
+    </message>
+    <message>
+        <source>Open Project</source>
+        <translation>Project openen</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>WAARSCHUWING</translation>
+    </message>
+    <message>
+        <source>(missing)</source>
+        <translation>(ontbreekt)</translation>
+    </message>
+    <message>
+        <source>BASIC-256 project</source>
+        <translation>BASIC-256-project</translation>
+    </message>
+    <message>
+        <source>Save Project</source>
+        <translation>Project bewaren</translation>
+    </message>
+    <message>
+        <source>Some of the project could not be saved:</source>
+        <translation>Een deel van het project kon niet worden bewaard:</translation>
+    </message>
+    <message>
+        <source>Close Project</source>
+        <translation>Project sluiten</translation>
+    </message>
+    <message>
+        <source>These files of the project &apos;%1&apos; have unsaved changes:</source>
+        <translation>Deze bestanden van het project &apos;%1&apos; hebben niet-bewaarde wijzigingen:</translation>
+    </message>
+    <message>
+        <source>Set as Project Main File</source>
+        <translation>Instellen als hoofdbestand van het project</translation>
+    </message>
+    <message>
+        <source>project.json has unsaved changes in a tab. Save or close project.json first.</source>
+        <translation>project.json heeft niet-bewaarde wijzigingen in een tabblad. Bewaar of sluit eerst project.json.</translation>
+    </message>
+    <message>
+        <source>%1 is now the project&apos;s main file.</source>
+        <translation>%1 is nu het hoofdbestand van het project.</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Voer Uit</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; was not found. Choose a new main file?</source>
+        <translation>Het hoofdbestand van het project, &apos;%1&apos;, is niet gevonden. Een nieuw hoofdbestand kiezen?</translation>
+    </message>
+    <message>
+        <source>Choose the project&apos;s main file</source>
+        <translation>Kies het hoofdbestand van het project</translation>
+    </message>
+    <message>
+        <source>BASIC-256 file </source>
+        <translation>BASIC-256 bestand </translation>
+    </message>
+    <message>
+        <source>The main file must be a .kbs file inside the project folder.</source>
+        <translation>Het hoofdbestand moet een .kbs-bestand binnen de projectmap zijn.</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Project</translation>
+    </message>
+    <message>
+        <source>project.json has a problem: %1</source>
+        <translation>project.json heeft een probleem: %1</translation>
+    </message>
+    <message>
+        <source>The previous settings stay in use until it is fixed.</source>
+        <translation>De vorige instellingen blijven in gebruik tot het is opgelost.</translation>
+    </message>
+    <message>
+        <source>Set as Main File</source>
+        <translation>Instellen als hoofdbestand</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>Unsaved Changes</source>
+        <translation>Niet-bewaarde wijzigingen</translation>
+    </message>
+    <message>
+        <source>These files have unsaved changes:</source>
+        <translation>Deze bestanden hebben niet-bewaarde wijzigingen:</translation>
+    </message>
+    <message>
+        <source>%1 could not be saved, so nothing was changed.</source>
+        <translation>%1 kon niet worden bewaard, dus er is niets veranderd.</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Naam wijzigen</translation>
+    </message>
+    <message>
+        <source>project.json still names the old main file, %1. Use Set as Main File to choose it again.</source>
+        <translation>project.json noemt nog het oude hoofdbestand, %1. Gebruik Instellen als hoofdbestand om het opnieuw te kiezen.</translation>
     </message>
 </context>
 <context>
@@ -1149,6 +1257,10 @@
     <message>
         <source>Check the program while typing and underline its errors</source>
         <translation>Controleer het programma tijdens het typen en onderstreep de fouten</translation>
+    </message>
+    <message>
+        <source>Save project files automatically before Run</source>
+        <translation>Projectbestanden automatisch bewaren voor Voer Uit</translation>
     </message>
 </context>
 <context>
@@ -1719,6 +1831,46 @@ Check uw printer instelling.</translation>
         <source>This program is free software under the GNU General Public License, either version 3 of the License, or (at your option) any later version. You should have received a copy of the license along with this program; if not, see &lt;a href=&quot;https://www.gnu.org/licenses/&quot;&gt;https://www.gnu.org/licenses/&lt;/a&gt;.</source>
         <translation>Dit programma is vrije software onder de GNU General Public License, versie 3 van de licentie of (naar uw keuze) een latere versie. U hoort samen met dit programma een kopie van de licentie te hebben ontvangen; zo niet, zie &lt;a href=&quot;https://www.gnu.org/licenses/&quot;&gt;https://www.gnu.org/licenses/&lt;/a&gt;.</translation>
     </message>
+    <message>
+        <source>BASIC file &lt;name.kbs&gt;, or a project folder / project.json</source>
+        <translation>BASIC-bestand &lt;naam.kbs&gt;, of een projectmap / project.json</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Project</translation>
+    </message>
+    <message>
+        <source>New Pro&amp;ject...</source>
+        <translation>Nieuw &amp;project...</translation>
+    </message>
+    <message>
+        <source>Open Projec&amp;t...</source>
+        <translation>Pro&amp;ject openen...</translation>
+    </message>
+    <message>
+        <source>Re&amp;cent Projects</source>
+        <translation>Re&amp;cente projecten</translation>
+    </message>
+    <message>
+        <source>Sa&amp;ve Project</source>
+        <translation>Project &amp;bewaren</translation>
+    </message>
+    <message>
+        <source>C&amp;lose Project</source>
+        <translation>Project sl&amp;uiten</translation>
+    </message>
+    <message>
+        <source>Set as Project &amp;Main File</source>
+        <translation>Instellen als &amp;hoofdbestand van het project</translation>
+    </message>
+    <message>
+        <source>&amp;Project Window</source>
+        <translation>&amp;Projectvenster</translation>
+    </message>
+    <message>
+        <source>Run Current &amp;File</source>
+        <translation>Huidig &amp;bestand uitvoeren</translation>
+    </message>
 </context>
 <context>
     <name>ReplaceWin</name>
@@ -1812,6 +1964,18 @@ Check uw printer instelling.</translation>
     <message>
         <source>Password:</source>
         <translation>Paswoord:</translation>
+    </message>
+    <message>
+        <source>Unable to read the project&apos;s main file &apos;%1&apos;</source>
+        <translation>Het hoofdbestand van het project, &apos;%1&apos;, kan niet worden gelezen</translation>
+    </message>
+    <message>
+        <source>COMPILE ERROR</source>
+        <translation>COMPILEERFOUT</translation>
+    </message>
+    <message>
+        <source>Note: unsaved changes in %1 are not used by this run.</source>
+        <translation>Let op: niet-bewaarde wijzigingen in %1 worden bij deze uitvoering niet gebruikt.</translation>
     </message>
 </context>
 <context>
@@ -2072,6 +2236,10 @@ Check uw printer instelling.</translation>
         <source>There is no subroutine called %1</source>
         <translation>Er is geen subroutine met de naam %1</translation>
     </message>
+    <message>
+        <source>%1 comes from %2: add INCLUDE &quot;%2&quot;</source>
+        <translation>%1 komt uit %2: voeg INCLUDE &quot;%2&quot; toe</translation>
+    </message>
 </context>
 <context>
     <name>CodeHinter</name>
@@ -2082,6 +2250,546 @@ Check uw printer instelling.</translation>
     <message>
         <source>Warning:</source>
         <translation>Waarschuwing:</translation>
+    </message>
+</context>
+<context>
+    <name>AssetPreview</name>
+    <message>
+        <source>Picture</source>
+        <translation>Afbeelding</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>Pad kopiëren</translation>
+    </message>
+    <message>
+        <source>Insert Path at Cursor</source>
+        <translation>Pad invoegen bij de cursor</translation>
+    </message>
+    <message>
+        <source>This picture could not be read: %1</source>
+        <translation>Deze afbeelding kon niet worden gelezen: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BasicProject</name>
+    <message>
+        <source>&apos;%1&apos; is not a BASIC-256 project (it has no %2).</source>
+        <translation>&apos;%1&apos; is geen BASIC-256-project (er is geen %2).</translation>
+    </message>
+    <message>
+        <source>Unable to read %1.</source>
+        <translation>%1 kan niet worden gelezen.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid JSON: %1 at character %2.</source>
+        <translation>project.json is geen geldige JSON: %1 bij teken %2.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: it must hold a JSON object.</source>
+        <translation>project.json is ongeldig: het moet een JSON-object bevatten.</translation>
+    </message>
+    <message>
+        <source>project.json is not a BASIC-256 project file: &quot;format&quot; must be &quot;%1&quot;.</source>
+        <translation>project.json is geen BASIC-256-projectbestand: &quot;format&quot; moet &quot;%1&quot; zijn.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: &quot;formatVersion&quot; must be a whole number of 1 or more.</source>
+        <translation>project.json is ongeldig: &quot;formatVersion&quot; moet een geheel getal van 1 of meer zijn.</translation>
+    </message>
+    <message>
+        <source>This project was made with a newer version of BASIC-256 (project format %1).</source>
+        <translation>Dit project is gemaakt met een nieuwere versie van BASIC-256 (projectformaat %1).</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: &quot;main&quot; must name the program to run.</source>
+        <translation>project.json is ongeldig: &quot;main&quot; moet het programma noemen dat wordt uitgevoerd.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: the main file &apos;%1&apos; must be a path inside the project folder, written with &apos;/&apos;.</source>
+        <translation>project.json is ongeldig: het hoofdbestand &apos;%1&apos; moet een pad binnen de projectmap zijn, geschreven met &apos;/&apos;.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; was not found.</source>
+        <translation>Het hoofdbestand van het project, &apos;%1&apos;, is niet gevonden.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; is not a file.</source>
+        <translation>Het hoofdbestand van het project, &apos;%1&apos;, is geen bestand.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; does not end in .kbs.</source>
+        <translation>Het hoofdbestand van het project, &apos;%1&apos;, eindigt niet op .kbs.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: &quot;folders&quot; must be a JSON object.</source>
+        <translation>project.json is ongeldig: &quot;folders&quot; moet een JSON-object zijn.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: folders.%1 must be a path inside the project folder, written with &apos;/&apos;.</source>
+        <translation>project.json is ongeldig: folders.%1 moet een pad binnen de projectmap zijn, geschreven met &apos;/&apos;.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s minVersion &apos;%1&apos; is not a version number like 2.4.0.</source>
+        <translation>De minVersion van het project, &apos;%1&apos;, is geen versienummer zoals 2.4.0.</translation>
+    </message>
+    <message>
+        <source>This project needs BASIC-256 %1 or newer; some of it may not work in this version.</source>
+        <translation>Dit project heeft BASIC-256 %1 of nieuwer nodig; een deel ervan werkt misschien niet in deze versie.</translation>
+    </message>
+    <message>
+        <source>Unable to save %1: %2</source>
+        <translation>%1 kan niet worden bewaard: %2</translation>
+    </message>
+    <message>
+        <source>Type a name for the project.</source>
+        <translation>Typ een naam voor het project.</translation>
+    </message>
+    <message>
+        <source>The name can be at most 64 characters long.</source>
+        <translation>De naam mag hoogstens 64 tekens lang zijn.</translation>
+    </message>
+    <message>
+        <source>The name cannot start or end with a space.</source>
+        <translation>De naam mag niet met een spatie beginnen of eindigen.</translation>
+    </message>
+    <message>
+        <source>The name can only contain letters, digits, spaces, &apos;-&apos; and &apos;_&apos;.</source>
+        <translation>De naam mag alleen letters, cijfers, spaties, &apos;-&apos; en &apos;_&apos; bevatten.</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is a reserved name on Windows; choose another.</source>
+        <translation>&apos;%1&apos; is een gereserveerde naam in Windows; kies een andere.</translation>
+    </message>
+    <message>
+        <source>Choose a location for the project.</source>
+        <translation>Kies een locatie voor het project.</translation>
+    </message>
+    <message>
+        <source>There is no project template called &apos;%1&apos;.</source>
+        <translation>Er is geen projectsjabloon met de naam &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>%1 already exists and is not a folder.</source>
+        <translation>%1 bestaat al en is geen map.</translation>
+    </message>
+    <message>
+        <source>The folder %1 already exists and is not empty.</source>
+        <translation>De map %1 bestaat al en is niet leeg.</translation>
+    </message>
+    <message>
+        <source>Unable to create the folder %1.</source>
+        <translation>De map %1 kan niet worden gemaakt.</translation>
+    </message>
+    <message>
+        <source>Unable to read the project template file %1.</source>
+        <translation>Het projectsjabloonbestand %1 kan niet worden gelezen.</translation>
+    </message>
+    <message>
+        <source>Unable to write %1.</source>
+        <translation>%1 kan niet worden geschreven.</translation>
+    </message>
+</context>
+<context>
+    <name>NewProjectDialog</name>
+    <message>
+        <source>New Project</source>
+        <translation>Nieuw project</translation>
+    </message>
+    <message>
+        <source>Project &amp;name:</source>
+        <translation>Project&amp;naam:</translation>
+    </message>
+    <message>
+        <source>&amp;Browse...</source>
+        <translation>&amp;Bladeren...</translation>
+    </message>
+    <message>
+        <source>&amp;Location:</source>
+        <translation>&amp;Locatie:</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Leeg</translation>
+    </message>
+    <message>
+        <source>Multi-module</source>
+        <translation>Meerdere modules</translation>
+    </message>
+    <message>
+        <source>Game with assets</source>
+        <translation>Spel met afbeelding en geluid</translation>
+    </message>
+    <message>
+        <source>&amp;Template:</source>
+        <translation>&amp;Sjabloon:</translation>
+    </message>
+    <message>
+        <source>Will create:</source>
+        <translation>Wordt gemaakt:</translation>
+    </message>
+    <message>
+        <source>A main file that prints a greeting, and a Documentation folder for notes.</source>
+        <translation>Een hoofdbestand dat een begroeting toont, en een map Documentation voor notities.</translation>
+    </message>
+    <message>
+        <source>A main file that includes a module from the Modules folder and uses its function.</source>
+        <translation>Een hoofdbestand dat een module uit de map Modules invoegt en de functie ervan gebruikt.</translation>
+    </message>
+    <message>
+        <source>A ball you move with the arrow keys, with its picture and sound in the Assets folder.</source>
+        <translation>Een bal die je met de pijltjestoetsen beweegt, met zijn afbeelding en geluid in de map Assets.</translation>
+    </message>
+    <message>
+        <source>Choose a location for the project.</source>
+        <translation>Kies een locatie voor het project.</translation>
+    </message>
+    <message>
+        <source>%1 already exists and is not a folder.</source>
+        <translation>%1 bestaat al en is geen map.</translation>
+    </message>
+    <message>
+        <source>The folder %1 already exists and is not empty.</source>
+        <translation>De map %1 bestaat al en is niet leeg.</translation>
+    </message>
+    <message>
+        <source>Choose where to create the project</source>
+        <translation>Kies waar het project wordt gemaakt</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectFileOps</name>
+    <message>
+        <source>project.json holds the project&apos;s settings and cannot be renamed, moved or deleted.</source>
+        <translation>project.json bevat de instellingen van het project en kan niet worden hernoemd, verplaatst of verwijderd.</translation>
+    </message>
+    <message>
+        <source>The project folder itself cannot be renamed, moved or deleted here.</source>
+        <translation>De projectmap zelf kan hier niet worden hernoemd, verplaatst of verwijderd.</translation>
+    </message>
+    <message>
+        <source>%1 is not inside the project folder.</source>
+        <translation>%1 staat niet in de projectmap.</translation>
+    </message>
+    <message>
+        <source>Unable to copy %1 to %2.</source>
+        <translation>%1 kan niet naar %2 worden gekopieerd.</translation>
+    </message>
+    <message>
+        <source>Unable to create the folder %1.</source>
+        <translation>De map %1 kan niet worden gemaakt.</translation>
+    </message>
+    <message>
+        <source>%1 was copied to %2 but could not be removed from where it was.</source>
+        <translation>%1 is naar %2 gekopieerd, maar kon niet worden verwijderd waar het stond.</translation>
+    </message>
+    <message>
+        <source>Type a name.</source>
+        <translation>Typ een naam.</translation>
+    </message>
+    <message>
+        <source>The name can be at most 128 characters long.</source>
+        <translation>De naam mag hoogstens 128 tekens lang zijn.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain control characters.</source>
+        <translation>De naam mag geen stuurtekens bevatten.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain any of these characters: %1</source>
+        <translation>De naam mag geen van deze tekens bevatten: %1</translation>
+    </message>
+    <message>
+        <source>The name cannot start or end with a space.</source>
+        <translation>De naam mag niet met een spatie beginnen of eindigen.</translation>
+    </message>
+    <message>
+        <source>The name cannot start or end with a dot.</source>
+        <translation>De naam mag niet met een punt beginnen of eindigen.</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is a reserved name on Windows; choose another.</source>
+        <translation>&apos;%1&apos; is een gereserveerde naam in Windows; kies een andere.</translation>
+    </message>
+    <message>
+        <source>There is already a file or folder called &apos;%1&apos; here.</source>
+        <translation>Hier is al een bestand of map met de naam &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>Unable to write %1.</source>
+        <translation>%1 kan niet worden geschreven.</translation>
+    </message>
+    <message>
+        <source>Unable to replace %1.</source>
+        <translation>%1 kan niet worden vervangen.</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there.</source>
+        <translation>%1 is er niet meer.</translation>
+    </message>
+    <message>
+        <source>A folder cannot be copied into itself.</source>
+        <translation>Een map kan niet in zichzelf worden gekopieerd.</translation>
+    </message>
+    <message>
+        <source>%1 is not a folder.</source>
+        <translation>%1 is geen map.</translation>
+    </message>
+    <message>
+        <source>A folder cannot be moved into itself or into one of its own folders.</source>
+        <translation>Een map kan niet in zichzelf of in een van zijn eigen mappen worden verplaatst.</translation>
+    </message>
+    <message>
+        <source>Unable to rename %1 to &apos;%2&apos;.</source>
+        <translation>De naam van %1 kan niet in &apos;%2&apos; worden gewijzigd.</translation>
+    </message>
+    <message>
+        <source>%1 could not be moved to the trash.</source>
+        <translation>%1 kon niet naar de prullenbak worden verplaatst.</translation>
+    </message>
+    <message>
+        <source>Unable to delete %1.</source>
+        <translation>%1 kan niet worden verwijderd.</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectTreeModel</name>
+    <message>
+        <source>Main file %1 Run starts here</source>
+        <translation>Hoofdbestand %1 Voer Uit begint hier</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectWin</name>
+    <message>
+        <source>No project is open. A project keeps a program&apos;s files, modules, pictures and sounds together in one folder.</source>
+        <translation>Er is geen project open. Een project houdt de bestanden, modules, afbeeldingen en geluiden van een programma samen in één map.</translation>
+    </message>
+    <message>
+        <source>New Project...</source>
+        <translation>Nieuw project...</translation>
+    </message>
+    <message>
+        <source>Open Project...</source>
+        <translation>Project openen...</translation>
+    </message>
+    <message>
+        <source>New Project</source>
+        <translation>Nieuw project</translation>
+    </message>
+    <message>
+        <source>Open Project</source>
+        <translation>Project openen</translation>
+    </message>
+    <message>
+        <source>Project files</source>
+        <translation>Projectbestanden</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Openen</translation>
+    </message>
+    <message>
+        <source>Open with System Application</source>
+        <translation>Openen met systeemtoepassing</translation>
+    </message>
+    <message>
+        <source>Show in Explorer</source>
+        <translation>Tonen in Verkenner</translation>
+    </message>
+    <message>
+        <source>Show in Finder</source>
+        <translation>Tonen in Finder</translation>
+    </message>
+    <message>
+        <source>Show in File Manager</source>
+        <translation>Tonen in bestandsbeheer</translation>
+    </message>
+    <message>
+        <source>Insert Path at Cursor</source>
+        <translation>Pad invoegen bij de cursor</translation>
+    </message>
+    <message>
+        <source>Copy Relative Path</source>
+        <translation>Relatief pad kopiëren</translation>
+    </message>
+    <message>
+        <source>Set as Main File</source>
+        <translation>Instellen als hoofdbestand</translation>
+    </message>
+    <message>
+        <source>New Module...</source>
+        <translation>Nieuwe module...</translation>
+    </message>
+    <message>
+        <source>New Folder...</source>
+        <translation>Nieuwe map...</translation>
+    </message>
+    <message>
+        <source>Add Existing Files...</source>
+        <translation>Bestaande bestanden toevoegen...</translation>
+    </message>
+    <message>
+        <source>Rename...</source>
+        <translation>Naam wijzigen...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Project</translation>
+    </message>
+    <message>
+        <source>%1 could not be played: %2</source>
+        <translation>%1 kon niet worden afgespeeld: %2</translation>
+    </message>
+    <message>
+        <source>Playing %1. Double-click it again to stop.</source>
+        <translation>%1 wordt afgespeeld. Dubbelklik nog eens om te stoppen.</translation>
+    </message>
+    <message>
+        <source>There is already a file or folder called &apos;%1&apos; here.</source>
+        <translation>Hier is al een bestand of map met de naam &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>New Module</source>
+        <translation>Nieuwe module</translation>
+    </message>
+    <message>
+        <source>Name of the new module:</source>
+        <translation>Naam van de nieuwe module:</translation>
+    </message>
+    <message>
+        <source>module of %1</source>
+        <translation>module van %1</translation>
+    </message>
+    <message>
+        <source>Include it from another file with:</source>
+        <translation>Voeg het vanuit een ander bestand in met:</translation>
+    </message>
+    <message>
+        <source>New Folder</source>
+        <translation>Nieuwe map</translation>
+    </message>
+    <message>
+        <source>Name of the new folder:</source>
+        <translation>Naam van de nieuwe map:</translation>
+    </message>
+    <message>
+        <source>the project folder</source>
+        <translation>de projectmap</translation>
+    </message>
+    <message>
+        <source>Name in use</source>
+        <translation>Naam in gebruik</translation>
+    </message>
+    <message>
+        <source>There is already a folder called &apos;%1&apos; in %2.</source>
+        <translation>Er is al een map met de naam &apos;%1&apos; in %2.</translation>
+    </message>
+    <message>
+        <source>There is already a file called &apos;%1&apos; in %2.</source>
+        <translation>Er is al een bestand met de naam &apos;%1&apos; in %2.</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Vervangen</translation>
+    </message>
+    <message>
+        <source>Keep Both</source>
+        <translation>Beide houden</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Overslaan</translation>
+    </message>
+    <message>
+        <source>Apply to all</source>
+        <translation>Op alles toepassen</translation>
+    </message>
+    <message>
+        <source>Add Files</source>
+        <translation>Bestanden toevoegen</translation>
+    </message>
+    <message>
+        <source>The folder &apos;%1&apos; is too big to add to a project: a folder may hold at most %2 files and %3 MB.</source>
+        <translation>De map &apos;%1&apos; is te groot om aan een project toe te voegen: een map mag hoogstens %2 bestanden en %3 MB bevatten.</translation>
+    </message>
+    <message>
+        <source>These are already in the project:</source>
+        <translation>Deze staan al in het project:</translation>
+    </message>
+    <message>
+        <source>To move a file inside the project, drag it onto a folder in the Project window.</source>
+        <translation>Om een bestand binnen het project te verplaatsen, sleep je het naar een map in het Projectvenster.</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>Verplaatsen</translation>
+    </message>
+    <message>
+        <source>Add Existing Files</source>
+        <translation>Bestaande bestanden toevoegen</translation>
+    </message>
+    <message>
+        <source>Rename Folder</source>
+        <translation>Naam van map wijzigen</translation>
+    </message>
+    <message>
+        <source>Rename File</source>
+        <translation>Naam van bestand wijzigen</translation>
+    </message>
+    <message>
+        <source>New name:</source>
+        <translation>Nieuwe naam:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; does not end in .kbs. It will no longer be treated as a program. Rename it anyway?</source>
+        <translation>&apos;%1&apos; eindigt niet op .kbs en wordt dan niet meer als programma behandeld. Toch de naam wijzigen?</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Naam wijzigen</translation>
+    </message>
+    <message>
+        <source>Move the empty folder &apos;%1&apos; to the trash?</source>
+        <translation>De lege map &apos;%1&apos; naar de prullenbak verplaatsen?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move the folder &apos;%1&apos; and its %n file(s) to the trash?</source>
+        <translation>
+            <numerusform>De map &apos;%1&apos; en het %n bestand erin naar de prullenbak verplaatsen?</numerusform>
+            <numerusform>De map &apos;%1&apos; en de %n bestanden erin naar de prullenbak verplaatsen?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move &apos;%1&apos; to the trash?</source>
+        <translation>&apos;%1&apos; naar de prullenbak verplaatsen?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move these %n items to the trash?</source>
+        <translation>
+            <numerusform>Dit %n item naar de prullenbak verplaatsen?</numerusform>
+            <numerusform>Deze %n items naar de prullenbak verplaatsen?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The project will have no main file until you choose a new one.</source>
+        <translation>Het project heeft dan geen hoofdbestand tot je een nieuw kiest.</translation>
+    </message>
+    <message>
+        <source>The trash is not available here. Delete permanently? This cannot be undone.</source>
+        <translation>Er is hier geen prullenbak. Definitief verwijderen? Dit kan niet ongedaan worden gemaakt.</translation>
+    </message>
+    <message>
+        <source>Delete Permanently</source>
+        <translation>Definitief verwijderen</translation>
+    </message>
+    <message>
+        <source>project.json holds the project&apos;s settings, so it cannot be renamed or deleted.</source>
+        <translation>project.json bevat de instellingen van het project en kan daarom niet worden hernoemd of verwijderd.</translation>
     </message>
 </context>
 </TS>
