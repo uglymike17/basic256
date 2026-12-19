@@ -17,6 +17,7 @@
 #include <QFileInfo>
 #include <QFont>
 #include <QImageReader>
+#include <QMimeData>
 #include <QStringList>
 #include <QStyle>
 #include <QUrl>
@@ -216,4 +217,106 @@ bool ProjectTreeModel::lessThan(const QModelIndex &left, const QModelIndex &righ
 	const bool rightDir = m_fs->isDir(right);
 	if (leftDir != rightDir) return leftDir;
 	return m_collator.compare(m_fs->fileName(left), m_fs->fileName(right)) < 0;
+}
+
+// --- Drag and drop ---------------------------------------------------------
+
+const QString ProjectTreeModel::PathsMimeType = QStringLiteral("application/x-basic256-project-paths");
+
+bool ProjectTreeModel::isManifest(const QString &path) const {
+	return BasicProject::samePath(path, m_rootPrefix + QStringLiteral(BASICPROJECT_MANIFEST));
+}
+
+QStringList ProjectTreeModel::draggedPaths(const QMimeData *data) {
+	if (!data || !data->hasFormat(PathsMimeType)) return QStringList();
+	return QString::fromUtf8(data->data(PathsMimeType)).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+}
+
+QString ProjectTreeModel::dropFolder(const QModelIndex &parent) const {
+	const QString path = parent.isValid() ? filePath(parent) : QString();
+	if (path.isEmpty() || !(inProject(path) || BasicProject::samePath(path, m_root))) return m_root;
+	if (!QFileInfo(path).isDir()) return QFileInfo(path).absolutePath();
+	return path;
+}
+
+Qt::ItemFlags ProjectTreeModel::flags(const QModelIndex &index) const {
+	Qt::ItemFlags f = QSortFilterProxyModel::flags(index) & ~(Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled);
+	if (!index.isValid() || !m_dragDrop) return f;
+	const QString path = filePath(index);
+	const bool isRoot = BasicProject::samePath(path, m_root);
+	if (!isRoot && !inProject(path)) return f;
+	if (m_fs->isDir(mapToSource(index))) f |= Qt::ItemIsDropEnabled;
+	// project.json stays where it is, and the project folder is not an item
+	if (!isRoot && !isManifest(path)) f |= Qt::ItemIsDragEnabled;
+	return f;
+}
+
+QStringList ProjectTreeModel::mimeTypes() const {
+	return QStringList() << PathsMimeType << QStringLiteral("text/plain");
+}
+
+QMimeData *ProjectTreeModel::mimeData(const QModelIndexList &indexes) const {
+	// one entry a row: the view may list a row once for each column
+	QStringList paths, quoted;
+	QSet<QString> seen;
+	for (const QModelIndex &idx : indexes) {
+		const QString path = filePath(idx.siblingAtColumn(0));
+		if (path.isEmpty() || !inProject(path) || isManifest(path) || seen.contains(key(path))) continue;
+		seen.insert(key(path));
+		paths << path;
+		quoted << QLatin1Char('"') + path.mid(m_rootPrefix.size()) + QLatin1Char('"');
+	}
+	if (paths.isEmpty()) return nullptr;
+	// No text/uri-list, on purpose: MainWindow::dropEvent() opens a
+	// uri-list as a file, and the editor would take it over text/plain.
+	QMimeData *data = new QMimeData();
+	data->setData(PathsMimeType, paths.join(QLatin1Char('\n')).toUtf8());
+	data->setText(quoted.join(QLatin1Char('\n')));
+	return data;
+}
+
+Qt::DropActions ProjectTreeModel::supportedDragActions() const {
+	// the editor inserts the text whichever it is
+	return Qt::CopyAction | Qt::MoveAction;
+}
+
+Qt::DropActions ProjectTreeModel::supportedDropActions() const {
+	// inside the tree a drop moves; a copy is what Add Existing Files is for
+	return Qt::MoveAction;
+}
+
+bool ProjectTreeModel::canDropMimeData(const QMimeData *data, Qt::DropAction action, int, int,
+                                       const QModelIndex &parent) const {
+	if (!m_dragDrop || action != Qt::MoveAction) return false;
+	const QStringList sources = draggedPaths(data);
+	if (sources.isEmpty()) return false;
+	const QString target = dropFolder(parent);
+	bool anyMoves = false;
+	for (const QString &s : sources) {
+		// another project's files (a drag from a second IDE), project.json,
+		// and a folder into itself or one of its own folders: not here
+		if (!inProject(s) || isManifest(s)) return false;
+		if (BasicProject::samePath(s, target) || key(target).startsWith(key(s) + QLatin1Char('/'))) return false;
+		if (!BasicProject::samePath(QFileInfo(s).absolutePath(), target)) anyMoves = true;
+	}
+	// all of them are in that folder already
+	return anyMoves;
+}
+
+bool ProjectTreeModel::dropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column,
+                                    const QModelIndex &parent) {
+	if (!m_moveHandler || !canDropMimeData(data, action, row, column, parent)) return false;
+	const QStringList sources = draggedPaths(data);
+	const QString target = dropFolder(parent);
+	// After the drag: the move may ask questions, and a dialog opened
+	// while the drag is still being delivered is a nested event loop
+	// inside the platform's own. With this model as the context the call
+	// is dropped if the project is closed first.
+	const MoveHandler handler = m_moveHandler;
+	QMetaObject::invokeMethod(this, [handler, sources, target]() { handler(sources, target); }, Qt::QueuedConnection);
+	return true;
+}
+
+bool ProjectTreeModel::removeRows(int, int, const QModelIndex &) {
+	return false;
 }

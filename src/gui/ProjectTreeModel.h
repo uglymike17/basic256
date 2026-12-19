@@ -16,6 +16,8 @@
 #ifndef __PROJECTTREEMODEL_H
 #define __PROJECTTREEMODEL_H
 
+#include <functional>
+
 #include <QCollator>
 #include <QFileIconProvider>
 #include <QFileSystemModel>
@@ -59,6 +61,40 @@ public:
 
 	QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
+	// Dragging. A drag from the tree carries text/plain, the quoted paths
+	// from the project folder one per line, which the editor inserts where
+	// it is dropped; and PathsMimeType, the absolute paths, for a move
+	// inside the tree. Never text/uri-list: MainWindow opens a dropped
+	// uri-list as a file, so the drag would open the file it came from.
+	//
+	// A drop of PathsMimeType on a folder (or between the items of one, or
+	// on empty space = the project folder) moves what it holds there. The
+	// model only checks that the move makes sense; the move itself, with
+	// its questions, is the Project window's (setMoveHandler()), and comes
+	// after the drag has ended. Drops from other programs are not the
+	// model's either: the Project window takes them before the view does.
+	static const QString PathsMimeType;
+	using MoveHandler = std::function<void(const QStringList &sources, const QString &targetDir)>;
+	void setMoveHandler(const MoveHandler &handler) { m_moveHandler = handler; }
+	// off while a program runs: nothing is dragged and nothing dropped
+	void setDragDropEnabled(bool on) { m_dragDrop = on; }
+	// the folder a drop at (row, parent) goes into
+	QString dropFolder(const QModelIndex &parent) const;
+
+	Qt::ItemFlags flags(const QModelIndex &index) const override;
+	QStringList mimeTypes() const override;
+	QMimeData *mimeData(const QModelIndexList &indexes) const override;
+	Qt::DropActions supportedDragActions() const override;
+	Qt::DropActions supportedDropActions() const override;
+	bool canDropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column,
+	                     const QModelIndex &parent) const override;
+	bool dropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column,
+	                  const QModelIndex &parent) override;
+	// a drag that ends as a move asks the view to take the rows away; the
+	// files have already gone through MoveHandler, and the rows follow the
+	// disk, so nothing is removed here
+	bool removeRows(int row, int count, const QModelIndex &parent = QModelIndex()) override;
+
 	// dot files, editor backups and the files operating systems leave in
 	// folders are not part of anybody's project
 	static bool isClutter(const QString &fileName);
@@ -76,6 +112,8 @@ private:
 	QString m_mainKey, m_mainPath;
 	QString m_playingKey, m_playingPath;
 	QHash<QString, QString> m_modified;		// key() -> the path given
+	MoveHandler m_moveHandler;
+	bool m_dragDrop = true;
 
 	// a path as the file system compares it: lower case where case is ignored
 	static QString key(const QString &absPath);
@@ -83,6 +121,9 @@ private:
 	// repaint the rows of these paths, for a new main or marker
 	void refreshPaths(const QStringList &paths);
 	QString toolTipFor(const QString &path, bool isMain) const;
+	bool isManifest(const QString &path) const;
+	// the absolute paths a drag of ours carries; empty when it is not ours
+	static QStringList draggedPaths(const QMimeData *data);
 };
 
 #endif	// __PROJECTTREEMODEL_H

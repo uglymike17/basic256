@@ -31,8 +31,12 @@ class BasicProject;
 class ProjectTreeModel;
 class QAction;
 class QAudioOutput;
+class QDragEnterEvent;
+class QDragMoveEvent;
+class QDropEvent;
 class QLabel;
 class QMediaPlayer;
+class QMimeData;
 class QPushButton;
 class QStackedWidget;
 class QTreeView;
@@ -101,8 +105,13 @@ public slots:
 	void setRunState(int state);					// connected to MainWindow::setEditorRunState
 
 protected:
-	// the tree's own keys (Enter, Ctrl+C, F2, Del) -- see the constructor
+	// the tree's own keys (Enter, Ctrl+C, F2, Del) -- see the constructor --
+	// and files dropped on it from other programs (dropFromOutside())
 	bool eventFilter(QObject *watched, QEvent *event) override;
+	// a project folder dropped on the window while no project is open
+	void dragEnterEvent(QDragEnterEvent *event) override;
+	void dragMoveEvent(QDragMoveEvent *event) override;
+	void dropEvent(QDropEvent *event) override;
 
 private:
 	ProjectHost *m_host;
@@ -181,6 +190,12 @@ private:
 	// copies sources (from outside the project) into targetDir, or by kind
 	// when routeByKind (dropped or added on empty space)
 	void copyIntoProject(const QStringList &sources, const QString &targetDir, bool routeByKind);
+	// items of the project dragged onto targetDir (ProjectTreeModel's MoveHandler)
+	void moveIntoFolder(const QStringList &sources, const QString &targetDir);
+	// a drag from another program over the tree; true when it was handled
+	bool dropFromOutside(QObject *watched, QEvent *event);
+	// the project folder a drag from another program carries, or ""
+	static QString droppedProject(const QMimeData *mime);
 	// where a file added on empty space goes: pictures and sounds to the
 	// assets folder, programs to modules, .md to docs, the rest to the root
 	QString folderForKind(const QString &file) const;
