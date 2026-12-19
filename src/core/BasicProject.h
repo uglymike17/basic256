@@ -81,6 +81,8 @@ public:
 	// absPath canonicalised as far as the file system allows: a file that does
 	// not exist yet (a Save As target) is resolved through its folder.
 	static QString canonical(const QString &absPath);
+	// a and b name the same file: canonical paths, the platform's case rule
+	static bool samePath(const QString &a, const QString &b);
 
 private:
 	BasicProject() = default;

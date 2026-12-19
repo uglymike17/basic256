@@ -47,6 +47,7 @@
 #include "CodeCompleter.h"
 #include "CodeHinter.h"
 #include "ProgramDiagnostics.h"
+#include "BasicProject.h"
 
 extern int guiState;
 
@@ -97,11 +98,10 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
     }
 
     // what the program defines, for completion and hints; INCLUDEs are
-    // looked for in the folder of the saved file
+    // looked for in the folder of the saved file -- or, for a file of the
+    // active project, from the project root, as a run of the project does
     symbols = new ProgramSymbols(document(), this);
-    symbols->setFolderProvider([this]() {
-        return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
-    });
+    symbols->setFolderProvider([this]() { return includeFolder(); });
 
     // the completion list, only where the program can be edited
     if (guiState != GUISTATEAPP) {
@@ -117,9 +117,7 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
         diagnostics = new ProgramDiagnostics(document(), symbols, this);
         // the parser's tables belong to a running or paused program
         diagnostics->setCompileAllowed([this]() { return runState == RUNSTATESTOP; });
-        diagnostics->setFolderProvider([this]() {
-            return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
-        });
+        diagnostics->setFolderProvider([this]() { return includeFolder(); });
         diagnostics->setSourceProvider([this]() { return filename; });
         // a line is not marked while it is being typed - "circle 10," is
         // not finished yet - only once the cursor has left it
@@ -139,6 +137,12 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
     }
 }
 
+
+QString BasicEdit::includeFolder() const {
+    const BasicProject *project = BasicProject::active();
+    if (project && !filename.isEmpty() && project->contains(filename)) return project->root();
+    return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
+}
 
 bool BasicEdit::hideDiagnostic(int line) const {
     return editingLine >= 0 && line - 1 == editingLine && textCursor().blockNumber() == editingLine;

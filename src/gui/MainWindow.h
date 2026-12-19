@@ -67,6 +67,8 @@ public:
     void dropEvent(QDropEvent *event);
     void dragEnterEvent(QDragEnterEvent *event);
     bool loadFile(QString);
+    // the open tab editing file (canonical compare), or null
+    BasicEdit *editorForFile(const QString &file) const;
 #ifdef Q_OS_WASM
     void loadFileContent(QString fileName, const QByteArray &content);
     void hidePlayerChrome();

@@ -131,6 +131,8 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 		// cursor leaves it; -1 = none
 		int editingLine = -1;
 		bool hideDiagnostic(int line) const;
+		// the folder this program's INCLUDEs are found from
+		QString includeFolder() const;
 		// the breakpoint is one bit of the block's user state, which the
 		// syntax highlighter shares (EditSyntaxHighlighter::BlockState)
 		static bool hasBreakPoint(const QTextBlock &block);

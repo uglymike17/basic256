@@ -93,6 +93,11 @@ QString BasicProject::canonical(const QString &absPath) {
 	return QDir::cleanPath(fi.absoluteFilePath());
 }
 
+bool BasicProject::samePath(const QString &a, const QString &b) {
+	if (a.isEmpty() || b.isEmpty()) return false;
+	return canonical(a).compare(canonical(b), cs) == 0;
+}
+
 std::unique_ptr<BasicProject> BasicProject::load(const QString &folderOrManifest,
                                                  QString *error, QStringList *warnings) {
 	QString dummy;
