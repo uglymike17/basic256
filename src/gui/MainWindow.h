@@ -88,6 +88,8 @@ public:
     // Tabs that are not part of the project stay open.
     void closeProject(std::function<void(bool closed)> onDone);
     bool isProjectFile(BasicEdit *e) const;     // e->filename is inside the open project
+    // File > Set as Project Main File, for the current tab
+    void setCurrentAsProjectMain();
     const BasicProject *project() const { return m_project.get(); }
 #endif
     // the open tab editing file (canonical compare), or null
@@ -126,6 +128,12 @@ public:
     QAction * filemenu_exit_act;
     QAction * filemenu_close_act;
     QAction * filemenu_closeall_act;
+    // project items: desktop only, so null in the browser build
+    QAction * filemenu_newproject_act = nullptr;
+    QAction * filemenu_openproject_act = nullptr;
+    QAction * filemenu_saveproject_act = nullptr;
+    QAction * filemenu_closeproject_act = nullptr;
+    QAction * filemenu_setmain_act = nullptr;
 
     // recent files submenu
     QAction * recentfiles_act[SETTINGSGROUPHISTN];
@@ -175,6 +183,7 @@ public:
 	// run menu
 	QMenu *runmenu;
 	QAction * runact;
+	QAction * runcurrentact = nullptr;	// Run Current File: only while a project is open
 	QAction * debugact;
 	QAction * stepact;
 	QAction * stepoveract;
@@ -257,6 +266,9 @@ private:
     bool activateProject(std::unique_ptr<BasicProject> project, const QStringList &warnings);
     void finishCloseProject();
 #endif
+    // enable/show the project menu items for the open project, the current
+    // tab and the run state (no-op in the browser build)
+    void updateProjectActions();
     // loadFile() without the project check: opens s as a program
     bool loadProgramFile(QString s);
     // Set just before calling qApp->quit() from closeEvent()'s async completion
