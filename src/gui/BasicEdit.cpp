@@ -325,7 +325,10 @@ void BasicEdit::saveFile(bool overwrite) {
 	}
 	if (filename == "") {
         emit(setCurrentEditorTab(this)); //activate editor window
-        QString chosen = QFileDialog::getSaveFileName(this, tr("Save file as"), title+".kbs", tr("BASIC-256 File ") + "(*.kbs);;" + tr("Any File ")  + "(*.*)");
+        QString start = title + ".kbs";
+        const QString dir = defaultSaveDir ? defaultSaveDir() : QString();
+        if (!dir.isEmpty()) start = dir + "/" + start;
+        QString chosen = QFileDialog::getSaveFileName(this, tr("Save file as"), start, tr("BASIC-256 File ") + "(*.kbs);;" + tr("Any File ")  + "(*.*)");
 		if (isInExamples(chosen)) {
 			warnExamplesReadOnly();
 			return;
@@ -421,11 +424,16 @@ BasicEdit::saveAsProgram() {
     saveFile(false);
 #else
     // Start where the program came from, its name filled in. An untitled
-    // program starts in the working directory, and so does an example,
-    // because the Examples folder is not written to.
+    // program starts in defaultSaveDir() when that gives a folder (an open
+    // project's Modules), otherwise in the working directory -- and so does
+    // an example, because the Examples folder is not written to.
     QString start = ".";
     if (isInExamples(filename)) start = QFileInfo(filename).fileName();
     else if (filename != "") start = filename;
+    else if (defaultSaveDir) {
+        const QString dir = defaultSaveDir();
+        if (!dir.isEmpty()) start = dir;
+    }
     QString tempfilename = QFileDialog::getSaveFileName(this, tr("Save file as"), start, tr("BASIC-256 File ")+ "(*.kbs);;" + tr("Any File ")+ "(*.*)");
     if (isInExamples(tempfilename)) {
         warnExamplesReadOnly();

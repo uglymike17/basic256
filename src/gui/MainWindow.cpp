@@ -1208,10 +1208,10 @@ void MainWindow::setRunState(int state) {
             }else if(state==RUNSTATERUN){
                 editwintabs->setTabIcon(i, basicIcons->runIcon);
             }else{
-                editwintabs->setTabIcon(i, basicIcons->documentIcon);
+                editwintabs->setTabIcon(i, tabIconFor((BasicEdit*)editwintabs->widget(i)));
             }
         }else{
-            editwintabs->setTabIcon(i, basicIcons->documentIcon);
+            editwintabs->setTabIcon(i, tabIconFor((BasicEdit*)editwintabs->widget(i)));
         }
     }
 
@@ -1551,6 +1551,9 @@ void MainWindow::updateWindowTitle(BasicEdit* editor) {
         int i=editwintabs->indexOf((QWidget *)editor);
         if(i>=0){
             editwintabs->setTabText(i,tabTitle);
+            // the title changes on Save As too, which can move a file into
+            // or out of the project
+            decorateTab(i);
             if(i==editwintabs->currentIndex()) {
                 QString title = tabTitle;
                 // a project file also names its project, after an em dash:
@@ -1625,6 +1628,39 @@ void MainWindow::updateProjectActions() {
     runcurrentact->setVisible(open && guiState == GUISTATENORMAL);
     runcurrentact->setEnabled(runState == RUNSTATESTOP && editwin != NULL);
 #endif
+}
+
+QIcon MainWindow::tabIconFor(BasicEdit *e) const {
+#ifndef Q_OS_WASM
+    if (isProjectFile(e)) {
+        return BasicProject::samePath(e->filename, m_project->mainFile())
+            ? basicIcons->projectMainIcon : basicIcons->projectFileIcon;
+    }
+#else
+    (void)e;
+#endif
+    return basicIcons->documentIcon;
+}
+
+void MainWindow::decorateTab(int i) {
+    BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+    if (!e) return;
+    // A project file's tooltip is its path in the project (Modules/physics.kbs):
+    // two modules may share a file name in different folders, and the tab
+    // only has room for the name. Other tabs keep no tooltip, as before.
+    QString tip;
+#ifndef Q_OS_WASM
+    if (isProjectFile(e)) tip = m_project->relative(e->filename);
+#endif
+    editwintabs->setTabToolTip(i, tip);
+    // while a program runs, the current tab shows the run or debug icon
+    // (setRunState); it gets its own icon back when the run stops
+    if (runState == RUNSTATESTOP || i != editwintabs->currentIndex())
+        editwintabs->setTabIcon(i, tabIconFor(e));
+}
+
+void MainWindow::updateTabDecorations() {
+    for (int i = 0; i < editwintabs->count(); i++) decorateTab(i);
 }
 
 void MainWindow::closeEditorTab(int tab){
@@ -1706,6 +1742,19 @@ BasicEdit* MainWindow::newEditor(QString title){
             if(fileSystemWatcher) QObject::connect(fileSystemWatcher, SIGNAL(fileChanged(QString)), editor, SLOT(fileChangedOnDiskSlot(QString)) );
         }
     }
+#ifndef Q_OS_WASM
+    // While a project is open, a program saved for the first time is most
+    // likely a new module of it: start the save dialog in the project's
+    // Modules folder, making it if the project has none yet. Asked at save
+    // time rather than set once here, so a tab made before the project was
+    // opened (or after it was closed) gets the right answer too.
+    editor->defaultSaveDir = [this]() -> QString {
+        if (!m_project) return QString();
+        const QString dir = m_project->folder(QStringLiteral("modules"));
+        QDir().mkpath(dir);
+        return QFileInfo(dir).isDir() ? dir : m_project->root();
+    };
+#endif
 #ifdef Q_OS_WASM
     // Every tab is made here, so this one connection covers the whole session.
     // It is harmless before enableWasmSessionAutosave() has run: the slot finds
@@ -2133,6 +2182,7 @@ bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QS
     // push the user's own projects off it.
     if (guiState == GUISTATENORMAL) addProjectToRecentList(m_project->manifestPath());
     updateProjectActions();
+    updateTabDecorations();
     if (!warnings.isEmpty()) {
         if (guiState == GUISTATESILENT) {
             for (const QString &w : std::as_const(warnings))
@@ -2314,16 +2364,55 @@ void MainWindow::closeProject(std::function<void(bool closed)> onDone) {
 void MainWindow::setCurrentAsProjectMain() {
     BasicEdit *e = editwin;
     if (!isProjectFile(e)) return;
-    m_project->setManifestValue(QStringLiteral("main"), m_project->relative(e->filename));
+    setProjectMain(e->filename, tr("Set as Project Main File"));
+}
+
+bool MainWindow::setProjectMain(const QString &absPath, const QString &what) {
+    if (!m_project) return false;
+    m_project->setManifestValue(QStringLiteral("main"), m_project->relative(absPath));
     // saved at once: there is no other moment the user would expect a change
     // to project.json to be written
     QString saveError;
-    if (!m_project->save(&saveError)) {
-        QMessageBox::warning(this, tr("Set as Project Main File"), saveError, QMessageBox::Ok, QMessageBox::Ok);
+    const bool saved = m_project->save(&saveError);
+    if (!saved) {
+        QMessageBox::warning(this, what, saveError, QMessageBox::Ok, QMessageBox::Ok);
     } else {
         updateStatusBar(tr("%1 is now the project's main file.").arg(m_project->mainRelative()));
     }
     updateProjectActions();
+    updateTabDecorations();
+    return saved;
+}
+
+void MainWindow::askForNewProjectMain(std::function<void(bool chosen)> onDone) {
+    if (!m_project) { onDone(false); return; }
+    // Non-modal, like every question here (WASM RULE 2 is the reason the
+    // pattern exists; Projects are desktop only, but the IDE keeps one way
+    // of asking).
+    QMessageBox *msgBox = new QMessageBox(QMessageBox::Question, tr("Run"),
+        tr("The project's main file '%1' was not found. Choose a new main file?").arg(m_project->mainRelative()),
+        QMessageBox::Yes | QMessageBox::No, this);
+    msgBox->setDefaultButton(QMessageBox::Yes);
+    msgBox->setAttribute(Qt::WA_DeleteOnClose);
+    QObject::connect(msgBox, &QMessageBox::finished, this, [this, onDone](int answer) {
+        if (answer != QMessageBox::Yes || !m_project) { onDone(false); return; }
+        const QString chosen = QFileDialog::getOpenFileName(this, tr("Choose the project's main file"),
+            m_project->root(), tr("BASIC-256 file ") + "(*.kbs)");
+        if (chosen.isEmpty()) { onDone(false); return; }
+        // The dialog cannot be kept inside the project folder, so check the
+        // choice instead: main is a path relative to the project root.
+        if (!m_project || !m_project->contains(chosen) || !chosen.endsWith(QLatin1String(".kbs"), Qt::CaseInsensitive)
+                || !BasicProject::isValidRelativePath(m_project->relative(chosen))) {
+            QMessageBox::warning(this, tr("Run"),
+                tr("The main file must be a .kbs file inside the project folder."), QMessageBox::Ok, QMessageBox::Ok);
+            onDone(false);
+            return;
+        }
+        onDone(setProjectMain(chosen, tr("Run")));
+    });
+    // open() forces window-modal; application-modal as for the other questions
+    msgBox->setWindowModality(Qt::ApplicationModal);
+    msgBox->show();
 }
 
 void MainWindow::finishCloseProject() {
@@ -2346,6 +2435,7 @@ void MainWindow::finishCloseProject() {
     BasicProject::setActive(nullptr);
     m_project.reset();
     updateProjectActions();
+    updateTabDecorations();
     if (editwintabs->count() == 0) {
         if (!m_replacingProject) newProgram();
     } else if (editwin) {
@@ -2434,7 +2524,7 @@ bool MainWindow::loadProgramFile(QString s) {
                         //add tab and make it active
                         if(!replaceEmptyDoc){
                             int i = editwintabs->addTab(neweditor, neweditor->title);
-                            editwintabs->setTabIcon(i, basicIcons->documentIcon);
+                            editwintabs->setTabIcon(i, tabIconFor(neweditor));
                             editwintabs->setCurrentIndex(i);
                         }else{
                             neweditor->updateTitle();

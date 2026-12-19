@@ -60,6 +60,9 @@ public:
     QIcon zoomInIcon;
     QIcon zoomOutIcon;
     QIcon closeIcon;
+    // editor tabs of an open project: its main file, and its other files
+    QIcon projectMainIcon;
+    QIcon projectFileIcon;
 
 };
 

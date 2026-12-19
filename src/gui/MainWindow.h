@@ -91,6 +91,13 @@ public:
     bool isProjectFile(BasicEdit *e) const;     // e->filename is inside the open project
     // File > Set as Project Main File, for the current tab
     void setCurrentAsProjectMain();
+    // make absPath (a .kbs inside the project) the main file and save
+    // project.json at once; false, after saying why, if that failed
+    bool setProjectMain(const QString &absPath, const QString &what);
+    // Run found the project's main file gone (and no tab holding it): ask
+    // whether to choose another .kbs of the project as main; onDone(true)
+    // once a new main is set and saved
+    void askForNewProjectMain(std::function<void(bool chosen)> onDone);
     // File > Recent Projects: ProjectHistory/0.. hold project.json paths,
     // newest first; the menu is rebuilt from them each time it opens
     void updateRecentProjects();
@@ -278,6 +285,11 @@ private:
     // enable/show the project menu items for the open project, the current
     // tab and the run state (no-op in the browser build)
     void updateProjectActions();
+    // the tab's icon and tooltip, which show whether the file is the open
+    // project's main, another file of it, or not in it
+    QIcon tabIconFor(BasicEdit *e) const;
+    void decorateTab(int i);
+    void updateTabDecorations();
     // loadFile() without the project check: opens s as a program
     bool loadProgramFile(QString s);
     // Set just before calling qApp->quit() from closeEvent()'s async completion
