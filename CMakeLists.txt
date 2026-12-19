@@ -134,6 +134,7 @@ set(HEADERS_CORE
 
 # src/gui = everything QtWidgets
 set(SOURCES_GUI
+    src/gui/AssetPreview.cpp
     src/gui/BasicDock.cpp
     src/gui/BasicEdit.cpp
     src/gui/BasicGraph.cpp
@@ -166,6 +167,7 @@ set(SOURCES_GUI
 )
 
 set(HEADERS_GUI
+    src/gui/AssetPreview.h
     src/gui/BasicDock.h
     src/gui/BasicEdit.h
     src/gui/BasicGraph.h

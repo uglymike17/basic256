@@ -91,6 +91,15 @@ void ProjectTreeModel::setMainFile(const QString &absPath) {
 	refreshPaths(changed);
 }
 
+void ProjectTreeModel::setPlayingFile(const QString &absPath) {
+	const QString k = key(absPath);
+	if (k == m_playingKey) return;
+	const QStringList changed = { m_playingPath, absPath };
+	m_playingKey = k;
+	m_playingPath = absPath;
+	refreshPaths(changed);
+}
+
 void ProjectTreeModel::setModifiedFiles(const QSet<QString> &absPaths) {
 	QHash<QString, QString> now;		// key -> path
 	for (const QString &p : absPaths) now.insert(key(p), p);
@@ -169,7 +178,10 @@ QVariant ProjectTreeModel::data(const QModelIndex &index, int role) const {
 			switch (ProjectFileOps::kindOf(path)) {
 				case ProjectFileOps::Kind::Program: return basicIcons->documentIcon;
 				case ProjectFileOps::Kind::Image: return basicIcons->previewIcon;
-				case ProjectFileOps::Kind::Sound: return style->standardIcon(QStyle::SP_MediaVolume);
+				case ProjectFileOps::Kind::Sound:
+					// while it plays, the icon says how to stop it
+					return style->standardIcon(!m_playingKey.isEmpty() && k == m_playingKey
+						? QStyle::SP_MediaStop : QStyle::SP_MediaVolume);
 				default: return m_iconProvider.icon(QFileInfo(path));
 			}
 		}

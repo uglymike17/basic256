@@ -193,6 +193,7 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     projwin_dock->setWindowTitle(QObject::tr("Project"));
     projwin_dock->setMinimumWidth(160);
     QObject::connect(projwin, &ProjectWin::titleChanged, projwin_dock, &QDockWidget::setWindowTitle);
+    QObject::connect(projwin, &ProjectWin::statusMessage, this, &MainWindow::updateStatusBar);
 
     setCentralWidget(editwintabs);
     addDockWidget(Qt::RightDockWidgetArea, outwin_dock);

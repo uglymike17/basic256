@@ -24,9 +24,13 @@
 #include <QStringList>
 #include <QWidget>
 
+class AssetPreview;
 class BasicProject;
 class ProjectTreeModel;
+class QAction;
+class QAudioOutput;
 class QLabel;
+class QMediaPlayer;
 class QPushButton;
 class QStackedWidget;
 class QTreeView;
@@ -88,9 +92,15 @@ public:
 signals:
 	// the dock's title: "Project", or "Project — MyGame"
 	void titleChanged(const QString &title);
+	// for the status bar: a sound that plays, or could not be played
+	void statusMessage(const QString &message);
 
 public slots:
 	void setRunState(int state);					// connected to MainWindow::setEditorRunState
+
+protected:
+	// the tree's own keys (Enter, Ctrl+C, F2, Del) -- see the constructor
+	bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
 	ProjectHost *m_host;
@@ -103,6 +113,20 @@ private:
 	QSet<QString> m_pendingExpand;		// relative paths
 	bool m_pendingTopLevel = false;
 	QString m_pendingCurrent;
+
+	AssetPreview *m_preview = nullptr;		// made the first time a picture is opened
+	QMediaPlayer *m_player = nullptr;		// the same for a sound
+	QAudioOutput *m_audio = nullptr;
+	QString m_playing;						// the sound playing, or ""
+
+	// The tree's menu items. They act on the selected items; with nothing
+	// selected (a right click on empty space), on the project folder.
+	QAction *m_actOpen;
+	QAction *m_actOpenSystem;
+	QAction *m_actShowIn;
+	QAction *m_actInsertPath;
+	QAction *m_actCopyPath;
+	QAction *m_actSetMain;
 
 	QStackedWidget *m_stack;
 	QWidget *m_emptyPage;
@@ -117,6 +141,20 @@ private:
 	// which a double-click does by itself)
 	void activate(const QModelIndex &index, bool fromKeyboard);
 	void updateEnabled();
+	// the selected rows' paths; none = the project folder itself
+	QStringList selectedPaths() const;
+	QString relativePath(const QString &absPath) const;
+	void showContextMenu(const QPoint &pos);
+	// Open, by what the file is: a tab, the preview, the sound, or the
+	// program the system opens it with
+	void openPath(const QString &path);
+	void openWithSystem(const QString &path);
+	void showInFileManager(const QString &path);
+	void previewImage(const QString &path);
+	void toggleSound(const QString &path);
+	void stopSound();
+	void copyRelativePaths();
+	void insertPaths();
 	void applyPending();
 	void collectExpanded(const QModelIndex &parent, QStringList *out) const;
 };

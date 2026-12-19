@@ -55,6 +55,7 @@ public:
 	// system applies (BasicProject::caseInsensitiveFs()).
 	void setMainFile(const QString &absPath);				// bold, the home icon
 	void setModifiedFiles(const QSet<QString> &absPaths);	// "  ●": unsaved in a tab
+	void setPlayingFile(const QString &absPath);			// a stop icon while it plays; "" = none
 
 	QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
@@ -73,6 +74,7 @@ private:
 	QCollator m_collator;
 	QFileIconProvider m_iconProvider;
 	QString m_mainKey, m_mainPath;
+	QString m_playingKey, m_playingPath;
 	QHash<QString, QString> m_modified;		// key() -> the path given
 
 	// a path as the file system compares it: lower case where case is ignored
