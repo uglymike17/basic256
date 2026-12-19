@@ -146,6 +146,65 @@
     </message>
 </context>
 <context>
+    <name>Error</name>
+    <message>
+        <source>Image format not supported by this installation</source>
+        <translation>Formato de imagem não suportado por esta instalação</translation>
+    </message>
+    <message>
+        <source>Animated image is too large to load (its frames need more than 256 MB)</source>
+        <translation>A imagem animada é demasiado grande para carregar (os seus fotogramas precisam de mais de 256 MB)</translation>
+    </message>
+    <message>
+        <source>Sprite frame number out of range</source>
+        <translation>Número de fotograma do sprite fora do intervalo</translation>
+    </message>
+    <message>
+        <source>SPRITEPLAY loops must be -1 or more and its mode 0, 1 or 2</source>
+        <translation>Em SPRITEPLAY as repetições têm de ser -1 ou mais e o modo 0, 1 ou 2</translation>
+    </message>
+    <message>
+        <source>Sprite speed must be greater than zero</source>
+        <translation>A velocidade do sprite tem de ser maior que zero</translation>
+    </message>
+    <message>
+        <source>No GIF recording is open (GIFBEGIN starts one)</source>
+        <translation>Não há nenhuma gravação GIF aberta (GIFBEGIN inicia uma)</translation>
+    </message>
+    <message>
+        <source>A GIF recording is already open (GIFEND finishes it)</source>
+        <translation>Já há uma gravação GIF aberta (GIFEND termina-a)</translation>
+    </message>
+    <message>
+        <source>GIF delay must be from 1 to 65535 hundredths of a second</source>
+        <translation>O atraso do GIF tem de ser de 1 a 65535 centésimos de segundo</translation>
+    </message>
+    <message>
+        <source>GIF loops must be from 0 to 65535</source>
+        <translation>As repetições do GIF têm de ser de 0 a 65535</translation>
+    </message>
+    <message>
+        <source>Unable to create the GIF file</source>
+        <translation>Não foi possível criar o ficheiro GIF</translation>
+    </message>
+    <message>
+        <source>Unable to write the GIF file</source>
+        <translation>Não foi possível escrever o ficheiro GIF</translation>
+    </message>
+    <message>
+        <source>Graphics size changed during GIF recording</source>
+        <translation>O tamanho dos gráficos mudou durante a gravação GIF</translation>
+    </message>
+    <message>
+        <source>A GIF recording can hold at most 3000 frames</source>
+        <translation>Uma gravação GIF pode ter no máximo 3000 fotogramas</translation>
+    </message>
+    <message>
+        <source>GIF recording has no frames (GIFFRAME adds one)</source>
+        <translation>A gravação GIF não tem fotogramas (GIFFRAME acrescenta um)</translation>
+    </message>
+</context>
+<context>
     <name>Interpreter</name>
     <message>
         <location filename="../Interpreter.cpp" line="143"/>
@@ -657,6 +716,10 @@
     <message>
         <source>The letter case of the include file name differs from the file on disk; this program will fail on Linux, Raspberry Pi and in the browser</source>
         <translation>As maiúsculas e minúsculas do nome do ficheiro incluído são diferentes das do ficheiro no disco; este programa vai falhar no Linux, no Raspberry Pi e no navegador</translation>
+    </message>
+    <message>
+        <source>The GIF file %1 could not be written.</source>
+        <translation>Não foi possível escrever o ficheiro GIF %1.</translation>
     </message>
 </context>
 <context>
