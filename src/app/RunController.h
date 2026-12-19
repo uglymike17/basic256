@@ -143,6 +143,13 @@ class RunController : public QObject
   // the IDE): the user is asked for a new main instead of getting a compile
   // error, and the run starts again once one is chosen
   bool projectMainMissing(bool forceCurrentFile) const;
+  // Before Run/Debug of a project in the full IDE: with the preference
+  // "Save project files automatically before Run" on (the default), save the
+  // project first -- false if that failed, and the run must not start.
+  bool saveProjectBeforeRun();
+  // With it off: say which unsaved tabs the run does not see, since a run
+  // reads its included files from disk
+  void noteUnsavedProjectFiles(const RunTarget &target);
   // false while the run's editor is not showing the code being run (a project
   // run of a main that has no tab): its breakpoints are not the run's
   bool currentEditorShowsCode = true;
