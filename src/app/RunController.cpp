@@ -437,7 +437,7 @@ RunController::executeSystem(QString text) {
 
 
 RunController::RunTarget
-RunController::resolveRunTarget(BasicEdit *current) {
+RunController::resolveRunTarget(BasicEdit *current, bool forceCurrentFile) {
 	RunTarget t;
 	t.editor = current;
 	t.editorShowsCode = true;
@@ -456,6 +456,11 @@ RunController::resolveRunTarget(BasicEdit *current) {
 	// as the program root, so the whole project may be read without asking.
 	t.projectMode = true;
 	t.folder = project->root();
+	if (forceCurrentFile) {
+		// a module tried on its own: its own text and name, but the project's
+		// folder and INCLUDE search, so its paths mean what they do in a run
+		return t;
+	}
 	t.sourceFile = project->mainFile();
 	t.title = project->name();
 	BasicEdit *mainEditor = mainwin->editorForFile(project->mainFile());
@@ -614,6 +619,16 @@ RunController::pauseRun() {
 
 void
 RunController::startRun() {
+	runProgram(false);
+}
+
+void
+RunController::startRunCurrentFile() {
+	runProgram(true);
+}
+
+void
+RunController::runProgram(bool forceCurrentFile) {
 	if (i->isStopped()) {
 		mainwin->setRunState(RUNSTATERUN);
 		// ensure that there is a valid editor selected
@@ -622,7 +637,7 @@ RunController::startRun() {
 			stopRunFinalized(false);
 			return;
 		}
-		const RunTarget target = resolveRunTarget(editwin);
+		const RunTarget target = resolveRunTarget(editwin, forceCurrentFile);
 		connectRunEditor(target);
 
 		i->debugMode = 0;

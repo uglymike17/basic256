@@ -72,6 +72,9 @@ class RunController : public QObject
   void showEditorForDebug();
   void pauseRun();
   void startRun();
+  // Run > Run Current File: in a project, the tab in front rather than main,
+  // still from the project root with project INCLUDE rules
+  void startRunCurrentFile();
   void stopRun();				// user pressed the stop button
   void stopRunFinalized(bool ok);		// called when interperter finally finished stoprun and pass if there was an error or not
   void stepThrough();
@@ -128,7 +131,10 @@ class RunController : public QObject
     bool projectMode;
     QString error;         // set when there is nothing to run (main unreadable)
   };
-  RunTarget resolveRunTarget(BasicEdit *current);
+  // forceCurrentFile (Run Current File): in project mode run current itself,
+  // still from the project root and with project INCLUDE rules
+  RunTarget resolveRunTarget(BasicEdit *current, bool forceCurrentFile = false);
+  void runProgram(bool forceCurrentFile);
   // compile what target names; false (and the run stopped) on any error
   bool compileTarget(const RunTarget &target);
   void connectRunEditor(const RunTarget &target);

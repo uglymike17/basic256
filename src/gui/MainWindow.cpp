@@ -197,8 +197,15 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     filemenu = menuBar()->addMenu(QObject::tr("&File"));
     filemenu_new_act = filemenu->addAction(basicIcons->newIcon, QObject::tr("&New"));
     filemenu_new_act->setShortcuts(QKeySequence::keyBindings(QKeySequence::New));
+#ifndef Q_OS_WASM
+    filemenu_newproject_act = filemenu->addAction(basicIcons->newIcon, QObject::tr("New Pro&ject..."));
+    filemenu_newproject_act->setShortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_N);
+#endif
     filemenu_open_act = filemenu->addAction(basicIcons->openIcon, QObject::tr("&Open..."));
     filemenu_open_act->setShortcuts(QKeySequence::keyBindings(QKeySequence::Open));
+#ifndef Q_OS_WASM
+    filemenu_openproject_act = filemenu->addAction(basicIcons->openIcon, QObject::tr("Open Projec&t..."));
+#endif
     // Open Example: on WASM the programs are read from Qt resources; on desktop
     // they live on disk relative to the executable. Either way the item earns
     // its place -- inside an AppImage the bundled Examples/ sits at an ephemeral
@@ -223,10 +230,21 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     filemenu_saveas_act = filemenu->addAction(basicIcons->saveAsIcon, QObject::tr("Save &As..."));
     filemenu_saveas_act->setShortcuts(QKeySequence::keyBindings(QKeySequence::SaveAs));
     filemenu_saveall_act = filemenu->addAction(basicIcons->saveAllIcon, QObject::tr("Save All"));
+#ifndef Q_OS_WASM
+    // No shortcut: Ctrl+Shift+S is already Save As on Linux and macOS
+    // (QKeySequence::SaveAs)
+    filemenu_saveproject_act = filemenu->addAction(basicIcons->saveAllIcon, QObject::tr("Sa&ve Project"));
+#endif
     filemenu->addSeparator();
     filemenu_close_act = filemenu->addAction(QObject::tr("Close"));
     filemenu_close_act->setShortcuts(QKeySequence::keyBindings(QKeySequence::Close));
     filemenu_closeall_act = filemenu->addAction(QObject::tr("Close All"));
+#ifndef Q_OS_WASM
+    filemenu_closeproject_act = filemenu->addAction(QObject::tr("C&lose Project"));
+    // the editor tabs have no context menu, so this lives here, with the
+    // other project items
+    filemenu_setmain_act = filemenu->addAction(QObject::tr("Set as Project &Main File"));
+#endif
     filemenu->addSeparator();
     filemenu_print_act = filemenu->addAction(basicIcons->printIcon, QObject::tr("&Print..."));
     filemenu_print_act->setShortcuts(QKeySequence::keyBindings(QKeySequence::Print));
@@ -384,6 +402,13 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     runmenu = menuBar()->addMenu(QObject::tr("&Run"));
     runact = runmenu->addAction(basicIcons->runIcon, QObject::tr("&Run"));
     runact->setShortcut(Qt::Key_F5);
+#ifndef Q_OS_WASM
+    // a project's Run runs its main; this runs the file in front instead,
+    // still from the project folder. Ctrl+F5 is already Debug.
+    runcurrentact = runmenu->addAction(basicIcons->runIcon, QObject::tr("Run Current &File"));
+    runcurrentact->setShortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_F5);
+    runcurrentact->setVisible(false);
+#endif
     editmenu->addSeparator();
     debugact = runmenu->addAction(basicIcons->debugIcon, QObject::tr("&Debug"));
     debugact->setShortcut(Qt::CTRL | Qt::Key_F5);
@@ -536,6 +561,13 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     QObject::connect(graph_grid_visible_act, SIGNAL(toggled(bool)), graphwin, SLOT(slotGridLines(bool)));
 
     QObject::connect(runact, SIGNAL(triggered()), rc, SLOT(startRun()));
+#ifndef Q_OS_WASM
+    QObject::connect(runcurrentact, SIGNAL(triggered()), rc, SLOT(startRunCurrentFile()));
+    QObject::connect(filemenu_openproject_act, &QAction::triggered, this, [this]() { openProjectDialog(); });
+    QObject::connect(filemenu_saveproject_act, &QAction::triggered, this, [this]() { saveProject(); });
+    QObject::connect(filemenu_closeproject_act, &QAction::triggered, this, [this]() { closeProject([](bool) {}); });
+    QObject::connect(filemenu_setmain_act, &QAction::triggered, this, [this]() { setCurrentAsProjectMain(); });
+#endif
     QObject::connect(debugact, SIGNAL(triggered()), rc, SLOT(startDebug()));
     QObject::connect(stepact, SIGNAL(triggered()), rc, SLOT(stepThrough()));
     QObject::connect(bpact, SIGNAL(triggered()), rc, SLOT(stepBreakPoint()));
@@ -951,6 +983,11 @@ void MainWindow::configureGuiState() {
             recentfiles_act[i]->setVisible(false);
         }
         filemenu_recentfiles->menuAction()->setVisible(false);
+        // projects are opened from the command line in these modes, never from a menu
+        for (QAction *a : { filemenu_newproject_act, filemenu_openproject_act, filemenu_saveproject_act,
+                            filemenu_closeproject_act, filemenu_setmain_act }) {
+            if (a) a->setVisible(false);
+        }
     }
 
     // ── TIER 2: extra cleanup for app/graph/text modes (no IDE at all) ─────
@@ -1167,6 +1204,7 @@ void MainWindow::setRunState(int state) {
     filemenu_closeall_act->setEnabled(userCanInteractWithGUI && isEditorWindowActive);
     filemenu_print_act->setEnabled(userCanInteractWithGUI && isEditorWindowActive);
     recentfiles_empty_act->setEnabled(userCanInteractWithGUI);
+    updateProjectActions();
 
     // edit menu
     updateEditorButtons();
@@ -1543,6 +1581,26 @@ void MainWindow::currentEditorTabChanged(int tab){
     runact->setEnabled(val);
     debugact->setEnabled(val);
     clearbreakpointsact->setEnabled(editwin!=NULL && runState!=RUNSTATERUN);
+    updateProjectActions();
+}
+
+void MainWindow::updateProjectActions() {
+#ifndef Q_OS_WASM
+    if (!filemenu_newproject_act) return;
+    const bool stopped = (runState == RUNSTATESTOP && guiState == GUISTATENORMAL);
+    const bool open = (m_project != nullptr);
+    filemenu_newproject_act->setEnabled(stopped);
+    filemenu_openproject_act->setEnabled(stopped);
+    filemenu_saveproject_act->setEnabled(stopped && open);
+    filemenu_closeproject_act->setEnabled(stopped && open);
+    // a saved .kbs of the project that is not its main already
+    BasicEdit *e = editwin;
+    filemenu_setmain_act->setEnabled(stopped && isProjectFile(e)
+        && e->filename.endsWith(QLatin1String(".kbs"), Qt::CaseInsensitive)
+        && !BasicProject::samePath(e->filename, m_project->mainFile()));
+    runcurrentact->setVisible(open && guiState == GUISTATENORMAL);
+    runcurrentact->setEnabled(runState == RUNSTATESTOP && editwin != NULL);
+#endif
 }
 
 void MainWindow::closeEditorTab(int tab){
@@ -2046,6 +2104,7 @@ bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QS
     // project.json must open as a file, not as this project again
     const bool loaded = loadProgramFile(m_project->mainFile());
     if (editwintabs->count() == 0) newProgram();
+    updateProjectActions();
     if (!warnings.isEmpty()) {
         if (guiState == GUISTATESILENT) {
             for (const QString &w : std::as_const(warnings))
@@ -2148,6 +2207,21 @@ void MainWindow::closeProject(std::function<void(bool closed)> onDone) {
     msgBox->show();
 }
 
+void MainWindow::setCurrentAsProjectMain() {
+    BasicEdit *e = editwin;
+    if (!isProjectFile(e)) return;
+    m_project->setManifestValue(QStringLiteral("main"), m_project->relative(e->filename));
+    // saved at once: there is no other moment the user would expect a change
+    // to project.json to be written
+    QString saveError;
+    if (!m_project->save(&saveError)) {
+        QMessageBox::warning(this, tr("Set as Project Main File"), saveError, QMessageBox::Ok, QMessageBox::Ok);
+    } else {
+        updateStatusBar(tr("%1 is now the project's main file.").arg(m_project->mainRelative()));
+    }
+    updateProjectActions();
+}
+
 void MainWindow::finishCloseProject() {
     if (!m_project) return;
     // project.json only changes through Set as Project Main File, which saves
@@ -2167,6 +2241,7 @@ void MainWindow::finishCloseProject() {
     }
     BasicProject::setActive(nullptr);
     m_project.reset();
+    updateProjectActions();
     if (editwintabs->count() == 0) {
         if (!m_replacingProject) newProgram();
     } else if (editwin) {
