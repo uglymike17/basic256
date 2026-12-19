@@ -33,11 +33,14 @@ const BasicProject *BasicProject::s_active = nullptr;
 // Windows and macOS compare paths without regard to case -- the same rule
 // FileSecurity::isAllowed() uses for the program root, so that "is this file
 // in the project" and "may this file be used without asking" never disagree.
+bool BasicProject::caseInsensitiveFs() {
 #if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
-static const Qt::CaseSensitivity cs = Qt::CaseInsensitive;
+	return true;
 #else
-static const Qt::CaseSensitivity cs = Qt::CaseSensitive;
+	return false;
 #endif
+}
+static const Qt::CaseSensitivity cs = BasicProject::caseInsensitiveFs() ? Qt::CaseInsensitive : Qt::CaseSensitive;
 
 // The manifest must be called exactly project.json. Asking the file system
 // whether "project.json" exists is not enough on Windows and macOS, where

@@ -181,10 +181,28 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     varwin_dock->setWidget(varwin);
     varwin_dock->setWindowTitle(QObject::tr("Variable Watch"));
 
+    // Made in every mode, the browser's included, so nothing below needs an
+    // #ifdef for it; configureGuiState() and the WASM block below make sure
+    // it is never shown where projects cannot be opened.
+    projwin = new ProjectWin(this);
+    projwin->setObjectName( "projwin" );
+    projwin_dock = new BasicDock();
+    projwin_dock->setObjectName( "projwin_dock" );   // saveState()/restoreState() key
+    projwin_dock->setFeatures(QDockWidget::DockWidgetMovable | QDockWidget::DockWidgetFloatable | QDockWidget::DockWidgetClosable);
+    projwin_dock->setWidget(projwin);
+    projwin_dock->setWindowTitle(QObject::tr("Project"));
+    projwin_dock->setMinimumWidth(160);
+    QObject::connect(projwin, &ProjectWin::titleChanged, projwin_dock, &QDockWidget::setWindowTitle);
+
     setCentralWidget(editwintabs);
     addDockWidget(Qt::RightDockWidgetArea, outwin_dock);
     addDockWidget(Qt::RightDockWidgetArea, graphwin_dock);
     addDockWidget(Qt::LeftDockWidgetArea, varwin_dock);
+    // The first time: on the left, above Variable Watch, sharing its column
+    // (and so its width). After that restoreState() puts it where the user
+    // left it.
+    addDockWidget(Qt::LeftDockWidgetArea, projwin_dock);
+    splitDockWidget(projwin_dock, varwin_dock, Qt::Vertical);
     setContextMenuPolicy(Qt::NoContextMenu);
 
     rc = new RunController();
@@ -315,6 +333,17 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     graphwin_visible_act->setCheckable(true);
     graphwin_dock->setActionCheck(graphwin_visible_act);
     graphwin_visible_act->setChecked(SETTINGSGRAPHVISIBLEDEFAULT);
+
+    // No SETTINGS...VISIBLE key: the window comes and goes with the project
+    // (activateProject(), finishCloseProject()).
+    projwin_visible_act = viewmenu->addAction(QObject::tr("&Project Window"));
+    projwin_visible_act->setCheckable(true);
+    projwin_dock->setActionCheck(projwin_visible_act);
+    projwin_visible_act->setChecked(false);
+#ifdef Q_OS_WASM
+    // no folders to open in the browser, so no project to show
+    projwin_visible_act->setVisible(false);
+#endif
 
     varwin_visible_act = viewmenu->addAction(QObject::tr("&Variable Watch Window"));
     varwin_visible_act->setCheckable(true);
@@ -499,6 +528,11 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
         outwin_dock->setVisible(outwin_visible_act->isChecked());
         varwin_dock->setVisible(varwin_visible_act->isChecked());
     }
+    // Hidden at start up whatever restoreState() made of it: it is only ever
+    // shown by opening a project (or by the user, from the View menu), so a
+    // single-file user never meets an empty panel they did not ask for.
+    projwin_dock->setVisible(false);
+    projwin_visible_act->setChecked(false);
     main_toolbar->setVisible(main_toolbar_visible_act->isChecked());
     graphwin_widget->slotShowToolBar(graphwin_toolbar_visible_act->isChecked());
     outwin_widget->slotShowToolBar(outwin_toolbar_visible_act->isChecked());
@@ -550,6 +584,8 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
 	QObject::connect(outwin_toolbar_visible_act, SIGNAL(toggled(bool)), outwin_widget, SLOT(slotShowToolBar(const bool)));
 
 	QObject::connect(varwin_visible_act, SIGNAL(triggered(bool)), varwin_dock, SLOT(setVisible(bool)));
+	QObject::connect(projwin_visible_act, SIGNAL(triggered(bool)), projwin_dock, SLOT(setVisible(bool)));
+	QObject::connect(this, SIGNAL(setEditorRunState(int)), projwin, SLOT(setRunState(int)));
     QObject::connect(viewmenu_zoom_group, SIGNAL(triggered(QAction*)), this, SLOT(zoomGroupActionEvent(QAction*)));
     QObject::connect(viewmenu_theme_group, SIGNAL(triggered(QAction*)), this, SLOT(themeGroupActionEvent(QAction*)));
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
@@ -1000,6 +1036,9 @@ void MainWindow::configureGuiState() {
         replaceact->blockSignals(true);
         helpthis->blockSignals(true);
         varwin_visible_act->setVisible(false);
+        // a project run from the command line runs; it is not browsed
+        projwin_visible_act->setVisible(false);
+        projwin_dock->hide();
         for (int i = 0; i < SETTINGSGROUPHISTN; i++) {
             recentfiles_act[i]->setEnabled(false);
             recentfiles_act[i]->setVisible(false);
@@ -1443,6 +1482,7 @@ void MainWindow::applyEditorTheme() {
     }
     outwin->applyTheme();
     varwin->applyTheme();
+    projwin->applyTheme();
     waitCond->wakeAll();
     mymutex->unlock();
 }
@@ -2186,6 +2226,12 @@ bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QS
     // was open before.
     bool loaded = (guiState == GUISTATENORMAL) && restoreProjectSession();
     if (!loaded) loaded = loadProgramFile(m_project->mainFile());
+    projwin->setProject(m_project.get());
+    if (guiState == GUISTATENORMAL) {
+        // opening a project is what shows the Project window
+        projwin_dock->setVisible(true);
+        projwin_visible_act->setChecked(true);
+    }
     if (guiState == GUISTATENORMAL) {
         SETTINGS;
         settings.setValue(QStringLiteral(SETTINGSPROJECTSESSIONGROUP "/") + m_project->stateKey() + QStringLiteral("/lastOpened"),
@@ -2514,6 +2560,12 @@ void MainWindow::finishCloseProject() {
         editwintabs->removeTab(i);
         e->deleteLater();
     }
+    // This is where a close really happens (closeProject() can still be
+    // cancelled), so the Project window lets go of the project here, before
+    // the object goes, and is hidden with it.
+    projwin->setProject(nullptr);
+    projwin_dock->setVisible(false);
+    projwin_visible_act->setChecked(false);
     BasicProject::setActive(nullptr);
     m_project.reset();
     updateProjectActions();
@@ -2633,6 +2685,78 @@ bool MainWindow::loadProgramFile(QString s, bool confirmed) {
             }
         }
 return false;
+}
+
+// --- ProjectHost: what the Project window asks of the IDE --------------------
+
+bool MainWindow::canModifyFiles() const {
+    return runState == RUNSTATESTOP && guiState == GUISTATENORMAL;
+}
+
+void MainWindow::openInEditor(const QString &absPath) {
+#ifndef Q_OS_WASM
+    // loadProgramFile(), never loadFile(): the tree's project.json is a file
+    // to edit, not "open this project". confirmed: the tree only asks for
+    // programs and text files, so the "not a .kbs, load anyway?" questions
+    // would only be in the way.
+    if (canModifyFiles()) loadProgramFile(absPath, true);
+#else
+    (void)absPath;
+#endif
+}
+
+void MainWindow::insertAtCursor(const QString &text) {
+    BasicEdit *e = editwin;
+    if (!e || e->isReadOnly() || !canModifyFiles()) return;
+    // one edit block, so one Undo takes it out again
+    QTextCursor c = e->textCursor();
+    c.beginEditBlock();
+    c.insertText(text);
+    c.endEditBlock();
+    e->setTextCursor(c);
+    e->setFocus();
+}
+
+void MainWindow::setMainFile(const QString &absPath) {
+#ifndef Q_OS_WASM
+    if (canModifyFiles()) setProjectMain(absPath, tr("Set as Main File"));
+#else
+    (void)absPath;
+#endif
+}
+
+bool MainWindow::prepareFilesForChange(const QStringList &absPaths, bool willDelete) {
+    (void)absPaths;
+    (void)willDelete;
+    return canModifyFiles();
+}
+
+void MainWindow::filesMoved(const QHash<QString, QString> &oldToNew) {
+    (void)oldToNew;
+}
+
+void MainWindow::filesDeleted(const QStringList &absPaths) {
+    (void)absPaths;
+}
+
+void MainWindow::requestNewProject() {
+#ifndef Q_OS_WASM
+    if (canModifyFiles()) newProjectDialog();
+#endif
+}
+
+void MainWindow::requestOpenProject() {
+#ifndef Q_OS_WASM
+    if (canModifyFiles()) openProjectDialog();
+#endif
+}
+
+void MainWindow::requestOpenProject(const QString &folderOrManifest) {
+#ifndef Q_OS_WASM
+    if (canModifyFiles()) openProject(folderOrManifest);
+#else
+    (void)folderOrManifest;
+#endif
 }
 
 BasicEdit *MainWindow::editorForFile(const QString &file) const {
