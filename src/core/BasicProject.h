@@ -92,6 +92,9 @@ public:
 	// the template in :/templates/<templateId> and returns the new root, or ""
 	// with *error set -- having removed everything it made.
 	static QString nameProblem(const QString &name);
+	// CON, PRN, AUX, NUL, COM1-9 or LPT1-9 in any case: names Windows will
+	// not give a file or folder. baseName is the part before the first dot.
+	static bool isReservedName(const QString &baseName);
 	static QString create(const QString &parentDir, const QString &name,
 	                      const QString &templateId, QString *error);
 
