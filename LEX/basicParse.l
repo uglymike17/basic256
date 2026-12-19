@@ -34,6 +34,7 @@
 #include "basicParse.tab.h"
 #include "../src/core/CompileErrors.h"
 #include "../src/core/WordCodes.h"
+#include "../src/core/IncludeResolver.h"
 
 // Fix for MSVC unresolved external symbol strcasecmp
 #ifdef _MSC_VER
@@ -61,6 +62,7 @@ extern void addIntOp(int, int);
 extern void addOp(int);
 extern void addString(char*);
 extern void addStringOp(int, char*);
+extern void newParseWarning(int);
 
 
 extern int yyparse();
@@ -1498,48 +1500,41 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 
 	include_stack[numincludes] = YY_CURRENT_BUFFER;
 
-	yyin = fopen( filename, "r" );
-	if (!yyin) {
-		// check in the executable folder
-		char str[512];
-		int pathlen = snprintf(str, sizeof(str), "%s/%s", include_exec_path, filename);
-		if (pathlen >= 0 && (size_t) pathlen < sizeof(str)) {
-			yyin = fopen( str, "r" );
+	// Where the file is looked for -- the program's folder and the bundled
+	// module library, or in a project its root and modules folder -- is
+	// IncludeResolver's business (src/core/IncludeResolver.cpp). It hands back
+	// the name to store for file numbering and messages: as written for a
+	// single-file program, relative to the root in a project.
+	{
+		char *includekey = NULL;
+		int includeskip = 0;
+		int includecasewarn = 0;
+		// not straight into yyin: flex refills the current buffer from yyin, so a
+		// skipped include inside an included file must leave it alone
+		FILE *includefile = basic256_open_include(filename, include_exec_path, &includekey, &includeskip, &includecasewarn);
+		// raised here, while linenumber and filenumber still point at the INCLUDE line
+		if (includecasewarn) newParseWarning(COMPWARNING_INCLUDECASE);
+		if (includeskip) {
+			// already included in this compile (project include-once): nothing to
+			// read. The rest of the line has been eaten by this rule, so lexing
+			// just carries on with the newline after the INCLUDE.
+			free(includekey);
+			free(filename);
+			filename=NULL;
+			BEGIN(INITIAL);
+			break;
 		}
-		//fprintf(stderr, "real include %s\n", str);
-	}
-	if (!yyin) {
-		// check in the bundled module library, which ships next to the
-		// executable (see the packaging scripts and BASIC256.nsi). This lets a
-		// program pull in a shipped module by bare name -- e.g. include "math.kbs"
-		// -- from anywhere, not only when it sits beside the module file.
-		char str[512];
-		int pathlen = snprintf(str, sizeof(str), "%s/Modules/%s", include_exec_path, filename);
-		if (pathlen >= 0 && (size_t) pathlen < sizeof(str)) {
-			yyin = fopen( str, "r" );
-		}
-	}
-#ifdef __EMSCRIPTEN__
-	if (!yyin) {
-		// Browser build: there is no executable folder to be next to. Modules/
-		// is baked into the virtual filesystem at a fixed /Modules by the
-		// --embed-file link option (CMakeLists.txt, EMSCRIPTEN block), so look
-		// there by absolute path rather than trusting what applicationDirPath()
-		// reports under Emscripten. Keeps "include \"math.kbs\"" meaning the
-		// same thing in the browser as it does on the desktop.
-		char str[512];
-		int pathlen = snprintf(str, sizeof(str), "/Modules/%s", filename);
-		if (pathlen >= 0 && (size_t) pathlen < sizeof(str)) {
-			yyin = fopen( str, "r" );
-		}
-	}
-#endif
-	if ( ! yyin ) {
+		if ( ! includefile ) {
+			free(includekey);
 			BEGIN(INITIAL);
 			free(filename);
 			filename=NULL;
 			errorcode = COMPERR_INCLUDEFILE;
 			return -1;
+		}
+		yyin = includefile;
+		free(filename);
+		filename = includekey;
 	}
 
 	include_linenumber[numincludes] = linenumber;	// save last level's line number

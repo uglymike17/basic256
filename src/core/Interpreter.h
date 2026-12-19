@@ -187,7 +187,9 @@ class Interpreter : public QThread
 	public:
 		Interpreter(QLocale*, GraphicsBuffer*, BasicKeyboard*);
 		~Interpreter();
-		int compileProgram(char *);
+		// sourceFile: the absolute path of the program being compiled ("" for an
+		// unsaved one), which decides how its INCLUDEs are looked for
+		int compileProgram(char *, const QString &sourceFile = QString());
 		// the message for a COMPWARNING_* / COMPERR_* code (errorColumn: for syntax errors)
 		static QString compileWarningText(int warning);
 		static QString compileErrorText(int result, int errorColumn);

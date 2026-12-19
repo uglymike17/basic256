@@ -62,6 +62,9 @@ public:
 	void setCompileAllowed(std::function<bool()> allowed) { m_allowed = allowed; }
 	// the folder INCLUDEs are found in ("" = not saved yet)
 	void setFolderProvider(std::function<QString()> provider) { m_folderOf = provider; }
+	// the program's own file ("" = not saved yet), which decides whether its
+	// INCLUDEs are looked for the way a project run does
+	void setSourceProvider(std::function<QString()> provider) { m_sourceOf = provider; }
 
 	const QVector<Diagnostic> &diagnostics() const { return m_diagnostics; }
 	// the one covering column of line (1-based), or null
@@ -84,6 +87,7 @@ private:
 	QTimer m_timer;
 	std::function<bool()> m_allowed;
 	std::function<QString()> m_folderOf;
+	std::function<QString()> m_sourceOf;
 	QVector<Diagnostic> m_diagnostics;
 };
 

@@ -120,6 +120,7 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
         diagnostics->setFolderProvider([this]() {
             return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
         });
+        diagnostics->setSourceProvider([this]() { return filename; });
         // a line is not marked while it is being typed - "circle 10," is
         // not finished yet - only once the cursor has left it
         connect(this, &QPlainTextEdit::cursorPositionChanged, this, [this]() {

@@ -254,7 +254,8 @@ void ProgramDiagnostics::refresh() {
 	QVector<Diagnostic> found;
 	if (!text.trimmed().isEmpty()) {
 		const QString folder = m_folderOf ? m_folderOf() : QString();
-		found = CodeDiagnostics::fromCompile(ProgramCheck::compile(text, folder), lines);
+		const QString source = m_sourceOf ? m_sourceOf() : QString();
+		found = CodeDiagnostics::fromCompile(ProgramCheck::compile(text, folder, source), lines);
 		// the parser stops at its first error, so the name checks find the
 		// rest - but on a line the parser complains about, its word is enough
 		QSet<int> parserLines;
