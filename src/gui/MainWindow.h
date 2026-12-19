@@ -103,6 +103,12 @@ public:
     void updateRecentProjects();
     void addProjectToRecentList(const QString &manifestPath);
     void emptyRecentProjects();
+    // Projects/<stateKey>: the project's open tabs (in tab order, relative to
+    // the root, with their cursor positions), the active one and when it was
+    // last opened. Stored when the project or the IDE is closed, restored
+    // when it is opened; restore is false if no file could be opened.
+    void storeProjectSession();
+    bool restoreProjectSession();
     const BasicProject *project() const { return m_project.get(); }
 #endif
     // the open tab editing file (canonical compare), or null
@@ -291,7 +297,10 @@ private:
     void decorateTab(int i);
     void updateTabDecorations();
     // loadFile() without the project check: opens s as a program
-    bool loadProgramFile(QString s);
+    // confirmed: the user chose this file before (a restored project
+    // session), so the "not a text file / not .kbs, load anyway?" questions
+    // are not asked again
+    bool loadProgramFile(QString s, bool confirmed = false);
     // Set just before calling qApp->quit() from closeEvent()'s async completion
     // callback. QApplication's handling of the resulting QEvent::Quit calls
     // closeAllWindows(), which re-invokes closeEvent() on this same window

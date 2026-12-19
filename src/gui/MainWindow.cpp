@@ -1133,6 +1133,12 @@ void MainWindow::closeEvent(QCloseEvent *e) {
 		// performs the actual quit once the user has answered. Same
 		// two-step pattern Qt's own docs use for async closeEvent handling.
 		e->ignore();
+#ifndef Q_OS_WASM
+		// Before closeAllPrograms() closes any tab: an open project's tabs
+		// are its session. Stored even if the quit is then cancelled, which
+		// only means it is stored again, as it then is, next time.
+		storeProjectSession();
+#endif
 		closeAllPrograms([this](bool doquit) {
 			if (doquit) {
 				// save current screen posision, visibility and floating
@@ -2173,9 +2179,18 @@ bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QS
     m_project = std::move(project);
     BasicProject::setActive(m_project.get());
 
+    // The tabs the project had open last time, or else its main file.
     // loadProgramFile(), not loadFile(): a main that happened to be called
-    // project.json must open as a file, not as this project again
-    const bool loaded = loadProgramFile(m_project->mainFile());
+    // project.json must open as a file, not as this project again. Only the
+    // full IDE has sessions: the run modes show main (or nothing) whatever
+    // was open before.
+    bool loaded = (guiState == GUISTATENORMAL) && restoreProjectSession();
+    if (!loaded) loaded = loadProgramFile(m_project->mainFile());
+    if (guiState == GUISTATENORMAL) {
+        SETTINGS;
+        settings.setValue(QStringLiteral(SETTINGSPROJECTSESSIONGROUP "/") + m_project->stateKey() + QStringLiteral("/lastOpened"),
+                          QDate::currentDate().toString(Qt::ISODate));
+    }
     if (editwintabs->count() == 0) newProgram();
     // Only the full IDE keeps the list: the other modes have no menu to show
     // it in, and a project run with -s from a script or CI job should not
@@ -2193,6 +2208,62 @@ bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QS
     }
     if (editwin) updateWindowTitle(editwin);
     return loaded;
+}
+
+void MainWindow::storeProjectSession() {
+    if (!m_project || guiState != GUISTATENORMAL) return;
+    QStringList files;
+    QVariantList cursors;
+    QString active;
+    for (int i = 0; i < editwintabs->count(); i++) {
+        BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+        // Untitled tabs and files from elsewhere are not the project's: they
+        // are neither stored nor closed with it
+        if (!isProjectFile(e)) continue;
+        const QString rel = m_project->relative(e->filename);
+        files << rel;
+        cursors << e->textCursor().position();
+        if (e == editwintabs->currentWidget()) active = rel;
+    }
+    SETTINGS;
+    settings.beginGroup(QStringLiteral(SETTINGSPROJECTSESSIONGROUP "/") + m_project->stateKey());
+    settings.setValue(QStringLiteral("openFiles"), files);
+    settings.setValue(QStringLiteral("cursorPositions"), cursors);
+    settings.setValue(QStringLiteral("activeFile"), active);
+    settings.endGroup();
+}
+
+bool MainWindow::restoreProjectSession() {
+    if (!m_project) return false;
+    SETTINGS;
+    settings.beginGroup(QStringLiteral(SETTINGSPROJECTSESSIONGROUP "/") + m_project->stateKey());
+    const QStringList files = settings.value(QStringLiteral("openFiles")).toStringList();
+    const QVariantList cursors = settings.value(QStringLiteral("cursorPositions")).toList();
+    const QString active = settings.value(QStringLiteral("activeFile")).toString();
+    settings.endGroup();
+
+    int opened = 0;
+    for (int i = 0; i < files.size(); i++) {
+        // the settings may be older than the folder: files that have since
+        // gone (or names that could never be the project's) are skipped
+        const QString &rel = files.at(i);
+        if (!BasicProject::isValidRelativePath(rel)) continue;
+        const QString abs = m_project->root() + QLatin1Char('/') + rel;
+        if (!QFileInfo(abs).isFile() || !loadProgramFile(abs, true)) continue;
+        opened++;
+        BasicEdit *e = editorForFile(abs);
+        if (e && i < cursors.size()) {
+            // the file may have been edited elsewhere since: keep inside it
+            QTextCursor c = e->textCursor();
+            c.setPosition(qBound(0, cursors.at(i).toInt(), e->document()->characterCount() - 1));
+            e->setTextCursor(c);
+        }
+    }
+    if (!active.isEmpty()) {
+        BasicEdit *e = editorForFile(m_project->root() + QLatin1Char('/') + active);
+        if (e) editwintabs->setCurrentWidget(e);
+    }
+    return opened > 0;
 }
 
 void MainWindow::updateRecentProjects() {
@@ -2417,6 +2488,8 @@ void MainWindow::askForNewProjectMain(std::function<void(bool chosen)> onDone) {
 
 void MainWindow::finishCloseProject() {
     if (!m_project) return;
+    // before the tabs go: they are what is stored
+    storeProjectSession();
     // project.json only changes through Set as Project Main File, which saves
     // it at once; this is a last chance should that save have failed
     if (m_project->isDirty()) {
@@ -2444,7 +2517,7 @@ void MainWindow::finishCloseProject() {
 }
 #endif
 
-bool MainWindow::loadProgramFile(QString s) {
+bool MainWindow::loadProgramFile(QString s, bool confirmed) {
     s = s.trimmed();
     if (!s.isNull()) {
         bool doload = true;
@@ -2452,7 +2525,7 @@ bool MainWindow::loadProgramFile(QString s) {
         // (RULE 2), and loadFile() is effectively desktop-only there anyway
         // (WASM opens via getOpenFileContent()/loadFileContent()). Treat the
         // prompts like --silent: proceed rather than hang.
-        bool skipLoadPrompts = (guiState == GUISTATESILENT);
+        bool skipLoadPrompts = (guiState == GUISTATESILENT) || confirmed;
 #ifdef Q_OS_WASM
         skipLoadPrompts = true;
 #endif
