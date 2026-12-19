@@ -150,6 +150,7 @@ set(SOURCES_GUI
     src/gui/LineNumberArea.cpp
     src/gui/MainWindow.cpp
     src/gui/MenuIndicatorStyle.cpp
+    src/gui/NewProjectDialog.cpp
     src/gui/PreferencesWin.cpp
     src/gui/ProgramDiagnostics.cpp
     src/gui/ProgramSymbols.cpp
@@ -179,6 +180,7 @@ set(HEADERS_GUI
     src/gui/LineNumberArea.h
     src/gui/MainWindow.h
     src/gui/MenuIndicatorStyle.h
+    src/gui/NewProjectDialog.h
     src/gui/PreferencesWin.h
     src/gui/ProgramDiagnostics.h
     src/gui/ProgramSymbols.h

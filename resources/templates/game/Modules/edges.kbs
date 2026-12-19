@@ -1,0 +1,17 @@
+# edges.kbs -- a module of the {{NAME}} project.
+#
+# ed_bounce(v, lo, hi) -- v if it is between lo and hi; otherwise v moved
+#                         back inside by ed_distance, as if it bounced off
+#                         the edge.
+#
+# The names start with ed_ so they cannot clash with the names in
+# main.kbs or in another module.
+
+global ed_distance
+ed_distance = 24
+
+function ed_bounce(v, lo, hi)
+	if v < lo then return lo + ed_distance
+	if v > hi then return hi - ed_distance
+	return v
+end function

@@ -3,7 +3,8 @@
 #
 # Runs every project fixture in TestSuite/Projects headlessly via
 # `basic256 -s <project folder>` and fails the CI step if any of them does
-# not behave as its expect.txt says. The PowerShell twin of run_projects.sh;
+# not behave as its expect.txt says, then runs every File > New Project
+# template in resources/templates. The PowerShell twin of run_projects.sh;
 # see there for the expect.txt directives (expect-exit, expect-stderr, run,
 # cwd) and for why every run starts outside the project folder.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -86,6 +87,53 @@ try {
             $failed = $true
         }
     }
+
+    # The File > New Project templates: see run_projects.sh for why they are
+    # tested as files with a minimal project.json, and for the pass rule (no
+    # ERROR, and exit code 0 or still running after the limit).
+    $templatesDir = (Resolve-Path (Join-Path $scriptDir "..\..\resources\templates")).Path
+    $templateLimit = 10
+    $today = Get-Date -Format "yyyy-MM-dd"
+    Write-Host "==> Running the New Project templates in resources/templates"
+    foreach ($tdir in Get-ChildItem $templatesDir -Directory | Sort-Object Name) {
+        $count++
+        $copy = Join-Path $tmpCwd ("template-" + $tdir.Name)
+        Copy-Item $tdir.FullName $copy -Recurse
+        foreach ($f in Get-ChildItem $copy -Recurse -File | Where-Object { $_.Extension -in ".kbs", ".md", ".json" }) {
+            # UTF-8 without a BOM in and out, as create() writes them
+            $text = [IO.File]::ReadAllText($f.FullName).Replace("{{NAME}}", "Template Test").Replace("{{DATE}}", $today)
+            [IO.File]::WriteAllText($f.FullName, $text, (New-Object Text.UTF8Encoding $false))
+        }
+        [IO.File]::WriteAllText((Join-Path $copy "project.json"),
+            "{`n    `"format`": `"basic256-project`",`n    `"formatVersion`": 1,`n    `"main`": `"main.kbs`"`n}`n",
+            (New-Object Text.UTF8Encoding $false))
+
+        $p = Start-Process -FilePath $basic256FullPath -ArgumentList "-s", ('"' + $copy + '"') `
+            -WorkingDirectory $tmpCwd -RedirectStandardOutput $outFile -RedirectStandardError $errFile `
+            -NoNewWindow -PassThru
+        # Read the handle now: without -Wait, ExitCode is empty afterwards
+        # unless the Process object took hold of the handle while it ran
+        $null = $p.Handle
+        $finished = $p.WaitForExit($templateLimit * 1000)
+        if (-not $finished) { $p.Kill(); $p.WaitForExit() }
+        $code = $p.ExitCode
+        $gotOut = ([IO.File]::ReadAllText($outFile)).Replace("`r", "")
+        $gotErr = ([IO.File]::ReadAllText($errFile)).Replace("`r", "")
+
+        $problems = @()
+        if (("$gotOut`n$gotErr").Contains("ERROR")) { $problems += "printed ERROR" }
+        elseif ($finished -and "$code" -ne "0") { $problems += "exit code $code" }
+        if ($problems.Count -eq 0) {
+            if ($finished) { Write-Host "pass  template $($tdir.Name)" }
+            else { Write-Host "pass  template $($tdir.Name)  (still running after ${templateLimit}s, no error)" }
+        } else {
+            Write-Host "FAIL  template $($tdir.Name)"
+            foreach ($pr in $problems) { Write-Host "      $pr" }
+            Write-Host "      --- stdout:"; Write-Host $gotOut
+            Write-Host "      --- stderr:"; Write-Host $gotErr
+            $failed = $true
+        }
+    }
 } finally {
     Remove-Item $outFile, $errFile -ErrorAction SilentlyContinue
     Remove-Item $tmpCwd -Recurse -ErrorAction SilentlyContinue
@@ -99,4 +147,4 @@ if ($failed) {
     Write-Host "==> FAIL: at least one project fixture failed"
     exit 1
 }
-Write-Host "==> $count project fixtures passed."
+Write-Host "==> $count project fixtures and templates passed."

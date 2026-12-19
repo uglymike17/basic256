@@ -70,6 +70,7 @@
 #include "EditSyntaxHighlighter.h"
 #include "EditorTheme.h"
 #include "BasicProject.h"
+#include "NewProjectDialog.h"
 
 // global mymutexes and timers
 QMutex* mymutex;
@@ -563,6 +564,7 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     QObject::connect(runact, SIGNAL(triggered()), rc, SLOT(startRun()));
 #ifndef Q_OS_WASM
     QObject::connect(runcurrentact, SIGNAL(triggered()), rc, SLOT(startRunCurrentFile()));
+    QObject::connect(filemenu_newproject_act, &QAction::triggered, this, [this]() { newProjectDialog(); });
     QObject::connect(filemenu_openproject_act, &QAction::triggered, this, [this]() { openProjectDialog(); });
     QObject::connect(filemenu_saveproject_act, &QAction::triggered, this, [this]() { saveProject(); });
     QObject::connect(filemenu_closeproject_act, &QAction::triggered, this, [this]() { closeProject([](bool) {}); });
@@ -2119,6 +2121,20 @@ bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QS
 
 bool MainWindow::isProjectFile(BasicEdit *e) const {
     return m_project && e && !e->filename.isEmpty() && m_project->contains(e->filename);
+}
+
+void MainWindow::newProjectDialog() {
+    // The dialog makes the folder itself (so a failure is shown where the
+    // input can still be changed) and then hands over the new root; opening
+    // it is the same as File > Open Project, including the question about an
+    // open project with unsaved changes.
+    NewProjectDialog *dialog = new NewProjectDialog(this);
+    QObject::connect(dialog, &NewProjectDialog::projectCreated, this, [this](const QString &root) {
+        openProject(root);
+    });
+    // Non-modal (RULE 2): exec() never returns on the WASM main thread.
+    dialog->setWindowModality(Qt::ApplicationModal);
+    dialog->open();
 }
 
 bool MainWindow::openProjectDialog() {

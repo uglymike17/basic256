@@ -78,6 +78,15 @@ public:
 	// '/'-separated, no ".." segment, not absolute and no drive letter.
 	static bool isValidRelativePath(const QString &p);
 
+	// New projects (File > New Project). nameProblem() is "" for a name that may
+	// be used as a project and folder name, otherwise the reason it may not, as a
+	// sentence for the dialog's live message. create() makes parentDir/name from
+	// the template in :/templates/<templateId> and returns the new root, or ""
+	// with *error set -- having removed everything it made.
+	static QString nameProblem(const QString &name);
+	static QString create(const QString &parentDir, const QString &name,
+	                      const QString &templateId, QString *error);
+
 	// absPath canonicalised as far as the file system allows: a file that does
 	// not exist yet (a Save As target) is resolved through its folder.
 	static QString canonical(const QString &absPath);

@@ -15,7 +15,9 @@
 
 #include <cmath>
 
+#include <QDate>
 #include <QDir>
+#include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonDocument>
@@ -291,4 +293,157 @@ void BasicProject::setActive(const BasicProject *p) {
 
 const BasicProject *BasicProject::active() {
 	return s_active;
+}
+
+QString BasicProject::nameProblem(const QString &name) {
+	if (name.isEmpty()) return tr("Type a name for the project.");
+	if (name.size() > 64) return tr("The name can be at most 64 characters long.");
+	if (name.startsWith(QLatin1Char(' ')) || name.endsWith(QLatin1Char(' ')))
+		return tr("The name cannot start or end with a space.");
+	// The name becomes a folder name on every system BASIC-256 runs on, so it
+	// is kept to what all of them accept and what a student can type again:
+	// letters of any language, digits, space, '-' and '_'. Combining marks
+	// count as part of a letter -- without them most Indian scripts (Hindi's
+	// vowel signs, for one) could not be written at all. toUcs4() so a letter
+	// outside the Basic Multilingual Plane is one character, not two halves.
+	// No dots: "My.Game" is fine on disk but "..", a trailing dot (which
+	// Windows silently drops) and extensions are not worth explaining.
+	const QList<uint> chars = name.toUcs4();
+	for (uint c : chars) {
+		if (QChar::isLetter(c) || QChar::isMark(c) || QChar::isDigit(c)) continue;
+		if (c == ' ' || c == '-' || c == '_') continue;
+		return tr("The name can only contain letters, digits, spaces, '-' and '_'.");
+	}
+	// Windows refuses these as folder names whatever the case, and a project
+	// made on Linux with one of them could not be copied to a Windows PC.
+	static const QStringList reserved = {
+		"CON", "PRN", "AUX", "NUL",
+		"COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+		"LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9" };
+	if (reserved.contains(name, Qt::CaseInsensitive))
+		return tr("'%1' is a reserved name on Windows; choose another.").arg(name);
+	return QString();
+}
+
+QString BasicProject::create(const QString &parentDir, const QString &name,
+                             const QString &templateId, QString *error) {
+	QString problem = nameProblem(name);
+	if (problem.isEmpty() && parentDir.isEmpty()) problem = tr("Choose a location for the project.");
+	const QString templateRoot = QStringLiteral(":/templates/") + templateId;
+	if (problem.isEmpty() && (templateId.isEmpty() || !QFileInfo(templateRoot).isDir()))
+		problem = tr("There is no project template called '%1'.").arg(templateId);
+	if (!problem.isEmpty()) {
+		if (error) *error = problem;
+		return QString();
+	}
+
+	const QString target = QDir::cleanPath(QDir(parentDir).absoluteFilePath(name));
+	const QFileInfo targetInfo(target);
+	if (targetInfo.exists()) {
+		// An empty folder is accepted (made by hand, or by a cloud-sync client
+		// a moment ago) -- but then it is not ours, and the rollback below must
+		// leave it where it is.
+		if (!targetInfo.isDir()) problem = tr("%1 already exists and is not a folder.").arg(QDir::toNativeSeparators(target));
+		else if (!QDir(target).isEmpty(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System))
+			problem = tr("The folder %1 already exists and is not empty.").arg(QDir::toNativeSeparators(target));
+		if (!problem.isEmpty()) {
+			if (error) *error = problem;
+			return QString();
+		}
+	}
+
+	// Everything made here is written down as it is made, so a failure half
+	// way removes exactly that -- files first, then folders deepest first,
+	// and a folder only with rmdir(), which cannot remove one that still holds
+	// anything. Nothing that was there before is ever touched: not the
+	// location (which may have been made here too, the first time "BASIC-256
+	// Projects" is used), not an existing empty project folder.
+	QStringList madeFiles, madeDirs;
+	auto rollback = [&](const QString &why) -> QString {
+		for (int i = madeFiles.size() - 1; i >= 0; i--) QFile::remove(madeFiles.at(i));
+		for (int i = madeDirs.size() - 1; i >= 0; i--) QDir().rmdir(madeDirs.at(i));
+		if (error) *error = why;
+		return QString();
+	};
+	// mkpath() would make the whole chain but not say which part of it was
+	// new; the rollback needs to know.
+	auto makeDirs = [&](const QString &dir) -> bool {
+		QStringList missing;
+		for (QString d = QDir::cleanPath(dir); !QFileInfo(d).exists(); ) {
+			missing.prepend(d);
+			const QString up = QFileInfo(d).absolutePath();
+			if (up == d) break;
+			d = up;
+		}
+		for (const QString &d : std::as_const(missing)) {
+			if (!QDir().mkdir(d)) return false;
+			madeDirs.append(d);
+		}
+		return QFileInfo(dir).isDir();
+	};
+	auto writeNew = [&](const QString &path, const QByteArray &data) -> bool {
+		// NewOnly: the folder was empty a moment ago, so a file already there
+		// means something else is writing into it -- never overwrite that.
+		QFile f(path);
+		if (!f.open(QIODevice::WriteOnly | QIODevice::NewOnly)) return false;
+		madeFiles.append(path);
+		return f.write(data) == data.size() && f.flush();
+	};
+
+	if (!makeDirs(target))
+		return rollback(tr("Unable to create the folder %1.").arg(QDir::toNativeSeparators(target)));
+
+	const QString date = QDate::currentDate().toString(Qt::ISODate);
+	QDirIterator it(templateRoot, QDir::Files, QDirIterator::Subdirectories);
+	while (it.hasNext()) {
+		const QString source = it.next();
+		const QString rel = source.mid(templateRoot.size() + 1);
+		// project.json is written below, from code, so the manifest format is
+		// defined in one place; a template must not carry its own.
+		if (rel == QLatin1String(BASICPROJECT_MANIFEST)) continue;
+		QFile in(source);
+		if (!in.open(QIODevice::ReadOnly))
+			return rollback(tr("Unable to read the project template file %1.").arg(rel));
+		QByteArray data = in.readAll();
+		const QString suffix = QFileInfo(rel).suffix().toLower();
+		if (suffix == QLatin1String("kbs") || suffix == QLatin1String("md") || suffix == QLatin1String("json")) {
+			QString text = QString::fromUtf8(data);
+			text.replace(QLatin1String("{{NAME}}"), name);
+			text.replace(QLatin1String("{{DATE}}"), date);
+			data = text.toUtf8();
+		}
+		const QString dest = target + QLatin1Char('/') + rel;
+		if (!makeDirs(QFileInfo(dest).absolutePath()) || !writeNew(dest, data))
+			return rollback(tr("Unable to write %1.").arg(QDir::toNativeSeparators(dest)));
+	}
+
+	// minVersion is the version that made the project: VERSIONSIGNATURE is
+	// major*1000000 + minor*10000 + patch*100 (see load()).
+	const QString minVersion = QStringLiteral("%1.%2.%3")
+		.arg(VERSIONSIGNATURE / 1000000).arg(VERSIONSIGNATURE / 10000 % 100).arg(VERSIONSIGNATURE / 100 % 100);
+	QJsonObject folders;
+	folders.insert(QStringLiteral("modules"), QString::fromLatin1(defaultFolder(QStringLiteral("modules"))));
+	folders.insert(QStringLiteral("assets"), QString::fromLatin1(defaultFolder(QStringLiteral("assets"))));
+	folders.insert(QStringLiteral("docs"), QString::fromLatin1(defaultFolder(QStringLiteral("docs"))));
+	QJsonObject m;
+	m.insert(QStringLiteral("format"), QStringLiteral(BASICPROJECT_FORMAT));
+	m.insert(QStringLiteral("formatVersion"), BASICPROJECT_FORMATVERSION);
+	m.insert(QStringLiteral("name"), name);
+	m.insert(QStringLiteral("main"), QStringLiteral("main.kbs"));
+	m.insert(QStringLiteral("minVersion"), minVersion);
+	m.insert(QStringLiteral("author"), QString());
+	m.insert(QStringLiteral("description"), QString());
+	m.insert(QStringLiteral("folders"), folders);
+	QByteArray json = QJsonDocument(m).toJson(QJsonDocument::Indented);
+	if (!json.endsWith('\n')) json.append('\n');
+	const QString manifest = target + QStringLiteral("/" BASICPROJECT_MANIFEST);
+	if (!writeNew(manifest, json))
+		return rollback(tr("Unable to write %1.").arg(QDir::toNativeSeparators(manifest)));
+
+	// Every template has a main.kbs; check it the way Open Project will, so a
+	// broken template fails here (and is cleaned up) rather than leaving a
+	// project behind that cannot be opened.
+	QString loadError;
+	if (!load(target, &loadError)) return rollback(loadError);
+	return canonical(target);
 }

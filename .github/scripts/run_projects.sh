@@ -4,7 +4,8 @@
 #
 # Runs every project fixture in TestSuite/Projects headlessly via
 # `basic256 -s <project folder>` and fails the CI step if any of them does
-# not behave as its expect.txt says.
+# not behave as its expect.txt says; then runs every File > New Project
+# template in resources/templates (see the second loop below).
 #
 # A fixture is a folder holding expect.txt (TestSuite/Projects/shared, which
 # has none, is a helper for outside_root, not a fixture). In expect.txt,
@@ -106,6 +107,70 @@ for dir in "${PROJECTS_DIR}"/*/; do
     fi
 done
 
+# ── The File > New Project templates ────────────────────────────────────────
+# Each template in resources/templates must run straight after it is created.
+# The templates are tested here as files rather than by making projects
+# through the IDE: New Project is a dialog, and a hidden command-line flag
+# only for CI would be more code to keep than this. So each template is
+# copied to a temporary folder, {{NAME}} and {{DATE}} are filled in the way
+# BasicProject::create() fills them, and a minimal project.json is added
+# (create() writes a fuller one; only format, formatVersion and main matter
+# for a run). What create() itself does is covered by running it in the IDE.
+#
+# A template passes when its run prints no ERROR and either ends with exit
+# code 0 or is still running after TEMPLATE_LIMIT seconds -- the game waits
+# for Esc, which never comes here. (Its ball starts at rest, so it never
+# touches an edge and no sound is played on runners without audio.) macOS has
+# no `timeout`, so the limit is a background watchdog, as in run_examples.sh.
+TEMPLATES_DIR="$(cd "${SCRIPT_DIR}/../../resources/templates" && pwd)"
+TEMPLATE_LIMIT=10
+echo "==> Running the New Project templates in resources/templates"
+for tdir in "${TEMPLATES_DIR}"/*/; do
+    tdir="${tdir%/}"
+    tname="$(basename "${tdir}")"
+    COUNT=$((COUNT + 1))
+    copy="${TMP_CWD}/template-${tname}"
+    rm -rf "${copy}"
+    cp -R "${tdir}" "${copy}"
+    find "${copy}" -type f \( -name '*.kbs' -o -name '*.md' -o -name '*.json' \) | while IFS= read -r f; do
+        sed -e 's/{{NAME}}/Template Test/g' -e "s/{{DATE}}/$(date +%Y-%m-%d)/g" "${f}" > "${f}.tmp" && mv "${f}.tmp" "${f}"
+    done
+    printf '{\n    "format": "basic256-project",\n    "formatVersion": 1,\n    "main": "main.kbs"\n}\n' > "${copy}/project.json"
+
+    ( cd "${TMP_CWD}" && exec "${BASIC256_BIN}" -s "${copy}" ) >"${OUT_FILE}" 2>"${ERR_FILE}" </dev/null &
+    pid=$!
+    ( sleep "${TEMPLATE_LIMIT}" && kill -9 "${pid}" ) >/dev/null 2>&1 &
+    watchdog=$!
+    start=$(date +%s)
+    wait "${pid}" 2>/dev/null
+    code=$?
+    kill "${watchdog}" >/dev/null 2>&1
+    wait "${watchdog}" >/dev/null 2>&1
+    seconds=$(( $(date +%s) - start ))
+
+    got_out="$(tr -d '\r' < "${OUT_FILE}")"
+    got_err="$(tr -d '\r' < "${ERR_FILE}")"
+    problems=()
+    if printf '%s\n%s' "${got_out}" "${got_err}" | grep -q "ERROR"; then
+        problems+=("printed ERROR")
+    elif [ "${seconds}" -lt "${TEMPLATE_LIMIT}" ] && [ "${code}" != "0" ]; then
+        problems+=("exit code ${code}")
+    fi
+    if [ "${#problems[@]}" -eq 0 ]; then
+        if [ "${seconds}" -ge "${TEMPLATE_LIMIT}" ]; then
+            echo "pass  template ${tname}  (still running after ${TEMPLATE_LIMIT}s, no error)"
+        else
+            echo "pass  template ${tname}"
+        fi
+    else
+        echo "FAIL  template ${tname}"
+        for p in "${problems[@]}"; do echo "      ${p}"; done
+        echo "      --- stdout:"; printf '%s\n' "${got_out}" | sed 's/^/      /'
+        echo "      --- stderr:"; printf '%s\n' "${got_err}" | sed 's/^/      /'
+        FAILED=1
+    fi
+done
+
 if [ "${COUNT}" -eq 0 ]; then
     echo "==> FAIL: no fixtures found in ${PROJECTS_DIR}"
     exit 1
@@ -114,4 +179,4 @@ if [ "${FAILED}" -ne 0 ]; then
     echo "==> FAIL: at least one project fixture failed"
     exit 1
 fi
-echo "==> ${COUNT} project fixtures passed."
+echo "==> ${COUNT} project fixtures and templates passed."

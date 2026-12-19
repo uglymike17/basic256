@@ -79,6 +79,7 @@ public:
     // open given up if that close is cancelled). Returns false when the
     // project cannot be loaded.
     bool openProject(const QString &folderOrManifest);
+    void newProjectDialog();                    // File > New Project...
     bool openProjectDialog();                   // File > Open Project...
     // save every modified tab of the project, then project.json if it changed;
     // false if anything is still unsaved
