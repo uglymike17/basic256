@@ -1,0 +1,289 @@
+/**
+ **  This program is free software: you can redistribute it and/or modify
+ **  it under the terms of the GNU General Public License as published by
+ **  the Free Software Foundation, either version 3 of the License, or
+ **  (at your option) any later version.
+ **
+ **  This program is distributed in the hope that it will be useful,
+ **  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ **  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ **  GNU General Public License for more details.
+ **
+ **  You should have received a copy of the GNU General Public License
+ **  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ **/
+
+#include <cmath>
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonParseError>
+#include <QSaveFile>
+
+#include "BasicProject.h"
+#include "Version.h"
+
+const BasicProject *BasicProject::s_active = nullptr;
+
+// Windows and macOS compare paths without regard to case -- the same rule
+// FileSecurity::isAllowed() uses for the program root, so that "is this file
+// in the project" and "may this file be used without asking" never disagree.
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+static const Qt::CaseSensitivity cs = Qt::CaseInsensitive;
+#else
+static const Qt::CaseSensitivity cs = Qt::CaseSensitive;
+#endif
+
+// The manifest must be called exactly project.json. Asking the file system
+// whether "project.json" exists is not enough on Windows and macOS, where
+// PROJECT.JSON would answer yes too, so look at the name the folder holds.
+static bool hasManifest(const QString &dir) {
+	const QStringList entries = QDir(dir).entryList(QStringList() << QStringLiteral(BASICPROJECT_MANIFEST),
+		QDir::Files | QDir::Hidden);
+	return entries.contains(QStringLiteral(BASICPROJECT_MANIFEST));
+}
+
+// The folder of a project path, or "" when the path is not a project.
+static QString projectFolderOf(const QString &path) {
+	if (path.isEmpty()) return QString();
+	QFileInfo fi(path);
+	if (fi.isDir()) {
+		const QString dir = fi.absoluteFilePath();
+		return hasManifest(dir) ? dir : QString();
+	}
+	if (fi.isFile() && fi.fileName() == QStringLiteral(BASICPROJECT_MANIFEST) && hasManifest(fi.absolutePath()))
+		return fi.absolutePath();
+	return QString();
+}
+
+static const char *defaultFolder(const QString &role) {
+	if (role == QLatin1String("modules")) return "Modules";
+	if (role == QLatin1String("assets")) return "Assets";
+	if (role == QLatin1String("docs")) return "Documentation";
+	return nullptr;
+}
+
+bool BasicProject::isProjectPath(const QString &path) {
+	return !projectFolderOf(path).isEmpty();
+}
+
+bool BasicProject::isValidRelativePath(const QString &p) {
+	if (p.isEmpty()) return false;
+	// '/' only: a backslash would work on Windows and nowhere else
+	if (p.contains(QLatin1Char('\\'))) return false;
+	if (p.startsWith(QLatin1Char('/')) || QDir::isAbsolutePath(p)) return false;
+	// "C:main.kbs" is drive-relative on Windows, and a colon is not portable anyway
+	if (p.contains(QLatin1Char(':'))) return false;
+	const QStringList parts = p.split(QLatin1Char('/'));
+	for (const QString &s : parts) {
+		if (s == QLatin1String("..")) return false;
+	}
+	return true;
+}
+
+QString BasicProject::canonical(const QString &absPath) {
+	QFileInfo fi(absPath);
+	QString c = fi.canonicalFilePath();
+	if (!c.isEmpty()) return c;
+	// not there (yet): canonicalise the folder and put the name back on
+	const QString folder = QFileInfo(fi.absolutePath()).canonicalFilePath();
+	if (!folder.isEmpty()) return folder + QLatin1Char('/') + fi.fileName();
+	return QDir::cleanPath(fi.absoluteFilePath());
+}
+
+std::unique_ptr<BasicProject> BasicProject::load(const QString &folderOrManifest,
+                                                 QString *error, QStringList *warnings) {
+	QString dummy;
+	if (!error) error = &dummy;
+	error->clear();
+
+	const QString folder = projectFolderOf(folderOrManifest);
+	if (folder.isEmpty()) {
+		*error = tr("'%1' is not a BASIC-256 project (it has no %2).")
+			.arg(QDir::toNativeSeparators(folderOrManifest), QStringLiteral(BASICPROJECT_MANIFEST));
+		return nullptr;
+	}
+
+	std::unique_ptr<BasicProject> p(new BasicProject());
+	p->m_root = QFileInfo(folder).canonicalFilePath();
+	if (p->m_root.isEmpty()) p->m_root = QDir::cleanPath(folder);
+
+	QFile f(p->manifestPath());
+	if (!f.open(QIODevice::ReadOnly)) {
+		*error = tr("Unable to read %1.").arg(QDir::toNativeSeparators(p->manifestPath()));
+		return nullptr;
+	}
+	QJsonParseError pe;
+	const QJsonDocument doc = QJsonDocument::fromJson(f.readAll(), &pe);
+	f.close();
+	if (pe.error != QJsonParseError::NoError) {
+		*error = tr("project.json is not valid JSON: %1 at character %2.").arg(pe.errorString()).arg(pe.offset);
+		return nullptr;
+	}
+	if (!doc.isObject()) {
+		*error = tr("project.json is not valid: it must hold a JSON object.");
+		return nullptr;
+	}
+	p->m_manifest = doc.object();
+	const QJsonObject &m = p->m_manifest;
+
+	if (m.value(QStringLiteral("format")).toString() != QLatin1String(BASICPROJECT_FORMAT)) {
+		*error = tr("project.json is not a BASIC-256 project file: \"format\" must be \"%1\".")
+			.arg(QStringLiteral(BASICPROJECT_FORMAT));
+		return nullptr;
+	}
+
+	const QJsonValue fv = m.value(QStringLiteral("formatVersion"));
+	const double fvd = fv.toDouble(0);
+	if (!fv.isDouble() || fvd < 1 || std::floor(fvd) != fvd) {
+		*error = tr("project.json is not valid: \"formatVersion\" must be a whole number of 1 or more.");
+		return nullptr;
+	}
+	if (fvd > BASICPROJECT_FORMATVERSION) {
+		*error = tr("This project was made with a newer version of BASIC-256 (project format %1).")
+			.arg(QString::number((qint64)fvd));
+		return nullptr;
+	}
+
+	const QJsonValue mv = m.value(QStringLiteral("main"));
+	if (!mv.isString()) {
+		*error = tr("project.json is not valid: \"main\" must name the program to run.");
+		return nullptr;
+	}
+	const QString mainRel = mv.toString();
+	if (!isValidRelativePath(mainRel)) {
+		*error = tr("project.json is not valid: the main file '%1' must be a path inside the project folder, written with '/'.")
+			.arg(mainRel);
+		return nullptr;
+	}
+	const QFileInfo mainInfo(p->mainFile());
+	if (!mainInfo.exists()) {
+		*error = tr("The project's main file '%1' was not found.").arg(mainRel);
+		return nullptr;
+	}
+	if (!mainInfo.isFile()) {
+		*error = tr("The project's main file '%1' is not a file.").arg(mainRel);
+		return nullptr;
+	}
+	if (warnings && !mainRel.endsWith(QLatin1String(".kbs"), Qt::CaseInsensitive)) {
+		warnings->append(tr("The project's main file '%1' does not end in .kbs.").arg(mainRel));
+	}
+
+	const QJsonValue folders = m.value(QStringLiteral("folders"));
+	if (!folders.isUndefined() && !folders.isNull()) {
+		if (!folders.isObject()) {
+			*error = tr("project.json is not valid: \"folders\" must be a JSON object.");
+			return nullptr;
+		}
+		const QJsonObject fo = folders.toObject();
+		for (const char *role : { "modules", "assets", "docs" }) {
+			const QJsonValue v = fo.value(QLatin1String(role));
+			if (v.isUndefined() || v.isNull()) continue;
+			if (!v.isString() || !isValidRelativePath(v.toString())) {
+				*error = tr("project.json is not valid: folders.%1 must be a path inside the project folder, written with '/'.")
+					.arg(QLatin1String(role));
+				return nullptr;
+			}
+		}
+	}
+
+	const QJsonValue minv = m.value(QStringLiteral("minVersion"));
+	if (warnings && minv.isString() && !minv.toString().isEmpty()) {
+		// encoded as Version.h's VERSIONSIGNATURE: major*1000000 + minor*10000 + patch*100
+		const QStringList parts = minv.toString().split(QLatin1Char('.'));
+		bool ok = parts.size() >= 1 && parts.size() <= 3;
+		int signature = 0;
+		const int scale[3] = { 1000000, 10000, 100 };
+		for (int i = 0; ok && i < parts.size(); i++) {
+			const int n = parts.at(i).toInt(&ok);
+			if (ok && (n < 0 || (i > 0 && n > 99))) ok = false;
+			signature += n * scale[i];
+		}
+		if (!ok) {
+			warnings->append(tr("The project's minVersion '%1' is not a version number like 2.4.0.").arg(minv.toString()));
+		} else if (signature > VERSIONSIGNATURE) {
+			warnings->append(tr("This project needs BASIC-256 %1 or newer; some of it may not work in this version.")
+				.arg(minv.toString()));
+		}
+	}
+
+	return p;
+}
+
+QString BasicProject::root() const {
+	return m_root;
+}
+
+QString BasicProject::manifestPath() const {
+	return m_root + QLatin1Char('/') + QStringLiteral(BASICPROJECT_MANIFEST);
+}
+
+QString BasicProject::name() const {
+	const QString n = m_manifest.value(QStringLiteral("name")).toString().trimmed();
+	return n.isEmpty() ? QFileInfo(m_root).fileName() : n;
+}
+
+QString BasicProject::mainRelative() const {
+	return m_manifest.value(QStringLiteral("main")).toString();
+}
+
+QString BasicProject::mainFile() const {
+	return QDir::cleanPath(m_root + QLatin1Char('/') + mainRelative());
+}
+
+QString BasicProject::folder(const QString &role) const {
+	const char *def = defaultFolder(role);
+	if (!def) return QString();
+	QString rel = m_manifest.value(QStringLiteral("folders")).toObject().value(role).toString();
+	if (!isValidRelativePath(rel)) rel = QLatin1String(def);
+	return QDir::cleanPath(m_root + QLatin1Char('/') + rel);
+}
+
+bool BasicProject::contains(const QString &absPath) const {
+	if (absPath.isEmpty() || m_root.isEmpty()) return false;
+	const QString c = canonical(absPath);
+	return c.compare(m_root, cs) == 0 || c.startsWith(m_root + QLatin1Char('/'), cs);
+}
+
+QString BasicProject::relative(const QString &absPath) const {
+	return QDir(m_root).relativeFilePath(canonical(absPath));
+}
+
+QJsonObject BasicProject::manifest() const {
+	return m_manifest;
+}
+
+void BasicProject::setManifestValue(const QString &key, const QJsonValue &v) {
+	if (m_manifest.value(key) == v) return;
+	m_manifest.insert(key, v);
+	m_dirty = true;
+}
+
+bool BasicProject::isDirty() const {
+	return m_dirty;
+}
+
+bool BasicProject::save(QString *error) {
+	// The loaded object is written back whole, so keys this version does not
+	// know about (added by a newer BASIC-256, or by hand) survive a save.
+	// QJsonDocument writes UTF-8 without a BOM and '\n' line endings.
+	QByteArray json = QJsonDocument(m_manifest).toJson(QJsonDocument::Indented);
+	if (!json.endsWith('\n')) json.append('\n');
+	QSaveFile f(manifestPath());
+	if (!f.open(QIODevice::WriteOnly) || f.write(json) != json.size() || !f.commit()) {
+		if (error) *error = tr("Unable to save %1: %2").arg(QDir::toNativeSeparators(manifestPath()), f.errorString());
+		return false;
+	}
+	m_dirty = false;
+	return true;
+}
+
+void BasicProject::setActive(const BasicProject *p) {
+	s_active = p;
+}
+
+const BasicProject *BasicProject::active() {
+	return s_active;
+}
