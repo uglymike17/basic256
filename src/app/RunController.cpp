@@ -22,6 +22,7 @@
 #include <QMutex>
 #include <QWaitCondition>
 #include <QFile>
+#include <QFileInfo>
 #include <QDir>
 #include <QtWidgets/QFileDialog>
 #include <QtWidgets/QMessageBox>
@@ -507,9 +508,29 @@ RunController::connectRunEditor(const RunTarget &target) {
 	QObject::connect(i, SIGNAL(seekLine(int)), currentEditor, SLOT(seekLine(int)), Qt::BlockingQueuedConnection);
 }
 
+bool
+RunController::projectMainMissing(bool forceCurrentFile) const {
+#ifndef Q_OS_WASM
+	if (guiState != GUISTATENORMAL || forceCurrentFile || !editwin) return false;
+	const BasicProject *project = BasicProject::active();
+	if (!project || editwin->filename.isEmpty() || !project->contains(editwin->filename)) return false;
+	if (mainwin->editorForFile(project->mainFile())) return false;   // its tab is run
+	return !QFileInfo(project->mainFile()).isFile();
+#else
+	(void)forceCurrentFile;
+	return false;
+#endif
+}
+
 void
 RunController::startDebug() {
 	if (i->isStopped()) {
+#ifndef Q_OS_WASM
+		if (projectMainMissing(false)) {
+			mainwin->askForNewProjectMain([this](bool chosen) { if (chosen) startDebug(); });
+			return;
+		}
+#endif
 		// The debugger steps through the program that runs, which in a project
 		// is main: give it a tab first if it has none, so breakpoints and the
 		// stepping highlight are in the right file. Done before the run state
@@ -630,6 +651,12 @@ RunController::startRunCurrentFile() {
 void
 RunController::runProgram(bool forceCurrentFile) {
 	if (i->isStopped()) {
+#ifndef Q_OS_WASM
+		if (projectMainMissing(forceCurrentFile)) {
+			mainwin->askForNewProjectMain([this, forceCurrentFile](bool chosen) { if (chosen) runProgram(forceCurrentFile); });
+			return;
+		}
+#endif
 		mainwin->setRunState(RUNSTATERUN);
 		// ensure that there is a valid editor selected
 		// and use currentEditor to avoid accidental change of current editor by a lazy signal/slot mechanism

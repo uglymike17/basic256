@@ -16,6 +16,8 @@
 
 #include "BasicIcons.h"
 #include <QApplication>
+#include <QPainter>
+#include <QPixmap>
 #include <QStyle>
 
 BasicIcons::BasicIcons()
@@ -131,6 +133,23 @@ BasicIcons::BasicIcons()
     zoomOutIcon.addFile(":icons/22x22/zoom-out.png",QSize(22, 22));
 
     closeIcon = style->standardIcon(QStyle::SP_TitleBarCloseButton);
+
+    // The main file of a project is where Run starts -- its "home", so the
+    // home icon the help browser already uses. The project's other files keep
+    // the document icon, tinted blue so they stand apart from files that are
+    // not in the project; tinting at run time needs no new image files.
+    projectMainIcon = goHomeIcon;
+    for (const int size : { 16, 22 }) {
+        QPixmap pm(QStringLiteral(":icons/%1x%1/document.png").arg(size));
+        if (pm.isNull()) continue;
+        QPainter painter(&pm);
+        // SourceAtop: colour only where the icon has paint, so the
+        // transparent corners stay transparent
+        painter.setCompositionMode(QPainter::CompositionMode_SourceAtop);
+        painter.fillRect(pm.rect(), QColor(40, 110, 220, 110));
+        painter.end();
+        projectFileIcon.addPixmap(pm);
+    }
 
 
 }

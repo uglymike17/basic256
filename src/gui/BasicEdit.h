@@ -25,6 +25,7 @@
 #include <QtWidgets/QMainWindow>
 #include <QKeyEvent>
 #include <QList>
+#include <functional>
 #include <QMimeData>
 
 #include <QMimeDatabase>
@@ -68,6 +69,11 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         QString filename;
         QString path;
         QAction *action;
+        // Where Save and Save As start for a program that has never been
+        // saved; when unset or "" they start in the current folder, as they
+        // always have. MainWindow points it at the open project's Modules
+        // folder, so BasicEdit itself needs to know nothing about projects.
+        std::function<QString()> defaultSaveDir;
         // labels, functions, subroutines and variables the program defines
         // (and the files it includes), kept up to date as it is edited
         ProgramSymbols *programSymbols() const { return symbols; }
