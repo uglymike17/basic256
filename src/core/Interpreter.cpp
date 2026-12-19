@@ -393,6 +393,13 @@ QString Interpreter::opname(int op) {
 	case OP_SPRITEW : return QString("OP_SPRITEW");
 	case OP_SPRITEX : return QString("OP_SPRITEX");
 	case OP_SPRITEY : return QString("OP_SPRITEY");
+	case OP_SPRITEPLAY : return QString("OP_SPRITEPLAY");
+	case OP_SPRITESTOP : return QString("OP_SPRITESTOP");
+	case OP_SPRITESETFRAME : return QString("OP_SPRITESETFRAME");
+	case OP_SPRITEFRAME : return QString("OP_SPRITEFRAME");
+	case OP_SPRITEFRAMES : return QString("OP_SPRITEFRAMES");
+	case OP_SPRITEPLAYING : return QString("OP_SPRITEPLAYING");
+	case OP_SPRITESPEED : return QString("OP_SPRITESPEED");
 	case OP_SQR : return QString("OP_SQR");
 	case OP_STACKDUP : return QString("OP_STACKDUP");
 	case OP_STACKDUP2 : return QString("OP_STACKDUP2");
@@ -1742,6 +1749,21 @@ void Interpreter::autoRefresh() {
 	if (std::chrono::steady_clock::now() - lastGraphicsUpdate >= GRAPHICS_FRAME) waitForGraphics();
 }
 
+bool Interpreter::sleepShowingAnimations(std::chrono::steady_clock::time_point finish) {
+	// PAUSE and FRAMERATE. While a sprite on screen is playing (outside
+	// FASTGRAPHICS), sleep a frame at a time and show it moving between
+	// them, rather than freezing it for the whole wait. Returns false, as
+	// Sleeper does, when a stop cut the wait short.
+	while (sprites.animating() && !fastgraphics && guiState != GUISTATESILENT) {
+		std::chrono::steady_clock::time_point next = lastGraphicsUpdate + GRAPHICS_FRAME;
+		if (next >= finish) break;
+		if (!sleeper->sleepUntil(next)) return false;
+		if (status == R_STOPPING) return false;
+		waitForGraphics();
+	}
+	return sleeper->sleepUntil(finish);
+}
+
 void Interpreter::flushGraphics() {
 	// called before anything that can leave the program waiting (PAUSE,
 	// INPUT, a dialog, a blocking sound, a debugger step) and at the end of a
@@ -1849,8 +1871,10 @@ Interpreter::execByteCode() {
 nextop:
 	if (status == R_STOPPING) return 0;
 
-	// a drawing is waiting to be shown - show it once a frame has passed
-	if (graphicsPending && std::chrono::steady_clock::now() - lastGraphicsUpdate >= GRAPHICS_FRAME) waitForGraphics();
+	// a drawing is waiting to be shown, or an animated sprite is playing on
+	// screen - show it once a frame has passed
+	if ((graphicsPending || (sprites.animating() && !fastgraphics))
+		&& std::chrono::steady_clock::now() - lastGraphicsUpdate >= GRAPHICS_FRAME) waitForGraphics();
 
 	// if errnum is set then handle the last thrown error
 	if (error->pending()) {
@@ -3305,7 +3329,14 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 					double val = stack->popDouble();
 					if (val > 0) {
 						flushGraphics();
-						sleeper->sleepSeconds(val);
+						if (sprites.animating() && !fastgraphics) {
+							if (val > 86400.0) val = 86400.0;	// as Sleeper::sleepSeconds
+							sleepShowingAnimations(std::chrono::steady_clock::now() +
+								std::chrono::duration_cast<std::chrono::steady_clock::duration>(
+									std::chrono::duration<double>(val)));
+						} else {
+							sleeper->sleepSeconds(val);
+						}
 					}
 				}
 				break;
@@ -3339,7 +3370,7 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 						// A deadline already past returns at once, which is how a small
 						// overrun is clawed back over the following frames.
 						flushGraphics();
-						sleeper->sleepUntil(frameDeadline);
+						sleepShowingAnimations(frameDeadline);
 						frameDeadline += period;
 					}
 				}
@@ -5409,6 +5440,13 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 				case OP_SPRITER:
 				case OP_SPRITES:
 				case OP_SPRITEO:
+				case OP_SPRITEPLAY:
+				case OP_SPRITESTOP:
+				case OP_SPRITESETFRAME:
+				case OP_SPRITEFRAME:
+				case OP_SPRITEFRAMES:
+				case OP_SPRITEPLAYING:
+				case OP_SPRITESPEED:
 					execSpriteOp(opcode);
 					break;
 

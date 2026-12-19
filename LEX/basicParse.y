@@ -1131,17 +1131,23 @@
 %token B256SOUNDWAVEFORM
 %token B256SPRITECOLLIDE
 %token B256SPRITEDIM
+%token B256SPRITEFRAME
+%token B256SPRITEFRAMES
 %token B256SPRITEH
 %token B256SPRITEHIDE
 %token B256SPRITELOAD
 %token B256SPRITEMOVE
 %token B256SPRITEO
+%token B256SPRITEPLAY
+%token B256SPRITEPLAYING
 %token B256SPRITEPLACE
 %token B256SPRITEPOLY
 %token B256SPRITER
 %token B256SPRITES
 %token B256SPRITESHOW
 %token B256SPRITESLICE
+%token B256SPRITESPEED
+%token B256SPRITESTOP
 %token B256SPRITETEXT
 %token B256SPRITEV
 %token B256SPRITEW
@@ -2426,6 +2432,9 @@ expr_numeric:
 	| B256SPRITER '(' expr ')' { addOp(OP_SPRITER); }
 	| B256SPRITES '(' expr ')' { addOp(OP_SPRITES); }
 	| B256SPRITEO '(' expr ')' { addOp(OP_SPRITEO); }
+	| B256SPRITEFRAME '(' expr ')' { addOp(OP_SPRITEFRAME); }
+	| B256SPRITEFRAMES '(' expr ')' { addOp(OP_SPRITEFRAMES); }
+	| B256SPRITEPLAYING '(' expr ')' { addOp(OP_SPRITEPLAYING); }
 	| B256DBROW args_none {
 		addIntOp(OP_PUSHINT,0);	// default db number
 		addIntOp(OP_PUSHINT,0);	// default dbset number
@@ -3011,6 +3020,10 @@ statement:
 	| spritepolystmt
 	| spriteshowstmt
 	| spriteslicestmt
+	| spriteplaystmt
+	| spritestopstmt
+	| spriteframestmt
+	| spritespeedstmt
 	| spritetextstmt
 	| stampstmt
 	| subroutinestmt
@@ -4984,6 +4997,39 @@ spritehidestmt:
 spriteshowstmt:
 			B256SPRITESHOW expr {
 				addOp(OP_SPRITESHOW);
+			}
+			;
+
+spriteplaystmt:
+			B256SPRITEPLAY expr {
+				addIntOp(OP_PUSHINT, 0);	// loops: forever
+				addIntOp(OP_PUSHINT, 0);	// mode: forward
+				addOp(OP_SPRITEPLAY);
+			}
+			| B256SPRITEPLAY args_ee {
+				addIntOp(OP_PUSHINT, 0);	// mode: forward
+				addOp(OP_SPRITEPLAY);
+			}
+			| B256SPRITEPLAY args_eee {
+				addOp(OP_SPRITEPLAY);
+			}
+			;
+
+spritestopstmt:
+			B256SPRITESTOP expr {
+				addOp(OP_SPRITESTOP);
+			}
+			;
+
+spriteframestmt:
+			B256SPRITEFRAME args_ee {
+				addOp(OP_SPRITESETFRAME);
+			}
+			;
+
+spritespeedstmt:
+			B256SPRITESPEED args_ee {
+				addOp(OP_SPRITESPEED);
 			}
 			;
 

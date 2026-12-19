@@ -22,6 +22,7 @@
 // makes after every opcode still run when this returns.
 
 #include "InterpreterPrivate.h"
+#include "AnimatedImage.h"
 
 // QImage::mirrored() is deprecated in favour of flipped(), which only
 // exists from Qt 6.9 on, so older Qt builds keep mirrored()
@@ -555,8 +556,11 @@ void Interpreter::execGraphicsOp(int opcode) {
 			}
 
 			if(i.isNull()) {
-				error->q(ERROR_IMAGEFILE);
+				// the file is there but this Qt has no reader for its kind
+				// (the gif plugin missing from a package, say)
+				error->q(QFileInfo(file).exists() && AnimatedImage::formatMissing(file) ? ERROR_IMAGEFORMAT : ERROR_IMAGEFILE);
 			} else {
+				// a GIF draws its first frame - animation is for sprites
 
 
 				if (rotate != 0 || scale != 1) {
@@ -1204,7 +1208,7 @@ void Interpreter::execGraphicsOp(int opcode) {
 			}
 			stack->pushQString(id);
 			if(images[id]->isNull())
-				error->q(ERROR_IMAGEFILE);
+				error->q(QFileInfo(s).exists() && AnimatedImage::formatMissing(s) ? ERROR_IMAGEFORMAT : ERROR_IMAGEFILE);
 		}
 		break;
 

@@ -1,0 +1,45 @@
+# gif_modes.kbs - one animated GIF played five ways side by side
+#
+#   sprite 0   forward, forever                 spriteplay 0
+#   sprite 1   ping-pong, forever               spriteplay 1, 0, 1
+#   sprite 2   reverse, forever                 spriteplay 2, 0, 2
+#   sprite 3   forward, three times, then stops spriteplay 3, 3
+#   sprite 4   forward, forever, double speed   spritespeed 4, 2
+#
+# The sprites play by themselves: the program only waits, and the screen is
+# redrawn as the frames change, even during PAUSE. The little squares along
+# the top of each picture count the frame, 1 to 8.
+
+graphsize 560, 210
+clg white
+font "Arial", 10, 50
+
+spritedim 5
+labels$ = {"forward", "ping-pong", "reverse", "3 times", "double speed"}
+for i = 0 to 4
+   spriteload i, "anim_simple.gif"
+   spriteplace i, 60 + i * 110, 80
+   spriteshow i
+   color black
+   text 60 + i * 110 - 35, 125, labels$[i]
+next i
+
+spriteplay 0
+spriteplay 1, 0, 1
+spriteplay 2, 0, 2
+spriteplay 3, 3
+spriteplay 4
+spritespeed 4, 2
+
+# sprite 3 stops after its third time round: show when it does
+while true
+   color white
+   rect 0, 150, graphwidth, 60
+   color black
+   if spriteplaying(3) then
+      text 10, 160, "sprite 3 is playing, frame " + (spriteframe(3) + 1) + " of " + spriteframes(3)
+   else
+      text 10, 160, "sprite 3 has finished and rests on its last frame"
+   end if
+   pause .2
+end while

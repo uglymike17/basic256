@@ -1,0 +1,27 @@
+# gif_static.kbs - IMGLOAD of every test GIF
+#
+# IMGLOAD draws the first frame of a GIF, the same as it always has: to see
+# a GIF move, load it as a sprite (gif_modes.kbs). The pictures are made by
+# make_test_gifs.py, which says what each one holds. The grey squares behind
+# them show where a picture is transparent.
+
+graphsize 660, 200
+clg white
+font "Arial", 9, 50
+
+files$ = {"static.gif", "anim_simple.gif", "anim_partial.gif", "anim_transparent.gif", "anim_delays.gif", "anim_loop3.gif"}
+
+for i = 0 to files$[?] - 1
+   x = 55 + i * 110
+   # a chequer behind the picture, so transparent pixels show
+   for cy = 0 to 3
+      for cx = 0 to 3
+         if (cx + cy) % 2 = 0 then color rgb(200, 200, 200) else color rgb(240, 240, 240)
+         rect x - 32 + cx * 16, 58 + cy * 16, 16, 16
+      next cx
+   next cy
+   imgload x, 90, files$[i]
+   color black
+   text x - textwidth(files$[i]) / 2, 140, files$[i]
+next i
+text 10, 175, "IMGLOAD shows the first frame of each GIF"

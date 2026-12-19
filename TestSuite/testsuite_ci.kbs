@@ -99,6 +99,14 @@ include "testsuite_fornext_include.kbs"
 # a --silent-mode rendering-skip artifact, not a sprite bug.
 
 ###################################################
+call section("GIF Pictures and Animated Sprites")
+###################################################
+# Unlike the sprite section above this needs no screen: it checks frame
+# counts, where a playback ends and what the opcodes raise, and which frame a
+# sprite shows comes from the clock, not from the screen being drawn.
+include "testsuite_gif_include.kbs"
+
+###################################################
 call section("Directory and File-System Checks")
 ###################################################
 include "testsuite_dir_include.kbs"

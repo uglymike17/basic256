@@ -25,6 +25,7 @@
 // when this returns.
 
 #include "InterpreterPrivate.h"
+#include "AnimatedImage.h"
 
 void Interpreter::execSpriteOp(int opcode) {
 	switch(opcode) {
@@ -139,23 +140,30 @@ void Interpreter::execSpriteOp(int opcode) {
 			} else {
 				sprites.prepareForNewContent(n);
 
-
-				QImage *tmp;
+				// every frame of the picture - a GIF can have many, any
+				// other file has one; the sprite shows frame 0 and stays
+				// still until SPRITEPLAY
+				AnimatedImage *anim = new AnimatedImage();
+				AnimatedImage::LoadResult loaded;
 				if(QFileInfo(file).exists()){
-					tmp = new QImage(file);
+					loaded = anim->loadFile(file);
 				}else{
 					// wasm: relative paths are fetched from beside the page.
-					tmp = new QImage();
-					tmp->loadFromData(media.fetch(file));
+					loaded = anim->loadData(media.fetch(file), file);
 				}
 
-
-				if(tmp->isNull()) {
-					delete tmp;
-					error->q(ERROR_IMAGEFILE);
+				if(loaded != AnimatedImage::Loaded) {
+					delete anim;
+					if (loaded == AnimatedImage::TooLarge) error->q(ERROR_IMAGETOOLARGE);
+					else if (loaded == AnimatedImage::UnsupportedFormat) error->q(ERROR_IMAGEFORMAT);
+					else error->q(ERROR_IMAGEFILE);
 				}else{
-					sprites[n].image = new QImage(tmp->convertToFormat(QImage::Format_ARGB32_Premultiplied));
-					delete tmp;
+					sprites[n].image = new QImage(anim->frame(0));
+					if (anim->frameCount() > 1) {
+						sprites.setAnimation(n, anim);
+					} else {
+						delete anim;
+					}
 					double img_w=sprites[n].image->width();
 					double img_h=sprites[n].image->height();
 					sprites[n].position.setRect(-(img_w/2),-(img_h/2),img_w,img_h);
@@ -250,6 +258,7 @@ void Interpreter::execSpriteOp(int opcode) {
 					error->q(ERROR_SPRITENA);
 				} else if (sprites[n].visible != vis){
 					sprites[n].visible = vis;
+					sprites.refreshAnimating();
 					if (!fastgraphics) autoRefresh();
 				}
 			}
@@ -267,6 +276,9 @@ void Interpreter::execSpriteOp(int opcode) {
 				if(!sprites[n1].image || !sprites[n2].image) {
 					error->q(ERROR_SPRITENA);
 				} else {
+					// an animation collides with the frame it is showing now
+					sprites.showCurrentFrame(n1);
+					sprites.showCurrentFrame(n2);
 					stack->pushInt(sprites.collide(n1, n2, val!=0));
 				}
 			}
@@ -300,6 +312,103 @@ void Interpreter::execSpriteOp(int opcode) {
 				if (opcode==OP_SPRITER) stack->pushDouble(sprites[n].r);
 				if (opcode==OP_SPRITES) stack->pushDouble(sprites[n].s);
 				if (opcode==OP_SPRITEO) stack->pushDouble(sprites[n].o);
+			}
+		}
+		break;
+
+		// Animation - the frames and the clock are AnimatedImage, see
+		// SpriteLayer.h for how the frame showing reaches the screen
+
+		case OP_SPRITEPLAY: {
+			int mode = stack->popInt();
+			int loops = stack->popInt();
+			int n = stack->popInt();
+			if(!sprites.exists(n)) {
+				error->q(ERROR_SPRITENUMBER);
+			} else if(!sprites[n].image) {
+				error->q(ERROR_SPRITENA);
+			} else if(loops < -1 || mode < 0 || mode > 2) {
+				error->q(ERROR_SPRITEPLAY);
+			} else {
+				sprites.animation(n)->play(loops, mode);
+				sprites.showCurrentFrame(n);
+				sprites.refreshAnimating();
+				if (!fastgraphics && sprites[n].visible) autoRefresh();
+			}
+		}
+		break;
+
+		case OP_SPRITESTOP: {
+			int n = stack->popInt();
+			if(!sprites.exists(n)) {
+				error->q(ERROR_SPRITENUMBER);
+			} else if(!sprites[n].image) {
+				error->q(ERROR_SPRITENA);
+			} else {
+				if (sprites.hasAnimation(n)) {
+					sprites.animation(n)->stop();
+					sprites.showCurrentFrame(n);
+					sprites.refreshAnimating();
+					if (!fastgraphics && sprites[n].visible) autoRefresh();
+				}
+			}
+		}
+		break;
+
+		case OP_SPRITESETFRAME: {
+			int f = stack->popInt();
+			int n = stack->popInt();
+			if(!sprites.exists(n)) {
+				error->q(ERROR_SPRITENUMBER);
+			} else if(!sprites[n].image) {
+				error->q(ERROR_SPRITENA);
+			} else {
+				AnimatedImage *a = sprites.animation(n);
+				if (f < 0 || f >= a->frameCount()) {
+					error->q(ERROR_SPRITEFRAME);
+				} else {
+					a->setFrame(f);
+					sprites.showCurrentFrame(n);
+					if (!fastgraphics && sprites[n].visible) autoRefresh();
+				}
+			}
+		}
+		break;
+
+		case OP_SPRITESPEED: {
+			double factor = stack->popDouble();
+			int n = stack->popInt();
+			if(!sprites.exists(n)) {
+				error->q(ERROR_SPRITENUMBER);
+			} else if(!sprites[n].image) {
+				error->q(ERROR_SPRITENA);
+			} else if(!(factor > 0)) {
+				error->q(ERROR_SPRITESPEED);
+			} else {
+				sprites.animation(n)->setSpeed(factor);
+			}
+		}
+		break;
+
+		case OP_SPRITEFRAME:
+		case OP_SPRITEFRAMES:
+		case OP_SPRITEPLAYING: {
+			// like SPRITEX and the rest: a sprite with no picture yet
+			// answers 0 rather than raising an error
+			int n = stack->popInt();
+			if(!sprites.exists(n)) {
+				error->q(ERROR_SPRITENUMBER);
+				stack->pushInt(0);
+			} else if(!sprites[n].image) {
+				stack->pushInt(0);
+			} else if(!sprites.hasAnimation(n)) {
+				// a still picture: one frame, never playing
+				stack->pushInt(opcode==OP_SPRITEFRAMES ? 1 : 0);
+			} else {
+				AnimatedImage *a = sprites.animation(n);
+				if (opcode==OP_SPRITEFRAME) stack->pushInt(a->currentFrame());
+				if (opcode==OP_SPRITEFRAMES) stack->pushInt(a->frameCount());
+				if (opcode==OP_SPRITEPLAYING) stack->pushInt(a->isPlaying() ? 1 : 0);
 			}
 		}
 		break;

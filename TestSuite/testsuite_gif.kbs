@@ -1,0 +1,7 @@
+# testsuite_gif for BASIC256 - GIF pictures and animated sprites
+
+include "testsuite_common_include.kbs"
+
+include "testsuite_gif_include.kbs"
+
+print "All Done"

@@ -1,0 +1,290 @@
+# testsuite_gif_include section for BASIC256
+#
+# GIF pictures: loading them everywhere a picture is loaded, and animated
+# sprites (SPRITEPLAY, SPRITESTOP, SPRITEFRAME, SPRITEFRAMES, SPRITEPLAYING,
+# SPRITESPEED). The pictures are in gif/, made by gif/make_test_gifs.py,
+# which says what each one holds.
+#
+# Everything here works without a window, so testsuite_ci.kbs runs it under
+# -s too: which frame a sprite shows comes from the clock, not from the
+# screen being drawn. The timing checks only look at where a playback ends
+# up, with a wide margin, never at a frame in the middle of it.
+#
+# The pixels of the frames themselves (compositing, transparency) are
+# checked by tests/AnimatedImageTest.cpp.
+
+currentsuite = "gif"
+
+###################################################
+# a GIF loads wherever a picture does, as its first frame
+###################################################
+
+graphsize 200,200
+imgload 100, 100, "gif/static.gif"
+imgload 100, 100, "gif/anim_simple.gif"
+imgload 100, 100, 2, "gif/anim_partial.gif"
+imgload 100, 100, 1, 1, "gif/anim_transparent.gif"
+imgload 100, 100, "gif/anim_delays.gif"
+imgload 100, 100, "gif/anim_loop3.gif"
+i$ = imageload("gif/anim_simple.gif")
+call n("imageload width of a gif", imagewidth(i$), 64)
+call n("imageload height of a gif", imageheight(i$), 64)
+unload i$
+
+###################################################
+# SPRITELOAD keeps every frame, shows frame 0 and does not play
+###################################################
+
+spritedim 8
+
+spriteload 0, "gif/static.gif"
+call n("static gif frames", spriteframes(0), 1)
+call n("static gif frame", spriteframe(0), 0)
+call n("static gif not playing", spriteplaying(0), 0)
+call n("static gif width", spritew(0), 32)
+
+spriteload 1, "gif/anim_simple.gif"
+call n("animated gif frames", spriteframes(1), 8)
+call n("animated gif starts on frame 0", spriteframe(1), 0)
+call n("animated gif does not play by itself", spriteplaying(1), 0)
+call n("animated gif width", spritew(1), 64)
+call n("animated gif height", spriteh(1), 64)
+
+spriteload 2, "gif/anim_loop3.gif"
+call n("loop3 frames", spriteframes(2), 3)
+spriteload 3, "gif/anim_delays.gif"
+call n("delays frames", spriteframes(3), 4)
+spriteload 4, "gif/anim_partial.gif"
+call n("partial frames", spriteframes(4), 5)
+spriteload 5, "gif/anim_transparent.gif"
+call n("transparent frames", spriteframes(5), 4)
+call n("transparent width", spritew(5), 48)
+
+###################################################
+# SPRITEFRAME
+###################################################
+
+spriteframe 1, 5
+call n("spriteframe sets the frame", spriteframe(1), 5)
+spriteframe (1, 7)
+call n("spriteframe with brackets", spriteframe(1), 7)
+spriteframe 1, 0
+call n("spriteframe back to 0", spriteframe(1), 0)
+call n("spriteframe does not start playing", spriteplaying(1), 0)
+
+###################################################
+# playback - where it ends, with time to spare
+###################################################
+
+# once forward from frame 5: 5, 6, 7 at 100 ms each, then rests on 7
+spriteframe 1, 5
+spriteplay 1, 1
+call n("spriteplay starts playing", spriteplaying(1), 1)
+pause .6
+call n("one forward loop has finished", spriteplaying(1), 0)
+call n("forward rests on the last frame", spriteframe(1), 7)
+
+# played again after it finished: from the start, not from the last frame
+spriteplay 1, 1
+call n("playing again starts at frame 0", spriteframe(1) < 7, true)
+spritestop 1
+
+# reverse, once, ten times as fast: 5 x 100 ms / 10 = 50 ms, rests on 0
+spritespeed 4, 10
+spriteframe 4, 4
+spriteplay 4, 1, 2
+call n("reverse starts playing", spriteplaying(4), 1)
+pause .4
+call n("reverse has finished", spriteplaying(4), 0)
+call n("reverse rests on frame 0", spriteframe(4), 0)
+
+# ping-pong, once: 0 1 2 3 4 3 2 1, rests on 0
+spriteplay 4, 1, 1
+pause .4
+call n("ping-pong has finished", spriteplaying(4), 0)
+call n("ping-pong rests on frame 0", spriteframe(4), 0)
+
+# -1 takes the loop count from the file: NETSCAPE 3 = shown 4 times,
+# 4 x 300 ms = 1.2 s, at ten times the speed 120 ms
+spritespeed 2, 10
+spriteplay 2, -1
+call n("file loop count playing", spriteplaying(2), 1)
+pause .6
+call n("file loop count has finished", spriteplaying(2), 0)
+call n("file loop count rests on the last frame", spriteframe(2), 2)
+
+# no NETSCAPE block: shown once; 50+100+100+200 ms at five times the speed
+spritespeed 3, 5
+spriteplay 3, -1
+pause .6
+call n("a gif without a loop block plays once", spriteplaying(3), 0)
+call n("and rests on its last frame", spriteframe(3), 3)
+
+# forever, then stopped: the frame stays
+spriteplay 1
+pause .25
+spritestop 1
+call n("spritestop stops", spriteplaying(1), 0)
+f = spriteframe(1)
+pause .25
+call n("a stopped sprite keeps its frame", spriteframe(1), f)
+
+# speed is a factor and can change while playing
+spriteplay 1, 0, 0
+spritespeed 1, 0.5
+spritespeed 1, 2
+call n("still playing after speed changes", spriteplaying(1), 1)
+spritestop 1
+
+###################################################
+# one-frame sprites take every command
+###################################################
+
+spriteplay 0
+call n("a still picture can be played", spriteplaying(0), 1)
+call n("and stays on frame 0", spriteframe(0), 0)
+spriteframe 0, 0
+spritespeed 0, 3
+spritestop 0
+call n("and stopped", spriteplaying(0), 0)
+
+color red
+spritepoly 6, {0,0,8,0,8,8,0,8}
+call n("a polygon sprite has one frame", spriteframes(6), 1)
+spriteplay 6, 2, 1
+spritestop 6
+call n("a polygon sprite can be played and stopped", spriteplaying(6), 0)
+
+# a sprite with no picture answers 0, as SPRITEW does
+call n("no picture: no frames", spriteframes(7), 0)
+call n("no picture: frame 0", spriteframe(7), 0)
+call n("no picture: not playing", spriteplaying(7), 0)
+
+###################################################
+# collisions use the frame showing
+###################################################
+
+# the transparent gif is a 16x16 square in one corner of a clear 48x48
+# picture: top left in frame 0, bottom right in frame 2
+spriteplace 5, 100, 100
+spriteplace 6, 116, 116
+spriteshow 5
+spriteshow 6
+spriteframe 5, 0
+call n("deep collision misses the clear part of frame 0", spritecollide(5, 6, true), false)
+spriteframe 5, 2
+call n("deep collision hits the square of frame 2", spritecollide(5, 6, true), true)
+spritehide 5
+spritehide 6
+
+###################################################
+# errors
+###################################################
+
+try
+   spriteframe 1, 8
+   call boolean("frame 8 of 8 should have raised an error", false)
+catch
+   call n("frame past the last", lasterror, 148)
+end try
+
+try
+   spriteframe 1, -1
+   call boolean("frame -1 should have raised an error", false)
+catch
+   call n("negative frame", lasterror, 148)
+end try
+
+try
+   spriteframe 0, 1
+   call boolean("frame 1 of a one-frame sprite should have raised an error", false)
+catch
+   call n("frame past a one-frame sprite", lasterror, 148)
+end try
+
+try
+   spritespeed 1, 0
+   call boolean("speed 0 should have raised an error", false)
+catch
+   call n("speed 0", lasterror, 150)
+end try
+
+try
+   spritespeed 1, -2
+   call boolean("a negative speed should have raised an error", false)
+catch
+   call n("negative speed", lasterror, 150)
+end try
+
+try
+   spriteplay 1, -2
+   call boolean("loops -2 should have raised an error", false)
+catch
+   call n("loops below -1", lasterror, 149)
+end try
+
+try
+   spriteplay 1, 0, 3
+   call boolean("mode 3 should have raised an error", false)
+catch
+   call n("unknown mode", lasterror, 149)
+end try
+
+try
+   spriteplay 8
+   call boolean("sprite 8 of 8 should have raised an error", false)
+catch
+   call n("spriteplay sprite number", lasterror, error_spritenumber)
+end try
+
+try
+   x = spriteframes(-1)
+   call boolean("spriteframes(-1) should have raised an error", false)
+catch
+   call n("spriteframes sprite number", lasterror, error_spritenumber)
+end try
+
+try
+   spriteplay 7
+   call boolean("playing a sprite with no picture should have raised an error", false)
+catch
+   call n("spriteplay with no picture", lasterror, error_spritena)
+end try
+
+try
+   spritestop 7
+   call boolean("stopping a sprite with no picture should have raised an error", false)
+catch
+   call n("spritestop with no picture", lasterror, error_spritena)
+end try
+
+# a file that is not there is looked for as a download, so the error is the
+# downloader's, as it always was for SPRITELOAD
+try
+   spriteload 7, "gif/no_such_picture.gif"
+   call boolean("a missing gif should have raised an error", false)
+catch
+   call n("missing gif", lasterror, error_download)
+end try
+
+# a file that is there but is not a picture
+try
+   spriteload 7, "gif/make_test_gifs.py"
+   call boolean("a file that is not a picture should have raised an error", false)
+catch
+   call n("not a picture", lasterror, error_imagefile)
+end try
+
+###################################################
+# loading again and SPRITEDIM free the frames
+###################################################
+
+spriteplay 1
+spriteload 1, "gif/static.gif"
+call n("reloaded slot has the new picture's frames", spriteframes(1), 1)
+call n("reloaded slot is not playing", spriteplaying(1), 0)
+spriteload 1, "gif/anim_simple.gif"
+spriteplay 1
+spritedim 2
+call n("spritedim leaves empty sprites", spriteframes(1), 0)
+spritedim 0
