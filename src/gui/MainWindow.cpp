@@ -339,6 +339,8 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     // (activateProject(), finishCloseProject()).
     projwin_visible_act = viewmenu->addAction(QObject::tr("&Project Window"));
     projwin_visible_act->setCheckable(true);
+    // Ctrl+Shift+P: free (Ctrl+P is Print), and P for Project
+    projwin_visible_act->setShortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_P);
     projwin_dock->setActionCheck(projwin_visible_act);
     projwin_visible_act->setChecked(false);
 #ifdef Q_OS_WASM
