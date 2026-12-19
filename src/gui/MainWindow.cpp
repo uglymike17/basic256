@@ -849,6 +849,8 @@ void MainWindow::resizeToFitGraph(int canvasW, int canvasH) {
 }
 
 MainWindow::~MainWindow() {
+    // nothing may resolve paths against a project that is going away
+    BasicProject::setActive(nullptr);
     delete rc;
     delete mymutex;
     delete waitCond;
@@ -1487,7 +1489,14 @@ void MainWindow::updateWindowTitle(BasicEdit* editor) {
         int i=editwintabs->indexOf((QWidget *)editor);
         if(i>=0){
             editwintabs->setTabText(i,tabTitle);
-            if(i==editwintabs->currentIndex()) setWindowTitle(tabTitle + QObject::tr(" - BASIC-256"));
+            if(i==editwintabs->currentIndex()) {
+                QString title = tabTitle;
+                // a project file also names its project, after an em dash:
+                // "physics.kbs <em dash> MyGame - BASIC-256"
+                if (m_project && !editor->filename.isEmpty() && m_project->contains(editor->filename))
+                    title += QStringLiteral(" ") + QChar(0x2014) + QStringLiteral(" ") + m_project->name();
+                setWindowTitle(title + QObject::tr(" - BASIC-256"));
+            }
         }
     }
 }
@@ -1973,6 +1982,50 @@ void MainWindow::openExample() {
 }
 
 bool MainWindow::loadFile(QString s) {
+#ifndef Q_OS_WASM
+    // A project folder or its project.json opens the project, whichever way
+    // it arrived: File > Open, a drop, Open Recent or the command line.
+    if (BasicProject::isProjectPath(s.trimmed())) return openProject(s.trimmed());
+#endif
+    return loadProgramFile(s);
+}
+
+#ifndef Q_OS_WASM
+bool MainWindow::openProject(const QString &folderOrManifest) {
+    QString loadError;
+    QStringList warnings;
+    std::unique_ptr<BasicProject> project = BasicProject::load(folderOrManifest, &loadError, &warnings);
+    if (!project) {
+        // --silent: no window may appear; Main.cpp exits non-zero after this
+        if (guiState == GUISTATESILENT) {
+            std::cerr << loadError.toStdString() << std::endl;
+        } else {
+            QMessageBox::warning(this, tr("Open Project"), loadError, QMessageBox::Ok, QMessageBox::Ok);
+        }
+        return false;
+    }
+    // Another project open: it is replaced. Its tabs stay open as ordinary
+    // files (they are no longer inside the active project).
+    m_project = std::move(project);
+    BasicProject::setActive(m_project.get());
+
+    // loadProgramFile(), not loadFile(): a main that happened to be called
+    // project.json must open as a file, not as this project again
+    const bool loaded = loadProgramFile(m_project->mainFile());
+    if (!warnings.isEmpty()) {
+        if (guiState == GUISTATESILENT) {
+            for (const QString &w : std::as_const(warnings))
+                std::cerr << (tr("WARNING") + QStringLiteral(": ") + w).toStdString() << std::endl;
+        } else {
+            updateStatusBar(warnings.join(QLatin1Char(' ')));
+        }
+    }
+    if (editwin) updateWindowTitle(editwin);
+    return loaded;
+}
+#endif
+
+bool MainWindow::loadProgramFile(QString s) {
     s = s.trimmed();
     if (!s.isNull()) {
         bool doload = true;

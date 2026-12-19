@@ -21,6 +21,7 @@
 #include <qglobal.h>
 
 #include <functional>
+#include <memory>
 
 #include <QUrl>
 
@@ -47,6 +48,7 @@
 #include "PreferencesWin.h"
 #include "RunController.h"
 #include "Settings.h"
+#include "BasicProject.h"
 
 #ifdef Q_OS_WASM
 class QTimer;   // wasmSessionTimer below is only ever a pointer
@@ -66,7 +68,13 @@ public:
     void setDebugInCall(bool);	// the debugger stopped inside a GOSUB/CALL/function (enables Step Out)
     void dropEvent(QDropEvent *event);
     void dragEnterEvent(QDragEnterEvent *event);
+    // a .kbs (or any text file), or a project folder / its project.json
     bool loadFile(QString);
+#ifndef Q_OS_WASM
+    // Open the project at folderOrManifest and its main file. Desktop only:
+    // the browser build has no folders to open.
+    bool openProject(const QString &folderOrManifest);
+#endif
     // the open tab editing file (canonical compare), or null
     BasicEdit *editorForFile(const QString &file) const;
 #ifdef Q_OS_WASM
@@ -223,6 +231,10 @@ private:
 #endif
     int untitledNumber;
     int runState;
+    // the open project, null = none. BasicProject::active() points at it.
+    std::unique_ptr<BasicProject> m_project;
+    // loadFile() without the project check: opens s as a program
+    bool loadProgramFile(QString s);
     // Set just before calling qApp->quit() from closeEvent()'s async completion
     // callback. QApplication's handling of the resulting QEvent::Quit calls
     // closeAllWindows(), which re-invokes closeEvent() on this same window
