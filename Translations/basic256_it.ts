@@ -1849,6 +1849,10 @@ Controllare le impostazione della stampante.</translation>
         <translation>Si veda il file CONTRIBUTORS per un elenco degli sviluppatori e traduttori di questo progetto.</translation>
     </message>
     <message>
+        <source>Animated GIFs are written with msf_gif by Miles Fogle, under the MIT licence or in the public domain.</source>
+        <translation>Le GIF animate sono scritte con msf_gif di Miles Fogle, con licenza MIT o di pubblico dominio.</translation>
+    </message>
+    <message>
         <location filename="../MainWindow.cpp" line="491"/>
         <location filename="../MainWindow.cpp" line="506"/>
         <source>You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.</source>

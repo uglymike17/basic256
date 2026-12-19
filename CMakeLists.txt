@@ -65,6 +65,7 @@ set(SOURCES_CORE
     src/core/DataElement.cpp
     src/core/Error.cpp
     src/core/FileSecurity.cpp
+    src/core/GifRecorder.cpp
     src/core/GraphicsBuffer.cpp
     src/core/IncludeResolver.cpp
     src/core/Interpreter.cpp
@@ -73,6 +74,7 @@ set(SOURCES_CORE
     src/core/ProjectFileOps.cpp
     src/core/Interpreter_database.cpp
     src/core/Interpreter_files.cpp
+    src/core/Interpreter_gif.cpp
     src/core/Interpreter_graphics.cpp
     src/core/Interpreter_network.cpp
     src/core/Interpreter_sound.cpp
@@ -109,6 +111,7 @@ set(HEADERS_CORE
     src/core/Error.h
     src/core/ErrorCodes.h
     src/core/FileSecurity.h
+    src/core/GifRecorder.h
     src/core/GraphicsBuffer.h
     src/core/IncludeResolver.h
     src/core/Interpreter.h
@@ -616,5 +619,15 @@ if(BASIC256_BUILD_TESTS)
         TEST_GIF_DIR="${CMAKE_CURRENT_SOURCE_DIR}/TestSuite/gif")
     target_link_libraries(AnimatedImageTest PRIVATE Qt6::Core Qt6::Gui Qt6::Test)
     add_test(NAME AnimatedImageTest COMMAND AnimatedImageTest)
+
+    # GifRecorder's GIFs, read back with AnimatedImage
+    add_executable(GifRecorderTest
+        tests/GifRecorderTest.cpp
+        src/core/GifRecorder.cpp
+        src/core/AnimatedImage.cpp
+    )
+    target_include_directories(GifRecorderTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
+    target_link_libraries(GifRecorderTest PRIVATE Qt6::Core Qt6::Gui Qt6::Test)
+    add_test(NAME GifRecorderTest COMMAND GifRecorderTest)
 endif()
 

@@ -97,6 +97,7 @@ class RunController : public QObject
   void dialogAllowFile(QString, QString);
   void dialogOpenFileDialog(QString, QString, QString);
   void dialogSaveFileDialog(QString, QString, QString);
+  void offerDownload(QString, QByteArray);	// WASM: GIFEND hands the browser its file
   void playSound(QString, bool);
   void playSound(std::vector<std::vector<double>>, bool);
   void loadSoundFromArray(QString, QByteArray*);

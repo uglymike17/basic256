@@ -550,6 +550,33 @@ QString Error::getErrorMessage(char **symtable) {
 		case ERROR_SPRITESPEED:
 			errormessage = tr("Sprite speed must be greater than zero");
 			break;
+		case ERROR_GIFNOTRECORDING:
+			errormessage = tr("No GIF recording is open (GIFBEGIN starts one)");
+			break;
+		case ERROR_GIFRECORDING:
+			errormessage = tr("A GIF recording is already open (GIFEND finishes it)");
+			break;
+		case ERROR_GIFDELAY:
+			errormessage = tr("GIF delay must be from 1 to 65535 hundredths of a second");
+			break;
+		case ERROR_GIFLOOPS:
+			errormessage = tr("GIF loops must be from 0 to 65535");
+			break;
+		case ERROR_GIFOPEN:
+			errormessage = tr("Unable to create the GIF file");
+			break;
+		case ERROR_GIFWRITE:
+			errormessage = tr("Unable to write the GIF file");
+			break;
+		case ERROR_GIFSIZE:
+			errormessage = tr("Graphics size changed during GIF recording");
+			break;
+		case ERROR_GIFFRAMES:
+			errormessage = tr("A GIF recording can hold at most 3000 frames");
+			break;
+		case ERROR_GIFNOFRAMES:
+			errormessage = tr("GIF recording has no frames (GIFFRAME adds one)");
+			break;
 
 
 

@@ -288,3 +288,182 @@ spriteplay 1
 spritedim 2
 call n("spritedim leaves empty sprites", spriteframes(1), 0)
 spritedim 0
+
+###################################################
+# GIF export: GIFBEGIN, GIFFRAME, GIFEND, GIFRECORDING and IMGSAVE .gif
+###################################################
+# The files are written next to this suite and killed again. Under -s
+# nothing is drawn, so the frames are blank, but their number, size and
+# timing are still checked by loading the file back as a sprite.
+
+spritedim 2
+graphsize 120, 90
+clg white
+call n("not recording at first", gifrecording(), false)
+
+# round trip: 12 frames, the default delay, loaded back with SPRITELOAD
+gifbegin "testsuite_export.gif"
+call n("gifrecording after gifbegin", gifrecording(), true)
+for t = 1 to 12
+   clg white
+   color red
+   circle 10 + t * 8, 45, 10
+   gifframe
+next t
+gifend
+call n("gifrecording after gifend", gifrecording(), false)
+call n("the gif file is there", exists("testsuite_export.gif"), true)
+spriteload 0, "testsuite_export.gif"
+call n("round trip frames", spriteframes(0), 12)
+call n("round trip width", spritew(0), 120)
+call n("round trip height", spriteh(0), 90)
+# 12 frames of 4/100 s, played once by the file's own count (loops 0 is
+# for ever, so -1 here would never end): ask for 1 loop
+spriteplay 0, 1
+pause 1
+call n("round trip plays to the end", spriteplaying(0), false)
+call n("and rests on the last frame", spriteframe(0), 11)
+kill "testsuite_export.gif"
+
+# delays and loops: 3 frames of 10/100 s and one of 50, played twice
+gifbegin "testsuite_export2.gif", 10, 2
+gifframe
+gifframe
+gifframe
+gifframe 50
+gifend
+spriteload 1, "testsuite_export2.gif"
+call n("frames with their own delay", spriteframes(1), 4)
+# -1: as often as the file says, 2 x (100+100+100+500) ms = 1.6 s
+spriteplay 1, -1
+pause .5
+call n("loops 2 still playing during the first play", spriteplaying(1), true)
+pause 1.9
+call n("loops 2 finished after two plays", spriteplaying(1), false)
+spritedim 0
+kill "testsuite_export2.gif"
+
+# gifbegin with brackets, as other statements take them
+gifbegin ("testsuite_export3.gif", 5)
+gifframe (7)
+gifend
+call n("gifbegin and gifframe with brackets", exists("testsuite_export3.gif"), true)
+kill "testsuite_export3.gif"
+
+# IMGSAVE: a .gif name saves a GIF, and so does imagetype_gif
+imgsave "testsuite_still.gif"
+imgsave "testsuite_still2.img", imagetype_gif
+i$ = imageload("testsuite_still.gif")
+call n("imgsave .gif loads back", imagewidth(i$), 120)
+unload i$
+spritedim 1
+spriteload 0, "testsuite_still2.img"
+call n("imgsave imagetype_gif is a one-frame gif", spriteframes(0), 1)
+call s("imagetype_gif", imagetype_gif, "GIF")
+spritedim 0
+kill "testsuite_still.gif"
+kill "testsuite_still2.img"
+
+###################################################
+# GIF export errors
+###################################################
+
+try
+   gifframe
+   call boolean("gifframe without gifbegin should have raised an error", false)
+catch
+   call n("gifframe without gifbegin", lasterror, 151)
+end try
+
+try
+   gifend
+   call boolean("gifend without gifbegin should have raised an error", false)
+catch
+   call n("gifend without gifbegin", lasterror, 151)
+end try
+
+try
+   gifbegin "testsuite_bad.gif", 0
+   call boolean("delay 0 should have raised an error", false)
+catch
+   call n("gifbegin delay 0", lasterror, 153)
+end try
+call n("a refused gifbegin leaves no recording", gifrecording(), false)
+
+try
+   gifbegin "testsuite_bad.gif", 4, -1
+   call boolean("loops -1 should have raised an error", false)
+catch
+   call n("gifbegin loops -1", lasterror, 154)
+end try
+
+try
+   gifbegin "no_such_folder/testsuite_bad.gif"
+   call boolean("an unwritable file should have raised an error", false)
+catch
+   call n("gifbegin to a folder that is not there", lasterror, 155)
+end try
+call n("no recording after a file that cannot be made", gifrecording(), false)
+
+gifbegin "testsuite_errors.gif"
+try
+   gifbegin "testsuite_errors2.gif"
+   call boolean("a second gifbegin should have raised an error", false)
+catch
+   call n("gifbegin while recording", lasterror, 152)
+end try
+call n("the second file is not made", exists("testsuite_errors2.gif"), false)
+
+try
+   gifframe 0
+   call boolean("gifframe 0 should have raised an error", false)
+catch
+   call n("gifframe delay 0", lasterror, 153)
+end try
+
+try
+   gifframe 65536
+   call boolean("gifframe 65536 should have raised an error", false)
+catch
+   call n("gifframe delay too long", lasterror, 153)
+end try
+
+try
+   graphsize 200, 90
+   call boolean("graphsize while recording should have raised an error", false)
+catch
+   call n("graphsize while recording", lasterror, 157)
+end try
+call n("graphsize refused: the size stays", graphwidth, 120)
+call n("and the recording goes on", gifrecording(), true)
+graphsize 120, 90
+call n("graphsize to the same size is allowed", gifrecording(), true)
+
+try
+   gifend
+   call boolean("gifend with no frames should have raised an error", false)
+catch
+   call n("gifend with no frames", lasterror, 159)
+end try
+call n("a recording with no frames is closed", gifrecording(), false)
+call n("and leaves no file", exists("testsuite_errors.gif"), false)
+
+# the frame limit, on a tiny window so it is quick
+graphsize 4, 4
+gifbegin "testsuite_limit.gif", 1
+for t = 1 to 3000
+   gifframe
+next t
+try
+   gifframe
+   call boolean("frame 3001 should have raised an error", false)
+catch
+   call n("3001 frames", lasterror, 158)
+end try
+gifend
+spritedim 1
+spriteload 0, "testsuite_limit.gif"
+call n("the limit keeps 3000 frames", spriteframes(0), 3000)
+spritedim 0
+kill "testsuite_limit.gif"
+graphsize 200, 200

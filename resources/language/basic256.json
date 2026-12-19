@@ -163,6 +163,7 @@
   ],
   "imagetype": [
    "imagetype_bmp",
+   "imagetype_gif",
    "imagetype_jpg",
    "imagetype_png"
   ],
@@ -7689,6 +7690,198 @@
    "hidden": false
   },
   {
+   "name": "gifbegin",
+   "token": "B256GIFBEGIN",
+   "spellings": [
+    "gifbegin"
+   ],
+   "match": "gifbegin",
+   "kind": "statement",
+   "category": "graphics",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "gifbegin file_name",
+     "parens": "none",
+     "params": [
+      {
+       "name": "file_name",
+       "type": "string"
+      }
+     ],
+     "grammar": "B256GIFBEGIN expr"
+    },
+    {
+     "context": "statement",
+     "syntax": "gifbegin file_name, delay",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "file_name",
+       "type": "string"
+      },
+      {
+       "name": "delay",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256GIFBEGIN args_ee"
+    },
+    {
+     "context": "statement",
+     "syntax": "gifbegin file_name, delay, loops",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "file_name",
+       "type": "string"
+      },
+      {
+       "name": "delay",
+       "type": "integer"
+      },
+      {
+       "name": "loops",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256GIFBEGIN args_eee"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "gifbegin",
+   "summary": "Starts recording an animated GIF file of the graphics output window.",
+   "description": "Starts recording an animated GIF file of the graphics output window. After gifbegin, each Gifframe adds what the window shows as one frame, and Gifend finishes the file.",
+   "example": "graphsize 300, 200\ngifbegin \"bounce.gif\", 3        # 3/100 s a frame, played for ever\nfor x = 20 to 280 step 4\n   clg white\n   color red\n   circle x, 100, 20\n   gifframe\nnext x\ngifend\nprint \"bounce.gif has been written\"",
+   "seeAlso": [
+    "exportgif",
+    "gifend",
+    "gifframe",
+    "gifrecording",
+    "imgsave",
+    "spriteload"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "gifend",
+   "token": "B256GIFEND",
+   "spellings": [
+    "gifend"
+   ],
+   "match": "gifend",
+   "kind": "statement",
+   "category": "graphics",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "gifend",
+     "parens": "optional",
+     "params": [],
+     "grammar": "B256GIFEND args_none"
+    }
+   ],
+   "noArgsColonRule": true,
+   "doc": "gifend",
+   "summary": "Finishes the GIF recording that Gifbegin started, writes the rest of the file and closes it.",
+   "description": "Finishes the GIF recording that Gifbegin started, writes the rest of the file and closes it. The file can then be opened in a web browser or an image viewer, or loaded back into a program with Spriteload, which plays it as an animated sprite.",
+   "example": "graphsize 160, 120\ngifbegin \"spin.gif\"\nfor a = 0 to 355 step 5\n   clg black\n   color hsv(a, 100, 100)\n   line 80, 60, 80 + 50 * cos(radians(a)), 60 + 50 * sin(radians(a))\n   gifframe\nnext a\ngifend\n\n# load it back and play it as a sprite\nspritedim 1\nspriteload 0, \"spin.gif\"\nprint spriteframes(0) + \" frames\"\nspriteplace 0, 80, 60\nspriteshow 0\nspriteplay 0",
+   "seeAlso": [
+    "exportgif",
+    "gifbegin",
+    "gifframe",
+    "gifrecording",
+    "imgsave",
+    "spriteload"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "gifframe",
+   "token": "B256GIFFRAME",
+   "spellings": [
+    "gifframe"
+   ],
+   "match": "gifframe",
+   "kind": "statement",
+   "category": "graphics",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "gifframe",
+     "parens": "optional",
+     "params": [],
+     "grammar": "B256GIFFRAME args_none"
+    },
+    {
+     "context": "statement",
+     "syntax": "gifframe delay",
+     "parens": "none",
+     "params": [
+      {
+       "name": "delay",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256GIFFRAME expr"
+    }
+   ],
+   "noArgsColonRule": true,
+   "doc": "gifframe",
+   "summary": "Adds one frame to the GIF recording that Gifbegin started: a picture of the graphics output window as it is now.",
+   "example": "graphsize 200, 200\ngifbegin \"countdown.gif\", 100, 1     # one second a frame, played once\nfor n = 5 to 1 step -1\n   clg white\n   color black\n   font \"Arial\", 60, 75\n   text 80, 50, n\n   gifframe\nnext n\nclg yellow\ngifframe 300                       # the last frame stays for three seconds\ngifend",
+   "seeAlso": [
+    "exportgif",
+    "gifbegin",
+    "gifend",
+    "gifrecording",
+    "imgsave",
+    "spriteload"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "gifrecording",
+   "token": "B256GIFRECORDING",
+   "spellings": [
+    "gifrecording"
+   ],
+   "match": "gifrecording",
+   "kind": "function",
+   "category": "graphics",
+   "module": null,
+   "forms": [
+    {
+     "context": "expression",
+     "syntax": "gifrecording",
+     "parens": "optional",
+     "params": [],
+     "returns": "boolean",
+     "grammar": "B256GIFRECORDING args_none"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "gifrecording",
+   "summary": "Returns true while a GIF recording started by Gifbegin is open, and false before it and after Gifend.",
+   "example": "subroutine snap()\n   # add a frame, but only when a recording is on\n   if gifrecording() then gifframe\nend subroutine\n\ngifbegin \"steps.gif\", 50\nfor t = 1 to 4\n   color hsv(t * 90, 100, 100)\n   rect t * 40, 40, 30, 30\n   call snap()\nnext t\ngifend\ncall snap()                 # does nothing now\nprint gifrecording()        # false",
+   "seeAlso": [
+    "exportgif",
+    "gifbegin",
+    "gifend",
+    "gifframe",
+    "imgsave",
+    "spriteload"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
    "name": "global",
    "token": "B256GLOBAL",
    "spellings": [
@@ -9543,6 +9736,21 @@
     "imagetype_bmp"
    ],
    "match": "imagetype_bmp",
+   "kind": "constant",
+   "group": "imagetype",
+   "category": "constants",
+   "module": null,
+   "noArgsColonRule": false,
+   "doc": "imagetypeconstants",
+   "hidden": false
+  },
+  {
+   "name": "imagetype_gif",
+   "token": "B256IMAGETYPE_GIF",
+   "spellings": [
+    "imagetype_gif"
+   ],
+   "match": "imagetype_gif",
    "kind": "constant",
    "group": "imagetype",
    "category": "constants",

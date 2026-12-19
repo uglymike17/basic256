@@ -116,7 +116,8 @@ jobs:
 
     # The C++ unit tests in tests/ (ProjectFileOpsTest: the Project window's
     # file operations; AnimatedImageTest: GIF frames, compositing and the
-    # playback clock of animated sprites). The same tree is configured again
+    # playback clock of animated sprites; GifRecorderTest: GIF export, read
+    # back with AnimatedImage). The same tree is configured again
     # with the option on, which only adds the test targets: basic256 itself is
     # not rebuilt. Qt Test is part of qtbase, so aqtinstall has already
     # installed it.
@@ -125,9 +126,10 @@ jobs:
       timeout-minutes: 10
       run: |
         cmake -B build -DBASIC256_BUILD_TESTS=ON
-        cmake --build build --target ProjectFileOpsTest AnimatedImageTest -j"$(nproc)"
+        cmake --build build --target ProjectFileOpsTest AnimatedImageTest GifRecorderTest -j"$(nproc)"
         QT_QPA_PLATFORM=offscreen build/ProjectFileOpsTest
         QT_QPA_PLATFORM=offscreen build/AnimatedImageTest
+        QT_QPA_PLATFORM=offscreen build/GifRecorderTest
 
     # Each original example listed in TestSuite/testsuite_examples_ci.txt runs
     # in its own basic256 -s process, so this takes minutes, not seconds.

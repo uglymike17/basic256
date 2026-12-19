@@ -372,6 +372,10 @@ getcolor [Gg][Ee][Tt][Cc][Oo][Ll][Oo][Rr]
 getpenwidth [Gg][Ee][Tt][Pp][Ee][Nn][Ww][Ii][Dd][Tt][Hh]
 getsetting [Gg][Ee][Tt][Ss][Ee][Tt][Tt][Ii][Nn][Gg]
 getslice [Gg][Ee][Tt][Ss][Ll][Ii][Cc][Ee]
+gifbegin [Gg][Ii][Ff][Bb][Ee][Gg][Ii][Nn]
+gifend [Gg][Ii][Ff][Ee][Nn][Dd]
+gifframe [Gg][Ii][Ff][Ff][Rr][Aa][Mm][Ee]
+gifrecording [Gg][Ii][Ff][Rr][Ee][Cc][Oo][Rr][Dd][Ii][Nn][Gg]
 global [Gg][Ll][Oo][Bb][Aa][Ll]
 gosub [Gg][Oo][Ss][Uu][Bb]
 goto [Gg][Oo][Tt][Oo]
@@ -403,6 +407,7 @@ imagesetpixel [Ii][Mm][Aa][Gg][Ee][Ss][Ee][Tt][Pp][Ii][Xx][Ee][Ll]
 imagesmooth [Ii][Mm][Aa][Gg][Ee][Ss][Mm][Oo][Oo][Tt][Hh]
 imagetransformed [Ii][Mm][Aa][Gg][Ee][Tt][Rr][Aa][Nn][Ss][Ff][Oo][Rr][Mm][Ee][Dd]
 imagetype_bmp [Ii][Mm][Aa][Gg][Ee][Tt][Yy][Pp][Ee][_][Bb][Mm][Pp]
+imagetype_gif [Ii][Mm][Aa][Gg][Ee][Tt][Yy][Pp][Ee][_][Gg][Ii][Ff]
 imagetype_jpg [Ii][Mm][Aa][Gg][Ee][Tt][Yy][Pp][Ee][_][Jj][Pp][Gg]
 imagetype_png [Ii][Mm][Aa][Gg][Ee][Tt][Yy][Pp][Ee][_][Pp][Nn][Gg]
 imagewidth [Ii][Mm][Aa][Gg][Ee][Ww][Ii][Dd][Tt][Hh]
@@ -904,6 +909,7 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {getpenwidth}				{ count(); return B256GETPENWIDTH; }
 {getsetting}				{ count(); return B256GETSETTING; }
 {getslice}					{ count(); return B256GETSLICE; }
+{gifrecording}				{ count(); return B256GIFRECORDING; }
 {graphheight}				{ count(); return B256GRAPHHEIGHT; }
 {graphwidth}				{ count(); return B256GRAPHWIDTH; }
 {gray}						{ count(); return B256GREY; }
@@ -916,6 +922,7 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {imagenew}					{ count(); return B256IMAGENEW; }
 {imagepixel}					{ count(); return B256IMAGEPIXEL; }
 {imagetype_bmp}				{ count(); return B256IMAGETYPE_BMP; }
+{imagetype_gif}				{ count(); return B256IMAGETYPE_GIF; }
 {imagetype_jpg}				{ count(); return B256IMAGETYPE_JPG; }
 {imagetype_png}				{ count(); return B256IMAGETYPE_PNG; }
 {imagewidth}					{ count(); return B256IMAGEWIDTH; }
@@ -1144,6 +1151,11 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {framerate}					{ count(); return B256FRAMERATE; }
 {foreach}						{ count(); return B256FOREACH; }
 {function}					{ count(); return B256FUNCTION; }
+{gifbegin}					{ count(); return B256GIFBEGIN; }
+{gifend}					{ count(); return B256GIFEND; }
+{gifend}":"					{ count(); unputcolon(); return B256GIFEND; }
+{gifframe}					{ count(); return B256GIFFRAME; }
+{gifframe}":"				{ count(); unputcolon(); return B256GIFFRAME; }
 {global}					{ count(); return B256GLOBAL; }
 {gosub}						{ count(); return B256GOSUB; }
 {goto}						{ count(); return B256GOTO; }

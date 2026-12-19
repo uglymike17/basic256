@@ -1760,6 +1760,10 @@ Por favor, veja a configuração da impressora.</translation>
         <translation>No ficheiro CONTRIBUTORS pode ver a lista de programadores e tradutores deste projeto.</translation>
     </message>
     <message>
+        <source>Animated GIFs are written with msf_gif by Miles Fogle, under the MIT licence or in the public domain.</source>
+        <translation>Os GIF animados são escritos com o msf_gif de Miles Fogle, com a licença MIT ou no domínio público.</translation>
+    </message>
+    <message>
         <source>This program is free software under the GNU General Public License, either version 3 of the License, or (at your option) any later version. You should have received a copy of the license along with this program; if not, see &lt;a href=&quot;https://www.gnu.org/licenses/&quot;&gt;https://www.gnu.org/licenses/&lt;/a&gt;.</source>
         <translation>Este programa é software livre ao abrigo da GNU General Public License, na versão 3 da licença ou (à sua escolha) em qualquer versão posterior. Deverá ter recebido uma cópia da licença juntamente com este programa; caso contrário, consulte &lt;a href=&quot;https://www.gnu.org/licenses/&quot;&gt;https://www.gnu.org/licenses/&lt;/a&gt;.</translation>
     </message>
