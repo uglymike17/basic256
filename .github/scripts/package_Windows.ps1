@@ -22,6 +22,13 @@ Copy-Item -Path "Modules" -Destination "Basic256\Modules" -Recurse -Force
   --no-translations `
   Basic256\basic256.exe
 
+# IMGLOAD and SPRITELOAD read GIFs through Qt's gif plugin. The TestSuite gate
+# in CI runs the unpackaged build, which finds Qt's own copy, so only this
+# check notices a package without it. The installer takes Basic256\ as it is.
+if (-not (Test-Path "Basic256\imageformats\qgif.dll")) {
+    throw "imageformats\qgif.dll is missing from the package"
+}
+
 if (-not (Test-Path "Basic256\Translations")) {
     New-Item -ItemType Directory -Path "Basic256\Translations" | Out-Null
 }

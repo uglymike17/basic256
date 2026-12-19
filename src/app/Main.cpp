@@ -32,6 +32,7 @@
 #include <QCommandLineOption>
 #include <QCommandLineParser>
 #include <QFileInfo>
+#include <QImageReader>
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QLoggingCategory>
@@ -229,6 +230,14 @@ int main(int argc, char *argv[]) {
     // or accepts a speechSynthesis utterance from inside a gesture handler, and
     // by the time SOUND or SAY executes there is no gesture left to use.
     WasmMediaUnlock::install();
+
+    // The picture formats this build reads, for bug reports - and the WASM
+    // smoke test fails unless "gif" is among them (IMGLOAD, SPRITELOAD).
+    {
+        QStringList formats;
+        for (const QByteArray &f : QImageReader::supportedImageFormats()) formats << QString::fromLatin1(f);
+        WasmLaunch::consoleLog(WasmLaunch::ConsoleLevel::Log, QStringLiteral("image formats: ") + formats.join(QLatin1Char(' ')));
+    }
 #endif
 
 #if defined(WIN32) && !defined(WIN32PORTABLE)

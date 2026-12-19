@@ -12,6 +12,8 @@
 //   * a BASIC error: compile and runtime errors also go to console.error in
 //     the WASM build, prefixed "BASIC256:", as does a ?run= name that does
 //     not load (Main.cpp)
+//   * GIF pictures not readable: at startup Main.cpp logs "BASIC256: image
+//     formats: ..." and "gif" must be in the list
 //
 // Usage: node wasm_smoke_test.mjs <site-dir> [query ...]
 // Each query is a page query string such as "run=hello". With none given, the
@@ -80,6 +82,7 @@ for (const query of queries) {
     const problems = [];
     const log = [];
     let started = false;
+    let gifReadable = false;
     let startedResolve;
     const startedPromise = new Promise(r => { startedResolve = r; });
 
@@ -87,6 +90,7 @@ for (const query of queries) {
         const text = msg.text();
         log.push(`[${msg.type()}] ${text}`);
         if (text.includes('BASIC256: run started')) { started = true; startedResolve(); }
+        if (/BASIC256: image formats:.*\bgif\b/.test(text)) gifReadable = true;
         if (msg.type() === 'error') problems.push(`console.error: ${text}`);
     });
     page.on('pageerror', err => problems.push(`page error: ${err.message}`));
@@ -108,6 +112,7 @@ for (const query of queries) {
         ]);
         if (!started) problems.push(`program did not start within ${START_TIMEOUT_MS / 1000}s`);
         else await page.waitForTimeout(SETTLE_MS);
+        if (!gifReadable) problems.push('no "BASIC256: image formats:" line listing gif - GIF pictures cannot be read');
         // onExit puts "Application exit" in the loader's status line
         const status = await page.evaluate(() => document.querySelector('#qtstatus')?.textContent || '');
         if (status.includes('Application exit')) problems.push(`Qt exited: ${status}`);

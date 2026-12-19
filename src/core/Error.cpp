@@ -535,6 +535,21 @@ QString Error::getErrorMessage(char **symtable) {
 		case ERROR_RECORDSERIALIZE:
 			errormessage = tr("Records cannot be serialized yet");
 			break;
+		case ERROR_IMAGEFORMAT:
+			errormessage = tr("Image format not supported by this installation");
+			break;
+		case ERROR_IMAGETOOLARGE:
+			errormessage = tr("Animated image is too large to load (its frames need more than 256 MB)");
+			break;
+		case ERROR_SPRITEFRAME:
+			errormessage = tr("Sprite frame number out of range");
+			break;
+		case ERROR_SPRITEPLAY:
+			errormessage = tr("SPRITEPLAY loops must be -1 or more and its mode 0, 1 or 2");
+			break;
+		case ERROR_SPRITESPEED:
+			errormessage = tr("Sprite speed must be greater than zero");
+			break;
 
 
 

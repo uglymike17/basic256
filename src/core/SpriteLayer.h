@@ -20,6 +20,7 @@
 #include <QImage>
 #include <QRect>
 
+class AnimatedImage;
 class GraphicsBuffer;
 
 /*
@@ -57,9 +58,36 @@ class GraphicsBuffer;
  *                            shape, or with deep set by opaque pixels
  *   forceRedrawAll()         GRAPHSIZE on screen: the layer image was made anew,
  *                            so every shown sprite is painted again next update
- *   updateScreen()           before every screen update: repaint the changed
- *                            rectangles of the layer and set the clip region and
- *                            flag GraphicsBuffer composites with
+ *   updateScreen()           before every screen update: bring every playing
+ *                            animation to the frame its clock says, repaint the
+ *                            changed rectangles of the layer and set the clip
+ *                            region and flag GraphicsBuffer composites with
+ *
+ * Animation (SPRITEPLAY and its family)
+ * -------------------------------------
+ *   setAnimation(n, a)       SPRITELOAD of a picture with more than one frame:
+ *                            the sprite takes ownership of the AnimatedImage
+ *   animation(n)             the sprite's AnimatedImage, made on first use from
+ *                            its picture as a single frame when it has none, so
+ *                            every sprite with a picture can be played
+ *   showCurrentFrame(n)      after the playback state changed or before it is
+ *                            needed (SPRITECOLLIDE): put the frame the clock
+ *                            says into Sprite::image
+ *   refreshAnimating()       after anything that can start or end an animation
+ *                            on screen: SPRITEPLAY, SPRITESTOP, SPRITESHOW,
+ *                            SPRITEHIDE, SPRITELOAD, SPRITEDIM
+ *   animating()              a shown sprite with more than one frame is playing,
+ *                            so the screen has to be updated as time passes
+ *
+ * A sprite's image stays the one picture every other part of this class and
+ * the opcodes use; for an animation it holds a (shared, not copied) QImage of
+ * the frame showing, and transformed_image is remade from it when the frame
+ * changes under a scale or rotation.  So SPRITEPOLY, SPRITETEXT, SPRITESLICE,
+ * SPRITEPLACE, collisions and the redraw bookkeeping work on an animation
+ * unchanged, always with the frame on screen.  Which frame that is comes from
+ * the clock (see AnimatedImage.h); the interpreter asks for a screen update
+ * every frame while animating() is true outside FASTGRAPHICS, and under
+ * FASTGRAPHICS the frames move on at each REFRESH.
  *
  * The opcodes themselves - popping arguments, range and "not assigned" errors,
  * and making a sprite's image - are Interpreter::execSpriteOp() in
@@ -123,6 +151,8 @@ struct Sprite {
 	double o;	// opacity
 	QImage *image;
 	QImage *transformed_image;
+	AnimatedImage *anim;	// the frames, when it has been played or has several; owned
+	int shown_frame;		// the frame of anim that image holds
 	QRect position;
 	bool changed;
 	bool was_printed;
@@ -146,10 +176,21 @@ class SpriteLayer {
 		void forceRedrawAll();
 		void updateScreen();
 
+		void setAnimation(int n, AnimatedImage *a);
+		AnimatedImage *animation(int n);
+		bool hasAnimation(int n) const { return sprites[n].anim != NULL; }
+		void showCurrentFrame(int n);
+		void refreshAnimating();
+		bool animating() const { return anyAnimating; }
+
 	private:
+		void makeTransformed(int n);
+		void freeContent(int n);
+
 		GraphicsBuffer *graphics;	// not owned
 		Sprite *sprites;
 		int nsprites;
+		bool anyAnimating;
 };
 
 #endif

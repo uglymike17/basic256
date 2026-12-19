@@ -297,6 +297,8 @@ class Interpreter : public QThread
 		QString opname(int);
 		void waitForGraphics();		// push the screen to the GUI now and wait for it (REFRESH)
 		void autoRefresh();			// a drawing statement outside FASTGRAPHICS changed the screen
+		// PAUSE/FRAMERATE: sleep until finish, showing playing sprites meanwhile
+		bool sleepShowingAnimations(std::chrono::steady_clock::time_point finish);
 		void flushGraphics();		// push the screen out if a drawing is still waiting to be shown
 		void printError();
 		void netSockClose(int);

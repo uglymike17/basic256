@@ -1,0 +1,48 @@
+# gif_control.kbs - play, stop and step an animated sprite from the keyboard
+#
+#   P            play (forever, forward)
+#   S            stop - the frame showing stays
+#   Left/Right   step one frame back or forward with SPRITEFRAME
+#   + / -        twice / half as fast with SPRITESPEED
+#
+# Click the graphics output window first so it has the keys.
+
+graphsize 300, 220
+clg white
+font "Arial", 10, 50
+
+spritedim 1
+spriteload 0, "anim_simple.gif"
+spriteplace 0, 150, 80, 2
+spriteshow 0
+
+speed = 1
+oldframe = -1
+oldplaying = -1
+oldspeed = 0
+while true
+   k = key
+   if k = asc("P") then spriteplay 0
+   if k = asc("S") then spritestop 0
+   if k = 16777234 then spriteframe 0, (spriteframe(0) + spriteframes(0) - 1) % spriteframes(0)
+   if k = 16777236 then spriteframe 0, (spriteframe(0) + 1) % spriteframes(0)
+   if k = asc("+") or k = asc("=") then speed = speed * 2
+   if k = asc("-") and speed > 1/16 then speed = speed / 2
+   spritespeed 0, speed
+
+   # show the state only when it changed
+   f = spriteframe(0)
+   p = spriteplaying(0)
+   if f <> oldframe or p <> oldplaying or speed <> oldspeed then
+      color white
+      rect 0, 150, graphwidth, 70
+      color black
+      text 10, 155, "frame " + f + " of " + spriteframes(0) + " (spriteframe = " + f + ")"
+      if p then text 10, 175, "playing" else text 10, 175, "stopped"
+      text 10, 195, "speed " + speed
+      oldframe = f
+      oldplaying = p
+      oldspeed = speed
+   end if
+   pause .02
+end while

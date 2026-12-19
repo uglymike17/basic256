@@ -17736,6 +17736,106 @@
    "hidden": false
   },
   {
+   "name": "spriteframe",
+   "token": "B256SPRITEFRAME",
+   "spellings": [
+    "spriteframe"
+   ],
+   "match": "spriteframe",
+   "kind": "statement",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "expression",
+     "syntax": "spriteframe(sprite_number)",
+     "parens": "required",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "returns": "integer",
+     "grammar": "B256SPRITEFRAME '(' expr ')'"
+    },
+    {
+     "context": "statement",
+     "syntax": "spriteframe sprite_number, frame_number",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      },
+      {
+       "name": "frame_number",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256SPRITEFRAME args_ee"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spriteframe",
+   "summary": "Shows one frame of an animated sprite (statement), or returns the number of the frame it is showing (function).",
+   "description": "As a statement, shows frame frame_number of a sprite, counting from 0, whether it is playing or not; a playing sprite carries on from there. As a function, returns the number of the frame the sprite is showing: it moves on with time while the sprite plays. A sprite with one frame, or with no picture yet, returns 0.",
+   "example": "# step through the frames with the arrow keys\nspritedim 1\nspriteload 0, \"walker.gif\"\nspriteplace 0, 150, 150\nspriteshow 0\nwhile true\n   k = key\n   if k = 16777236 then spriteframe 0, (spriteframe(0) + 1) % spriteframes(0)\n   if k = 16777234 then spriteframe 0, (spriteframe(0) + spriteframes(0) - 1) % spriteframes(0)\n   pause .02\nend while",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframes",
+    "spriteload",
+    "spriteplay",
+    "spriteplaying",
+    "spritespeed",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "spriteframes",
+   "token": "B256SPRITEFRAMES",
+   "spellings": [
+    "spriteframes"
+   ],
+   "match": "spriteframes",
+   "kind": "function",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "expression",
+     "syntax": "spriteframes(sprite_number)",
+     "parens": "required",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "returns": "integer",
+     "grammar": "B256SPRITEFRAMES '(' expr ')'"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spriteframes",
+   "summary": "Returns how many frames a sprite has.",
+   "description": "Returns how many frames a sprite has. A sprite loaded from an animated GIF with Spriteload has one frame for each picture in the file; any other sprite has 1. A sprite with no picture yet returns 0.",
+   "example": "spritedim 1\nspriteload 0, \"walker.gif\"\nprint \"walker.gif has \" + spriteframes(0) + \" frames\"",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteload",
+    "spriteplay",
+    "spriteplaying",
+    "spritespeed",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
    "name": "spriteh",
    "token": "B256SPRITEH",
    "spellings": [
@@ -18224,6 +18324,125 @@
    "hidden": false
   },
   {
+   "name": "spriteplay",
+   "token": "B256SPRITEPLAY",
+   "spellings": [
+    "spriteplay"
+   ],
+   "match": "spriteplay",
+   "kind": "statement",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "spriteplay sprite_number",
+     "parens": "none",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "grammar": "B256SPRITEPLAY expr"
+    },
+    {
+     "context": "statement",
+     "syntax": "spriteplay sprite_number, loops",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      },
+      {
+       "name": "loops",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256SPRITEPLAY args_ee"
+    },
+    {
+     "context": "statement",
+     "syntax": "spriteplay sprite_number, loops, mode",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      },
+      {
+       "name": "loops",
+       "type": "integer"
+      },
+      {
+       "name": "mode",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256SPRITEPLAY args_eee"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spriteplay",
+   "summary": "Starts playing the frames of an animated sprite, from the frame it is showing now.",
+   "description": "Starts playing the frames of an animated sprite, from the frame it is showing now. A sprite gets its frames from an animated GIF loaded with Spriteload; it does not play until spriteplay is used.",
+   "example": "spritedim 1\nspriteload 0, \"walker.gif\"\nspriteplace 0, 150, 150\nspriteshow 0\nspriteplay 0              # forward, for ever\npause 3\nspriteplay 0, 2, 1        # ping-pong, twice, then stop on frame 0\nwhile spriteplaying(0)\n   pause .1\nend while\nprint \"done\"",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteframes",
+    "spriteload",
+    "spriteplaying",
+    "spritespeed",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "spriteplaying",
+   "token": "B256SPRITEPLAYING",
+   "spellings": [
+    "spriteplaying"
+   ],
+   "match": "spriteplaying",
+   "kind": "function",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "expression",
+     "syntax": "spriteplaying(sprite_number)",
+     "parens": "required",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "returns": "boolean",
+     "grammar": "B256SPRITEPLAYING '(' expr ')'"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spriteplaying",
+   "summary": "Returns true while a sprite's animation is playing, and false before Spriteplay is used, after Spritestop, and once an animation given a number of loops has played them all.",
+   "description": "Returns true while a sprite's animation is playing, and false before Spriteplay is used, after Spritestop, and once an animation given a number of loops has played them all. A sprite with no picture yet returns false.",
+   "example": "spritedim 1\nspriteload 0, \"explosion.gif\"\nspriteplace 0, 150, 150\nspriteshow 0\nspriteplay 0, 1           # once\nwhile spriteplaying(0)\n   pause .05\nend while\nspritehide 0",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteframes",
+    "spriteload",
+    "spriteplay",
+    "spritespeed",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
    "name": "spritepoly",
    "token": "B256SPRITEPOLY",
    "spellings": [
@@ -18493,6 +18712,92 @@
     "spritey"
    ],
    "since": "0.9.6o",
+   "hidden": false
+  },
+  {
+   "name": "spritespeed",
+   "token": "B256SPRITESPEED",
+   "spellings": [
+    "spritespeed"
+   ],
+   "match": "spritespeed",
+   "kind": "statement",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "spritespeed sprite_number, factor",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      },
+      {
+       "name": "factor",
+       "type": "number"
+      }
+     ],
+     "grammar": "B256SPRITESPEED args_ee"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spritespeed",
+   "summary": "Sets how fast an animated sprite plays, as a multiple of the speed stored in its GIF file: 1 is the normal speed, 2 twice as fast, 0.5 half as fast.",
+   "description": "Sets how fast an animated sprite plays, as a multiple of the speed stored in its GIF file: 1 is the normal speed, 2 twice as fast, 0.5 half as fast. The factor must be greater than 0; 0 or a negative number raises error 150.",
+   "example": "spritedim 2\nspriteload 0, \"walker.gif\"\nspriteload 1, \"walker.gif\"\nspriteplace 0, 100, 150\nspriteplace 1, 250, 150\nspriteshow 0\nspriteshow 1\nspriteplay 0\nspriteplay 1\nspritespeed 1, 2          # sprite 1 walks twice as fast",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteframes",
+    "spriteload",
+    "spriteplay",
+    "spriteplaying",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "spritestop",
+   "token": "B256SPRITESTOP",
+   "spellings": [
+    "spritestop"
+   ],
+   "match": "spritestop",
+   "kind": "statement",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "spritestop sprite_number",
+     "parens": "none",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "grammar": "B256SPRITESTOP expr"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spritestop",
+   "summary": "Stops an animated sprite that is playing.",
+   "description": "Stops an animated sprite that is playing. The frame it is showing stays on the screen, and Spriteframe returns its number. Spriteplay starts it again from that frame.",
+   "example": "spritedim 1\nspriteload 0, \"walker.gif\"\nspriteshow 0\nspriteplay 0\npause 2\nspritestop 0\nprint \"stopped on frame \" + spriteframe(0)",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteframes",
+    "spriteload",
+    "spriteplay",
+    "spriteplaying",
+    "spritespeed"
+   ],
+   "since": "2.4.0",
    "hidden": false
   },
   {

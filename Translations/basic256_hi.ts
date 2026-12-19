@@ -704,6 +704,26 @@ Please check your printer settings.</source>
         <source>Records cannot be serialized yet</source>
         <translation>रिकॉर्ड को अभी सीरियलाइज़ नहीं किया जा सकता</translation>
     </message>
+    <message>
+        <source>Image format not supported by this installation</source>
+        <translation>इस इंस्टॉलेशन में यह इमेज फ़ॉर्मेट समर्थित नहीं है</translation>
+    </message>
+    <message>
+        <source>Animated image is too large to load (its frames need more than 256 MB)</source>
+        <translation>एनिमेटेड इमेज लोड करने के लिए बहुत बड़ी है (इसके फ़्रेम को 256 MB से अधिक चाहिए)</translation>
+    </message>
+    <message>
+        <source>Sprite frame number out of range</source>
+        <translation>स्प्राइट फ़्रेम संख्या सीमा से बाहर है</translation>
+    </message>
+    <message>
+        <source>SPRITEPLAY loops must be -1 or more and its mode 0, 1 or 2</source>
+        <translation>SPRITEPLAY के लूप -1 या अधिक होने चाहिए और उसका मोड 0, 1 या 2</translation>
+    </message>
+    <message>
+        <source>Sprite speed must be greater than zero</source>
+        <translation>स्प्राइट की गति शून्य से अधिक होनी चाहिए</translation>
+    </message>
 </context>
 <context>
     <name>Interpreter</name>

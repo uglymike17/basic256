@@ -564,17 +564,23 @@ soundwait [Ss][Oo][Uu][Nn][Dd][Ww][Aa][Ii][Tt]
 soundwaveform [Ss][Oo][Uu][Nn][Dd][Ww][Aa][Vv][Ee][Ff][Oo][Rr][Mm]
 spritecollide [Ss][Pp][Rr][Ii][Tt][Ee][Cc][Oo][Ll][Ll][Ii][Dd][Ee]
 spritedim [Ss][Pp][Rr][Ii][Tt][Ee][Dd][Ii][Mm]
+spriteframe [Ss][Pp][Rr][Ii][Tt][Ee][Ff][Rr][Aa][Mm][Ee]
+spriteframes [Ss][Pp][Rr][Ii][Tt][Ee][Ff][Rr][Aa][Mm][Ee][Ss]
 spriteh [Ss][Pp][Rr][Ii][Tt][Ee][Hh]
 spritehide [Ss][Pp][Rr][Ii][Tt][Ee][Hh][Ii][Dd][Ee]
 spriteload [Ss][Pp][Rr][Ii][Tt][Ee][Ll][Oo][Aa][Dd]
 spritemove [Ss][Pp][Rr][Ii][Tt][Ee][Mm][Oo][Vv][Ee]
 spriteo [Ss][Pp][Rr][Ii][Tt][Ee][Oo]
+spriteplay [Ss][Pp][Rr][Ii][Tt][Ee][Pp][Ll][Aa][Yy]
+spriteplaying [Ss][Pp][Rr][Ii][Tt][Ee][Pp][Ll][Aa][Yy][Ii][Nn][Gg]
 spriteplace [Ss][Pp][Rr][Ii][Tt][Ee][Pp][Ll][Aa][Cc][Ee]
 spritepoly [Ss][Pp][Rr][Ii][Tt][Ee][Pp][Oo][Ll][Yy]
 spriter [Ss][Pp][Rr][Ii][Tt][Ee][Rr]
 sprites [Ss][Pp][Rr][Ii][Tt][Ee][Ss]
 spriteshow [Ss][Pp][Rr][Ii][Tt][Ee][Ss][Hh][Oo][Ww]
 spriteslice [Ss][Pp][Rr][Ii][Tt][Ee][Ss][Ll][Ii][Cc][Ee]
+spritespeed [Ss][Pp][Rr][Ii][Tt][Ee][Ss][Pp][Ee][Ee][Dd]
+spritestop [Ss][Pp][Rr][Ii][Tt][Ee][Ss][Tt][Oo][Pp]
 spritetext [Ss][Pp][Rr][Ii][Tt][Ee][Tt][Ee][Xx][Tt]
 spritev [Ss][Pp][Rr][Ii][Tt][Ee][Vv]
 spritew [Ss][Pp][Rr][Ii][Tt][Ee][Ww]
@@ -993,8 +999,10 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {soundsamplerate}			{ count(); return B256SOUNDSAMPLERATE; }
 {soundstate}				{ count(); return B256SOUNDSTATE; }
 {spritecollide}				{ count(); return B256SPRITECOLLIDE; }
+{spriteframes}				{ count(); return B256SPRITEFRAMES; }
 {spriteh}					{ count(); return B256SPRITEH; }
 {spriteo}					{ count(); return B256SPRITEO; }
+{spriteplaying}				{ count(); return B256SPRITEPLAYING; }
 {spriter}					{ count(); return B256SPRITER; }
 {sprites}					{ count(); return B256SPRITES; }
 {spritev}					{ count(); return B256SPRITEV; }
@@ -1249,13 +1257,18 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {sound}						{ count(); return B256SOUND; }
 {sort}						{ count(); return B256SORT; }
 {spritedim}					{ count(); return B256SPRITEDIM; }
+ /* both a statement (SPRITEFRAME n, f) and a function (SPRITEFRAME(n)) */
+{spriteframe}				{ count(); return B256SPRITEFRAME; }
 {spritehide}				{ count(); return B256SPRITEHIDE; }
 {spriteload}				{ count(); return B256SPRITELOAD; }
 {spritemove}				{ count(); return B256SPRITEMOVE; }
 {spriteplace}				{ count(); return B256SPRITEPLACE; }
+{spriteplay}				{ count(); return B256SPRITEPLAY; }
 {spritepoly}				{ count(); return B256SPRITEPOLY; }
 {spriteshow}				{ count(); return B256SPRITESHOW; }
 {spriteslice}				{ count(); return B256SPRITESLICE; }
+{spritespeed}				{ count(); return B256SPRITESPEED; }
+{spritestop}				{ count(); return B256SPRITESTOP; }
 {spritetext}				{ count(); return B256SPRITETEXT; }
 {stamp}						{ count(); return B256STAMP; }
 {step}						{ count(); return B256STEP; }

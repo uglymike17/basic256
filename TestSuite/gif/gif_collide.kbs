@@ -1,0 +1,48 @@
+# gif_collide.kbs - collisions with an animated sprite
+#
+# The animated GIF is a cyan square that jumps from corner to corner of an
+# otherwise clear picture. A ball bounces round the window, and SPRITECOLLIDE
+# with its third argument true checks the pixels the two sprites actually
+# show - so the ball only hits the square, in whichever corner the frame
+# showing has it, never the clear part of the picture around it.
+
+graphsize 400, 300
+clg white
+font "Arial", 12, 50
+
+spritedim 2
+spriteload 0, "anim_transparent.gif"
+spriteplace 0, 200, 150, 3		# three times the size: 144x144
+spriteshow 0
+spriteplay 0
+spritespeed 0, 0.5
+
+color red
+spritepoly 1, {0,0,16,0,16,16,0,16}
+x = 40
+y = 40
+dx = 3
+dy = 2
+spriteplace 1, x, y
+spriteshow 1
+
+fastgraphics
+hits = 0
+while true
+   x = x + dx
+   y = y + dy
+   if x < 10 or x > graphwidth - 10 then dx = -dx
+   if y < 10 or y > graphheight - 10 then dy = -dy
+   spriteplace 1, x, y
+   color white
+   rect 0, 0, graphwidth, 24
+   color black
+   if spritecollide(0, 1, true) then
+      hits = hits + 1
+      text 10, 4, "HIT on frame " + spriteframe(0) + "   (" + hits + ")"
+   else
+      text 10, 4, "frame " + spriteframe(0)
+   end if
+   refresh
+   framerate 60
+end while
