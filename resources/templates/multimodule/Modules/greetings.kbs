@@ -1,0 +1,17 @@
+# greetings.kbs -- a module of the {{NAME}} project.
+#
+# gr_hello(who)    -- a greeting for who, as a string.
+# gr_banner(title) -- prints title between two lines of stars.
+#
+# The names start with gr_ so they cannot clash with the names in
+# main.kbs or in another module.
+
+function gr_hello(who)
+	return "Hello, " + who + "!"
+end function
+
+subroutine gr_banner(title)
+	print "**********************"
+	print "  " + title
+	print "**********************"
+end subroutine

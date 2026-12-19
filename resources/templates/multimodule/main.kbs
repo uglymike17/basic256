@@ -1,0 +1,13 @@
+# {{NAME}}
+# Created {{DATE}} with BASIC-256.
+#
+# The main file includes a module and uses its function and subroutine.
+# include looks in the project folder first and then in the Modules
+# folder, so "greetings.kbs" finds Modules/greetings.kbs. Writing
+# include "Modules/greetings.kbs" would work as well.
+
+include "greetings.kbs"
+
+call gr_banner("{{NAME}}")
+print gr_hello("world")
+print gr_hello("BASIC-256")
