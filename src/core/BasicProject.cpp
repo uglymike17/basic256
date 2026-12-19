@@ -15,6 +15,7 @@
 
 #include <cmath>
 
+#include <QCryptographicHash>
 #include <QDate>
 #include <QDir>
 #include <QDirIterator>
@@ -228,6 +229,11 @@ std::unique_ptr<BasicProject> BasicProject::load(const QString &folderOrManifest
 	}
 
 	return p;
+}
+
+QString BasicProject::stateKey() const {
+	const QString r = (cs == Qt::CaseInsensitive) ? m_root.toLower() : m_root;
+	return QString::fromLatin1(QCryptographicHash::hash(r.toUtf8(), QCryptographicHash::Sha1).toHex());
 }
 
 QString BasicProject::root() const {

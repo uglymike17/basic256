@@ -93,6 +93,12 @@ public:
 
 	// absPath canonicalised as far as the file system allows: a file that does
 	// not exist yet (a Save As target) is resolved through its folder.
+	// A name for this project's IDE state in the settings (open tabs and so
+	// on, kept out of project.json so the folder's git history stays clean):
+	// the SHA-1 of the root, case-folded where the file system ignores case,
+	// so the same folder always finds the same state.
+	QString stateKey() const;
+
 	static QString canonical(const QString &absPath);
 	// a and b name the same file: canonical paths, the platform's case rule
 	static bool samePath(const QString &a, const QString &b);
