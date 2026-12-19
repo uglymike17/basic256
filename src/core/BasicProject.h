@@ -71,6 +71,10 @@ public:
 	void    setManifestValue(const QString &key, const QJsonValue &v);   // marks dirty
 	bool    isDirty() const;
 	bool    save(QString *error);                                         // QSaveFile
+	// Read project.json again (edited in a tab) and check it as load() does,
+	// keeping this object, so every pointer to it stays good. On failure
+	// *error says why and the manifest in memory is left as it was.
+	bool    reload(QString *error);
 
 	// The project the interpreter and live check resolve paths against.
 	// Owned by the caller (MainWindow); this is a non-owning pointer.
@@ -108,6 +112,9 @@ public:
 
 private:
 	BasicProject() = default;
+	// load()'s and reload()'s reading and checking of root/project.json
+	static bool readManifest(const QString &root, QJsonObject *manifest,
+	                         QString *error, QStringList *warnings);
 
 	QString m_root;
 	QJsonObject m_manifest;

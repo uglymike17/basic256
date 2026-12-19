@@ -309,6 +309,11 @@ private:
     bool m_replacingProject = false;
     bool activateProject(std::unique_ptr<BasicProject> project, const QStringList &warnings);
     void finishCloseProject();
+    // a tab has written path; for project.json the manifest is read again
+    void projectFileWritten(const QString &path);
+    // m_project->reload(), then everything that shows the manifest; on a
+    // broken project.json says why and keeps the settings in use
+    bool reloadProjectManifest();
 #endif
     // enable/show the project menu items for the open project, the current
     // tab and the run state (no-op in the browser build)

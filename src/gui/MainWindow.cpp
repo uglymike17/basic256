@@ -1824,6 +1824,8 @@ BasicEdit* MainWindow::newEditor(QString title){
     QObject::connect(editor, &QObject::destroyed, this, [this]() {
         QTimer::singleShot(0, this, [this]() { updateProjectModifiedMarkers(); });
     });
+    // project.json saved from a tab: the project reads it again
+    QObject::connect(editor, &BasicEdit::fileWritten, this, [this](const QString &f) { projectFileWritten(f); });
     // While a project is open, a program saved for the first time is most
     // likely a new module of it: start the save dialog in the project's
     // Modules folder, making it if the project has none yet. Asked at save
@@ -2479,14 +2481,23 @@ bool MainWindow::saveProject() {
             unsaved << m_project->relative(e->filename);
         }
     }
-    if (m_project->isDirty()) {
+    // project.json is written from memory only when no tab holds it. A tab
+    // that does wins: the loop above has saved it if it had changes (and
+    // that save read the manifest again, see projectFileWritten()), and
+    // writing the manifest in memory over it would throw away what the user
+    // typed there. Unchanged, it is what is on disk, so memory follows it.
+    BasicEdit *manifestTab = editorForFile(m_project->manifestPath());
+    if (manifestTab) {
+        if (!manifestTab->document()->isModified() && m_project->isDirty() && !reloadProjectManifest())
+            ok = false;
+    } else if (m_project->isDirty()) {
         QString saveError;
         if (!m_project->save(&saveError)) {
             ok = false;
             unsaved << saveError;
         }
     }
-    if (!ok && guiState != GUISTATESILENT) {
+    if (!ok && !unsaved.isEmpty() && guiState != GUISTATESILENT) {
         QMessageBox::warning(this, tr("Save Project"),
             tr("Some of the project could not be saved:") + QStringLiteral("\n") + unsaved.join(QLatin1Char('\n')),
             QMessageBox::Ok, QMessageBox::Ok);
@@ -2546,11 +2557,26 @@ void MainWindow::setCurrentAsProjectMain() {
 
 bool MainWindow::setProjectMain(const QString &absPath, const QString &what) {
     if (!m_project) return false;
+    // This writes project.json from memory. A tab holding it with unsaved
+    // changes would then either overwrite the file with them later or lose
+    // them, so that is refused; an unchanged tab is read again from disk
+    // afterwards, quietly (it is our own change), and shows the new main.
+    BasicEdit *manifestTab = editorForFile(m_project->manifestPath());
+    if (manifestTab && manifestTab->document()->isModified()) {
+        QMessageBox::warning(this, what,
+            tr("project.json has unsaved changes in a tab. Save or close project.json first."),
+            QMessageBox::Ok, QMessageBox::Ok);
+        return false;
+    }
+    if (manifestTab && fileSystemWatcher) fileSystemWatcher->removePath(manifestTab->filename);
     m_project->setManifestValue(QStringLiteral("main"), m_project->relative(absPath));
     // saved at once: there is no other moment the user would expect a change
     // to project.json to be written
     QString saveError;
     const bool saved = m_project->save(&saveError);
+    // reloadFromDisk() watches the file again
+    if (manifestTab && !manifestTab->reloadFromDisk() && fileSystemWatcher)
+        fileSystemWatcher->addPath(manifestTab->filename);
     if (!saved) {
         QMessageBox::warning(this, what, saveError, QMessageBox::Ok, QMessageBox::Ok);
     } else {
@@ -2600,8 +2626,11 @@ void MainWindow::finishCloseProject() {
     // before the tabs go: they are what is stored
     storeProjectSession();
     // project.json only changes through Set as Project Main File, which saves
-    // it at once; this is a last chance should that save have failed
-    if (m_project->isDirty()) {
+    // it at once; this is a last chance should that save have failed. Not
+    // when a tab holds project.json: closeProject() has just asked about that
+    // tab with the project's other files, and writing the manifest from
+    // memory over the file would undo the answer, whichever it was.
+    if (m_project->isDirty() && !editorForFile(m_project->manifestPath())) {
         QString saveError;
         m_project->save(&saveError);
     }
@@ -2629,6 +2658,35 @@ void MainWindow::finishCloseProject() {
     } else if (editwin) {
         updateWindowTitle(editwin);
     }
+}
+
+void MainWindow::projectFileWritten(const QString &path) {
+    if (m_project && BasicProject::samePath(path, m_project->manifestPath()))
+        reloadProjectManifest();
+}
+
+bool MainWindow::reloadProjectManifest() {
+    if (!m_project) return false;
+    QString problem;
+    if (!m_project->reload(&problem)) {
+        // Keeps the old manifest in memory and leaves the user's file alone:
+        // it is theirs to fix, in the tab it is open in.
+        if (guiState != GUISTATESILENT) {
+            QMessageBox *msgBox = new QMessageBox(QMessageBox::Warning, tr("Project"),
+                tr("project.json has a problem: %1").arg(problem) + QStringLiteral("\n") +
+                tr("The previous settings stay in use until it is fixed."), QMessageBox::Ok, this);
+            msgBox->setAttribute(Qt::WA_DeleteOnClose);
+            msgBox->setWindowModality(Qt::ApplicationModal);
+            msgBox->show();
+        }
+        return false;
+    }
+    // the main file and the name may both have changed
+    projwin->refreshMainFile();
+    updateTabDecorations();
+    updateProjectActions();
+    if (editwin) updateWindowTitle(editwin);
+    return true;
 }
 #endif
 

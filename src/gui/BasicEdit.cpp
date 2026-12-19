@@ -395,6 +395,7 @@ void BasicEdit::writeFile() {
 	QDir::setCurrent(fi.absolutePath());
 	emit(addFileToRecentList(filename));
 	emit(watchFile(filename));
+	emit(fileWritten(filename));
 }
 #endif
 
@@ -1294,6 +1295,27 @@ void BasicEdit::fileChangedOnDiskSlot(QString fn){
     }
 }
 
+bool BasicEdit::reloadFromDisk(){
+    //reload changed file from disk but keep undo history to allow reversing this action
+    QFile f(filename);
+    if(!f.open(QIODevice::ReadOnly)) return false;
+    QByteArray ba = f.readAll();
+    f.close();
+    QTextCursor cursor = this->textCursor();
+    cursor.beginEditBlock();
+    cursor.select(QTextCursor::Document);
+    cursor.insertText(QString::fromUtf8(ba.data()));
+    cursor.movePosition(QTextCursor::Start);
+    setTextCursor(cursor);
+    cursor.endEditBlock();
+    document()->setModified(false);
+    updateTitle();
+    // A file replaced (rather than rewritten in place) is dropped by
+    // QFileSystemWatcher -- make sure we are still watching it.
+    emit(watchFile(filename));
+    return true;
+}
+
 void BasicEdit::handleFileChangedOnDisk(){
     fileChangedOnDiskFlag=false; // handled below; dialog is now dispatched
     QFileInfo check_file(filename);
@@ -1338,24 +1360,7 @@ void BasicEdit::handleFileChangedOnDisk(){
         msgBox->setDefaultButton(QMessageBox::No);
         QObject::connect(msgBox, &QMessageBox::finished, this, [this](int result){
             if (result != QMessageBox::Yes) return;
-            //reload changed file from disk but keep undo history to allow reversing this action
-            QFile f(filename);
-            if(f.open(QIODevice::ReadOnly)){
-                QByteArray ba = f.readAll();
-                f.close();
-                QTextCursor cursor = this->textCursor();
-                cursor.beginEditBlock();
-                cursor.select(QTextCursor::Document);
-                cursor.insertText(QString::fromUtf8(ba.data()));
-                cursor.movePosition(QTextCursor::Start);
-                setTextCursor(cursor);
-                cursor.endEditBlock();
-                document()->setModified(false);
-                updateTitle();
-                // A file replaced (rather than rewritten in place) is dropped by
-                // QFileSystemWatcher -- make sure we are still watching it.
-                emit(watchFile(filename));
-            }else{
+            if (!reloadFromDisk()) {
                 QMessageBox *err = new QMessageBox(this);
                 err->setAttribute(Qt::WA_DeleteOnClose);
                 err->setIcon(QMessageBox::Critical);

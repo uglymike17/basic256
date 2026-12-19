@@ -131,63 +131,82 @@ std::unique_ptr<BasicProject> BasicProject::load(const QString &folderOrManifest
 	std::unique_ptr<BasicProject> p(new BasicProject());
 	p->m_root = QFileInfo(folder).canonicalFilePath();
 	if (p->m_root.isEmpty()) p->m_root = QDir::cleanPath(folder);
+	if (!readManifest(p->m_root, &p->m_manifest, error, warnings)) return nullptr;
+	return p;
+}
 
-	QFile f(p->manifestPath());
+bool BasicProject::reload(QString *error) {
+	QString dummy;
+	if (!error) error = &dummy;
+	error->clear();
+	// Read into a copy and only take it if every check passes: a broken
+	// project.json leaves the settings in use as they were.
+	QJsonObject m;
+	if (!readManifest(m_root, &m, error, nullptr)) return false;
+	m_manifest = m;
+	m_dirty = false;
+	return true;
+}
+
+bool BasicProject::readManifest(const QString &root, QJsonObject *manifest,
+                                QString *error, QStringList *warnings) {
+	const QString manifestFile = root + QLatin1Char('/') + QStringLiteral(BASICPROJECT_MANIFEST);
+	QFile f(manifestFile);
 	if (!f.open(QIODevice::ReadOnly)) {
-		*error = tr("Unable to read %1.").arg(QDir::toNativeSeparators(p->manifestPath()));
-		return nullptr;
+		*error = tr("Unable to read %1.").arg(QDir::toNativeSeparators(manifestFile));
+		return false;
 	}
 	QJsonParseError pe;
 	const QJsonDocument doc = QJsonDocument::fromJson(f.readAll(), &pe);
 	f.close();
 	if (pe.error != QJsonParseError::NoError) {
 		*error = tr("project.json is not valid JSON: %1 at character %2.").arg(pe.errorString()).arg(pe.offset);
-		return nullptr;
+		return false;
 	}
 	if (!doc.isObject()) {
 		*error = tr("project.json is not valid: it must hold a JSON object.");
-		return nullptr;
+		return false;
 	}
-	p->m_manifest = doc.object();
-	const QJsonObject &m = p->m_manifest;
+	*manifest = doc.object();
+	const QJsonObject &m = *manifest;
 
 	if (m.value(QStringLiteral("format")).toString() != QLatin1String(BASICPROJECT_FORMAT)) {
 		*error = tr("project.json is not a BASIC-256 project file: \"format\" must be \"%1\".")
 			.arg(QStringLiteral(BASICPROJECT_FORMAT));
-		return nullptr;
+		return false;
 	}
 
 	const QJsonValue fv = m.value(QStringLiteral("formatVersion"));
 	const double fvd = fv.toDouble(0);
 	if (!fv.isDouble() || fvd < 1 || std::floor(fvd) != fvd) {
 		*error = tr("project.json is not valid: \"formatVersion\" must be a whole number of 1 or more.");
-		return nullptr;
+		return false;
 	}
 	if (fvd > BASICPROJECT_FORMATVERSION) {
 		*error = tr("This project was made with a newer version of BASIC-256 (project format %1).")
 			.arg(QString::number((qint64)fvd));
-		return nullptr;
+		return false;
 	}
 
 	const QJsonValue mv = m.value(QStringLiteral("main"));
 	if (!mv.isString()) {
 		*error = tr("project.json is not valid: \"main\" must name the program to run.");
-		return nullptr;
+		return false;
 	}
 	const QString mainRel = mv.toString();
 	if (!isValidRelativePath(mainRel)) {
 		*error = tr("project.json is not valid: the main file '%1' must be a path inside the project folder, written with '/'.")
 			.arg(mainRel);
-		return nullptr;
+		return false;
 	}
-	const QFileInfo mainInfo(p->mainFile());
+	const QFileInfo mainInfo(QDir::cleanPath(root + QLatin1Char('/') + mainRel));
 	if (!mainInfo.exists()) {
 		*error = tr("The project's main file '%1' was not found.").arg(mainRel);
-		return nullptr;
+		return false;
 	}
 	if (!mainInfo.isFile()) {
 		*error = tr("The project's main file '%1' is not a file.").arg(mainRel);
-		return nullptr;
+		return false;
 	}
 	if (warnings && !mainRel.endsWith(QLatin1String(".kbs"), Qt::CaseInsensitive)) {
 		warnings->append(tr("The project's main file '%1' does not end in .kbs.").arg(mainRel));
@@ -197,7 +216,7 @@ std::unique_ptr<BasicProject> BasicProject::load(const QString &folderOrManifest
 	if (!folders.isUndefined() && !folders.isNull()) {
 		if (!folders.isObject()) {
 			*error = tr("project.json is not valid: \"folders\" must be a JSON object.");
-			return nullptr;
+			return false;
 		}
 		const QJsonObject fo = folders.toObject();
 		for (const char *role : { "modules", "assets", "docs" }) {
@@ -206,7 +225,7 @@ std::unique_ptr<BasicProject> BasicProject::load(const QString &folderOrManifest
 			if (!v.isString() || !isValidRelativePath(v.toString())) {
 				*error = tr("project.json is not valid: folders.%1 must be a path inside the project folder, written with '/'.")
 					.arg(QLatin1String(role));
-				return nullptr;
+				return false;
 			}
 		}
 	}
@@ -231,7 +250,7 @@ std::unique_ptr<BasicProject> BasicProject::load(const QString &folderOrManifest
 		}
 	}
 
-	return p;
+	return true;
 }
 
 QString BasicProject::stateKey() const {
