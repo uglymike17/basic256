@@ -1,0 +1,95 @@
+/**
+ **  This program is free software: you can redistribute it and/or modify
+ **  it under the terms of the GNU General Public License as published by
+ **  the Free Software Foundation, either version 3 of the License, or
+ **  (at your option) any later version.
+ **
+ **  This program is distributed in the hope that it will be useful,
+ **  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ **  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ **  GNU General Public License for more details.
+ **
+ **  You should have received a copy of the GNU General Public License
+ **  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ **/
+
+#ifndef __BASICPROJECT_H
+#define __BASICPROJECT_H
+
+#include <memory>
+
+#include <QCoreApplication>
+#include <QJsonObject>
+#include <QJsonValue>
+#include <QString>
+#include <QStringList>
+
+// A project is a folder with a project.json manifest in its root. Every path
+// a program in it uses -- INCLUDE, IMGLOAD, OPEN, SOUNDLOAD... -- is relative
+// to that folder (the project root), wherever the program was started from.
+//
+// The manifest does not list files: the folder is the truth, so nothing here
+// caches the file tree. IDE state (open tabs, the active one) is kept in
+// QSettings, not in project.json, so that a project under version control
+// does not change every time somebody opens it.
+//
+// QtCore only (no widgets): the interpreter, the live check and the command
+// line all use it.
+
+#define BASICPROJECT_FORMATVERSION 1
+#define BASICPROJECT_MANIFEST "project.json"
+#define BASICPROJECT_FORMAT "basic256-project"
+
+class BasicProject {
+	Q_DECLARE_TR_FUNCTIONS(BasicProject)
+
+public:
+	// folderOrManifest: a folder containing project.json, or the path of project.json.
+	// Returns nullptr and fills *error (translated, one line) on failure.
+	// Non-fatal problems are appended to *warnings.
+	static std::unique_ptr<BasicProject> load(const QString &folderOrManifest,
+	                                          QString *error, QStringList *warnings = nullptr);
+
+	// True if path is a folder containing project.json, or a file named project.json.
+	static bool isProjectPath(const QString &path);
+
+	QString root() const;            // canonical absolute path, no trailing '/'
+	QString manifestPath() const;    // root + "/project.json"
+	QString name() const;
+	QString mainRelative() const;    // as in the manifest, e.g. "main.kbs"
+	QString mainFile() const;        // absolute
+	QString folder(const QString &role) const;   // absolute; role = "modules" | "assets" | "docs"
+
+	bool    contains(const QString &absPath) const;   // canonical compare, case rules as FileSecurity
+	QString relative(const QString &absPath) const;   // '/'-separated, relative to root
+
+	QJsonObject manifest() const;
+	void    setManifestValue(const QString &key, const QJsonValue &v);   // marks dirty
+	bool    isDirty() const;
+	bool    save(QString *error);                                         // QSaveFile
+
+	// The project the interpreter and live check resolve paths against.
+	// Owned by the caller (MainWindow); this is a non-owning pointer.
+	// GUI thread only: set it before compiling and do not change it while a program runs.
+	static void setActive(const BasicProject *p);
+	static const BasicProject *active();
+
+	// The same path rules main and folders.* follow in the manifest: relative,
+	// '/'-separated, no ".." segment, not absolute and no drive letter.
+	static bool isValidRelativePath(const QString &p);
+
+	// absPath canonicalised as far as the file system allows: a file that does
+	// not exist yet (a Save As target) is resolved through its folder.
+	static QString canonical(const QString &absPath);
+
+private:
+	BasicProject() = default;
+
+	QString m_root;
+	QJsonObject m_manifest;
+	bool m_dirty = false;
+
+	static const BasicProject *s_active;
+};
+
+#endif	// __BASICPROJECT_H

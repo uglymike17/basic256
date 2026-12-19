@@ -57,6 +57,7 @@ set(SOURCES_CORE
     src/core/BasicDownloader.cpp
     src/core/BasicKeyboard.cpp
     src/core/BasicMediaPlayer.cpp
+    src/core/BasicProject.cpp
     src/core/Convert.cpp
     src/core/DataElement.cpp
     src/core/Error.cpp
@@ -93,6 +94,7 @@ set(HEADERS_CORE
     src/core/BasicDownloader.h
     src/core/BasicKeyboard.h
     src/core/BasicMediaPlayer.h
+    src/core/BasicProject.h
     src/core/BasicTypes.h
     src/core/CompileErrors.h
     src/core/Constants.h
