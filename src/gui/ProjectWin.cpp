@@ -13,21 +13,33 @@
  **  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  **/
 
+#include <memory>
+
 #include <QAction>
 #include <QApplication>
 #include <QAudioOutput>
+#include <QCheckBox>
 #include <QClipboard>
 #include <QDesktopServices>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QDirIterator>
 #include <QDir>
 #include <QFileInfo>
 #include <QFileSystemModel>
 #include <QHeaderView>
 #include <QItemSelectionModel>
+#include <QFileDialog>
 #include <QKeyEvent>
 #include <QLabel>
+#include <QLineEdit>
+#include <QMap>
 #include <QMediaPlayer>
 #include <QMenu>
+#include <QMessageBox>
+#include <QPalette>
 #include <QPushButton>
+#include <QStandardPaths>
 #include <QStackedWidget>
 #include <QTimer>
 #include <QTreeView>
@@ -96,7 +108,7 @@ ProjectWin::ProjectWin(ProjectHost *host, QWidget *parent)
 	auto withKey = [](const QString &text, const QKeySequence &key) {
 		return text + QLatin1Char('\t') + key.toString(QKeySequence::NativeText);
 	};
-	m_actOpen = new QAction(withKey(tr("Open"), QKeySequence(Qt::Key_Return)), this);
+	m_actOpen = new QAction(withKey(tr("Open"), QKeySequence(Qt::Key_Enter)), this);
 	m_actOpenSystem = new QAction(tr("Open with System Application"), this);
 #if defined(Q_OS_WIN)
 	m_actShowIn = new QAction(tr("Show in Explorer"), this);
@@ -126,6 +138,16 @@ ProjectWin::ProjectWin(ProjectHost *host, QWidget *parent)
 		const QStringList sel = selectedPaths();
 		if (sel.size() == 1 && m_host->canModifyFiles()) m_host->setMainFile(sel.first());
 	});
+	m_actNewModule = new QAction(tr("New Module..."), this);
+	m_actNewFolder = new QAction(tr("New Folder..."), this);
+	m_actAddFiles = new QAction(tr("Add Existing Files..."), this);
+	m_actRename = new QAction(withKey(tr("Rename..."), QKeySequence(Qt::Key_F2)), this);
+	m_actDelete = new QAction(withKey(tr("Delete"), QKeySequence(QKeySequence::Delete)), this);
+	connect(m_actNewModule, &QAction::triggered, this, &ProjectWin::newModule);
+	connect(m_actNewFolder, &QAction::triggered, this, &ProjectWin::newFolder);
+	connect(m_actAddFiles, &QAction::triggered, this, &ProjectWin::addExistingFiles);
+	connect(m_actRename, &QAction::triggered, this, &ProjectWin::renameSelected);
+	connect(m_actDelete, &QAction::triggered, this, &ProjectWin::deleteSelected);
 
 	setProject(nullptr);
 	applyTheme();
@@ -412,6 +434,8 @@ void ProjectWin::showContextMenu(const QPoint &pos) {
 	const bool onFolder = idx.isValid() && !onFile;
 
 	QMenu menu(this);
+	// for the reason Rename and Delete are off on project.json
+	menu.setToolTipsVisible(true);
 	if (onFile) {
 		menu.addAction(m_actOpen);
 		menu.addAction(m_actOpenSystem);
@@ -424,9 +448,18 @@ void ProjectWin::showContextMenu(const QPoint &pos) {
 			menu.addAction(m_actSetMain);
 		}
 	} else {
+		menu.addAction(m_actNewModule);
+		menu.addAction(m_actNewFolder);
+		menu.addAction(m_actAddFiles);
 		menu.addAction(m_actShowIn);
 		// the project folder has no path of its own to copy
 		if (onFolder) menu.addAction(m_actCopyPath);
+	}
+	// the project folder itself is not renamed or deleted from here
+	if (idx.isValid()) {
+		menu.addSeparator();
+		menu.addAction(m_actRename);
+		menu.addAction(m_actDelete);
 	}
 	menu.exec(m_tree->viewport()->mapToGlobal(pos));
 }
@@ -436,18 +469,332 @@ bool ProjectWin::eventFilter(QObject *watched, QEvent *event) {
 		QKeyEvent *ke = static_cast<QKeyEvent *>(event);
 		const bool enter = (ke->key() == Qt::Key_Return || ke->key() == Qt::Key_Enter) && ke->modifiers() == Qt::NoModifier;
 		const bool copy = ke->matches(QKeySequence::Copy);
-		if (enter || copy) {
+		const bool rename = ke->key() == Qt::Key_F2 && ke->modifiers() == Qt::NoModifier;
+		const bool del = ke->matches(QKeySequence::Delete);
+		if (enter || copy || rename || del) {
 			if (event->type() == QEvent::ShortcutOverride) {
 				// ours, not the window's: deliver it to the tree as a key press
 				event->accept();
 				return true;
 			}
+			updateEnabled();
 			if (enter) activate(m_tree->currentIndex(), true);
-			else copyRelativePaths();
+			else if (copy) copyRelativePaths();
+			else if (rename && m_actRename->isEnabled()) renameSelected();
+			else if (del && m_actDelete->isEnabled()) deleteSelected();
 			return true;
 		}
 	}
 	return QWidget::eventFilter(watched, event);
+}
+
+// --- New, Add, Rename, Delete ------------------------------------------------
+//
+// Every change goes through ProjectFileOps, which holds the rules; what is
+// here is the asking. Open tabs are the IDE's business: m_host is told before
+// (prepareFilesForChange) and after (filesMoved, filesDeleted). The tree sees
+// the changes on its own, through QFileSystemModel's watcher.
+//
+// None of it can run while a program does (canModifyFiles()), so the
+// program root FileSecurity fixed at the start of the run never sees a file
+// move under it.
+//
+// The dialogs here are modal (exec()): the Project window is desktop only
+// (it is never shown in the browser build, where exec() cannot return).
+
+QString ProjectWin::targetFolder() const {
+	const QStringList sel = selectedPaths();
+	if (sel.size() == 1 && QFileInfo(sel.first()).isDir()) return sel.first();
+	return m_project ? m_project->root() : QString();
+}
+
+void ProjectWin::showError(const QString &title, const QString &message) {
+	QMessageBox::warning(this, title, message, QMessageBox::Ok, QMessageBox::Ok);
+}
+
+void ProjectWin::selectPath(const QString &absPath, bool expand) {
+	// the model may not have the new item yet: setCurrentFile() keeps it and
+	// tries again as the folder is read
+	setCurrentFile(absPath);
+	if (expand) setExpandedFolders(QStringList() << relativePath(absPath));
+}
+
+QString ProjectWin::askName(const QString &title, const QString &label, const QString &dir,
+                            const QString &initial, const QString &current) {
+	QDialog dialog(this);
+	dialog.setWindowTitle(title);
+	QVBoxLayout *layout = new QVBoxLayout(&dialog);
+	layout->addWidget(new QLabel(label));
+	QLineEdit *edit = new QLineEdit(initial);
+	layout->addWidget(edit);
+	QLabel *problem = new QLabel();
+	problem->setWordWrap(true);
+	QPalette pal = problem->palette();
+	pal.setColor(QPalette::WindowText, QColor(200, 30, 30));
+	problem->setPalette(pal);
+	// room for three lines from the start: the dialog does not grow as the
+	// message changes, so a longer one would be cut off
+	problem->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+	problem->setMinimumHeight(problem->fontMetrics().lineSpacing() * 3);
+	layout->addWidget(problem);
+	QDialogButtonBox *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+	layout->addWidget(buttons);
+	connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+	connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+	dialog.setMinimumWidth(360);
+
+	auto check = [&]() {
+		const QString name = edit->text();
+		QString why = ProjectFileOps::validateName(name);
+		// the name being renamed is not a clash with itself, and neither is
+		// a change of its case alone where case does not count
+		const bool itself = !current.isEmpty()
+			&& name.compare(current, BasicProject::caseInsensitiveFs() ? Qt::CaseInsensitive : Qt::CaseSensitive) == 0;
+		if (why.isEmpty() && !itself && ProjectFileOps::existsLike(dir, name))
+			why = tr("There is already a file or folder called '%1' here.").arg(name);
+		if (why.isEmpty() && name == current) why = QStringLiteral(" ");	// unchanged: nothing to do
+		problem->setText(why.trimmed());
+		buttons->button(QDialogButtonBox::Ok)->setEnabled(why.isEmpty());
+	};
+	connect(edit, &QLineEdit::textChanged, &dialog, check);
+	check();
+	// the name without its extension, ready to type over
+	const int dot = initial.lastIndexOf(QLatin1Char('.'));
+	if (dot > 0 && !QFileInfo(dir + QLatin1Char('/') + initial).isDir()) edit->setSelection(0, dot);
+	else edit->selectAll();
+	if (dialog.exec() != QDialog::Accepted) return QString();
+	return edit->text();
+}
+
+void ProjectWin::newModule() {
+	if (!m_project || !m_host->canModifyFiles()) return;
+	// on empty space a module goes where modules go (made if need be), not
+	// into the project folder itself
+	const QStringList sel = selectedPaths();
+	const QString dir = sel.isEmpty() ? m_project->folder(QStringLiteral("modules")) : targetFolder();
+	// asked without the .kbs, which is added; the check is of the final name
+	QString name;
+	for (QString initial = QStringLiteral("module.kbs"); ; ) {
+		name = askName(tr("New Module"), tr("Name of the new module:"), dir,
+		               ProjectFileOps::uniqueName(dir, initial));
+		if (name.isEmpty()) return;
+		if (!name.endsWith(QLatin1String(".kbs"), Qt::CaseInsensitive)) name += QStringLiteral(".kbs");
+		const QString why = ProjectFileOps::existsLike(dir, name)
+			? tr("There is already a file or folder called '%1' here.").arg(name) : ProjectFileOps::validateName(name);
+		if (why.isEmpty()) break;
+		showError(tr("New Module"), why);
+		initial = name;
+	}
+	const QString path = dir + QLatin1Char('/') + name;
+	// INCLUDE finds a file of the modules folder by its name alone; from
+	// anywhere else the path starts at the project folder
+	const bool inModules = BasicProject::samePath(dir, m_project->folder(QStringLiteral("modules")));
+	const QString includeName = inModules ? name : relativePath(path);
+	const QString text = QStringLiteral("# %1 %2 ").arg(name).arg(QChar(0x2014))
+		+ tr("module of %1").arg(m_project->name()) + QLatin1Char('\n')
+		+ QStringLiteral("# ") + tr("Include it from another file with:") + QStringLiteral("  include \"%1\"\n\n").arg(includeName);
+	const ProjectFileOps::Result r = ProjectFileOps::createFile(*m_project, path, text.toUtf8());
+	if (!r.ok) {
+		showError(tr("New Module"), r.error);
+		return;
+	}
+	m_host->openInEditor(path);
+	selectPath(path, false);
+}
+
+void ProjectWin::newFolder() {
+	if (!m_project || !m_host->canModifyFiles()) return;
+	const QString dir = targetFolder();
+	const QString name = askName(tr("New Folder"), tr("Name of the new folder:"), dir,
+	                             ProjectFileOps::uniqueName(dir, tr("New Folder")));
+	if (name.isEmpty()) return;
+	const QString path = dir + QLatin1Char('/') + name;
+	const ProjectFileOps::Result r = ProjectFileOps::createFolder(*m_project, path);
+	if (!r.ok) {
+		showError(tr("New Folder"), r.error);
+		return;
+	}
+	selectPath(path, true);
+}
+
+QString ProjectWin::folderForKind(const QString &file) const {
+	switch (ProjectFileOps::kindOf(file)) {
+		case ProjectFileOps::Kind::Image:
+		case ProjectFileOps::Kind::Sound:
+			return m_project->folder(QStringLiteral("assets"));
+		case ProjectFileOps::Kind::Program:
+			return m_project->folder(QStringLiteral("modules"));
+		case ProjectFileOps::Kind::Text:
+			if (QFileInfo(file).suffix().compare(QLatin1String("md"), Qt::CaseInsensitive) == 0)
+				return m_project->folder(QStringLiteral("docs"));
+			return m_project->root();
+		default:
+			return m_project->root();
+	}
+}
+
+ProjectFileOps::ConflictPolicy ProjectWin::conflictAsker() {
+	// shared by every call of the one policy: "apply to all" sticks
+	auto remembered = std::make_shared<int>(-1);
+	return [this, remembered](const QString &existing) {
+		if (*remembered >= 0) return ProjectFileOps::Choice(*remembered);
+		const QFileInfo fi(existing);
+		const QString folder = relativePath(fi.absolutePath());
+		const QString where = (folder.isEmpty() || folder == QLatin1String(".")) ? tr("the project folder") : folder;
+		QMessageBox box(QMessageBox::Question, tr("Name in use"),
+			(fi.isDir() ? tr("There is already a folder called '%1' in %2.") : tr("There is already a file called '%1' in %2."))
+				.arg(fi.fileName(), where),
+			QMessageBox::NoButton, this);
+		QPushButton *replace = box.addButton(tr("Replace"), QMessageBox::DestructiveRole);
+		QPushButton *keepBoth = box.addButton(tr("Keep Both"), QMessageBox::AcceptRole);
+		QPushButton *skip = box.addButton(tr("Skip"), QMessageBox::RejectRole);
+		QPushButton *cancel = box.addButton(QMessageBox::Cancel);
+		box.setDefaultButton(keepBoth);
+		box.setEscapeButton(cancel);
+		QCheckBox *all = new QCheckBox(tr("Apply to all"));
+		box.setCheckBox(all);
+		box.exec();
+		ProjectFileOps::Choice c = ProjectFileOps::Choice::Cancel;
+		if (box.clickedButton() == replace) c = ProjectFileOps::Choice::Replace;
+		else if (box.clickedButton() == keepBoth) c = ProjectFileOps::Choice::KeepBoth;
+		else if (box.clickedButton() == skip) c = ProjectFileOps::Choice::Skip;
+		if (c != ProjectFileOps::Choice::Cancel && all->isChecked()) *remembered = int(c);
+		return c;
+	};
+}
+
+void ProjectWin::copyIntoProject(const QStringList &sources, const QString &targetDir, bool routeByKind) {
+	if (!m_project || !m_host->canModifyFiles() || sources.isEmpty()) return;
+	// Copied, never moved: a student must not lose a file from their Desktop
+	// by adding it. A file already in the project would only be duplicated
+	// in place; moving it is what dragging inside the tree is for.
+	QStringList inside;
+	QMap<QString, QStringList> byTarget;		// in a stable order
+	for (const QString &s : sources) {
+		if (m_project->contains(s)) {
+			inside << relativePath(s);
+			continue;
+		}
+		byTarget[routeByKind ? folderForKind(s) : targetDir] << s;
+	}
+	if (!inside.isEmpty()) {
+		showError(tr("Add Files"), tr("These are already in the project:") + QStringLiteral("\n") + inside.join(QLatin1Char('\n'))
+			+ QStringLiteral("\n\n") + tr("To move a file inside the project, drag it onto a folder in the Project window."));
+	}
+	const ProjectFileOps::ConflictPolicy policy = conflictAsker();
+	QString last;
+	for (auto it = byTarget.cbegin(); it != byTarget.cend(); ++it) {
+		const ProjectFileOps::Result r = ProjectFileOps::copyInto(*m_project, it.value(), it.key(), policy);
+		if (!r.created.isEmpty()) last = r.created.last();
+		if (!r.ok) {
+			showError(tr("Add Files"), r.error);
+			break;
+		}
+		if (r.cancelled) break;
+	}
+	if (!last.isEmpty()) selectPath(last, false);
+}
+
+void ProjectWin::addExistingFiles() {
+	if (!m_project || !m_host->canModifyFiles()) return;
+	const bool onEmptySpace = selectedPaths().isEmpty();
+	const QStringList files = QFileDialog::getOpenFileNames(this, tr("Add Existing Files"),
+		QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
+	if (files.isEmpty()) return;
+	// on empty space each file goes to the folder for its kind
+	copyIntoProject(files, targetFolder(), onEmptySpace);
+}
+
+void ProjectWin::renameSelected() {
+	const QStringList sel = selectedPaths();
+	if (!m_project || !m_host->canModifyFiles() || sel.size() != 1) return;
+	const QString path = sel.first();
+	if (BasicProject::samePath(path, m_project->manifestPath())) return;
+	const QFileInfo fi(path);
+	const QString oldName = fi.fileName();
+	const QString name = askName(fi.isDir() ? tr("Rename Folder") : tr("Rename File"), tr("New name:"),
+	                             fi.absolutePath(), oldName, oldName);
+	if (name.isEmpty() || name == oldName) return;
+	if (!fi.isDir() && oldName.endsWith(QLatin1String(".kbs"), Qt::CaseInsensitive)
+			&& !name.endsWith(QLatin1String(".kbs"), Qt::CaseInsensitive)) {
+		if (QMessageBox::question(this, tr("Rename File"),
+				tr("'%1' does not end in .kbs. It will no longer be treated as a program. Rename it anyway?").arg(name),
+				QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
+			return;
+	}
+	if (!m_host->prepareFilesForChange(QStringList() << path, false)) return;
+	const ProjectFileOps::Result r = ProjectFileOps::rename(*m_project, path, name);
+	// called even when it failed (with nothing moved): the IDE watches the
+	// files it had stopped watching for the operation again
+	m_host->filesMoved(r.moved);
+	if (!r.ok) {
+		showError(tr("Rename"), r.error);
+		return;
+	}
+	selectPath(fi.absolutePath() + QLatin1Char('/') + name, false);
+}
+
+void ProjectWin::deleteSelected() {
+	const QStringList sel = selectedPaths();
+	if (!m_project || !m_host->canModifyFiles() || sel.isEmpty()) return;
+	for (const QString &p : sel) {
+		if (BasicProject::samePath(p, m_project->manifestPath())) return;
+	}
+	// what is going, in words, and whether main goes with it
+	const Qt::CaseSensitivity cs = BasicProject::caseInsensitiveFs() ? Qt::CaseInsensitive : Qt::CaseSensitive;
+	const QString mainFile = BasicProject::canonical(m_project->mainFile());
+	bool hitsMain = false;
+	for (const QString &p : sel) {
+		const QString c = BasicProject::canonical(p);
+		if (c.compare(mainFile, cs) == 0 || mainFile.startsWith(c + QLatin1Char('/'), cs)) hitsMain = true;
+	}
+	QString question;
+	if (sel.size() == 1) {
+		const QFileInfo fi(sel.first());
+		if (fi.isDir()) {
+			int files = 0;
+			QDirIterator it(fi.absoluteFilePath(), QDir::Files | QDir::Hidden | QDir::System, QDirIterator::Subdirectories);
+			while (it.hasNext()) { it.next(); files++; }
+			question = files == 0 ? tr("Move the empty folder '%1' to the trash?").arg(fi.fileName())
+				: tr("Move the folder '%1' and its %n file(s) to the trash?", "", files).arg(fi.fileName());
+		} else {
+			question = tr("Move '%1' to the trash?").arg(fi.fileName());
+		}
+	} else {
+		question = tr("Move these %n items to the trash?", "", sel.size());
+	}
+	if (hitsMain) question += QStringLiteral("\n\n") + tr("The project will have no main file until you choose a new one.");
+	if (QMessageBox::question(this, tr("Delete"), question, QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
+		return;
+	if (!m_host->prepareFilesForChange(sel, true)) return;
+
+	ProjectFileOps::Result r = ProjectFileOps::moveToTrash(*m_project, sel);
+	QStringList removed = r.removed;
+	if (!r.ok) {
+		// Some Linux desktops and network drives have no trash. Deleting for
+		// good is then asked again, separately, with Cancel the default.
+		QStringList rest;
+		for (const QString &p : sel) {
+			if (!removed.contains(p)) rest << p;
+		}
+		QMessageBox box(QMessageBox::Warning, tr("Delete"),
+			r.error + QStringLiteral("\n\n") + tr("The trash is not available here. Delete permanently? This cannot be undone."),
+			QMessageBox::NoButton, this);
+		QPushButton *del = box.addButton(tr("Delete Permanently"), QMessageBox::DestructiveRole);
+		QPushButton *cancel = box.addButton(QMessageBox::Cancel);
+		box.setDefaultButton(cancel);
+		box.setEscapeButton(cancel);
+		box.exec();
+		if (box.clickedButton() == del) {
+			const ProjectFileOps::Result r2 = ProjectFileOps::removePermanently(*m_project, rest);
+			removed << r2.removed;
+			if (!r2.ok) showError(tr("Delete"), r2.error);
+		}
+	}
+	// Main is left in project.json even if it went: Run asks for a new one
+	// (MainWindow::askForNewProjectMain()). The rest, kept, are watched again.
+	m_host->filesDeleted(removed);
+	m_host->filesMoved(QHash<QString, QString>());
 }
 
 void ProjectWin::setRunState(int state) {
@@ -475,6 +822,20 @@ void ProjectWin::updateEnabled() {
 	m_actCopyPath->setEnabled(!sel.isEmpty());
 	m_actSetMain->setEnabled(can && kind == ProjectFileOps::Kind::Program && m_project
 		&& !BasicProject::samePath(one, m_project->mainFile()));
+	m_actNewModule->setEnabled(can && (sel.isEmpty() || (!one.isEmpty() && !isFile)));
+	m_actNewFolder->setEnabled(m_actNewModule->isEnabled());
+	m_actAddFiles->setEnabled(m_actNewModule->isEnabled());
+	// project.json holds the settings: it stays where it is, as it is
+	bool hasManifest = false;
+	for (const QString &p : sel) {
+		if (m_project && BasicProject::samePath(p, m_project->manifestPath())) hasManifest = true;
+	}
+	const QString manifestTip = hasManifest
+		? tr("project.json holds the project's settings, so it cannot be renamed or deleted.") : QString();
+	m_actRename->setEnabled(can && !one.isEmpty() && !hasManifest);
+	m_actDelete->setEnabled(can && !sel.isEmpty() && !hasManifest);
+	m_actRename->setToolTip(manifestTip);
+	m_actDelete->setToolTip(manifestTip);
 	if (m_preview) m_preview->setInsertEnabled(can);
 }
 
