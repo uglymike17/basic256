@@ -13,10 +13,20 @@
  **  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  **/
 
+#include <QApplication>
+#include <QFileInfo>
+#include <QFont>
+#include <QImageReader>
 #include <QStringList>
+#include <QStyle>
+#include <QUrl>
 
+#include "BasicIcons.h"
 #include "BasicProject.h"
+#include "ProjectFileOps.h"
 #include "ProjectTreeModel.h"
+
+extern BasicIcons *basicIcons;
 
 ProjectTreeModel::ProjectTreeModel(const QString &root, QObject *parent)
 	: QSortFilterProxyModel(parent), m_fs(new QFileSystemModel(this)),
@@ -51,6 +61,122 @@ QString ProjectTreeModel::filePath(const QModelIndex &index) const {
 
 bool ProjectTreeModel::isDir(const QModelIndex &index) const {
 	return m_fs->isDir(mapToSource(index));
+}
+
+QString ProjectTreeModel::key(const QString &absPath) {
+	return BasicProject::caseInsensitiveFs() ? absPath.toLower() : absPath;
+}
+
+bool ProjectTreeModel::inProject(const QString &path) const {
+	return key(path).startsWith(key(m_rootPrefix));
+}
+
+void ProjectTreeModel::refreshPaths(const QStringList &paths) {
+	for (const QString &p : paths) {
+		if (p.isEmpty()) continue;
+		const QModelIndex src = m_fs->index(p);
+		if (!src.isValid()) continue;
+		const QModelIndex idx = mapFromSource(src);
+		if (idx.isValid()) emit dataChanged(idx, idx);
+	}
+}
+
+void ProjectTreeModel::setMainFile(const QString &absPath) {
+	const QString path = absPath.isEmpty() ? QString() : BasicProject::canonical(absPath);
+	const QString k = key(path);
+	if (k == m_mainKey) return;
+	const QStringList changed = { m_mainPath, path };
+	m_mainKey = k;
+	m_mainPath = path;
+	refreshPaths(changed);
+}
+
+void ProjectTreeModel::setModifiedFiles(const QSet<QString> &absPaths) {
+	QHash<QString, QString> now;		// key -> path
+	for (const QString &p : absPaths) now.insert(key(p), p);
+	// only the rows whose marker comes or goes are repainted
+	QStringList changed;
+	for (auto it = now.cbegin(); it != now.cend(); ++it)
+		if (!m_modified.contains(it.key())) changed << it.value();
+	for (auto it = m_modified.cbegin(); it != m_modified.cend(); ++it)
+		if (!now.contains(it.key())) changed << it.value();
+	m_modified = now;
+	refreshPaths(changed);
+}
+
+QString ProjectTreeModel::toolTipFor(const QString &path, bool isMain) const {
+	const QFileInfo fi(path);
+	QString rel = path.mid(m_rootPrefix.size());
+	QString tip = rel.toHtmlEscaped();
+	const QString kb = QString::number((fi.size() + 1023) / 1024) + QStringLiteral(" KB");
+	switch (ProjectFileOps::kindOf(path)) {
+		case ProjectFileOps::Kind::Image: {
+			// QImageReader::size() reads the header, not the whole picture,
+			// which matters for a tooltip shown while the mouse moves on
+			const QSize size = QImageReader(path).size();
+			if (size.isValid()) {
+				const QSize thumb = size.scaled(QSize(128, 128), Qt::KeepAspectRatio).boundedTo(size);
+				tip += QStringLiteral("<br><img src=\"%1\" width=%2 height=%3><br>")
+					.arg(QUrl::fromLocalFile(path).toString()).arg(thumb.width()).arg(thumb.height());
+				tip += QStringLiteral("%1 %2 %3 px, %4").arg(size.width()).arg(QChar(0x00D7)).arg(size.height()).arg(kb);
+			} else {
+				tip += QStringLiteral("<br>") + kb;
+			}
+			break;
+		}
+		case ProjectFileOps::Kind::Sound:
+			tip += QStringLiteral("<br>") + kb;
+			break;
+		default:
+			break;
+	}
+	if (isMain) tip += QStringLiteral("<br><b>") + tr("Main file %1 Run starts here").arg(QChar(0x2014)).toHtmlEscaped() + QStringLiteral("</b>");
+	// <qt> makes it rich text even when it has no tag of its own
+	return QStringLiteral("<qt>") + tip + QStringLiteral("</qt>");
+}
+
+QVariant ProjectTreeModel::data(const QModelIndex &index, int role) const {
+	if (index.column() != 0 || (role != Qt::DisplayRole && role != Qt::FontRole
+			&& role != Qt::DecorationRole && role != Qt::ToolTipRole))
+		return QSortFilterProxyModel::data(index, role);
+	const QModelIndex src = mapToSource(index);
+	const QString path = m_fs->filePath(src);
+	if (!inProject(path)) return QSortFilterProxyModel::data(index, role);
+	const QString k = key(path);
+	const bool isMain = !m_mainKey.isEmpty() && k == m_mainKey;
+	const bool dir = m_fs->isDir(src);
+
+	switch (role) {
+		case Qt::DisplayRole: {
+			QString name = m_fs->fileName(src);
+			// U+25CF BLACK CIRCLE, as an unsaved tab would have its '*'
+			if (!dir && m_modified.contains(k)) name += QStringLiteral("  ") + QChar(0x25CF);
+			return name;
+		}
+		case Qt::FontRole: {
+			// The main file in bold. (An italic for a .kbs outside Modules
+			// that is not main was tried and left out: most projects have
+			// some, and a column of italics read as noise.)
+			if (!isMain) return QSortFilterProxyModel::data(index, role);
+			QFont f = QApplication::font();
+			f.setBold(true);
+			return f;
+		}
+		case Qt::DecorationRole: {
+			QStyle *style = QApplication::style();
+			if (dir) return style->standardIcon(QStyle::SP_DirIcon);
+			if (isMain) return basicIcons->projectMainIcon;	// as its tab
+			switch (ProjectFileOps::kindOf(path)) {
+				case ProjectFileOps::Kind::Program: return basicIcons->documentIcon;
+				case ProjectFileOps::Kind::Image: return basicIcons->previewIcon;
+				case ProjectFileOps::Kind::Sound: return style->standardIcon(QStyle::SP_MediaVolume);
+				default: return m_iconProvider.icon(QFileInfo(path));
+			}
+		}
+		case Qt::ToolTipRole:
+			return toolTipFor(path, isMain);
+	}
+	return QSortFilterProxyModel::data(index, role);
 }
 
 bool ProjectTreeModel::isClutter(const QString &name) {

@@ -134,6 +134,9 @@ BasicIcons::BasicIcons()
 
     closeIcon = style->standardIcon(QStyle::SP_TitleBarCloseButton);
 
+    previewIcon.addFile(":icons/16x16/preview.png",QSize(16, 16));
+    previewIcon.addFile(":icons/24x24/preview.png",QSize(24, 24));
+
     // The main file of a project is where Run starts -- its "home", so the
     // home icon the help browser already uses. The project's other files keep
     // the document icon, tinted blue so they stand apart from files that are

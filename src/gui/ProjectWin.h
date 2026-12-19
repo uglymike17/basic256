@@ -72,6 +72,17 @@ public:
 	~ProjectWin();
 
 	void setProject(const BasicProject *p);			// nullptr = show the empty state
+	// the project files whose tabs have unsaved changes (absolute paths)
+	void setModifiedFiles(const QSet<QString> &absPaths);
+	// select and show the file of the tab in front: its folders are opened,
+	// nothing is closed, and the keyboard stays where it is
+	void setCurrentFile(const QString &absPath);
+	void refreshMainFile();							// after main changed
+	// the open folders, relative to the root, for the project's session
+	QStringList expandedFolders() const;
+	void setExpandedFolders(const QStringList &rel);
+	// a project with no stored session: its top-level folders start open
+	void expandTopLevelFolders();
 	void applyTheme();
 
 signals:
@@ -86,6 +97,12 @@ private:
 	const BasicProject *m_project = nullptr;
 	ProjectTreeModel *m_model = nullptr;
 	bool m_running = false;
+	QSet<QString> m_modified;
+	// QFileSystemModel loads a folder only when asked, and later: what could
+	// not be shown yet is kept here and tried again as folders arrive
+	QSet<QString> m_pendingExpand;		// relative paths
+	bool m_pendingTopLevel = false;
+	QString m_pendingCurrent;
 
 	QStackedWidget *m_stack;
 	QWidget *m_emptyPage;
@@ -100,6 +117,8 @@ private:
 	// which a double-click does by itself)
 	void activate(const QModelIndex &index, bool fromKeyboard);
 	void updateEnabled();
+	void applyPending();
+	void collectExpanded(const QModelIndex &parent, QStringList *out) const;
 };
 
 #endif	// __PROJECTWIN_H

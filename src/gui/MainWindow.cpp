@@ -838,9 +838,16 @@ void MainWindow::clampEditorWidth() {
     if (!graphwin_dock->isVisible() || graphwin_dock->isFloating()) return;
     if (dockWidgetArea(graphwin_dock) != Qt::RightDockWidgetArea) return;
 
-    int budget = width();
-    if (varwin_dock->isVisible() && !varwin_dock->isFloating())
-        budget -= varwin_dock->width();
+    // The left column: Variable Watch and the Project window, unless the user
+    // moved them. Docks split one above the other share the column, so it is
+    // the widest of them, not their sum.
+    int leftColumn = 0;
+    for (QDockWidget *d : { (QDockWidget *)varwin_dock, (QDockWidget *)projwin_dock,
+                            (QDockWidget *)outwin_dock, (QDockWidget *)graphwin_dock }) {
+        if (d->isVisible() && !d->isFloating() && dockWidgetArea(d) == Qt::LeftDockWidgetArea)
+            leftColumn = qMax(leftColumn, d->width());
+    }
+    int budget = width() - leftColumn;
     int rightWidth = budget - (budget * 2) / 3;
     // Only ever give the graphics side more room, never take it away from a
     // user who has already dragged the divider further left than this.
@@ -1654,6 +1661,10 @@ void MainWindow::currentEditorTabChanged(int tab){
     debugact->setEnabled(val);
     clearbreakpointsact->setEnabled(editwin!=NULL && runState!=RUNSTATERUN);
     updateProjectActions();
+#ifndef Q_OS_WASM
+    // the Project window follows the tab in front
+    if (isProjectFile(e)) projwin->setCurrentFile(e->filename);
+#endif
 }
 
 void MainWindow::updateProjectActions() {
@@ -1707,6 +1718,21 @@ void MainWindow::decorateTab(int i) {
 
 void MainWindow::updateTabDecorations() {
     for (int i = 0; i < editwintabs->count(); i++) decorateTab(i);
+}
+
+void MainWindow::updateProjectModifiedMarkers() {
+#ifndef Q_OS_WASM
+    // Worked out again from the tabs each time, rather than kept up to date
+    // one change at a time: a tab can be closed, saved, renamed or moved
+    // into the project by Save As, and there are only ever a few tabs.
+    QSet<QString> modified;
+    for (int i = 0; i < editwintabs->count(); i++) {
+        BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+        if (isProjectFile(e) && e->document()->isModified())
+            modified.insert(BasicProject::canonical(e->filename));
+    }
+    projwin->setModifiedFiles(modified);
+#endif
 }
 
 void MainWindow::closeEditorTab(int tab){
@@ -1789,6 +1815,15 @@ BasicEdit* MainWindow::newEditor(QString title){
         }
     }
 #ifndef Q_OS_WASM
+    // The Project window's "  ●" markers. A closed tab is already gone from
+    // the tab widget once its deleteLater() has run, so the count is made
+    // from the event loop after destroyed(), never from inside it, when the
+    // editor is half taken apart.
+    QObject::connect(editor->document(), &QTextDocument::modificationChanged, this,
+                     [this](bool) { updateProjectModifiedMarkers(); });
+    QObject::connect(editor, &QObject::destroyed, this, [this]() {
+        QTimer::singleShot(0, this, [this]() { updateProjectModifiedMarkers(); });
+    });
     // While a project is open, a program saved for the first time is most
     // likely a new module of it: start the save dialog in the project's
     // Modules folder, making it if the project has none yet. Asked at save
@@ -2228,6 +2263,21 @@ bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QS
     if (!loaded) loaded = loadProgramFile(m_project->mainFile());
     projwin->setProject(m_project.get());
     if (guiState == GUISTATENORMAL) {
+        // The folders that were open last time; a project with no stored
+        // session opens its top-level folders. (Read here, not in
+        // restoreProjectSession(): the tree only exists from setProject().)
+        SETTINGS;
+        settings.beginGroup(QStringLiteral(SETTINGSPROJECTSESSIONGROUP "/") + m_project->stateKey());
+        if (settings.contains(QStringLiteral("expanded")))
+            projwin->setExpandedFolders(settings.value(QStringLiteral("expanded")).toStringList());
+        else
+            projwin->expandTopLevelFolders();
+        settings.endGroup();
+    }
+    // the tabs were opened before the tree was there to follow them
+    updateProjectModifiedMarkers();
+    if (isProjectFile(editwin)) projwin->setCurrentFile(editwin->filename);
+    if (guiState == GUISTATENORMAL) {
         // opening a project is what shows the Project window
         projwin_dock->setVisible(true);
         projwin_visible_act->setChecked(true);
@@ -2276,6 +2326,7 @@ void MainWindow::storeProjectSession() {
     settings.setValue(QStringLiteral("openFiles"), files);
     settings.setValue(QStringLiteral("cursorPositions"), cursors);
     settings.setValue(QStringLiteral("activeFile"), active);
+    settings.setValue(QStringLiteral("expanded"), projwin->expandedFolders());
     settings.endGroup();
 }
 
@@ -2507,6 +2558,9 @@ bool MainWindow::setProjectMain(const QString &absPath, const QString &what) {
     }
     updateProjectActions();
     updateTabDecorations();
+    // this covers the File menu, the tree's own Set as Main File and the
+    // rename of main alike
+    projwin->refreshMainFile();
     return saved;
 }
 

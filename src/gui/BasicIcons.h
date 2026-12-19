@@ -63,6 +63,8 @@ public:
     // editor tabs of an open project: its main file, and its other files
     QIcon projectMainIcon;
     QIcon projectFileIcon;
+    // a picture in the Project window
+    QIcon previewIcon;
 
 };
 
