@@ -353,15 +353,20 @@ QString BasicProject::nameProblem(const QString &name) {
 		if (c == ' ' || c == '-' || c == '_') continue;
 		return tr("The name can only contain letters, digits, spaces, '-' and '_'.");
 	}
-	// Windows refuses these as folder names whatever the case, and a project
-	// made on Linux with one of them could not be copied to a Windows PC.
+	if (isReservedName(name))
+		return tr("'%1' is a reserved name on Windows; choose another.").arg(name);
+	return QString();
+}
+
+bool BasicProject::isReservedName(const QString &baseName) {
+	// Windows refuses these as file and folder names whatever the case (and
+	// whatever the extension: con.txt is CON too), and a project made on
+	// Linux with one of them could not be copied to a Windows PC.
 	static const QStringList reserved = {
 		"CON", "PRN", "AUX", "NUL",
 		"COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
 		"LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9" };
-	if (reserved.contains(name, Qt::CaseInsensitive))
-		return tr("'%1' is a reserved name on Windows; choose another.").arg(name);
-	return QString();
+	return reserved.contains(baseName, Qt::CaseInsensitive);
 }
 
 QString BasicProject::create(const QString &parentDir, const QString &name,

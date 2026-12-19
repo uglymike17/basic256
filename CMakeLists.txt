@@ -22,6 +22,8 @@ option(BASIC256_ENABLE_SQL     "Enable DBOPEN et al. (QtSql)" ON)
 option(BASIC256_ENABLE_PRINTER "Enable PRINTERON et al. (QtPrintSupport)" ON)
 option(BASIC256_ENABLE_TCP     "Enable NETLISTEN/NETCONNECT et al. (QTcpServer/QTcpSocket)" ON)
 option(BASIC256_ENABLE_TTS     "Enable SAY (QTextToSpeech)" ON)
+# C++ unit tests (tests/), off by default so a normal build needs no Qt Test
+option(BASIC256_BUILD_TESTS    "Build the C++ unit tests in tests/ (needs Qt6::Test)" OFF)
 
 set(BASIC256_QT_COMPONENTS
     Core
@@ -573,5 +575,24 @@ endif()
 
 if(EMSCRIPTEN)
     qt_finalize_target(basic256)
+endif()
+
+# -------------------------------------------------------------------
+# C++ unit tests (-DBASIC256_BUILD_TESTS=ON)
+# -------------------------------------------------------------------
+# Each test is built from just the sources it tests, not from basic256core,
+# so it needs neither the interpreter nor a GUI. Run them with ctest, or
+# directly (QT_QPA_PLATFORM=offscreen on a machine without a display).
+if(BASIC256_BUILD_TESTS)
+    find_package(Qt6 REQUIRED COMPONENTS Test)
+    enable_testing()
+    add_executable(ProjectFileOpsTest
+        tests/ProjectFileOpsTest.cpp
+        src/core/ProjectFileOps.cpp
+        src/core/BasicProject.cpp
+    )
+    target_include_directories(ProjectFileOpsTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
+    target_link_libraries(ProjectFileOpsTest PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME ProjectFileOpsTest COMMAND ProjectFileOpsTest)
 endif()
 

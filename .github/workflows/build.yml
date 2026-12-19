@@ -114,6 +114,18 @@ jobs:
       run: |
         bash .github/scripts/run_projects.sh build/basic256
 
+    # The C++ unit tests in tests/ (ProjectFileOpsTest: the Project window's
+    # file operations). The same tree is configured again with the option on,
+    # which only adds the test targets: basic256 itself is not rebuilt. Qt
+    # Test is part of qtbase, so aqtinstall has already installed it.
+    - name: Run C++ unit tests (Linux x86_64)
+      if: matrix.os == 'ubuntu-22.04'
+      timeout-minutes: 10
+      run: |
+        cmake -B build -DBASIC256_BUILD_TESTS=ON
+        cmake --build build --target ProjectFileOpsTest -j"$(nproc)"
+        QT_QPA_PLATFORM=offscreen build/ProjectFileOpsTest
+
     # Each original example listed in TestSuite/testsuite_examples_ci.txt runs
     # in its own basic256 -s process, so this takes minutes, not seconds.
     - name: Run original examples (Linux x86_64)
