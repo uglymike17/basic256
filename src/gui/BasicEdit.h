@@ -107,6 +107,11 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         void updateTitle();
         void setEditorRunState(int);
         void fileChangedOnDiskSlot(QString);
+        // Read the file again into the editor, as one undoable change, and
+        // mark it unmodified; false if it could not be read. The answer
+        // "Yes" to "the file has changed, reload it?" and MainWindow, which
+        // has just rewritten project.json itself, both use it.
+        bool reloadFromDisk();
 
 
 	signals:
@@ -122,6 +127,9 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         // long before the user answers it and the write actually happens.
         void unwatchFile(QString);
         void watchFile(QString);
+        // the editor has just written its text to this file (Save, Save As,
+        // Save All)
+        void fileWritten(QString);
 
 
 	protected:
