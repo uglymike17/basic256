@@ -206,6 +206,15 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
     filemenu_open_act->setShortcuts(QKeySequence::keyBindings(QKeySequence::Open));
 #ifndef Q_OS_WASM
     filemenu_openproject_act = filemenu->addAction(basicIcons->openIcon, QObject::tr("Open Projec&t..."));
+    // Recent projects: built like Open Recent below, but without Ctrl+digit
+    // shortcuts -- those belong to Open Recent. Filled in on aboutToShow.
+    filemenu_recentprojects = filemenu->addMenu(QObject::tr("Re&cent Projects"));
+    for (int i = 0; i < SETTINGSGROUPHISTN; i++) {
+        recentprojects_act[i] = filemenu_recentprojects->addAction(basicIcons->openIcon, QString());
+        recentprojects_act[i]->setVisible(false);
+    }
+    filemenu_recentprojects->addSeparator();
+    recentprojects_empty_act = filemenu_recentprojects->addAction(basicIcons->clearIcon, QObject::tr("&Clear list"));
 #endif
     // Open Example: on WASM the programs are read from Qt resources; on desktop
     // they live on disk relative to the executable. Either way the item earns
@@ -565,6 +574,17 @@ MainWindow::MainWindow(QWidget * parent, Qt::WindowFlags f, QString localestring
 #ifndef Q_OS_WASM
     QObject::connect(runcurrentact, SIGNAL(triggered()), rc, SLOT(startRunCurrentFile()));
     QObject::connect(filemenu_newproject_act, &QAction::triggered, this, [this]() { newProjectDialog(); });
+    // aboutToShow, as for Open Recent: another running BASIC-256 may have
+    // changed the list, and a project may have been moved or deleted since
+    QObject::connect(filemenu_recentprojects, &QMenu::aboutToShow, this, [this]() { updateRecentProjects(); });
+    for (int i = 0; i < SETTINGSGROUPHISTN; i++) {
+        QAction *a = recentprojects_act[i];
+        QObject::connect(a, &QAction::triggered, this, [this, a]() {
+            const QString f = a->data().toString();
+            if (!f.isEmpty()) openProject(f);
+        });
+    }
+    QObject::connect(recentprojects_empty_act, &QAction::triggered, this, [this]() { emptyRecentProjects(); });
     QObject::connect(filemenu_openproject_act, &QAction::triggered, this, [this]() { openProjectDialog(); });
     QObject::connect(filemenu_saveproject_act, &QAction::triggered, this, [this]() { saveProject(); });
     QObject::connect(filemenu_closeproject_act, &QAction::triggered, this, [this]() { closeProject([](bool) {}); });
@@ -990,6 +1010,7 @@ void MainWindow::configureGuiState() {
                             filemenu_closeproject_act, filemenu_setmain_act }) {
             if (a) a->setVisible(false);
         }
+        if (filemenu_recentprojects) filemenu_recentprojects->menuAction()->setVisible(false);
     }
 
     // ── TIER 2: extra cleanup for app/graph/text modes (no IDE at all) ─────
@@ -1593,6 +1614,7 @@ void MainWindow::updateProjectActions() {
     const bool open = (m_project != nullptr);
     filemenu_newproject_act->setEnabled(stopped);
     filemenu_openproject_act->setEnabled(stopped);
+    filemenu_recentprojects->menuAction()->setEnabled(stopped);
     filemenu_saveproject_act->setEnabled(stopped && open);
     filemenu_closeproject_act->setEnabled(stopped && open);
     // a saved .kbs of the project that is not its main already
@@ -2106,6 +2128,10 @@ bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QS
     // project.json must open as a file, not as this project again
     const bool loaded = loadProgramFile(m_project->mainFile());
     if (editwintabs->count() == 0) newProgram();
+    // Only the full IDE keeps the list: the other modes have no menu to show
+    // it in, and a project run with -s from a script or CI job should not
+    // push the user's own projects off it.
+    if (guiState == GUISTATENORMAL) addProjectToRecentList(m_project->manifestPath());
     updateProjectActions();
     if (!warnings.isEmpty()) {
         if (guiState == GUISTATESILENT) {
@@ -2117,6 +2143,68 @@ bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QS
     }
     if (editwin) updateWindowTitle(editwin);
     return loaded;
+}
+
+void MainWindow::updateRecentProjects() {
+    SETTINGS;
+    settings.beginGroup(SETTINGSGROUPPROJECTHIST);
+    int counter = 0;
+    for (int i = 0; i < SETTINGSGROUPHISTN; i++) {
+        const QString manifest = settings.value(QString::number(i)).toString().trimmed();
+        if (manifest.isEmpty()) continue;
+        QAction *a = recentprojects_act[counter++];
+        const QString folder = QDir::toNativeSeparators(QFileInfo(manifest).absolutePath());
+        const QString name = BasicProject::nameOf(manifest);
+        QString text;
+        if (name.isEmpty()) {
+            // Moved, renamed or deleted: still listed, so it does not just
+            // vanish, but it cannot be opened. Clear list removes it.
+            text = folder + QLatin1Char(' ') + tr("(missing)");
+        } else {
+            text = name + QStringLiteral(" ") + QChar(0x2014) + QStringLiteral(" ") + folder;
+        }
+        // '&' would be taken for a mnemonic; a hand-written name may have one
+        a->setText(text.replace(QLatin1Char('&'), QStringLiteral("&&")));
+        a->setData(manifest);
+        a->setStatusTip(QDir::toNativeSeparators(manifest));
+        a->setEnabled(!name.isEmpty());
+        a->setVisible(true);
+    }
+    settings.endGroup();
+    for (int i = counter; i < SETTINGSGROUPHISTN; i++) {
+        recentprojects_act[i]->setVisible(false);
+        recentprojects_act[i]->setData(QString());
+    }
+    recentprojects_empty_act->setEnabled(counter > 0);
+}
+
+void MainWindow::addProjectToRecentList(const QString &manifestPath) {
+    // Newest first, each project once: an entry for the same project (even
+    // spelt differently -- another case on Windows, a path through a link) is
+    // taken out before the new one goes on top. The list is read whole and
+    // written back whole, which also closes up gaps left by hand-edited
+    // settings.
+    SETTINGS;
+    settings.beginGroup(SETTINGSGROUPPROJECTHIST);
+    QStringList list;
+    list << manifestPath;
+    for (int i = 0; i < SETTINGSGROUPHISTN; i++) {
+        const QString m = settings.value(QString::number(i)).toString().trimmed();
+        if (m.isEmpty() || BasicProject::samePath(m, manifestPath)) continue;
+        list << m;
+    }
+    for (int i = 0; i < SETTINGSGROUPHISTN; i++)
+        settings.setValue(QString::number(i), i < list.size() ? list.at(i) : QString());
+    settings.endGroup();
+}
+
+void MainWindow::emptyRecentProjects() {
+    SETTINGS;
+    settings.beginGroup(SETTINGSGROUPPROJECTHIST);
+    for (int i = 0; i < SETTINGSGROUPHISTN; i++)
+        settings.setValue(QString::number(i), QString());
+    settings.endGroup();
+    updateRecentProjects();
 }
 
 bool MainWindow::isProjectFile(BasicEdit *e) const {

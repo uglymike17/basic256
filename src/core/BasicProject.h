@@ -52,6 +52,10 @@ public:
 
 	// True if path is a folder containing project.json, or a file named project.json.
 	static bool isProjectPath(const QString &path);
+	// The project's name as the Recent Projects menu shows it, without the
+	// checks load() makes (a project whose main has gone is still listed):
+	// the manifest's "name", else the folder name; "" when path is no project.
+	static QString nameOf(const QString &folderOrManifest);
 
 	QString root() const;            // canonical absolute path, no trailing '/'
 	QString manifestPath() const;    // root + "/project.json"
