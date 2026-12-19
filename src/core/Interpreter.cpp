@@ -15,6 +15,7 @@
  **/
 
 #include "InterpreterPrivate.h"
+#include "IncludeResolver.h"
 
 Error *error;	// define the extern here
 
@@ -1140,6 +1141,9 @@ QString Interpreter::compileWarningText(int warning) {
 	case COMPWARNING_DEPRECATED_REF:
 		msg += tr("You should use REF() when passing arguments, not in the SUBROUTINE/FUNCTION definition");
 		break;
+	case COMPWARNING_INCLUDECASE:
+		msg += tr("The letter case of the include file name differs from the file on disk; this program will fail on Linux, Raspberry Pi and in the browser");
+		break;
 
 	default:
 		msg += tr("Unknown compiler warning #") + QString::number(warning);
@@ -1338,7 +1342,7 @@ QString Interpreter::errorSymbolName() {
 	return QStringLiteral("?");
 }
 
-int Interpreter::compileProgram(char *code) {
+int Interpreter::compileProgram(char *code, const QString &sourceFile) {
 	if (initializeBasicParse() != 0) {
 		emit(outputError(tr("COMPILE ERROR") + QStringLiteral(": ") + tr("Out of memory") + QStringLiteral(".\n")));
 		return -1;
@@ -1346,6 +1350,8 @@ int Interpreter::compileProgram(char *code) {
 	// include_exec_path = QCoreApplication::applicationDirPath().toUtf8().data();
 	static QByteArray execPathUtf8 = QCoreApplication::applicationDirPath().toUtf8();
 	include_exec_path = execPathUtf8.data();
+	// tells INCLUDE whether this is a project's program (see IncludeResolver.h)
+	basic256_include_begin(sourceFile.toUtf8().constData());
 		int result = basicParse(code);
 	//
 	// display warnings from compile and free the lexing file name string

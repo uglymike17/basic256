@@ -17,6 +17,7 @@
 #include <QDir>
 
 #include "CompileErrors.h"
+#include "IncludeResolver.h"
 #include "Interpreter.h"
 #include "ProgramCheck.h"
 
@@ -36,7 +37,8 @@ extern "C" {
 	extern int parsewarningtablelexingfilenumber[];
 }
 
-QVector<CompileMessage> ProgramCheck::compile(const QString &code, const QString &folder) {
+QVector<CompileMessage> ProgramCheck::compile(const QString &code, const QString &folder,
+		const QString &sourceFile) {
 	QVector<CompileMessage> out;
 
 	// INCLUDE "x.kbs" is opened relative to the current folder, as in a run
@@ -46,6 +48,7 @@ QVector<CompileMessage> ProgramCheck::compile(const QString &code, const QString
 	if (initializeBasicParse() == 0) {
 		static QByteArray execPath = QCoreApplication::applicationDirPath().toUtf8();
 		include_exec_path = execPath.data();
+		basic256_include_begin(sourceFile.toUtf8().constData());
 		QByteArray text = (code + QLatin1Char('\n')).toUtf8();
 		const int result = basicParse(text.data());
 

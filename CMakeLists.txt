@@ -63,6 +63,7 @@ set(SOURCES_CORE
     src/core/Error.cpp
     src/core/FileSecurity.cpp
     src/core/GraphicsBuffer.cpp
+    src/core/IncludeResolver.cpp
     src/core/Interpreter.cpp
     src/core/Interpreter_arrays.cpp
     src/core/ProgramCheck.cpp
@@ -104,6 +105,7 @@ set(HEADERS_CORE
     src/core/ErrorCodes.h
     src/core/FileSecurity.h
     src/core/GraphicsBuffer.h
+    src/core/IncludeResolver.h
     src/core/Interpreter.h
     src/core/ProgramCheck.h
     src/core/InterpreterPrivate.h
