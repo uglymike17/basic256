@@ -84,6 +84,8 @@ public:
     // save every modified tab of the project, then project.json if it changed;
     // false if anything is still unsaved
     bool saveProject();
+    // the files of the open project whose tabs have unsaved changes (absolute)
+    QStringList unsavedProjectFiles() const;
     // ask once about the project's unsaved tabs (Save All / Discard / Cancel),
     // then close them and the project; onDone(false) if the user cancelled.
     // Tabs that are not part of the project stay open.

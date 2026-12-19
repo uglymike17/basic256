@@ -208,6 +208,12 @@ PreferencesWin::PreferencesWin (QWidget * parent, bool showAdvanced)
 	warnoverwritecheckbox = new QCheckBox(tr("Warn when overwriting an existing file"),this);
 	warnoverwritecheckbox->setChecked(settings.value(SETTINGSIDEWARNOVERWRITE, SETTINGSIDEWARNOVERWRITEDEFAULT).toBool());
 	usertablayout->addWidget(warnoverwritecheckbox,r,2,1,2);
+	// Projects are desktop only. A run of a project reads its modules from
+	// disk, so an unsaved module would silently not be part of the run.
+	r++;
+	projectautosavecheckbox = new QCheckBox(tr("Save project files automatically before Run"),this);
+	projectautosavecheckbox->setChecked(settings.value(SETTINGSPROJECTSAUTOSAVE, SETTINGSPROJECTSAUTOSAVEDEFAULT).toBool());
+	usertablayout->addWidget(projectautosavecheckbox,r,2,1,2);
 #endif
 	//
 	// help while typing in the editor
@@ -621,6 +627,7 @@ void PreferencesWin::clickSaveButton() {
 		// user settings
 #ifndef Q_OS_WASM
 		settings.setValue(SETTINGSIDEWARNOVERWRITE, warnoverwritecheckbox->isChecked());
+		settings.setValue(SETTINGSPROJECTSAUTOSAVE, projectautosavecheckbox->isChecked());
 #endif
 		settings.setValue(SETTINGSIDEAUTOCOMPLETE, autocompletecheckbox->isChecked());
 		settings.setValue(SETTINGSIDEHINTS, hintscheckbox->isChecked());

@@ -522,6 +522,45 @@ RunController::projectMainMissing(bool forceCurrentFile) const {
 #endif
 }
 
+bool
+RunController::saveProjectBeforeRun() {
+#ifndef Q_OS_WASM
+	if (guiState != GUISTATENORMAL || !editwin) return true;
+	const BasicProject *project = BasicProject::active();
+	if (!project || editwin->filename.isEmpty() || !project->contains(editwin->filename)) return true;
+	SETTINGS;
+	if (!settings.value(SETTINGSPROJECTSAUTOSAVE, SETTINGSPROJECTSAUTOSAVEDEFAULT).toBool()) return true;
+	// saveProject() has said what could not be saved
+	return mainwin->saveProject();
+#else
+	return true;
+#endif
+}
+
+void
+RunController::noteUnsavedProjectFiles(const RunTarget &target) {
+#ifndef Q_OS_WASM
+	if (guiState != GUISTATENORMAL || !target.projectMode) return;
+	const BasicProject *project = BasicProject::active();
+	if (!project) return;
+	SETTINGS;
+	if (settings.value(SETTINGSPROJECTSAUTOSAVE, SETTINGSPROJECTSAUTOSAVEDEFAULT).toBool()) return;
+	// The file that runs is compiled from its tab, unsaved changes and all
+	// (main, or the current file for Run Current File); every other file
+	// comes from disk through INCLUDE.
+	QStringList stale;
+	const QStringList unsaved = mainwin->unsavedProjectFiles();
+	for (const QString &f : unsaved) {
+		if (target.editorShowsCode && BasicProject::samePath(f, target.sourceFile)) continue;
+		stale << project->relative(f);
+	}
+	if (stale.isEmpty()) return;
+	outputReady(tr("Note: unsaved changes in %1 are not used by this run.").arg(stale.join(QStringLiteral(", "))) + QStringLiteral("\n"));
+#else
+	(void)target;
+#endif
+}
+
 void
 RunController::startDebug() {
 	if (i->isStopped()) {
@@ -530,6 +569,7 @@ RunController::startDebug() {
 			mainwin->askForNewProjectMain([this](bool chosen) { if (chosen) startDebug(); });
 			return;
 		}
+		if (!saveProjectBeforeRun()) return;
 #endif
 		// The debugger steps through the program that runs, which in a project
 		// is main: give it a tab first if it has none, so breakpoints and the
@@ -555,6 +595,7 @@ RunController::startDebug() {
 		i->debugShowAllVariables = false;
 		outwin->resetOutputFormat();
 		outputClear();
+		noteUnsavedProjectFiles(target);
 		if (!compileTarget(target)) {
 			i->debugMode = 0;
 			stopRunFinalized(false);
@@ -656,6 +697,7 @@ RunController::runProgram(bool forceCurrentFile) {
 			mainwin->askForNewProjectMain([this, forceCurrentFile](bool chosen) { if (chosen) runProgram(forceCurrentFile); });
 			return;
 		}
+		if (!saveProjectBeforeRun()) return;
 #endif
 		mainwin->setRunState(RUNSTATERUN);
 		// ensure that there is a valid editor selected
@@ -671,6 +713,7 @@ RunController::runProgram(bool forceCurrentFile) {
 		i->debugShowAllVariables = false;
 		outwin->resetOutputFormat();
 		outputClear();
+		noteUnsavedProjectFiles(target);
 		// Start Compile
 		if (!compileTarget(target)) {
 			stopRunFinalized(false);

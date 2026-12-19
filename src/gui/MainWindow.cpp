@@ -2357,6 +2357,15 @@ bool MainWindow::openProjectDialog() {
     return openProject(s);
 }
 
+QStringList MainWindow::unsavedProjectFiles() const {
+    QStringList files;
+    for (int i = 0; i < editwintabs->count(); i++) {
+        BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+        if (isProjectFile(e) && e->document()->isModified()) files << e->filename;
+    }
+    return files;
+}
+
 bool MainWindow::saveProject() {
     if (!m_project) return false;
     bool ok = true;
