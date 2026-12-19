@@ -91,6 +91,11 @@ public:
     bool isProjectFile(BasicEdit *e) const;     // e->filename is inside the open project
     // File > Set as Project Main File, for the current tab
     void setCurrentAsProjectMain();
+    // File > Recent Projects: ProjectHistory/0.. hold project.json paths,
+    // newest first; the menu is rebuilt from them each time it opens
+    void updateRecentProjects();
+    void addProjectToRecentList(const QString &manifestPath);
+    void emptyRecentProjects();
     const BasicProject *project() const { return m_project.get(); }
 #endif
     // the open tab editing file (canonical compare), or null
@@ -135,6 +140,9 @@ public:
     QAction * filemenu_saveproject_act = nullptr;
     QAction * filemenu_closeproject_act = nullptr;
     QAction * filemenu_setmain_act = nullptr;
+    QMenu * filemenu_recentprojects = nullptr;
+    QAction * recentprojects_act[SETTINGSGROUPHISTN] = {};
+    QAction * recentprojects_empty_act = nullptr;
 
     // recent files submenu
     QAction * recentfiles_act[SETTINGSGROUPHISTN];

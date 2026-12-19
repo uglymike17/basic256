@@ -71,6 +71,17 @@ bool BasicProject::isProjectPath(const QString &path) {
 	return !projectFolderOf(path).isEmpty();
 }
 
+QString BasicProject::nameOf(const QString &folderOrManifest) {
+	const QString dir = projectFolderOf(folderOrManifest);
+	if (dir.isEmpty()) return QString();
+	QFile f(dir + QStringLiteral("/" BASICPROJECT_MANIFEST));
+	if (f.open(QIODevice::ReadOnly)) {
+		const QString name = QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("name")).toString();
+		if (!name.trimmed().isEmpty()) return name;
+	}
+	return QFileInfo(dir).fileName();
+}
+
 bool BasicProject::isValidRelativePath(const QString &p) {
 	if (p.isEmpty()) return false;
 	// '/' only: a backslash would work on Windows and nowhere else
