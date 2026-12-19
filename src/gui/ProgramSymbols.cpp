@@ -20,6 +20,7 @@
 #include <QRegularExpression>
 #include <QTextDocument>
 
+#include "BasicProject.h"
 #include "CodeTokenizer.h"
 #include "LanguageMetadata.h"
 #include "ProgramSymbols.h"
@@ -410,6 +411,11 @@ QString ProgramSymbols::resolveInclude(const QString &name, const QString &progr
 		candidates << name;
 	} else {
 		if (!programFolder.isEmpty()) candidates << QDir(programFolder).filePath(name);
+		// from a project root, its modules folder comes next, as in a run
+		// (IncludeResolver's project search)
+		const BasicProject *project = BasicProject::active();
+		if (project && BasicProject::samePath(programFolder, project->root()))
+			candidates << QDir(project->folder(QStringLiteral("modules"))).filePath(name);
 		const QString exe = QCoreApplication::applicationDirPath();
 		candidates << QDir(exe).filePath(name) << QDir(exe).filePath(QStringLiteral("Modules/") + name);
 #ifdef __EMSCRIPTEN__

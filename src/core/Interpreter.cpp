@@ -1671,7 +1671,11 @@ Interpreter::run() {
 	settingsAllowSetting = settings.value(SETTINGSALLOWSETTING, SETTINGSALLOWSETTINGDEFAULT).toBool();
 	settingsAllowPort = settings.value(SETTINGSALLOWPORT, SETTINGSALLOWPORTDEFAULT).toInt();
 	settingsNetListenAny = settings.value(SETTINGSNETLISTENANY, SETTINGSNETLISTENANYDEFAULT).toBool();
-	// the file rule is anchored to the folder the program was loaded from
+	// the file rule is anchored to the folder the program was loaded from.
+	// A project run relies on this: RunController makes the project root the
+	// current folder before compiling, so the whole project -- Assets/,
+	// Modules/, every subfolder -- is the program root and its files are used
+	// without a permission prompt. FileSecurity itself knows nothing of projects.
 	fileSecurity.startRun(QDir::currentPath(), settings.value(SETTINGSALLOWFILE, SETTINGSALLOWFILEDEFAULT).toInt());
 	settingsSettingsAccess = settings.value(SETTINGSSETTINGSACCESS, SETTINGSSETTINGSACCESSDEFAULT).toInt();
 	settingsSettingsMax = settings.value(SETTINGSSETTINGSMAX, SETTINGSSETTINGSMAXDEFAULT).toInt();

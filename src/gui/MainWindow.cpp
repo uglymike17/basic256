@@ -68,6 +68,7 @@
 #include "BasicKeyboard.h"
 #include "EditSyntaxHighlighter.h"
 #include "EditorTheme.h"
+#include "BasicProject.h"
 
 // global mymutexes and timers
 QMutex* mymutex;
@@ -2078,6 +2079,15 @@ bool MainWindow::loadFile(QString s) {
             }
         }
 return false;
+}
+
+BasicEdit *MainWindow::editorForFile(const QString &file) const {
+    if (file.isEmpty()) return nullptr;
+    for (int i = 0; i < editwintabs->count(); i++) {
+        BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+        if (e && BasicProject::samePath(e->filename, file)) return e;
+    }
+    return nullptr;
 }
 
 void MainWindow::updateWindowMenu(){

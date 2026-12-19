@@ -38,6 +38,7 @@
 
 #include "RunController.h"
 #include "MainWindow.h"
+#include "BasicProject.h"
 #include "Settings.h"
 #include "EditorTheme.h"
 #include "md5.h"
@@ -435,29 +436,100 @@ RunController::executeSystem(QString text) {
 }
 
 
+RunController::RunTarget
+RunController::resolveRunTarget(BasicEdit *current) {
+	RunTarget t;
+	t.editor = current;
+	t.editorShowsCode = true;
+	t.projectMode = false;
+	t.code = current->toPlainText();
+	t.sourceFile = current->filename;
+	t.folder = current->path;
+	t.title = current->title;
+
+	const BasicProject *project = BasicProject::active();
+	if (!project || current->filename.isEmpty() || !project->contains(current->filename)) return t;
+
+	// A file of the active project: Run means the project, whichever of its
+	// files is in front, so main runs with the project root as the current
+	// folder. That folder is also what Interpreter::run() hands FileSecurity
+	// as the program root, so the whole project may be read without asking.
+	t.projectMode = true;
+	t.folder = project->root();
+	t.sourceFile = project->mainFile();
+	t.title = project->name();
+	BasicEdit *mainEditor = mainwin->editorForFile(project->mainFile());
+	if (mainEditor) {
+		t.editor = mainEditor;
+		t.code = mainEditor->toPlainText();
+		return t;
+	}
+	// main is not open (its tab was closed): run what is on disk. The current
+	// tab stays the editor, but its line numbers are not the run's.
+	t.editorShowsCode = false;
+	QFile f(project->mainFile());
+	if (!f.open(QIODevice::ReadOnly)) {
+		t.code.clear();
+		t.error = tr("Unable to read the project's main file '%1'").arg(project->mainRelative());
+		return t;
+	}
+	t.code = QString::fromUtf8(f.readAll());
+	f.close();
+	return t;
+}
+
+bool
+RunController::compileTarget(const RunTarget &target) {
+	if (!target.error.isEmpty()) {
+		outputError(tr("COMPILE ERROR") + QStringLiteral(": ") + target.error + QStringLiteral(".\n"));
+		return false;
+	}
+	if (!target.folder.isEmpty())
+		QDir::setCurrent(target.folder);
+	return i->compileProgram((target.code + "\n").toUtf8().data(), target.sourceFile) >= 0;
+}
+
+// Point the interpreter's line signals at the editor the run belongs to. Not
+// connected when that editor does not hold the code being run (a project
+// whose main has no open tab): its line numbers would land on the wrong file.
+void
+RunController::connectRunEditor(const RunTarget &target) {
+	currentEditor = target.editor;
+	currentEditorShowsCode = target.editorShowsCode;
+	i->programTitle = target.title;
+	if (!target.editorShowsCode) return;
+	QObject::connect(i, SIGNAL(goToLine(int)), currentEditor, SLOT(goToLine(int)));
+	QObject::connect(i, SIGNAL(seekLine(int)), currentEditor, SLOT(seekLine(int)), Qt::BlockingQueuedConnection);
+}
+
 void
 RunController::startDebug() {
 	if (i->isStopped()) {
+		// The debugger steps through the program that runs, which in a project
+		// is main: give it a tab first if it has none, so breakpoints and the
+		// stepping highlight are in the right file. Done before the run state
+		// changes, so the new tab is made read-only along with the others.
+		if (editwin) {
+			const RunTarget probe = resolveRunTarget(editwin);
+			if (probe.projectMode && !probe.editorShowsCode && probe.error.isEmpty() && BasicProject::active())
+				mainwin->loadFile(BasicProject::active()->mainFile());
+		}
 		mainwin->setRunState(RUNSTATEDEBUG);
 		mainwin->setDebugInCall(false);
 		// ensure that there is a valid editor selected
 		// and use currentEditor to avoid accidental change of current editor by a lazy signal/slot mechanism
-		currentEditor = editwin;
-		if(!currentEditor){
+		if(!editwin){
 			stopRunFinalized(false);
 			return;
 		}
-		i->programTitle = currentEditor->title;
-		QObject::connect(i, SIGNAL(goToLine(int)), currentEditor, SLOT(goToLine(int)));
-		QObject::connect(i, SIGNAL(seekLine(int)), currentEditor, SLOT(seekLine(int)), Qt::BlockingQueuedConnection);
+		const RunTarget target = resolveRunTarget(editwin);
+		connectRunEditor(target);
 
 		i->debugMode = 1;
 		i->debugShowAllVariables = false;
 		outwin->resetOutputFormat();
 		outputClear();
-		QDir::setCurrent(currentEditor->path);
-		int result = i->compileProgram((currentEditor->toPlainText() + "\n").toUtf8().data());
-		if (result < 0) {
+		if (!compileTarget(target)) {
 			i->debugMode = 0;
 			stopRunFinalized(false);
 			return;
@@ -471,7 +543,7 @@ RunController::startDebug() {
 #endif
 		i->initialize();
 		currentEditor->updateBreakPointsList();
-		i->debugBreakPoints = currentEditor->breakPoints;
+		i->debugBreakPoints = currentEditorShowsCode ? currentEditor->breakPoints : nullptr;
 		//set focus to graphiscs window
 		graphwin->setFocus();
 		//if graphiscs window is floating
@@ -528,7 +600,7 @@ RunController::pauseRun() {
 	if (i->isStopping() || i->debugMode == 1) return;
 	mydebugmutex->lock();
 	if (i->debugMode == 0) {
-		if (currentEditor) {
+		if (currentEditor && currentEditorShowsCode) {
 			currentEditor->updateBreakPointsList();
 			i->debugBreakPoints = currentEditor->breakPoints;
 		}
@@ -546,24 +618,19 @@ RunController::startRun() {
 		mainwin->setRunState(RUNSTATERUN);
 		// ensure that there is a valid editor selected
 		// and use currentEditor to avoid accidental change of current editor by a lazy signal/slot mechanism
-		currentEditor = editwin;
-		if(!currentEditor){
+		if(!editwin){
 			stopRunFinalized(false);
 			return;
 		}
-		i->programTitle = currentEditor->title;
-		QObject::connect(i, SIGNAL(goToLine(int)), currentEditor, SLOT(goToLine(int)));
-		QObject::connect(i, SIGNAL(seekLine(int)), currentEditor, SLOT(seekLine(int)), Qt::BlockingQueuedConnection);
+		const RunTarget target = resolveRunTarget(editwin);
+		connectRunEditor(target);
 
 		i->debugMode = 0;
 		i->debugShowAllVariables = false;
 		outwin->resetOutputFormat();
 		outputClear();
-		if (!currentEditor->path.isEmpty())
-    		QDir::setCurrent(currentEditor->path);
 		// Start Compile
-		int result = i->compileProgram((currentEditor->toPlainText() + "\n").toUtf8().data());
-		if (result < 0) {
+		if (!compileTarget(target)) {
 			stopRunFinalized(false);
 			return;
 		}

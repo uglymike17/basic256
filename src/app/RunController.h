@@ -114,6 +114,27 @@ class RunController : public QObject
 
  private:
   void showPreferencesWindow(bool advanced);
+
+  // Decides what a Run means. Project mode: the current editor's file is inside the
+  // active project -> run the project's main with the project root as current folder.
+  // Otherwise: today's behaviour.
+  struct RunTarget {
+    QString code;
+    QString sourceFile;    // absolute; "" for an unsaved program
+    QString folder;        // becomes the current folder ("" = leave it)
+    QString title;
+    BasicEdit *editor;     // the tab errors and the debugger point at
+    bool editorShowsCode;  // editor holds code, so its line numbers are the run's
+    bool projectMode;
+    QString error;         // set when there is nothing to run (main unreadable)
+  };
+  RunTarget resolveRunTarget(BasicEdit *current);
+  // compile what target names; false (and the run stopped) on any error
+  bool compileTarget(const RunTarget &target);
+  void connectRunEditor(const RunTarget &target);
+  // false while the run's editor is not showing the code being run (a project
+  // run of a main that has no tab): its breakpoints are not the run's
+  bool currentEditorShowsCode = true;
   Interpreter *i;
   bool paused;
   run_status oldStatus;
