@@ -82,6 +82,9 @@ ProjectWin::ProjectWin(ProjectHost *host, QWidget *parent)
 	emptyLayout->addWidget(m_emptyLabel);
 	m_newButton = new QPushButton(tr("New Project..."));
 	m_openButton = new QPushButton(tr("Open Project..."));
+	// read out by screen readers without the dots
+	m_newButton->setAccessibleName(tr("New Project"));
+	m_openButton->setAccessibleName(tr("Open Project"));
 	emptyLayout->addWidget(m_newButton, 0, Qt::AlignHCenter);
 	emptyLayout->addWidget(m_openButton, 0, Qt::AlignHCenter);
 	emptyLayout->addStretch(1);
@@ -91,6 +94,7 @@ ProjectWin::ProjectWin(ProjectHost *host, QWidget *parent)
 
 	m_tree = new QTreeView();
 	m_tree->setHeaderHidden(true);
+	m_tree->setAccessibleName(tr("Project files"));
 	m_tree->setUniformRowHeights(true);
 	m_tree->setEditTriggers(QAbstractItemView::NoEditTriggers);
 	m_stack->addWidget(m_tree);
