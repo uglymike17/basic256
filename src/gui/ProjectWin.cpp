@@ -24,6 +24,7 @@
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QDirIterator>
+#include <QDropEvent>
 #include <QDir>
 #include <QFileInfo>
 #include <QFileSystemModel>
@@ -37,6 +38,7 @@
 #include <QMediaPlayer>
 #include <QMenu>
 #include <QMessageBox>
+#include <QMimeData>
 #include <QPalette>
 #include <QPushButton>
 #include <QStandardPaths>
@@ -103,6 +105,17 @@ ProjectWin::ProjectWin(ProjectHost *host, QWidget *parent)
 	// (Qt calls it ambiguous). Taking the ShortcutOverride for them while the
 	// tree has the focus keeps them the tree's, and the editor's elsewhere.
 	m_tree->installEventFilter(this);
+	// Dragging: an item onto a folder moves it, onto the editor inserts its
+	// path (ProjectTreeModel); files from other programs are copied in
+	// (dropFromOutside()).
+	m_tree->setSelectionMode(QAbstractItemView::ExtendedSelection);
+	m_tree->setDragDropMode(QAbstractItemView::DragDrop);
+	m_tree->setDefaultDropAction(Qt::MoveAction);
+	m_tree->setDropIndicatorShown(true);
+	// drag events may come to the viewport or to the view itself
+	m_tree->viewport()->installEventFilter(this);
+	// the empty state takes a project folder
+	setAcceptDrops(true);
 
 	// the keys are only shown in the menu (after the tab), not registered
 	auto withKey = [](const QString &text, const QKeySequence &key) {
@@ -185,6 +198,7 @@ void ProjectWin::setProject(const BasicProject *p) {
 	m_tree->setRootIndex(m_model->rootIndex());
 	m_model->setMainFile(m_project->mainFile());
 	m_model->setModifiedFiles(m_modified);
+	m_model->setMoveHandler([this](const QStringList &sources, const QString &targetDir) { moveIntoFolder(sources, targetDir); });
 	connect(m_model->fileModel(), &QFileSystemModel::directoryLoaded, this, [this](const QString &) { applyPending(); });
 	// a new selection model comes with each model
 	connect(m_tree->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this]() { updateEnabled(); });
@@ -465,6 +479,7 @@ void ProjectWin::showContextMenu(const QPoint &pos) {
 }
 
 bool ProjectWin::eventFilter(QObject *watched, QEvent *event) {
+	if (m_tree && (watched == m_tree || watched == m_tree->viewport()) && dropFromOutside(watched, event)) return true;
 	if (watched == m_tree && (event->type() == QEvent::ShortcutOverride || event->type() == QEvent::KeyPress)) {
 		QKeyEvent *ke = static_cast<QKeyEvent *>(event);
 		const bool enter = (ke->key() == Qt::Key_Return || ke->key() == Qt::Key_Enter) && ke->modifiers() == Qt::NoModifier;
@@ -675,6 +690,25 @@ void ProjectWin::copyIntoProject(const QStringList &sources, const QString &targ
 			inside << relativePath(s);
 			continue;
 		}
+		// a folder dropped by mistake (a whole Documents folder) is refused
+		// before a single file is copied
+		if (QFileInfo(s).isDir()) {
+			const int maxFiles = 500;
+			const qint64 maxBytes = qint64(200) * 1024 * 1024;
+			int files = 0;
+			qint64 bytes = 0;
+			QDirIterator it(s, QDir::Files | QDir::Hidden | QDir::System, QDirIterator::Subdirectories);
+			while (it.hasNext() && files <= maxFiles && bytes <= maxBytes) {
+				it.next();
+				files++;
+				bytes += it.fileInfo().size();
+			}
+			if (files > maxFiles || bytes > maxBytes) {
+				showError(tr("Add Files"), tr("The folder '%1' is too big to add to a project: a folder may hold at most %2 files and %3 MB.")
+					.arg(QFileInfo(s).fileName()).arg(maxFiles).arg(maxBytes / (1024 * 1024)));
+				continue;
+			}
+		}
 		byTarget[routeByKind ? folderForKind(s) : targetDir] << s;
 	}
 	if (!inside.isEmpty()) {
@@ -693,6 +727,112 @@ void ProjectWin::copyIntoProject(const QStringList &sources, const QString &targ
 		if (r.cancelled) break;
 	}
 	if (!last.isEmpty()) selectPath(last, false);
+}
+
+void ProjectWin::moveIntoFolder(const QStringList &sources, const QString &targetDir) {
+	if (!m_project || !m_host->canModifyFiles() || sources.isEmpty()) return;
+	// The names taken in the target are asked about first, before anything
+	// is saved or moved: a Cancel there leaves everything as it was. What a
+	// Replace removes is then closed like a deleted file.
+	const ProjectFileOps::ConflictPolicy ask = conflictAsker();
+	QHash<QString, ProjectFileOps::Choice> choices;		// existing path -> choice
+	QStringList replaced;
+	for (const QString &s : sources) {
+		if (BasicProject::samePath(QFileInfo(s).absolutePath(), targetDir)) continue;
+		const QString name = QFileInfo(s).fileName();
+		if (!ProjectFileOps::existsLike(targetDir, name)) continue;
+		const QString existing = targetDir + QLatin1Char('/') + name;
+		const ProjectFileOps::Choice c = ask(existing);
+		if (c == ProjectFileOps::Choice::Cancel) return;
+		choices.insert(BasicProject::canonical(existing), c);
+		if (c == ProjectFileOps::Choice::Replace) replaced << existing;
+	}
+	if (!replaced.isEmpty() && !m_host->prepareFilesForChange(replaced, true)) return;
+	if (!m_host->prepareFilesForChange(sources, false)) {
+		m_host->filesMoved(QHash<QString, QString>());		// watched again
+		return;
+	}
+	const ProjectFileOps::Result r = ProjectFileOps::move(*m_project, sources, targetDir,
+		[&choices](const QString &existing) {
+			return choices.value(BasicProject::canonical(existing), ProjectFileOps::Choice::Cancel);
+		});
+	// tabs of what was replaced go first; a moved tab may take the same path
+	if (!replaced.isEmpty()) m_host->filesDeleted(replaced);
+	m_host->filesMoved(r.moved);
+	if (!r.ok) showError(tr("Move"), r.error);
+	if (!r.created.isEmpty()) selectPath(r.created.last(), false);
+}
+
+QString ProjectWin::droppedProject(const QMimeData *mime) {
+	if (!mime || !mime->hasUrls() || mime->urls().size() != 1) return QString();
+	const QString path = mime->urls().first().toLocalFile();
+	return (!path.isEmpty() && BasicProject::isProjectPath(path)) ? path : QString();
+}
+
+bool ProjectWin::dropFromOutside(QObject *watched, QEvent *event) {
+	if (event->type() != QEvent::DragEnter && event->type() != QEvent::DragMove && event->type() != QEvent::Drop)
+		return false;
+	// DragEnter and DragMove events are drop events too
+	QDropEvent *de = static_cast<QDropEvent *>(event);
+	const QMimeData *mime = de->mimeData();
+	// a drag of the tree's own items is the view's and the model's
+	if (!mime || mime->hasFormat(ProjectTreeModel::PathsMimeType)) return false;
+	QStringList files;
+	for (const QUrl &url : mime->urls())
+		if (url.isLocalFile()) files << QDir::cleanPath(url.toLocalFile());
+	if (files.isEmpty()) return false;
+	// Taken here, whatever happens, so it never goes on to MainWindow,
+	// which would open the file (and stop a running program to do it).
+	if (!m_model || !m_project || !m_host->canModifyFiles() || !(de->possibleActions() & Qt::CopyAction)) {
+		de->setDropAction(Qt::IgnoreAction);
+		de->accept();
+		return true;
+	}
+	// Always a copy, even with Shift held: told it was a move, the
+	// program the files came from would delete them.
+	de->setDropAction(Qt::CopyAction);
+	de->accept();
+	if (event->type() != QEvent::Drop) return true;
+	// on a folder: into it; on a file: into its folder; on empty space:
+	// each to the folder for its kind
+	QPoint pos = de->position().toPoint();
+	if (watched != m_tree->viewport()) pos = m_tree->viewport()->mapFrom(m_tree, pos);
+	const QModelIndex idx = m_tree->indexAt(pos);
+	const bool onEmptySpace = !idx.isValid();
+	const QString target = onEmptySpace ? m_project->root() : m_model->dropFolder(idx);
+	// after the drop: the other program waits until it returns
+	QTimer::singleShot(0, this, [this, files, target, onEmptySpace]() { copyIntoProject(files, target, onEmptySpace); });
+	return true;
+}
+
+void ProjectWin::dragEnterEvent(QDragEnterEvent *event) {
+	if (!m_project && !m_running && !droppedProject(event->mimeData()).isEmpty()) {
+		event->setDropAction(Qt::CopyAction);
+		event->accept();
+		return;
+	}
+	// anything else goes on to the main window
+	event->ignore();
+}
+
+void ProjectWin::dragMoveEvent(QDragMoveEvent *event) {
+	if (!m_project && !m_running && !droppedProject(event->mimeData()).isEmpty()) {
+		event->setDropAction(Qt::CopyAction);
+		event->accept();
+		return;
+	}
+	event->ignore();
+}
+
+void ProjectWin::dropEvent(QDropEvent *event) {
+	const QString path = droppedProject(event->mimeData());
+	if (m_project || m_running || path.isEmpty()) {
+		event->ignore();
+		return;
+	}
+	event->setDropAction(Qt::CopyAction);
+	event->accept();
+	QTimer::singleShot(0, this, [this, path]() { m_host->requestOpenProject(path); });
 }
 
 void ProjectWin::addExistingFiles() {
@@ -811,6 +951,8 @@ void ProjectWin::updateEnabled() {
 	m_newButton->setEnabled(!m_running);
 	m_openButton->setEnabled(!m_running);
 	const bool can = !m_running && m_host->canModifyFiles() && m_model;
+	// nothing dragged out to a read-only editor, and nothing dropped in
+	if (m_model) m_model->setDragDropEnabled(can);
 	const QStringList sel = selectedPaths();
 	const QString one = sel.size() == 1 ? sel.first() : QString();
 	const ProjectFileOps::Kind kind = one.isEmpty() ? ProjectFileOps::Kind::Folder : ProjectFileOps::kindOf(one);

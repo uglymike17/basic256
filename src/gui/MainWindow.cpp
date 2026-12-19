@@ -2870,7 +2870,7 @@ bool MainWindow::prepareFilesForChange(const QStringList &absPaths, bool willDel
     if (!modified.isEmpty()) {
         // One question for all of them. exec() is fine here: the Project
         // window only works on the desktop, with no program running.
-        QMessageBox box(QMessageBox::Warning, willDelete ? tr("Delete") : tr("Rename"),
+        QMessageBox box(QMessageBox::Warning, willDelete ? tr("Delete") : tr("Unsaved Changes"),
             tr("These files have unsaved changes:"), QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, this);
         box.setInformativeText(names.join(QLatin1Char('\n')));
         box.setDefaultButton(QMessageBox::Cancel);
