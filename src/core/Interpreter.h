@@ -45,6 +45,7 @@
 #include "FileSecurity.h"
 #include "MediaLoader.h"
 #include "SpriteLayer.h"
+#include "GifRecorder.h"
 
 
 #include <QElapsedTimer>
@@ -280,6 +281,7 @@ class Interpreter : public QThread
 		void getClipboardString();
 		void setClipboardImage(QImage);
 		void setClipboardString(QString);
+		void offerDownload(QString, QByteArray);	// WASM: a finished GIF the browser saves
 		
 
 	private:
@@ -292,6 +294,9 @@ class Interpreter : public QThread
 		MediaLoader media;
 		// SPRITEDIM's sprites and the layer they are drawn on - see SpriteLayer.h
 		SpriteLayer sprites;
+		// GIFBEGIN's recording - see GifRecorder.h and Interpreter_gif.cpp
+		GifRecorder gif;
+		GifRecorder::Result finishGifRecording();	// GIFEND, and the end of a run that left one open
 		void registerSoundBytes(const QString &id, QByteArray *bytes);
 		//int optype(int op);
 		QString opname(int);
@@ -381,6 +386,7 @@ class Interpreter : public QThread
 		void execSoundOp(int opcode);
 		void execGraphicsOp(int opcode);
 		void execSpriteOp(int opcode);
+		void execGifOp(int opcode);
 		void execTextOutputOp(int opcode);
 		void execDatabaseOp(int opcode);
 		void execNetworkOp(int opcode);

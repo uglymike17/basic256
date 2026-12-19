@@ -400,6 +400,11 @@ QString Interpreter::opname(int op) {
 	case OP_SPRITEFRAMES : return QString("OP_SPRITEFRAMES");
 	case OP_SPRITEPLAYING : return QString("OP_SPRITEPLAYING");
 	case OP_SPRITESPEED : return QString("OP_SPRITESPEED");
+	case OP_GIFBEGIN : return QString("OP_GIFBEGIN");
+	case OP_GIFFRAME : return QString("OP_GIFFRAME");
+	case OP_GIFFRAMEDELAY : return QString("OP_GIFFRAMEDELAY");
+	case OP_GIFEND : return QString("OP_GIFEND");
+	case OP_GIFRECORDING : return QString("OP_GIFRECORDING");
 	case OP_SQR : return QString("OP_SQR");
 	case OP_STACKDUP : return QString("OP_STACKDUP");
 	case OP_STACKDUP2 : return QString("OP_STACKDUP2");
@@ -1569,6 +1574,16 @@ Interpreter::cleanup() {
 	}
 
 	delete(convert);
+
+	// a GIF recording the program left open (no GIFEND, STOP or an error) is
+	// written out, so the frames recorded so far are not lost
+	if (gif.isRecording()) {
+		const QString giffile = gif.fileName();
+		if (finishGifRecording() == GifRecorder::WriteFailed) {
+			emit(outputError(tr("The GIF file %1 could not be written.").arg(giffile) + "\n"));
+		}
+	}
+
 	// Clean up sprites
 	sprites.clear();
 	
@@ -5448,6 +5463,15 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 				case OP_SPRITEPLAYING:
 				case OP_SPRITESPEED:
 					execSpriteOp(opcode);
+					break;
+
+				// GIF recording: the work is done in Interpreter_gif.cpp
+				case OP_GIFBEGIN:
+				case OP_GIFFRAME:
+				case OP_GIFFRAMEDELAY:
+				case OP_GIFEND:
+				case OP_GIFRECORDING:
+					execGifOp(opcode);
 					break;
 
 				// Text output: the work is done in Interpreter_textoutput.cpp

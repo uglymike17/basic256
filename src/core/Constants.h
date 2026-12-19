@@ -60,6 +60,7 @@
 	#define IMAGETYPE_JPG "JPG"
 	#define IMAGETYPE_JPEG "JPEG"
 	#define IMAGETYPE_PNG "PNG"
+	#define IMAGETYPE_GIF "GIF"
 	
 	// mouse button value (clickb, mouseb)
 	#define MOUSEBUTTON_CENTER 4

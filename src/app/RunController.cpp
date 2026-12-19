@@ -255,6 +255,7 @@ RunController::RunController() {
 	QObject::connect(i, SIGNAL(dialogAllowFile(QString,QString)), this, SLOT(dialogAllowFile(QString,QString)));
 	QObject::connect(i, SIGNAL(dialogOpenFileDialog(QString,QString,QString)), this, SLOT(dialogOpenFileDialog(QString,QString,QString)));
 	QObject::connect(i, SIGNAL(dialogSaveFileDialog(QString,QString,QString)), this, SLOT(dialogSaveFileDialog(QString,QString,QString)));
+	QObject::connect(i, SIGNAL(offerDownload(QString,QByteArray)), this, SLOT(offerDownload(QString,QByteArray)));
 
 	//QObject::connect(i, SIGNAL(executeSystem(QString)), this, SLOT(executeSystem(QString)));
 	QObject::connect(i, SIGNAL(goutputReady()), this, SLOT(goutputReady()));
@@ -1222,6 +1223,20 @@ RunController::dialogSaveFileDialog(QString prompt, QString path, QString filter
 #endif
 	waitCond->wakeAll();
 	mymutex->unlock();
+}
+
+// A finished GIF recording in the browser: the file was written to the
+// page's own file system, which the user cannot open, so it is also offered
+// as a download - the browser's save, like the editor's Save.  Queued and
+// not waited for, so it is safe at the end of a run that was stopped.  The
+// desktop never emits it.
+void
+RunController::offerDownload(QString fileName, QByteArray data) {
+#ifdef Q_OS_WASM
+	QFileDialog::saveFileContent(data, fileName);
+#else
+	(void)fileName; (void)data;
+#endif
 }
 
 void

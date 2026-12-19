@@ -724,6 +724,42 @@ Please check your printer settings.</source>
         <source>Sprite speed must be greater than zero</source>
         <translation>स्प्राइट की गति शून्य से अधिक होनी चाहिए</translation>
     </message>
+    <message>
+        <source>No GIF recording is open (GIFBEGIN starts one)</source>
+        <translation>कोई GIF रिकॉर्डिंग खुली नहीं है (GIFBEGIN एक शुरू करता है)</translation>
+    </message>
+    <message>
+        <source>A GIF recording is already open (GIFEND finishes it)</source>
+        <translation>एक GIF रिकॉर्डिंग पहले से खुली है (GIFEND उसे पूरा करता है)</translation>
+    </message>
+    <message>
+        <source>GIF delay must be from 1 to 65535 hundredths of a second</source>
+        <translation>GIF की देरी सेकंड के 1 से 65535 सौवें भाग तक होनी चाहिए</translation>
+    </message>
+    <message>
+        <source>GIF loops must be from 0 to 65535</source>
+        <translation>GIF के लूप 0 से 65535 तक होने चाहिए</translation>
+    </message>
+    <message>
+        <source>Unable to create the GIF file</source>
+        <translation>GIF फ़ाइल बनाई नहीं जा सकी</translation>
+    </message>
+    <message>
+        <source>Unable to write the GIF file</source>
+        <translation>GIF फ़ाइल लिखी नहीं जा सकी</translation>
+    </message>
+    <message>
+        <source>Graphics size changed during GIF recording</source>
+        <translation>GIF रिकॉर्डिंग के दौरान ग्राफ़िक्स का आकार बदल गया</translation>
+    </message>
+    <message>
+        <source>A GIF recording can hold at most 3000 frames</source>
+        <translation>एक GIF रिकॉर्डिंग में अधिकतम 3000 फ़्रेम हो सकते हैं</translation>
+    </message>
+    <message>
+        <source>GIF recording has no frames (GIFFRAME adds one)</source>
+        <translation>GIF रिकॉर्डिंग में कोई फ़्रेम नहीं है (GIFFRAME एक जोड़ता है)</translation>
+    </message>
 </context>
 <context>
     <name>Interpreter</name>
@@ -1048,6 +1084,10 @@ Please check your printer settings.</source>
     <message>
         <source>The letter case of the include file name differs from the file on disk; this program will fail on Linux, Raspberry Pi and in the browser</source>
         <translation>शामिल की गई फ़ाइल के नाम में बड़े-छोटे अक्षर डिस्क पर रखी फ़ाइल से अलग हैं; यह प्रोग्राम Linux, Raspberry Pi और ब्राउज़र में नहीं चलेगा</translation>
+    </message>
+    <message>
+        <source>The GIF file %1 could not be written.</source>
+        <translation>GIF फ़ाइल %1 लिखी नहीं जा सकी।</translation>
     </message>
 </context>
 <context>
@@ -2035,6 +2075,10 @@ Please check your printer settings.</source>
     <message>
         <source>Please see the CONTRIBUTORS file for a list of developers and translators for this project.</source>
         <translation>इस प्रोजेक्ट के डेवलपरों और अनुवादकों की सूची के लिए कृपया CONTRIBUTORS फ़ाइल देखें।</translation>
+    </message>
+    <message>
+        <source>Animated GIFs are written with msf_gif by Miles Fogle, under the MIT licence or in the public domain.</source>
+        <translation>एनिमेटेड GIF, Miles Fogle की msf_gif से लिखे जाते हैं, जो MIT लाइसेंस के तहत या सार्वजनिक डोमेन में है।</translation>
     </message>
     <message>
         <source>This program is free software under the GNU General Public License, either version 3 of the License, or (at your option) any later version. You should have received a copy of the license along with this program; if not, see &lt;a href=&quot;https://www.gnu.org/licenses/&quot;&gt;https://www.gnu.org/licenses/&lt;/a&gt;.</source>

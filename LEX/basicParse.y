@@ -934,6 +934,10 @@
 %token B256GETPENWIDTH
 %token B256GETSETTING
 %token B256GETSLICE
+%token B256GIFBEGIN
+%token B256GIFEND
+%token B256GIFFRAME
+%token B256GIFRECORDING
 %token B256GLOBAL
 %token B256GOSUB
 %token B256GOTO
@@ -965,6 +969,7 @@
 %token B256IMAGESMOOTH
 %token B256IMAGETRANSFORMED
 %token B256IMAGETYPE_BMP
+%token B256IMAGETYPE_GIF
 %token B256IMAGETYPE_JPG
 %token B256IMAGETYPE_PNG
 %token B256IMAGEWIDTH
@@ -2378,6 +2383,7 @@ expr_numeric:
 	| B256MINUTE args_none { addOp(OP_MINUTE); }
 	| B256SECOND args_none { addOp(OP_SECOND); }
 	| B256GRAPHWIDTH args_none { addOp(OP_GRAPHWIDTH); }
+	| B256GIFRECORDING args_none { addOp(OP_GIFRECORDING); }
 	| B256GRAPHHEIGHT args_none { addOp(OP_GRAPHHEIGHT); }
 	| B256TEXTCOL args_none { addOp(OP_TEXTCOL); }
 	| B256TEXTROW args_none { addOp(OP_TEXTROW); }
@@ -2759,6 +2765,7 @@ expr_string:
 	| B256RTRIM '(' expr ')' { addOp(OP_RTRIM); }
 	| B256TRIM '(' expr ')' { addOp(OP_TRIM); }
 	| B256IMAGETYPE_BMP args_none { addStringOp(OP_PUSHSTRING, IMAGETYPE_BMP); }
+	| B256IMAGETYPE_GIF args_none { addStringOp(OP_PUSHSTRING, IMAGETYPE_GIF); }
 	| B256IMAGETYPE_JPG args_none { addStringOp(OP_PUSHSTRING, IMAGETYPE_JPG); }
 	| B256IMAGETYPE_PNG args_none { addStringOp(OP_PUSHSTRING, IMAGETYPE_PNG); }
 	| B256SOUNDLOAD '(' expr ')' {
@@ -2927,6 +2934,9 @@ statement:
 	| frameratestmt
 	| foreachstmt
 	| functionstmt
+	| gifbeginstmt
+	| gifendstmt
+	| gifframestmt
 	| globalstmt
 	| gosubstmt
 	| gotostmt
@@ -3673,6 +3683,36 @@ graphsizestmt:
 			}
 			| B256GRAPHSIZE args_eee {
 					addOp(OP_GRAPHSIZE);
+			}
+			;
+
+gifbeginstmt:
+			B256GIFBEGIN expr {
+				addIntOp(OP_PUSHINT, 4);	// default delay: 4/100 s, 25 frames a second
+				addIntOp(OP_PUSHINT, 0);	// default loops: for ever
+				addOp(OP_GIFBEGIN);
+			}
+			| B256GIFBEGIN args_ee {
+				addIntOp(OP_PUSHINT, 0);	// default loops: for ever
+				addOp(OP_GIFBEGIN);
+			}
+			| B256GIFBEGIN args_eee {
+				addOp(OP_GIFBEGIN);
+			}
+			;
+
+gifframestmt:
+			B256GIFFRAME args_none {
+				addOp(OP_GIFFRAME);
+			}
+			| B256GIFFRAME expr {
+				addOp(OP_GIFFRAMEDELAY);
+			}
+			;
+
+gifendstmt:
+			B256GIFEND args_none {
+				addOp(OP_GIFEND);
 			}
 			;
 
@@ -5189,7 +5229,8 @@ portoutstmt:
 
 imgsavestmt:
 			B256IMGSAVE expr  {
-				addStringOp(OP_PUSHSTRING, "PNG");
+				// no type: OP_IMGSAVE picks GIF for a .gif file, PNG otherwise
+				addStringOp(OP_PUSHSTRING, "");
 				addOp(OP_IMGSAVE);
 			}
 			| B256IMGSAVE args_ee {
