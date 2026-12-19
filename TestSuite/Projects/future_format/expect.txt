@@ -1,0 +1,2 @@
+# expect-exit: 1
+# expect-stderr: This project was made with a newer version of BASIC-256 (project format 99).

@@ -1,0 +1,2 @@
+hello from shared
+PROJECT_TEST_PASSED

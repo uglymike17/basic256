@@ -1,0 +1,6 @@
+{
+    "format": "basic256-project",
+    "formatVersion": 1,
+    "name": "Outside root",
+    "main": "main.kbs"
+}

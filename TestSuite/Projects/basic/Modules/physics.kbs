@@ -1,0 +1,5 @@
+include "vector.kbs"
+
+function ph_speed(x)
+	return vec_twice(x)
+end function

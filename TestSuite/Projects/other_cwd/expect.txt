@@ -1,0 +1,5 @@
+# cwd: temp
+speed 6
+data: first line
+data: second line
+PROJECT_TEST_PASSED

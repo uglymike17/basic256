@@ -106,6 +106,14 @@ jobs:
       run: |
         bash .github/scripts/run_testsuite.sh build/basic256
 
+    # Each folder in TestSuite/Projects is a project run with basic256 -s
+    # from outside it: includes and assets must resolve against its root.
+    - name: Run project tests (Linux x86_64)
+      if: matrix.os == 'ubuntu-22.04'
+      timeout-minutes: 5
+      run: |
+        bash .github/scripts/run_projects.sh build/basic256
+
     # Each original example listed in TestSuite/testsuite_examples_ci.txt runs
     # in its own basic256 -s process, so this takes minutes, not seconds.
     - name: Run original examples (Linux x86_64)
@@ -130,6 +138,12 @@ jobs:
       timeout-minutes: 5
       run: |
         bash .github/scripts/run_testsuite.sh build/basic256
+
+    - name: Run project tests (Linux ARM64)
+      if: matrix.os == 'ubuntu-24.04-arm'
+      timeout-minutes: 5
+      run: |
+        bash .github/scripts/run_projects.sh build/basic256
 
     - name: Run original examples (Linux ARM64)
       if: matrix.os == 'ubuntu-24.04-arm'
@@ -157,6 +171,13 @@ jobs:
       timeout-minutes: 5
       run:
         ./.github/scripts/run_testsuite.ps1 -Basic256Exe build\Release\basic256.exe
+
+    - name: Run project tests (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      timeout-minutes: 5
+      run:
+        ./.github/scripts/run_projects.ps1 -Basic256Exe build\Release\basic256.exe
 
     - name: Run original examples (Windows)
       if: runner.os == 'Windows'
@@ -191,6 +212,13 @@ jobs:
       timeout-minutes: 5
       run: |
         bash .github/scripts/run_testsuite.sh build/basic256.app/Contents/MacOS/basic256
+
+    - name: Run project tests (macOS)
+      if: runner.os == 'macOS'
+      shell: bash
+      timeout-minutes: 5
+      run: |
+        bash .github/scripts/run_projects.sh build/basic256.app/Contents/MacOS/basic256
 
     - name: Run original examples (macOS)
       if: runner.os == 'macOS'

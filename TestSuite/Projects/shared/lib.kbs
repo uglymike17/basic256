@@ -1,0 +1,4 @@
+# Used by the outside_root project fixture; not a project itself.
+function shared_hello()
+	return "hello from shared"
+end function

@@ -1,0 +1,5 @@
+a sees 42
+b sees 42
+main error on line 10
+b error on line 11
+PROJECT_TEST_PASSED

@@ -1,0 +1,2 @@
+# expect-exit: 1
+# expect-stderr: The project's main file 'main.kbs' was not found.
