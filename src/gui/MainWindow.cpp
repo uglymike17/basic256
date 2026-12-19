@@ -59,6 +59,7 @@
 #include <QScreen>
 #include <QStyleHints>
 #include <QTimer>
+#include <QStandardPaths>
 
 #include "MainWindow.h"
 #include "Settings.h"
@@ -2004,14 +2005,47 @@ bool MainWindow::openProject(const QString &folderOrManifest) {
         }
         return false;
     }
-    // Another project open: it is replaced. Its tabs stay open as ordinary
-    // files (they are no longer inside the active project).
+
+    // The project that is already open: just bring its main file forward.
+    if (m_project && BasicProject::samePath(project->root(), m_project->root())) {
+        BasicEdit *e = editorForFile(m_project->mainFile());
+        if (e) {
+            editwintabs->setCurrentWidget(e);
+            return true;
+        }
+        return loadProgramFile(m_project->mainFile());
+    }
+
+    if (m_project) {
+        // Another project is open: close it first. The close may ask about
+        // unsaved changes, non-modally (WASM RULE 2 applies to the dialogs
+        // here as everywhere), so the new project waits in m_pendingProject
+        // and is only made active from the callback -- or dropped, if the user
+        // cancels the close.
+        m_pendingProject = std::move(project);
+        m_replacingProject = true;
+        closeProject([this, warnings](bool closed) {
+            m_replacingProject = false;
+            std::unique_ptr<BasicProject> next = std::move(m_pendingProject);
+            if (closed && next) {
+                activateProject(std::move(next), warnings);
+            } else if (editwintabs->count() == 0) {
+                newProgram();
+            }
+        });
+        return true;
+    }
+    return activateProject(std::move(project), warnings);
+}
+
+bool MainWindow::activateProject(std::unique_ptr<BasicProject> project, const QStringList &warnings) {
     m_project = std::move(project);
     BasicProject::setActive(m_project.get());
 
     // loadProgramFile(), not loadFile(): a main that happened to be called
     // project.json must open as a file, not as this project again
     const bool loaded = loadProgramFile(m_project->mainFile());
+    if (editwintabs->count() == 0) newProgram();
     if (!warnings.isEmpty()) {
         if (guiState == GUISTATESILENT) {
             for (const QString &w : std::as_const(warnings))
@@ -2022,6 +2056,122 @@ bool MainWindow::openProject(const QString &folderOrManifest) {
     }
     if (editwin) updateWindowTitle(editwin);
     return loaded;
+}
+
+bool MainWindow::isProjectFile(BasicEdit *e) const {
+    return m_project && e && !e->filename.isEmpty() && m_project->contains(e->filename);
+}
+
+bool MainWindow::openProjectDialog() {
+    SETTINGS;
+    QString start = settings.value(SETTINGSPROJECTSLASTLOCATION).toString();
+    if (start.isEmpty() || !QDir(start).exists())
+        start = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+    const QString s = QFileDialog::getOpenFileName(this, tr("Open Project"), start,
+        tr("BASIC-256 project") + QStringLiteral(" (" BASICPROJECT_MANIFEST ")"));
+    if (s.isEmpty()) return false;
+    return openProject(s);
+}
+
+bool MainWindow::saveProject() {
+    if (!m_project) return false;
+    bool ok = true;
+    QStringList unsaved;
+    for (int i = 0; i < editwintabs->count(); i++) {
+        BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+        if (!isProjectFile(e) || !e->document()->isModified()) continue;
+        // Save All's first step: write the tab back to the file it came from,
+        // with no dialog. Untitled tabs and files outside the project are
+        // never touched here.
+        e->saveAllStep(1);
+        if (e->document()->isModified()) {
+            ok = false;
+            unsaved << m_project->relative(e->filename);
+        }
+    }
+    if (m_project->isDirty()) {
+        QString saveError;
+        if (!m_project->save(&saveError)) {
+            ok = false;
+            unsaved << saveError;
+        }
+    }
+    if (!ok && guiState != GUISTATESILENT) {
+        QMessageBox::warning(this, tr("Save Project"),
+            tr("Some of the project could not be saved:") + QStringLiteral("\n") + unsaved.join(QLatin1Char('\n')),
+            QMessageBox::Ok, QMessageBox::Ok);
+    }
+    return ok;
+}
+
+void MainWindow::closeProject(std::function<void(bool closed)> onDone) {
+    if (!m_project) {
+        onDone(true);
+        return;
+    }
+    QStringList modified;
+    for (int i = 0; i < editwintabs->count(); i++) {
+        BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+        if (isProjectFile(e) && e->document()->isModified())
+            modified << m_project->relative(e->filename);
+    }
+    if (modified.isEmpty()) {
+        finishCloseProject();
+        onDone(true);
+        return;
+    }
+    // One question for the whole project, asked non-modally like
+    // closeAllPrograms() (WASM RULE 2), with the answer handled in the slot.
+    QMessageBox *msgBox = new QMessageBox(this);
+    msgBox->setAttribute(Qt::WA_DeleteOnClose);
+    msgBox->setIcon(QMessageBox::Warning);
+    msgBox->setWindowTitle(tr("Close Project"));
+    msgBox->setText(tr("These files of the project '%1' have unsaved changes:").arg(m_project->name()));
+    msgBox->setInformativeText(modified.join(QLatin1Char('\n')));
+    msgBox->setStandardButtons(QMessageBox::SaveAll | QMessageBox::Discard | QMessageBox::Cancel);
+    msgBox->setDefaultButton(QMessageBox::Cancel);
+    QObject::connect(msgBox, &QMessageBox::finished, this, [this, onDone](int answer) {
+        if (answer == QMessageBox::Cancel || !m_project) {
+            onDone(false);
+            return;
+        }
+        // saveProject() has told the user what it could not save; the
+        // project stays open so nothing is lost
+        if (answer == QMessageBox::SaveAll && !saveProject()) {
+            onDone(false);
+            return;
+        }
+        finishCloseProject();
+        onDone(true);
+    });
+    msgBox->setWindowModality(Qt::ApplicationModal);
+    msgBox->show();
+}
+
+void MainWindow::finishCloseProject() {
+    if (!m_project) return;
+    // project.json only changes through Set as Project Main File, which saves
+    // it at once; this is a last chance should that save have failed
+    if (m_project->isDirty()) {
+        QString saveError;
+        m_project->save(&saveError);
+    }
+    for (int i = editwintabs->count() - 1; i >= 0; i--) {
+        BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+        if (!isProjectFile(e)) continue;
+        if (fileSystemWatcher) fileSystemWatcher->removePath(e->filename);
+        // removed now rather than by deleteLater() alone, so the count
+        // below already leaves the project's tabs out
+        editwintabs->removeTab(i);
+        e->deleteLater();
+    }
+    BasicProject::setActive(nullptr);
+    m_project.reset();
+    if (editwintabs->count() == 0) {
+        if (!m_replacingProject) newProgram();
+    } else if (editwin) {
+        updateWindowTitle(editwin);
+    }
 }
 #endif
 
