@@ -24,6 +24,8 @@
 #include <QStringList>
 #include <QWidget>
 
+#include "ProjectFileOps.h"
+
 class AssetPreview;
 class BasicProject;
 class ProjectTreeModel;
@@ -127,6 +129,11 @@ private:
 	QAction *m_actInsertPath;
 	QAction *m_actCopyPath;
 	QAction *m_actSetMain;
+	QAction *m_actNewModule;
+	QAction *m_actNewFolder;
+	QAction *m_actAddFiles;
+	QAction *m_actRename;
+	QAction *m_actDelete;
 
 	QStackedWidget *m_stack;
 	QWidget *m_emptyPage;
@@ -155,6 +162,30 @@ private:
 	void stopSound();
 	void copyRelativePaths();
 	void insertPaths();
+
+	// New, Add, Rename and Delete (all through ProjectFileOps). The folder
+	// they work in: the selected folder, or the project folder.
+	QString targetFolder() const;
+	void newModule();
+	void newFolder();
+	void addExistingFiles();
+	void renameSelected();
+	void deleteSelected();
+	// asks for a name, says live why one cannot be used, and returns it
+	// ("" = cancelled); dir is where it goes, current the name being renamed
+	QString askName(const QString &title, const QString &label, const QString &dir,
+	                const QString &initial, const QString &current = QString());
+	// Replace / Keep Both / Skip for a name taken in the target, with "apply
+	// to all"; one per copy or move, so "all" means the rest of that one
+	ProjectFileOps::ConflictPolicy conflictAsker();
+	// copies sources (from outside the project) into targetDir, or by kind
+	// when routeByKind (dropped or added on empty space)
+	void copyIntoProject(const QStringList &sources, const QString &targetDir, bool routeByKind);
+	// where a file added on empty space goes: pictures and sounds to the
+	// assets folder, programs to modules, .md to docs, the rest to the root
+	QString folderForKind(const QString &file) const;
+	void selectPath(const QString &absPath, bool expand);
+	void showError(const QString &title, const QString &message);
 	void applyPending();
 	void collectExpanded(const QModelIndex &parent, QStringList *out) const;
 };

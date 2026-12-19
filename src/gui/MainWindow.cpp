@@ -2838,18 +2838,123 @@ void MainWindow::setMainFile(const QString &absPath) {
 #endif
 }
 
+QList<BasicEdit *> MainWindow::tabsAtOrUnder(const QStringList &absPaths) const {
+    const Qt::CaseSensitivity cs = BasicProject::caseInsensitiveFs() ? Qt::CaseInsensitive : Qt::CaseSensitive;
+    QList<BasicEdit *> tabs;
+    for (int i = 0; i < editwintabs->count(); i++) {
+        BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+        if (!e || e->filename.isEmpty()) continue;
+        const QString f = BasicProject::canonical(e->filename);
+        for (const QString &p : absPaths) {
+            const QString c = BasicProject::canonical(p);
+            if (f.compare(c, cs) == 0 || f.startsWith(c + QLatin1Char('/'), cs)) {
+                tabs << e;
+                break;
+            }
+        }
+    }
+    return tabs;
+}
+
 bool MainWindow::prepareFilesForChange(const QStringList &absPaths, bool willDelete) {
-    (void)absPaths;
+    if (!canModifyFiles()) return false;
+    const QList<BasicEdit *> tabs = tabsAtOrUnder(absPaths);
+#ifndef Q_OS_WASM
+    QList<BasicEdit *> modified;
+    QStringList names;
+    for (BasicEdit *e : tabs) {
+        if (!e->document()->isModified()) continue;
+        modified << e;
+        names << (m_project ? m_project->relative(e->filename) : e->filename);
+    }
+    if (!modified.isEmpty()) {
+        // One question for all of them. exec() is fine here: the Project
+        // window only works on the desktop, with no program running.
+        QMessageBox box(QMessageBox::Warning, willDelete ? tr("Delete") : tr("Rename"),
+            tr("These files have unsaved changes:"), QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, this);
+        box.setInformativeText(names.join(QLatin1Char('\n')));
+        box.setDefaultButton(QMessageBox::Cancel);
+        const int answer = box.exec();
+        if (answer == QMessageBox::Cancel) return false;
+        if (answer == QMessageBox::Save) {
+            for (BasicEdit *e : modified) {
+                e->saveAllStep(1);
+                if (e->document()->isModified()) {
+                    QMessageBox::warning(this, box.windowTitle(),
+                        tr("%1 could not be saved, so nothing was changed.").arg(QDir::toNativeSeparators(e->filename)),
+                        QMessageBox::Ok, QMessageBox::Ok);
+                    return false;
+                }
+            }
+        } else if (willDelete) {
+            // their tabs are about to close without a further question
+            for (BasicEdit *e : modified) e->document()->setModified(false);
+        }
+        // Discard before a rename or move keeps the text as it is: the tab
+        // follows the file to its new name, unsaved, and saving it then
+        // writes the new file.
+    }
+#else
     (void)willDelete;
-    return canModifyFiles();
+#endif
+    // Off the watcher before the files go, or every open one would report
+    // "the file changed on disk" a moment later. filesMoved() and
+    // filesDeleted() take it from there.
+    if (fileSystemWatcher) {
+        for (BasicEdit *e : tabs) fileSystemWatcher->removePath(e->filename);
+    }
+    return true;
 }
 
 void MainWindow::filesMoved(const QHash<QString, QString> &oldToNew) {
+#ifndef Q_OS_WASM
+    QString newMain;
+    for (auto it = oldToNew.cbegin(); it != oldToNew.cend(); ++it) {
+        if (m_project && BasicProject::samePath(it.key(), m_project->mainFile())) newMain = it.value();
+        BasicEdit *e = editorForFile(it.key());
+        if (!e) continue;
+        // the tab now edits the file under its new name; unsaved text stays
+        const QFileInfo fi(it.value());
+        e->filename = fi.absoluteFilePath();
+        e->path = fi.absolutePath();
+        e->setTitle(fi.fileName());
+    }
+    // Every open file is watched again, whatever happened: the operation
+    // took its tabs off the watcher, and one that failed half way still
+    // leaves some of them where they were.
+    if (fileSystemWatcher) {
+        for (int i = 0; i < editwintabs->count(); i++) {
+            BasicEdit *e = (BasicEdit*)editwintabs->widget(i);
+            if (e && !e->filename.isEmpty() && QFileInfo(e->filename).isFile()) watchFile(e->filename);
+        }
+    }
+    updateTabDecorations();
+    updateProjectModifiedMarkers();
+    if (editwin) updateWindowTitle(editwin);
+    // The session is stored from the open tabs when the project closes, so
+    // nothing else has to follow the move. Main does, in project.json.
+    if (!newMain.isEmpty() && !setProjectMain(newMain, tr("Rename"))) {
+        QMessageBox::warning(this, tr("Rename"),
+            tr("project.json still names the old main file, %1. Use Set as Main File to choose it again.")
+                .arg(m_project->mainRelative()), QMessageBox::Ok, QMessageBox::Ok);
+    }
+#else
     (void)oldToNew;
+#endif
 }
 
 void MainWindow::filesDeleted(const QStringList &absPaths) {
-    (void)absPaths;
+    // Already asked (prepareFilesForChange()): the tabs close without a
+    // question, off the watcher first as in finishCloseProject().
+    const QList<BasicEdit *> tabs = tabsAtOrUnder(absPaths);
+    for (BasicEdit *e : tabs) {
+        if (fileSystemWatcher) fileSystemWatcher->removePath(e->filename);
+        const int i = editwintabs->indexOf(e);
+        if (i >= 0) editwintabs->removeTab(i);
+        e->deleteLater();
+    }
+    if (editwintabs->count() == 0) newProgram();
+    updateTabDecorations();
 }
 
 void MainWindow::requestNewProject() {

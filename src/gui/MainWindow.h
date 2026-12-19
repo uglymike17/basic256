@@ -326,6 +326,8 @@ private:
     // tell the Project window which of the project's files have unsaved
     // changes in a tab (its "  ●" markers)
     void updateProjectModifiedMarkers();
+    // the open tabs of these files, or of files below these folders
+    QList<BasicEdit *> tabsAtOrUnder(const QStringList &absPaths) const;
     // loadFile() without the project check: opens s as a program
     // confirmed: the user chose this file before (a restored project
     // session), so the "not a text file / not .kbs, load anyway?" questions
