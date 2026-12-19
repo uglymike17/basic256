@@ -124,6 +124,65 @@
     </message>
 </context>
 <context>
+    <name>Error</name>
+    <message>
+        <source>Image format not supported by this installation</source>
+        <translation>Afbeeldingsformaat wordt niet ondersteund door deze installatie</translation>
+    </message>
+    <message>
+        <source>Animated image is too large to load (its frames need more than 256 MB)</source>
+        <translation>Geanimeerde afbeelding is te groot om te laden (de beelden hebben meer dan 256 MB nodig)</translation>
+    </message>
+    <message>
+        <source>Sprite frame number out of range</source>
+        <translation>Beeldnummer van de sprite buiten bereik</translation>
+    </message>
+    <message>
+        <source>SPRITEPLAY loops must be -1 or more and its mode 0, 1 or 2</source>
+        <translation>Bij SPRITEPLAY moet het aantal herhalingen -1 of meer zijn en de modus 0, 1 of 2</translation>
+    </message>
+    <message>
+        <source>Sprite speed must be greater than zero</source>
+        <translation>De snelheid van de sprite moet groter dan nul zijn</translation>
+    </message>
+    <message>
+        <source>No GIF recording is open (GIFBEGIN starts one)</source>
+        <translation>Er is geen GIF-opname open (GIFBEGIN start er een)</translation>
+    </message>
+    <message>
+        <source>A GIF recording is already open (GIFEND finishes it)</source>
+        <translation>Er is al een GIF-opname open (GIFEND sluit die af)</translation>
+    </message>
+    <message>
+        <source>GIF delay must be from 1 to 65535 hundredths of a second</source>
+        <translation>De GIF-vertraging moet van 1 tot 65535 honderdsten van een seconde zijn</translation>
+    </message>
+    <message>
+        <source>GIF loops must be from 0 to 65535</source>
+        <translation>Het aantal GIF-herhalingen moet van 0 tot 65535 zijn</translation>
+    </message>
+    <message>
+        <source>Unable to create the GIF file</source>
+        <translation>Kan het GIF-bestand niet maken</translation>
+    </message>
+    <message>
+        <source>Unable to write the GIF file</source>
+        <translation>Kan het GIF-bestand niet schrijven</translation>
+    </message>
+    <message>
+        <source>Graphics size changed during GIF recording</source>
+        <translation>Grafische grootte veranderd tijdens de GIF-opname</translation>
+    </message>
+    <message>
+        <source>A GIF recording can hold at most 3000 frames</source>
+        <translation>Een GIF-opname kan hoogstens 3000 beelden bevatten</translation>
+    </message>
+    <message>
+        <source>GIF recording has no frames (GIFFRAME adds one)</source>
+        <translation>De GIF-opname heeft geen beelden (GIFFRAME voegt er een toe)</translation>
+    </message>
+</context>
+<context>
     <name>FindWin</name>
     <message>
         <source>BASIC-256 Find</source>
@@ -707,6 +766,10 @@
     <message>
         <source>The letter case of the include file name differs from the file on disk; this program will fail on Linux, Raspberry Pi and in the browser</source>
         <translation>De hoofdletters en kleine letters van de naam van het ingevoegde bestand wijken af van het bestand op de schijf; dit programma werkt niet op Linux, op de Raspberry Pi en in de browser</translation>
+    </message>
+    <message>
+        <source>The GIF file %1 could not be written.</source>
+        <translation>Het GIF-bestand %1 kon niet worden geschreven.</translation>
     </message>
 </context>
 <context>

@@ -152,6 +152,65 @@
     </message>
 </context>
 <context>
+    <name>Error</name>
+    <message>
+        <source>Image format not supported by this installation</source>
+        <translation>Формат изображения не поддерживается этой установкой</translation>
+    </message>
+    <message>
+        <source>Animated image is too large to load (its frames need more than 256 MB)</source>
+        <translation>Анимированное изображение слишком велико для загрузки (его кадрам нужно больше 256 МБ)</translation>
+    </message>
+    <message>
+        <source>Sprite frame number out of range</source>
+        <translation>Номер кадра спрайта вне допустимого диапазона</translation>
+    </message>
+    <message>
+        <source>SPRITEPLAY loops must be -1 or more and its mode 0, 1 or 2</source>
+        <translation>В SPRITEPLAY число повторов должно быть -1 или больше, а режим — 0, 1 или 2</translation>
+    </message>
+    <message>
+        <source>Sprite speed must be greater than zero</source>
+        <translation>Скорость спрайта должна быть больше нуля</translation>
+    </message>
+    <message>
+        <source>No GIF recording is open (GIFBEGIN starts one)</source>
+        <translation>Нет открытой записи GIF (GIFBEGIN начинает запись)</translation>
+    </message>
+    <message>
+        <source>A GIF recording is already open (GIFEND finishes it)</source>
+        <translation>Запись GIF уже открыта (GIFEND завершает её)</translation>
+    </message>
+    <message>
+        <source>GIF delay must be from 1 to 65535 hundredths of a second</source>
+        <translation>Задержка GIF должна быть от 1 до 65535 сотых долей секунды</translation>
+    </message>
+    <message>
+        <source>GIF loops must be from 0 to 65535</source>
+        <translation>Число повторов GIF должно быть от 0 до 65535</translation>
+    </message>
+    <message>
+        <source>Unable to create the GIF file</source>
+        <translation>Не удаётся создать файл GIF</translation>
+    </message>
+    <message>
+        <source>Unable to write the GIF file</source>
+        <translation>Не удаётся записать файл GIF</translation>
+    </message>
+    <message>
+        <source>Graphics size changed during GIF recording</source>
+        <translation>Размер графики изменился во время записи GIF</translation>
+    </message>
+    <message>
+        <source>A GIF recording can hold at most 3000 frames</source>
+        <translation>Запись GIF может содержать не более 3000 кадров</translation>
+    </message>
+    <message>
+        <source>GIF recording has no frames (GIFFRAME adds one)</source>
+        <translation>В записи GIF нет кадров (GIFFRAME добавляет кадр)</translation>
+    </message>
+</context>
+<context>
     <name>FindWin</name>
     <message>
         <source>BASIC-256 Find</source>
@@ -735,6 +794,10 @@
     <message>
         <source>The letter case of the include file name differs from the file on disk; this program will fail on Linux, Raspberry Pi and in the browser</source>
         <translation>Регистр букв в имени включаемого файла отличается от файла на диске; эта программа не будет работать в Linux, на Raspberry Pi и в браузере</translation>
+    </message>
+    <message>
+        <source>The GIF file %1 could not be written.</source>
+        <translation>Не удалось записать файл GIF %1.</translation>
     </message>
 </context>
 <context>
