@@ -13,7 +13,10 @@
  **  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  **/
 
+#include <QFileSystemModel>
 #include <QHeaderView>
+#include <QItemSelectionModel>
+#include <QTimer>
 #include <QLabel>
 #include <QPushButton>
 #include <QShortcut>
@@ -87,6 +90,9 @@ QString ProjectWin::titleText() const {
 
 void ProjectWin::setProject(const BasicProject *p) {
 	m_project = p;
+	m_pendingExpand.clear();
+	m_pendingTopLevel = false;
+	m_pendingCurrent.clear();
 	// a new model for each project: nothing of the last folder stays cached
 	m_tree->setModel(nullptr);
 	delete m_model;
@@ -101,9 +107,97 @@ void ProjectWin::setProject(const BasicProject *p) {
 	// the name column only; QFileSystemModel's size, type and date are noise here
 	for (int c = 1; c < m_model->columnCount(m_model->rootIndex()); c++) m_tree->hideColumn(c);
 	m_tree->setRootIndex(m_model->rootIndex());
+	m_model->setMainFile(m_project->mainFile());
+	m_model->setModifiedFiles(m_modified);
+	connect(m_model->fileModel(), &QFileSystemModel::directoryLoaded, this, [this](const QString &) { applyPending(); });
 	m_stack->setCurrentWidget(m_tree);
 	updateEnabled();
 	emit titleChanged(titleText());
+}
+
+void ProjectWin::setModifiedFiles(const QSet<QString> &absPaths) {
+	m_modified = absPaths;
+	if (m_model) m_model->setModifiedFiles(absPaths);
+}
+
+void ProjectWin::refreshMainFile() {
+	if (!m_model || !m_project) return;
+	m_model->setMainFile(m_project->mainFile());
+	// the name may have changed with it (project.json edited in a tab)
+	emit titleChanged(titleText());
+}
+
+void ProjectWin::setCurrentFile(const QString &absPath) {
+	if (!m_model) return;
+	const QModelIndex idx = m_model->indexForPath(absPath);
+	if (!idx.isValid()) {
+		m_pendingCurrent = absPath;
+		return;
+	}
+	m_pendingCurrent.clear();
+	const QModelIndex root = m_tree->rootIndex();
+	for (QModelIndex p = idx.parent(); p.isValid() && p != root; p = p.parent()) m_tree->expand(p);
+	// through the selection model: QTreeView::setCurrentIndex() is the same,
+	// but this says plainly that the focus is not touched
+	m_tree->selectionModel()->setCurrentIndex(idx, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+	m_tree->scrollTo(idx);
+}
+
+QStringList ProjectWin::expandedFolders() const {
+	QStringList out;
+	if (m_model) collectExpanded(m_tree->rootIndex(), &out);
+	return out;
+}
+
+void ProjectWin::collectExpanded(const QModelIndex &parent, QStringList *out) const {
+	// a folder is only loaded once it has been opened, so walking the loaded
+	// rows finds every open folder
+	const int rows = m_model->rowCount(parent);
+	for (int r = 0; r < rows; r++) {
+		const QModelIndex idx = m_model->index(r, 0, parent);
+		if (!m_model->isDir(idx) || !m_tree->isExpanded(idx)) continue;
+		out->append(m_project->relative(m_model->filePath(idx)));
+		collectExpanded(idx, out);
+	}
+}
+
+void ProjectWin::setExpandedFolders(const QStringList &rel) {
+	m_pendingExpand = QSet<QString>(rel.cbegin(), rel.cend());
+	QTimer::singleShot(0, this, [this]() { applyPending(); });
+}
+
+void ProjectWin::expandTopLevelFolders() {
+	m_pendingTopLevel = true;
+	QTimer::singleShot(0, this, [this]() { applyPending(); });
+}
+
+void ProjectWin::applyPending() {
+	if (!m_model || !m_project) return;
+	// each folder is opened once, then forgotten, so one the user closes
+	// again is not reopened when another folder finishes loading
+	for (auto it = m_pendingExpand.begin(); it != m_pendingExpand.end(); ) {
+		const QModelIndex idx = BasicProject::isValidRelativePath(*it)
+			? m_model->indexForPath(m_project->root() + QLatin1Char('/') + *it) : QModelIndex();
+		if (idx.isValid()) {
+			m_tree->expand(idx);
+			it = m_pendingExpand.erase(it);
+		} else {
+			++it;
+		}
+	}
+	if (m_pendingTopLevel) {
+		const QModelIndex root = m_tree->rootIndex();
+		const int rows = m_model->rowCount(root);
+		// nothing yet: the root itself has not been read
+		if (rows > 0) {
+			for (int r = 0; r < rows; r++) {
+				const QModelIndex idx = m_model->index(r, 0, root);
+				if (m_model->isDir(idx)) m_tree->expand(idx);
+			}
+			m_pendingTopLevel = false;
+		}
+	}
+	if (!m_pendingCurrent.isEmpty()) setCurrentFile(m_pendingCurrent);
 }
 
 QString ProjectWin::pathAt(const QModelIndex &index) const {

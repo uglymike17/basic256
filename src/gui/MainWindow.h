@@ -318,6 +318,9 @@ private:
     QIcon tabIconFor(BasicEdit *e) const;
     void decorateTab(int i);
     void updateTabDecorations();
+    // tell the Project window which of the project's files have unsaved
+    // changes in a tab (its "  ●" markers)
+    void updateProjectModifiedMarkers();
     // loadFile() without the project check: opens s as a program
     // confirmed: the user chose this file before (a restored project
     // session), so the "not a text file / not .kbs, load anyway?" questions

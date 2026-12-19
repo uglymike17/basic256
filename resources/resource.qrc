@@ -48,6 +48,8 @@
         <file>icons/24x24/web.png</file>
         <file>icons/16x16/document.png</file>
         <file>icons/22x22/document.png</file>
+        <file>icons/16x16/preview.png</file>
+        <file>icons/24x24/preview.png</file>
         <file>icons/16x16/clear.png</file>
         <file>icons/24x24/clear.png</file>
         <file>icons/16x16/grid.png</file>

@@ -17,7 +17,10 @@
 #define __PROJECTTREEMODEL_H
 
 #include <QCollator>
+#include <QFileIconProvider>
 #include <QFileSystemModel>
+#include <QHash>
+#include <QSet>
 #include <QSortFilterProxyModel>
 #include <QString>
 
@@ -48,6 +51,13 @@ public:
 	QString filePath(const QModelIndex &index) const;
 	bool isDir(const QModelIndex &index) const;
 
+	// What data() decorates. Paths are absolute; the case rule of the file
+	// system applies (BasicProject::caseInsensitiveFs()).
+	void setMainFile(const QString &absPath);				// bold, the home icon
+	void setModifiedFiles(const QSet<QString> &absPaths);	// "  ●": unsaved in a tab
+
+	QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+
 	// dot files, editor backups and the files operating systems leave in
 	// folders are not part of anybody's project
 	static bool isClutter(const QString &fileName);
@@ -61,6 +71,16 @@ private:
 	QString m_root;
 	QString m_rootPrefix;		// m_root + "/"
 	QCollator m_collator;
+	QFileIconProvider m_iconProvider;
+	QString m_mainKey, m_mainPath;
+	QHash<QString, QString> m_modified;		// key() -> the path given
+
+	// a path as the file system compares it: lower case where case is ignored
+	static QString key(const QString &absPath);
+	bool inProject(const QString &path) const;
+	// repaint the rows of these paths, for a new main or marker
+	void refreshPaths(const QStringList &paths);
+	QString toolTipFor(const QString &path, bool isMain) const;
 };
 
 #endif	// __PROJECTTREEMODEL_H
