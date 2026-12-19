@@ -71,9 +71,24 @@ public:
     // a .kbs (or any text file), or a project folder / its project.json
     bool loadFile(QString);
 #ifndef Q_OS_WASM
-    // Open the project at folderOrManifest and its main file. Desktop only:
-    // the browser build has no folders to open.
+    // Projects (folders with a project.json). Desktop only: the browser build
+    // has no folders to open.
+    //
+    // Open the project at folderOrManifest: the same project again brings its
+    // main file to the front; another open project is closed first (and the
+    // open given up if that close is cancelled). Returns false when the
+    // project cannot be loaded.
     bool openProject(const QString &folderOrManifest);
+    bool openProjectDialog();                   // File > Open Project...
+    // save every modified tab of the project, then project.json if it changed;
+    // false if anything is still unsaved
+    bool saveProject();
+    // ask once about the project's unsaved tabs (Save All / Discard / Cancel),
+    // then close them and the project; onDone(false) if the user cancelled.
+    // Tabs that are not part of the project stay open.
+    void closeProject(std::function<void(bool closed)> onDone);
+    bool isProjectFile(BasicEdit *e) const;     // e->filename is inside the open project
+    const BasicProject *project() const { return m_project.get(); }
 #endif
     // the open tab editing file (canonical compare), or null
     BasicEdit *editorForFile(const QString &file) const;
@@ -233,6 +248,15 @@ private:
     int runState;
     // the open project, null = none. BasicProject::active() points at it.
     std::unique_ptr<BasicProject> m_project;
+#ifndef Q_OS_WASM
+    // a project waiting for the open one to close (see openProject())
+    std::unique_ptr<BasicProject> m_pendingProject;
+    // set while one project is closed to make way for another: no empty
+    // Untitled tab is made in between
+    bool m_replacingProject = false;
+    bool activateProject(std::unique_ptr<BasicProject> project, const QStringList &warnings);
+    void finishCloseProject();
+#endif
     // loadFile() without the project check: opens s as a program
     bool loadProgramFile(QString s);
     // Set just before calling qApp->quit() from closeEvent()'s async completion
