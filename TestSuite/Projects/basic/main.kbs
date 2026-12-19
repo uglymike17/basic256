@@ -1,0 +1,12 @@
+# Project fixture "basic": include "physics.kbs" is found in Modules/, and
+# physics.kbs's own include "vector.kbs" is found there too; the asset is
+# read from Assets/ because every path in a project starts at its root.
+include "physics.kbs"
+
+print "speed " + ph_speed(3)
+open 0, "Assets/data.txt"
+while not eof(0)
+	print "data: " + readline(0);
+end while
+close 0
+print "PROJECT_TEST_PASSED"

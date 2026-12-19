@@ -1,0 +1,6 @@
+include "a.kbs"
+include "main.kbs"
+
+function b_value()
+	return 2
+end function

@@ -1,0 +1,3 @@
+# run: project.json
+opened from project.json
+PROJECT_TEST_PASSED

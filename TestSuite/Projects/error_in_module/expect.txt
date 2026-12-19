@@ -1,0 +1,3 @@
+# expect-exit: 1
+# expect-stderr: ERROR in included file 'Modules/bad.kbs' on line 3: Division by zero.
+before

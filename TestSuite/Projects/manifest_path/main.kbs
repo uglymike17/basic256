@@ -1,0 +1,4 @@
+# Project fixture "manifest_path": run by passing .../manifest_path/project.json
+include "greet.kbs"
+print greet_text()
+print "PROJECT_TEST_PASSED"

@@ -1,0 +1,16 @@
+include "common.kbs"
+# common.kbs was already included by a.kbs, so the line above did nothing
+
+function b_hello()
+	return "b sees " + common_value()
+end function
+
+function b_errorline()
+	e = 0
+	try
+		y = 1 / 0
+	catch
+		e = lasterrorline
+	end try
+	return "b error on line " + e
+end function

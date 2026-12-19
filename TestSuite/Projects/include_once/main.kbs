@@ -1,0 +1,15 @@
+# Project fixture "include_once": a.kbs and b.kbs both include common.kbs.
+# In a project each file is included once, so the second INCLUDE (in b.kbs)
+# is skipped instead of defining common_value() twice -- and line numbers
+# must still be right after the skipped include, here and in b.kbs.
+include "a.kbs"
+include "b.kbs"
+print a_hello()
+print b_hello()
+try
+	x = 1 / 0
+catch
+	print "main error on line " + lasterrorline
+end try
+print b_errorline()
+print "PROJECT_TEST_PASSED"

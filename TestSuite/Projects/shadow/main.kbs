@@ -1,0 +1,5 @@
+# Project fixture "shadow": the project's own Modules/math.kbs is found before
+# the bundled math.kbs of the same name.
+include "math.kbs"
+print project_math()
+print "PROJECT_TEST_PASSED"

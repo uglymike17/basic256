@@ -1,0 +1,5 @@
+# Project fixture "outside_root": ".." is allowed in an INCLUDE, so a project
+# can share code with a sibling folder (TestSuite/Projects/shared).
+include "../shared/lib.kbs"
+print shared_hello()
+print "PROJECT_TEST_PASSED"

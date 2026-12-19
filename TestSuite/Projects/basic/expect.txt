@@ -1,0 +1,5 @@
+# Run as: basic256 -s TestSuite/Projects/basic (from TestSuite/Projects)
+speed 6
+data: first line
+data: second line
+PROJECT_TEST_PASSED
