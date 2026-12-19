@@ -45,6 +45,7 @@
 #include "BasicEdit.h"
 #include "BasicGraph.h"
 #include "VariableWin.h"
+#include "ProjectWin.h"
 #include "PreferencesWin.h"
 #include "RunController.h"
 #include "Settings.h"
@@ -54,7 +55,8 @@
 class QTimer;   // wasmSessionTimer below is only ever a pointer
 #endif
 
-class MainWindow : public QMainWindow
+// ProjectHost: what the Project window asks of the IDE (see ProjectWin.h)
+class MainWindow : public QMainWindow, public ProjectHost
 {
     Q_OBJECT
 public:
@@ -183,6 +185,7 @@ public:
 	QAction *outwin_visible_act;
 	QAction *graphwin_visible_act;
 	QAction *varwin_visible_act;
+	QAction *projwin_visible_act;
 	QAction *edit_whitespace_act;
 	QAction *edit_wrap_act;
 	QAction *graph_grid_visible_act;
@@ -243,6 +246,19 @@ signals:
     void setEditorRunState(int);
     void saveAllStep(int);
 
+public:
+    // ProjectHost
+    bool canModifyFiles() const override;
+    void openInEditor(const QString &absPath) override;
+    void insertAtCursor(const QString &text) override;
+    void setMainFile(const QString &absPath) override;
+    bool prepareFilesForChange(const QStringList &absPaths, bool willDelete) override;
+    void filesMoved(const QHash<QString, QString> &oldToNew) override;
+    void filesDeleted(const QStringList &absPaths) override;
+    void requestNewProject() override;
+    void requestOpenProject() override;
+    void requestOpenProject(const QString &folderOrManifest) override;
+
 public slots:
   void updateStatusBar(QString);
   void updateWindowTitle(BasicEdit *);
@@ -256,6 +272,10 @@ private:
 	BasicDock * graphwin_dock;
 	QScrollArea * graph_scroll;
 	BasicDock * varwin_dock;
+	// the Project window: shown when a project is opened, hidden when it is
+	// closed, and never in the run modes or the browser
+	BasicDock * projwin_dock;
+	ProjectWin * projwin;
     QTabWidget *editwintabs;
 
 

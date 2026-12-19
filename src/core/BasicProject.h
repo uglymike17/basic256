@@ -100,6 +100,9 @@ public:
 	QString stateKey() const;
 
 	static QString canonical(const QString &absPath);
+	// true where the file system ignores the case of names (Windows, macOS):
+	// the one rule samePath(), contains() and the Project window all follow
+	static bool caseInsensitiveFs();
 	// a and b name the same file: canonical paths, the platform's case rule
 	static bool samePath(const QString &a, const QString &b);
 

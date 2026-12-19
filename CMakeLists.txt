@@ -67,6 +67,7 @@ set(SOURCES_CORE
     src/core/Interpreter.cpp
     src/core/Interpreter_arrays.cpp
     src/core/ProgramCheck.cpp
+    src/core/ProjectFileOps.cpp
     src/core/Interpreter_database.cpp
     src/core/Interpreter_files.cpp
     src/core/Interpreter_graphics.cpp
@@ -108,6 +109,7 @@ set(HEADERS_CORE
     src/core/IncludeResolver.h
     src/core/Interpreter.h
     src/core/ProgramCheck.h
+    src/core/ProjectFileOps.h
     src/core/InterpreterPrivate.h
     src/core/md5.h
     src/core/opensimplex.h
@@ -154,6 +156,8 @@ set(SOURCES_GUI
     src/gui/PreferencesWin.cpp
     src/gui/ProgramDiagnostics.cpp
     src/gui/ProgramSymbols.cpp
+    src/gui/ProjectTreeModel.cpp
+    src/gui/ProjectWin.cpp
     src/gui/ReplaceWin.cpp
     src/gui/VariableWin.cpp
     src/gui/ViewWidgetIFace.cpp
@@ -184,6 +188,8 @@ set(HEADERS_GUI
     src/gui/PreferencesWin.h
     src/gui/ProgramDiagnostics.h
     src/gui/ProgramSymbols.h
+    src/gui/ProjectTreeModel.h
+    src/gui/ProjectWin.h
     src/gui/ReplaceWin.h
     src/gui/Settings.h
     src/gui/VariableWin.h
