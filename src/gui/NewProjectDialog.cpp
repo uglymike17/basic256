@@ -54,7 +54,13 @@ NewProjectDialog::NewProjectDialog(QWidget *parent) : QDialog(parent) {
 	nameBox->setSpacing(2);
 	nameBox->addWidget(nameEdit);
 	nameBox->addWidget(nameMessage);
-	form->addRow(tr("Project &name:"), nameBox);
+	// A row whose field is a layout gets no buddy from addRow(QString, ...),
+	// and a QLabel without a buddy shows its '&' as text. These three rows
+	// make their label themselves and point it at the widget that takes
+	// the focus, so Alt+N, Alt+L and Alt+T work and the '&' is hidden.
+	QLabel *nameLabel = new QLabel(tr("Project &name:"), this);
+	nameLabel->setBuddy(nameEdit);
+	form->addRow(nameLabel, nameBox);
 
 	// Location: where the last project was made, or the first time a
 	// "BASIC-256 Projects" folder in Documents -- made by create() when the
@@ -68,7 +74,9 @@ NewProjectDialog::NewProjectDialog(QWidget *parent) : QDialog(parent) {
 	QHBoxLayout *locationBox = new QHBoxLayout();
 	locationBox->addWidget(locationEdit, 1);
 	locationBox->addWidget(locationButton);
-	form->addRow(tr("&Location:"), locationBox);
+	QLabel *locationLabel = new QLabel(tr("&Location:"), this);
+	locationLabel->setBuddy(locationEdit);
+	form->addRow(locationLabel, locationBox);
 
 	// The ids are the folder names under resources/templates.
 	templateCombo = new QComboBox(this);
@@ -81,7 +89,9 @@ NewProjectDialog::NewProjectDialog(QWidget *parent) : QDialog(parent) {
 	templateBox->setSpacing(2);
 	templateBox->addWidget(templateCombo);
 	templateBox->addWidget(templateDescription);
-	form->addRow(tr("&Template:"), templateBox);
+	QLabel *templateLabel = new QLabel(tr("&Template:"), this);
+	templateLabel->setBuddy(templateCombo);
+	form->addRow(templateLabel, templateBox);
 
 	targetEdit = new QLineEdit(this);
 	targetEdit->setReadOnly(true);
