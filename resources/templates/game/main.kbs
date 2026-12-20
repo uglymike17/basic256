@@ -29,7 +29,7 @@ while not keypressed(16777216)          # Esc
 
 	x = ed_bounce(nx, half, graphwidth - half)
 	y = ed_bounce(ny, half, graphheight - half)
-	if x <> nx or y <> ny then wavplay "Assets/bounce.wav"
+	if x <> nx or y <> ny then soundplay "Assets/bounce.wav"
 
 	color darkblue
 	rect 0, 0, graphwidth, graphheight
