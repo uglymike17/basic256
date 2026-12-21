@@ -49,6 +49,14 @@
     "Das Array kann auch als Variable[] geschrieben werden."
    ]
   },
+  "as": {
+   "summary": "Nennt den Datensatztyp in DIM Name AS Typname und REDIM Name AS Typname.",
+   "formats": [
+    "dim Variable as Typname",
+    "dim Variable[Ausdruck] as Typname",
+    "redim Variable[Ausdruck] as Typname"
+   ]
+  },
   "asc": {
    "summary": "Wandelt das erste Zeichen eines Zeichenketten-Ausdrucks in eine ganze Zahl um, die seinen UNICODE-Wert darstellt.",
    "formats": [
@@ -427,6 +435,12 @@
     "ellipse ( x_Position, y_Position, Breite, Höhe )"
    ]
   },
+  "elseif": {
+   "summary": "Teil der mehrzeiligen If-Anweisung: eine weitere Bedingung, die geprüft wird, wenn die darüber falsch waren.",
+   "formats": [
+    "elseif boolescher_Ausdruck then"
+   ]
+  },
   "end": {
    "summary": "Beendet die Ausführung des Programms.",
    "formats": [
@@ -662,6 +676,38 @@
     "getslice ( x_Position, y_Position, Breite, Höhe )",
     "getslice ( x_Position, y_Position, Breite, Höhe, Ebene )",
     "gibt Werteliste zurück"
+   ]
+  },
+  "gifbegin": {
+   "summary": "Beginnt die Aufnahme einer animierten GIF-Datei des Grafikfensters.",
+   "formats": [
+    "gifbegin Dateiname",
+    "gifbegin Dateiname, Verzögerung",
+    "gifbegin ( Dateiname, Verzögerung )",
+    "gifbegin Dateiname, Verzögerung, Durchläufe",
+    "gifbegin ( Dateiname, Verzögerung, Durchläufe )"
+   ]
+  },
+  "gifend": {
+   "summary": "Beendet die GIF-Aufnahme, die Gifbegin gestartet hat, schreibt den Rest der Datei und schließt sie.",
+   "formats": [
+    "gifend"
+   ]
+  },
+  "gifframe": {
+   "summary": "Fügt der GIF-Aufnahme, die Gifbegin gestartet hat, ein Einzelbild hinzu: ein Bild des Grafikfensters, wie es gerade ist.",
+   "formats": [
+    "gifframe",
+    "gifframe Verzögerung",
+    "gifframe ( Verzögerung )"
+   ]
+  },
+  "gifrecording": {
+   "summary": "Gibt true zurück, solange eine mit Gifbegin gestartete GIF-Aufnahme geöffnet ist, und false davor und nach Gifend.",
+   "formats": [
+    "gifrecording ( )",
+    "gifrecording",
+    "gibt boolescher_Ausdruck zurück"
    ]
   },
   "global": {
@@ -1859,6 +1905,22 @@
     "spritedim ( positiver_Ganzzahl_Ausdruck )"
    ]
   },
+  "spriteframe": {
+   "summary": "Zeigt ein Einzelbild eines animierten Sprites. Gibt die Nummer des Einzelbildes zurück, das ein Sprite zeigt, ab 0 gezählt.",
+   "formats": [
+    "spriteframe Spritenummer, Bildnummer",
+    "spriteframe ( Spritenummer, Bildnummer )",
+    "spriteframe ( Spritenummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "spriteframes": {
+   "summary": "Gibt zurück, wie viele Einzelbilder ein Sprite hat.",
+   "formats": [
+    "spriteframes ( Spritenummer )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
   "spriteh": {
    "summary": "Gibt die Höhe eines geladenen Sprites in Pixeln zurück, so wie es auf dem Bildschirm erscheint.",
    "formats": [
@@ -1909,6 +1971,23 @@
     "spriteplace ( Spritenummer, x_Position, y_Position, Skalierungs_Ausdruck, Drehungs_Ausdruck )"
    ]
   },
+  "spriteplay": {
+   "summary": "Spielt die Einzelbilder eines animierten Sprites ab, beginnend mit dem Einzelbild, das es gerade zeigt.",
+   "formats": [
+    "spriteplay Spritenummer",
+    "spriteplay Spritenummer, Durchläufe",
+    "spriteplay ( Spritenummer, Durchläufe )",
+    "spriteplay Spritenummer, Durchläufe, Modus",
+    "spriteplay ( Spritenummer, Durchläufe, Modus )"
+   ]
+  },
+  "spriteplaying": {
+   "summary": "Gibt true zurück, solange die Animation eines Sprites spielt, und false, bevor Spriteplay benutzt wird, nach Spritestop und sobald eine Animation mit einer Anzahl von Durchläufen alle gespielt hat.",
+   "formats": [
+    "spriteplaying ( Spritenummer )",
+    "gibt boolescher_Ausdruck zurück"
+   ]
+  },
   "spritepoly": {
    "summary": "Erzeugt ein Sprite aus einer Liste von Punkten, die ein Vieleck bilden.",
    "formats": [
@@ -1946,6 +2025,20 @@
    "formats": [
     "spriteslice Spritenummer, x_Position, y_Position, Breite, Höhe",
     "spriteslice ( Spritenummer, x_Position, y_Position, Breite, Höhe )"
+   ]
+  },
+  "spritespeed": {
+   "summary": "Legt fest, wie schnell ein animiertes Sprite spielt, als Vielfaches der Geschwindigkeit, die in seiner GIF-Datei steht: 1 ist die normale Geschwindigkeit, 2 doppelt so schnell, 0.5 halb so schnell.",
+   "formats": [
+    "spritespeed Spritenummer, Faktor",
+    "spritespeed ( Spritenummer, Faktor )"
+   ]
+  },
+  "spritestop": {
+   "summary": "Hält ein animiertes Sprite an, das gerade spielt.",
+   "formats": [
+    "spritestop Spritenummer",
+    "spritestop ( Spritenummer )"
    ]
   },
   "spritetext": {

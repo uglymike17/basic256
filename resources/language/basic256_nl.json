@@ -47,6 +47,14 @@
     "De tabel mag je ook schrijven als variabele[]."
    ]
   },
+  "as": {
+   "summary": "Noemt het recordtype in DIM naam AS TypeNaam en REDIM naam AS TypeNaam.",
+   "formats": [
+    "dim variabele as TypeNaam",
+    "dim variabele[uitdrukking] as TypeNaam",
+    "redim variabele[uitdrukking] as TypeNaam"
+   ]
+  },
   "asc": {
    "summary": "Verandert het eerste karakter van een string van uitdrukking naar een getal die de ASCII waarde weergeeft.",
    "formats": [
@@ -360,6 +368,12 @@
     "ellipse ( x_position, y_position, breedte, hoogte )"
    ]
   },
+  "elseif": {
+   "summary": "Deel van de If-opdracht over meerdere regels: nog een voorwaarde om te testen als de voorwaarden erboven onwaar waren.",
+   "formats": [
+    "elseif booleaanse_uitdrukking then"
+   ]
+  },
   "end": {
    "summary": "Dez opdracht stop de uitvoering van het programma",
    "formats": [
@@ -587,6 +601,38 @@
    "summary": "de functie geeft een string terug die de hexadecimale representatie is van een vierhoek, op basis van de parameters die opgegeven zijn.\\ De string bestaat uit verschillende onderdelen:",
    "formats": [
     "getslice(x, y, breedte, hoogte)"
+   ]
+  },
+  "gifbegin": {
+   "summary": "Begint een geanimeerd GIF-bestand van het grafisch venster op te nemen.",
+   "formats": [
+    "gifbegin bestandsnaam",
+    "gifbegin bestandsnaam, vertraging",
+    "gifbegin ( bestandsnaam, vertraging )",
+    "gifbegin bestandsnaam, vertraging, herhalingen",
+    "gifbegin ( bestandsnaam, vertraging, herhalingen )"
+   ]
+  },
+  "gifend": {
+   "summary": "Beëindigt de GIF-opname die Gifbegin gestart heeft, schrijft de rest van het bestand en sluit het.",
+   "formats": [
+    "gifend"
+   ]
+  },
+  "gifframe": {
+   "summary": "Voegt een beeld toe aan de GIF-opname die Gifbegin gestart heeft: een afbeelding van het grafisch venster zoals het nu is.",
+   "formats": [
+    "gifframe",
+    "gifframe vertraging",
+    "gifframe ( vertraging )"
+   ]
+  },
+  "gifrecording": {
+   "summary": "Geeft true terug zolang een GIF-opname die met Gifbegin gestart is open is, en false daarvoor en na Gifend.",
+   "formats": [
+    "gifrecording ( )",
+    "gifrecording",
+    "geeft booleaanse_uitdrukking terug"
    ]
   },
   "global": {
@@ -1678,6 +1724,22 @@
     "spritedim ( n )"
    ]
   },
+  "spriteframe": {
+   "summary": "Toont één beeld van een geanimeerde sprite. Geeft het nummer terug van het beeld dat een sprite toont, geteld vanaf 0.",
+   "formats": [
+    "spriteframe spritenummer, beeldnummer",
+    "spriteframe ( spritenummer, beeldnummer )",
+    "spriteframe ( spritenummer )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "spriteframes": {
+   "summary": "Geeft terug hoeveel beelden een sprite heeft.",
+   "formats": [
+    "spriteframes ( spritenummer )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
   "spriteh": {
    "summary": "De functie geeft de hoogte in pixels van een geladen sprite.",
    "formats": [
@@ -1719,6 +1781,23 @@
     "spriteplace ( spritenummer, x, y )"
    ]
   },
+  "spriteplay": {
+   "summary": "Speelt de beelden van een geanimeerde sprite af, te beginnen bij het beeld dat hij op dat moment toont.",
+   "formats": [
+    "spriteplay spritenummer",
+    "spriteplay spritenummer, herhalingen",
+    "spriteplay ( spritenummer, herhalingen )",
+    "spriteplay spritenummer, herhalingen, modus",
+    "spriteplay ( spritenummer, herhalingen, modus )"
+   ]
+  },
+  "spriteplaying": {
+   "summary": "Geeft true terug zolang de animatie van een sprite speelt, en false voordat je Spriteplay gebruikt, na Spritestop en zodra een animatie met een aantal herhalingen die allemaal gespeeld heeft.",
+   "formats": [
+    "spriteplaying ( spritenummer )",
+    "geeft booleaanse_uitdrukking terug"
+   ]
+  },
   "spritepoly": {
    "summary": "Maakt een sprite uit een lijst met punten die samen een veelhoek vormen.",
    "formats": [
@@ -1756,6 +1835,20 @@
    "formats": [
     "spriteslice spritenummer, x, y, breedte, hoogte",
     "spriteslice ( spritenummer, x, y, breedte, hoogte )"
+   ]
+  },
+  "spritespeed": {
+   "summary": "Legt vast hoe snel een geanimeerde sprite speelt, als veelvoud van de snelheid die in zijn GIF-bestand staat: 1 is de normale snelheid, 2 twee keer zo snel, 0.5 half zo snel.",
+   "formats": [
+    "spritespeed spritenummer, factor",
+    "spritespeed ( spritenummer, factor )"
+   ]
+  },
+  "spritestop": {
+   "summary": "Stopt een geanimeerde sprite die aan het spelen is.",
+   "formats": [
+    "spritestop spritenummer",
+    "spritestop ( spritenummer )"
    ]
   },
   "spritetext": {

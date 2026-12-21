@@ -49,6 +49,14 @@
     "El array también puede escribirse como variable[]."
    ]
   },
+  "as": {
+   "summary": "Indica el tipo de registro en DIM nombre AS NombreTipo y REDIM nombre AS NombreTipo.",
+   "formats": [
+    "dim variable as NombreTipo",
+    "dim variable[expresión] as NombreTipo",
+    "redim variable[expresión] as NombreTipo"
+   ]
+  },
   "asc": {
    "summary": "Convierte el primer carácter de una expresión_cadena en un entero que representa su valor UNICODE.",
    "formats": [
@@ -429,6 +437,12 @@
     "ellipse ( posición_x, posición_y, ancho, alto )"
    ]
   },
+  "elseif": {
+   "summary": "Parte de la instrucción If de varias líneas: otra condición que se comprueba cuando las de arriba eran falsas.",
+   "formats": [
+    "elseif expresión_booleana then"
+   ]
+  },
   "end": {
    "summary": "Detiene la ejecución del programa.",
    "formats": [
@@ -664,6 +678,38 @@
     "getslice ( posición_x, posición_y, ancho, alto )",
     "getslice ( posición_x, posición_y, ancho, alto, capa )",
     "devuelve una lista de valores"
+   ]
+  },
+  "gifbegin": {
+   "summary": "Empieza a grabar un archivo GIF animado de la ventana de gráficos.",
+   "formats": [
+    "gifbegin nombre_de_archivo",
+    "gifbegin nombre_de_archivo, retardo",
+    "gifbegin ( nombre_de_archivo, retardo )",
+    "gifbegin nombre_de_archivo, retardo, repeticiones",
+    "gifbegin ( nombre_de_archivo, retardo, repeticiones )"
+   ]
+  },
+  "gifend": {
+   "summary": "Termina la grabación GIF que inició Gifbegin, escribe el resto del archivo y lo cierra.",
+   "formats": [
+    "gifend"
+   ]
+  },
+  "gifframe": {
+   "summary": "Añade un fotograma a la grabación GIF que inició Gifbegin: una imagen de la ventana de gráficos tal como está ahora.",
+   "formats": [
+    "gifframe",
+    "gifframe retardo",
+    "gifframe ( retardo )"
+   ]
+  },
+  "gifrecording": {
+   "summary": "Devuelve true mientras está abierta una grabación GIF iniciada con Gifbegin, y false antes y después de Gifend.",
+   "formats": [
+    "gifrecording ( )",
+    "gifrecording",
+    "devuelve expresión_booleana"
    ]
   },
   "global": {
@@ -1861,6 +1907,22 @@
     "spritedim ( expresión_entera_positiva )"
    ]
   },
+  "spriteframe": {
+   "summary": "Muestra un fotograma de un sprite animado. Devuelve el número del fotograma que muestra un sprite, contando desde 0.",
+   "formats": [
+    "spriteframe número_de_sprite, fotograma",
+    "spriteframe ( número_de_sprite, fotograma )",
+    "spriteframe ( número_de_sprite )",
+    "devuelve expresión_entera"
+   ]
+  },
+  "spriteframes": {
+   "summary": "Devuelve cuántos fotogramas tiene un sprite.",
+   "formats": [
+    "spriteframes ( número_de_sprite )",
+    "devuelve expresión_entera"
+   ]
+  },
   "spriteh": {
    "summary": "Devuelve el alto, en píxeles, de un sprite cargado tal como aparece en la pantalla.",
    "formats": [
@@ -1911,6 +1973,23 @@
     "spriteplace ( número_de_sprite, posición_x, posición_y, expresión_escala, expresión_giro )"
    ]
   },
+  "spriteplay": {
+   "summary": "Reproduce los fotogramas de un sprite animado, empezando por el fotograma que muestra en ese momento.",
+   "formats": [
+    "spriteplay número_de_sprite",
+    "spriteplay número_de_sprite, repeticiones",
+    "spriteplay ( número_de_sprite, repeticiones )",
+    "spriteplay número_de_sprite, repeticiones, modo",
+    "spriteplay ( número_de_sprite, repeticiones, modo )"
+   ]
+  },
+  "spriteplaying": {
+   "summary": "Devuelve true mientras la animación de un sprite se está reproduciendo, y false antes de usar Spriteplay, después de Spritestop y en cuanto una animación con un número de repeticiones las ha reproducido todas.",
+   "formats": [
+    "spriteplaying ( número_de_sprite )",
+    "devuelve expresión_booleana"
+   ]
+  },
   "spritepoly": {
    "summary": "Crea un sprite a partir de una lista de puntos que representan un polígono.",
    "formats": [
@@ -1948,6 +2027,20 @@
    "formats": [
     "spriteslice número_de_sprite, posición_x, posición_y, ancho, alto",
     "spriteslice ( número_de_sprite, posición_x, posición_y, ancho, alto )"
+   ]
+  },
+  "spritespeed": {
+   "summary": "Fija la velocidad a la que se reproduce un sprite animado, como múltiplo de la velocidad guardada en su archivo GIF: 1 es la velocidad normal, 2 el doble de rápido, 0.5 la mitad.",
+   "formats": [
+    "spritespeed número_de_sprite, factor",
+    "spritespeed ( número_de_sprite, factor )"
+   ]
+  },
+  "spritestop": {
+   "summary": "Detiene un sprite animado que se está reproduciendo.",
+   "formats": [
+    "spritestop número_de_sprite",
+    "spritestop ( número_de_sprite )"
    ]
   },
   "spritetext": {

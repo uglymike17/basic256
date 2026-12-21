@@ -46,6 +46,14 @@
     "The array may also be written as variable[]."
    ]
   },
+  "as": {
+   "summary": "Задаёт тип записи в DIM имя AS ИмяТипа и REDIM имя AS ИмяТипа.",
+   "formats": [
+    "dim переменная as ИмяТипа",
+    "dim переменная[выражение] as ИмяТипа",
+    "redim переменная[выражение] as ИмяТипа"
+   ]
+  },
   "asc": {
    "summary": "",
    "formats": [
@@ -355,6 +363,12 @@
     "ellipse ( x_position, y_position, width, height )"
    ]
   },
+  "elseif": {
+   "summary": "Часть многострочного оператора If: ещё одно условие, которое проверяется, если условия выше были ложны.",
+   "formats": [
+    "elseif логическое_выражение then"
+   ]
+  },
   "end": {
    "summary": "",
    "formats": [
@@ -567,6 +581,37 @@
    "summary": "",
    "formats": [
     "getslice(x, y, width, height )"
+   ]
+  },
+  "gifbegin": {
+   "summary": "Начинает запись анимированного файла GIF из графического окна.",
+   "formats": [
+    "gifbegin имя_файла",
+    "gifbegin имя_файла, задержка",
+    "gifbegin ( имя_файла, задержка )",
+    "gifbegin имя_файла, задержка, повторы",
+    "gifbegin ( имя_файла, задержка, повторы )"
+   ]
+  },
+  "gifend": {
+   "summary": "Завершает запись GIF, начатую Gifbegin, записывает остаток файла и закрывает его.",
+   "formats": [
+    "gifend"
+   ]
+  },
+  "gifframe": {
+   "summary": "Добавляет кадр в запись GIF, начатую Gifbegin: изображение графического окна в его нынешнем виде.",
+   "formats": [
+    "gifframe",
+    "gifframe задержка",
+    "gifframe ( задержка )"
+   ]
+  },
+  "gifrecording": {
+   "summary": "Возвращает true, пока открыта запись GIF, начатая с помощью Gifbegin, и false до неё и после Gifend.",
+   "formats": [
+    "gifrecording ( )",
+    "gifrecording"
    ]
   },
   "global": {
@@ -1639,6 +1684,20 @@
     "spritedim число_спрайтов"
    ]
   },
+  "spriteframe": {
+   "summary": "Показывает один кадр анимированного спрайта. Возвращает номер кадра, который показывает спрайт, считая с 0.",
+   "formats": [
+    "spriteframe номер_спрайта, номер_кадра",
+    "spriteframe ( номер_спрайта, номер_кадра )",
+    "spriteframe ( номер_спрайта )"
+   ]
+  },
+  "spriteframes": {
+   "summary": "Возвращает число кадров спрайта.",
+   "formats": [
+    "spriteframes ( номер_спрайта )"
+   ]
+  },
   "spriteh": {
    "summary": "",
    "formats": [
@@ -1677,6 +1736,22 @@
     "spriteplace номер_спрайта, x, y"
    ]
   },
+  "spriteplay": {
+   "summary": "Проигрывает кадры анимированного спрайта, начиная с кадра, который он показывает сейчас.",
+   "formats": [
+    "spriteplay номер_спрайта",
+    "spriteplay номер_спрайта, повторы",
+    "spriteplay ( номер_спрайта, повторы )",
+    "spriteplay номер_спрайта, повторы, режим",
+    "spriteplay ( номер_спрайта, повторы, режим )"
+   ]
+  },
+  "spriteplaying": {
+   "summary": "Возвращает true, пока проигрывается анимация спрайта, и false до использования Spriteplay, после Spritestop и как только анимация с заданным числом повторов проиграла их все.",
+   "formats": [
+    "spriteplaying ( номер_спрайта )"
+   ]
+  },
   "spritepoly": {
    "summary": "Create a sprite from a list of points that represent a polygon.",
    "formats": [
@@ -1710,6 +1785,20 @@
    "summary": "",
    "formats": [
     "spriteslice номер_спрайта, x, y, ширина, высота"
+   ]
+  },
+  "spritespeed": {
+   "summary": "Задаёт скорость проигрывания анимированного спрайта как кратное скорости, записанной в его файле GIF: 1 — обычная скорость, 2 — вдвое быстрее, 0.5 — вдвое медленнее.",
+   "formats": [
+    "spritespeed номер_спрайта, множитель",
+    "spritespeed ( номер_спрайта, множитель )"
+   ]
+  },
+  "spritestop": {
+   "summary": "Останавливает проигрываемый анимированный спрайт.",
+   "formats": [
+    "spritestop номер_спрайта",
+    "spritestop ( номер_спрайта )"
    ]
   },
   "spritetext": {

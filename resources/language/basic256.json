@@ -4068,6 +4068,7 @@
    "doc": "elseif",
    "summary": "Part of the multi-line If statement: another condition to test when the ones above it were false.",
    "description": "Part of the multi-line If statement. An If block can have any number of ElseIf condition Then branches before its optional Else; only the first branch whose condition is true runs, and a condition is only evaluated if every one above it was false. See If.",
+   "since": "2.4.0",
    "hidden": false
   },
   {
