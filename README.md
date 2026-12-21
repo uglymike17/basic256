@@ -91,6 +91,7 @@ The browser runs inside a sandbox, so some desktop features are unavailable:
 - Programs in the editor persist across refreshes.
 - `SOUND`, `SAY` and related features use browser audio/speech support and could be unavailable.
 - TCP networking, `SYSTEM`, serial ports, database/SQL and printer commands are unavailable.
+- Projects are desktop-only: the browser cannot open a folder from your disk, so it has no project menu items and no Project window. `INCLUDE` of the bundled modules still works.
 - Large fractals and simulations generally run slower than on the desktop.
 - Media such as `SOUNDLOAD` and `IMGLOAD` can be loaded from paths relative to the Web page, subject to normal browser CORS rules.
 
@@ -107,7 +108,7 @@ The browser runs inside a sandbox, so some desktop features are unavailable:
 
 #### 🔀 ELSEIF
 - **`ELSEIF condition THEN`:** Any number of `ELSEIF` branches can come between a block `IF … THEN` and its `ELSE`. Only the first branch whose condition is true runs, and a condition is only evaluated when every one above it was false. `ELSEIF` is one word: `ELSE` followed by `IF` on the same line is still an `ELSE`.
-- **Checked Early:** `ELSEIF` without an `IF`, after the `ELSE` of its `IF`, or inside a one-line `IF … THEN` stops the program from compiling. `elseif` is now a keyword, so it can no longer be a variable name.
+- **Checked Early:** `ELSEIF` without an `IF`, after the `ELSE` of its `IF`, or inside a one-line `IF … THEN` stops the program from compiling.
 
 #### 📁 Projects
 - **A Folder Is a Project:** A folder with a `project.json` in it holds a main program and the modules, pictures, sounds and data files it needs. Open it with *File/Open Project…*, *File/Recent Projects*, by dropping the folder on the window, or from the command line (`basic256 MyGame`, `basic256 -s MyGame/project.json`). Run always runs the main program, whichever file is in front; *Run/Run Current File* (Ctrl+Shift+F5) tries a module on its own.
@@ -123,6 +124,9 @@ The browser runs inside a sandbox, so some desktop features are unavailable:
 - **Still GIFs:** `IMGSAVE "picture.gif"` or `IMGSAVE file, IMAGETYPE_GIF` saves the graphics window as a GIF.
 - **New Errors:** 146 for a picture format the installation cannot read, and 151–159 for GIF recording mistakes, all catchable with `TRY`/`CATCH`. GIFs are written with [msf_gif](https://github.com/notnullnotvoid/msf_gif) by Miles Fogle.
 - **Examples:** `TestSuite/gif` has test GIFs and demonstration programs for playing and for recording.
+
+#### 🔤 New Reserved Words
+- **No Longer Variable Names:** `elseif`, `as`, `type_record`, `endtype` (END TYPE written as one word), `gifbegin`, `gifframe`, `gifend`, `gifrecording`, `imagetype_gif`, `spriteplay`, `spritestop`, `spriteframe`, `spriteframes`, `spriteplaying` and `spritespeed` are now keywords. A program from an older version that uses one of them as a variable name stops with a compile error until the variable is renamed. `type` on its own is still free.
 
 #### ⚡ Faster Calls
 - **Functions & Subroutines:** Calling your own functions and subroutines is faster, up to four times as fast in a long program: a call no longer costs more the more names the program uses, and the memory for its variables is recycled.
@@ -308,8 +312,8 @@ Get the latest builds from the **[Releases](https://github.com/uglymike17/basic2
 | Platform | Status | Notes |
 |---|:---:|---|
 | Windows | ✅ | ZIP and installer builds available. SmartScreen will initially block the installer as it comes from an unknown source — "More info" → "Run anyway" fixes this. |
-| Linux x86 | ✅ | Tarball, AppImage and `.deb` packages. BASIC256 2.1.1 is in Debian 14 "Forky" main and in Debian Unstable "sid" main. |
-| Raspberry Pi | ✅ | Tarball and AppImage builds. BASIC256 2.1.1 is in Raspbian Testing main. |
+| Linux x86 | ✅ | Tarball and AppImage builds. A much smaller `.deb` comes from Debian itself: BASIC256 2.3.2 is in Debian 14 "Forky" (testing) main and in Debian Unstable "sid" main. |
+| Raspberry Pi | ✅ | Tarball and AppImage builds. BASIC256 2.3.2 is in Raspbian Testing main. |
 | macOS Apple Silicon | ⚠️ | Requires macOS 15 (Sequoia) or newer. |
 | macOS Intel | ⚠️ | Requires macOS 15 (Sequoia) or newer. Separate x86_64 build. |
 | WebAssembly | 🧪 | Usable, with the browser limitations described above. |
