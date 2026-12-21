@@ -81,6 +81,24 @@
     "atan( выражение )"
    ]
   },
+  "begin case": {
+   "summary": "Начинает блок условий CASE, который завершает END CASE: выполняется только первый CASE, условие которого истинно.",
+   "formats": [
+    "begin case"
+   ]
+  },
+  "black": {
+   "summary": "Чёрный: ARGB 255, 0, 0, 0.",
+   "formats": [
+    "black"
+   ]
+  },
+  "blue": {
+   "summary": "Синий: ARGB 255, 0, 0, 255.",
+   "formats": [
+    "blue"
+   ]
+  },
   "call": {
    "summary": "",
    "formats": [
@@ -96,6 +114,12 @@
     "(tab)case boolean_expression",
     "(tab)else",
     "end case"
+   ]
+  },
+  "catch": {
+   "summary": "Часть TRY: операторы после него выполняются, если в блоке TRY произошла ошибка.",
+   "formats": [
+    "catch"
    ]
   },
   "ceil": {
@@ -130,6 +154,12 @@
    "summary": "",
    "formats": [
     "circle x, y, r"
+   ]
+  },
+  "clear": {
+   "summary": "Прозрачный: ARGB 0, 0, 0, 0.",
+   "formats": [
+    "clear"
    ]
   },
   "clg": {
@@ -240,6 +270,60 @@
    "formats": [
     "currentdir",
     "currentdir( )"
+   ]
+  },
+  "cyan": {
+   "summary": "Голубой: ARGB 255, 0, 255, 255.",
+   "formats": [
+    "cyan"
+   ]
+  },
+  "darkblue": {
+   "summary": "Тёмно-синий: ARGB 255, 0, 0, 128.",
+   "formats": [
+    "darkblue"
+   ]
+  },
+  "darkcyan": {
+   "summary": "Тёмно-голубой: ARGB 255, 0, 128, 128.",
+   "formats": [
+    "darkcyan"
+   ]
+  },
+  "darkgray": {
+   "summary": "Тёмно-серый: ARGB 255, 128, 128, 128.",
+   "formats": [
+    "darkgray"
+   ]
+  },
+  "darkgreen": {
+   "summary": "Тёмно-зелёный: ARGB 255, 0, 128, 0.",
+   "formats": [
+    "darkgreen"
+   ]
+  },
+  "darkorange": {
+   "summary": "Тёмно-оранжевый: ARGB 255, 176, 61, 0.",
+   "formats": [
+    "darkorange"
+   ]
+  },
+  "darkpurple": {
+   "summary": "Тёмно-пурпурный: ARGB 255, 128, 0, 128.",
+   "formats": [
+    "darkpurple"
+   ]
+  },
+  "darkred": {
+   "summary": "Тёмно-красный: ARGB 255, 128, 0, 0.",
+   "formats": [
+    "darkred"
+   ]
+  },
+  "darkyellow": {
+   "summary": "Тёмно-жёлтый: ARGB 255, 128, 128, 0.",
+   "formats": [
+    "darkyellow"
    ]
   },
   "day": {
@@ -363,6 +447,12 @@
     "ellipse ( x_position, y_position, width, height )"
    ]
   },
+  "else": {
+   "summary": "Часть IF и BEGIN CASE: операторы, которые выполняются, если ни одно условие выше не было истинным.",
+   "formats": [
+    "else"
+   ]
+  },
   "elseif": {
    "summary": "Часть многострочного оператора If: ещё одно условие, которое проверяется, если условия выше были ложны.",
    "formats": [
@@ -373,6 +463,726 @@
    "summary": "",
    "formats": [
     "end"
+   ]
+  },
+  "end case": {
+   "summary": "Завершает блок, начатый оператором BEGIN CASE.",
+   "formats": [
+    "end case"
+   ]
+  },
+  "end function": {
+   "summary": "Завершает блок, начатый оператором FUNCTION.",
+   "formats": [
+    "end function"
+   ]
+  },
+  "end if": {
+   "summary": "Завершает блок, начатый оператором IF.",
+   "formats": [
+    "end if"
+   ]
+  },
+  "end subroutine": {
+   "summary": "Завершает блок, начатый оператором SUBROUTINE.",
+   "formats": [
+    "end subroutine"
+   ]
+  },
+  "end try": {
+   "summary": "Завершает блок, начатый оператором TRY.",
+   "formats": [
+    "end try"
+   ]
+  },
+  "end type": {
+   "summary": "Завершает блок, начатый оператором TYPE.",
+   "formats": [
+    "end type"
+   ]
+  },
+  "end while": {
+   "summary": "Завершает блок, начатый оператором WHILE.",
+   "formats": [
+    "end while"
+   ]
+  },
+  "eof": {
+   "summary": "Возвращает true, когда чтение дошло до конца открытого файла (файл 0, если номер не указан).",
+   "formats": [
+    "eof"
+   ]
+  },
+  "error_argumentcount": {
+   "summary": "Ошибка -5: Number of arguments passed does not match FUNCTION/SUBROUTINE definition.",
+   "formats": [
+    "error_argumentcount"
+   ]
+  },
+  "error_arrayelement": {
+   "summary": "Ошибка 106: Element of array … has not been assigned a value.",
+   "formats": [
+    "error_arrayelement"
+   ]
+  },
+  "error_arrayeven": {
+   "summary": "Ошибка 12: Array data must be one dimensional with an even number of elements or two dimemsional with two elements in each row.",
+   "formats": [
+    "error_arrayeven"
+   ]
+  },
+  "error_arrayexpr": {
+   "summary": "Ошибка 120: Array Expression Expected.",
+   "formats": [
+    "error_arrayexpr"
+   ]
+  },
+  "error_arrayindex": {
+   "summary": "Ошибка 15: Array … index out of bounds.",
+   "formats": [
+    "error_arrayindex"
+   ]
+  },
+  "error_arrayindexmissing": {
+   "summary": "Ошибка 62: Array variable … has no value without an index.",
+   "formats": [
+    "error_arrayindexmissing"
+   ]
+  },
+  "error_arraylength2d": {
+   "summary": "Ошибка 83: Can not get a single length of a two dimensional array.",
+   "formats": [
+    "error_arraylength2d"
+   ]
+  },
+  "error_arraynitems": {
+   "summary": "Ошибка 14: Array … rows must have the same number of items.",
+   "formats": [
+    "error_arraynitems"
+   ]
+  },
+  "error_arraysizelarge": {
+   "summary": "Ошибка 10: Array … dimension too large.",
+   "formats": [
+    "error_arraysizelarge"
+   ]
+  },
+  "error_arraysizesmall": {
+   "summary": "Ошибка 11: Array … dimension too small.",
+   "formats": [
+    "error_arraysizesmall"
+   ]
+  },
+  "error_asinacosrange": {
+   "summary": "Ошибка 117: Unable to calculate the arc-sine or arc-cosine of a value outside the interval [-1.0, +1.0].",
+   "formats": [
+    "error_asinacosrange"
+   ]
+  },
+  "error_booleanconv": {
+   "summary": "Ошибка 119: Unable to convert to a Boolean.",
+   "formats": [
+    "error_booleanconv"
+   ]
+  },
+  "error_dbcolno": {
+   "summary": "Ошибка 33: Column number out of range or column name not in data set.",
+   "formats": [
+    "error_dbcolno"
+   ]
+  },
+  "error_dbconnnumber": {
+   "summary": "Ошибка 56: Invalid Database Connection Number.",
+   "formats": [
+    "error_dbconnnumber"
+   ]
+  },
+  "error_dbnotopen": {
+   "summary": "Ошибка 32: Database must be opened first.",
+   "formats": [
+    "error_dbnotopen"
+   ]
+  },
+  "error_dbnotset": {
+   "summary": "Ошибка 34: Record set must be opened first.",
+   "formats": [
+    "error_dbnotset"
+   ]
+  },
+  "error_dbnotsetrow": {
+   "summary": "Ошибка 59: You must advance the data set using DBROW before you can read data from it.",
+   "formats": [
+    "error_dbnotsetrow"
+   ]
+  },
+  "error_dbopen": {
+   "summary": "Ошибка 30: Unable to open SQLITE database.",
+   "formats": [
+    "error_dbopen"
+   ]
+  },
+  "error_dbquery": {
+   "summary": "Ошибка 31: Database query error (message follows).",
+   "formats": [
+    "error_dbquery"
+   ]
+  },
+  "error_dbsetnumber": {
+   "summary": "Ошибка 58: Invalid data set number.",
+   "formats": [
+    "error_dbsetnumber"
+   ]
+  },
+  "error_divzero": {
+   "summary": "Ошибка 50: Division by zero.",
+   "formats": [
+    "error_divzero"
+   ]
+  },
+  "error_download": {
+   "summary": "Ошибка 93: Error downloading file.",
+   "formats": [
+    "error_download"
+   ]
+  },
+  "error_envelopemax": {
+   "summary": "Ошибка 97: It was exceeded the maximum length of an envelope, which is 20 seconds.",
+   "formats": [
+    "error_envelopemax"
+   ]
+  },
+  "error_envelopeodd": {
+   "summary": "Ошибка 96: Envelope data must contain at least 4 elements and an even number of elements.",
+   "formats": [
+    "error_envelopeodd"
+   ]
+  },
+  "error_expectedarray": {
+   "summary": "Ошибка 84: Expected array.",
+   "formats": [
+    "error_expectedarray"
+   ]
+  },
+  "error_expectedsound": {
+   "summary": "Ошибка 94: Expected sound.",
+   "formats": [
+    "error_expectedsound"
+   ]
+  },
+  "error_filenotopen": {
+   "summary": "Ошибка 7: File not open.",
+   "formats": [
+    "error_filenotopen"
+   ]
+  },
+  "error_filenumber": {
+   "summary": "Ошибка 5: Invalid File Number.",
+   "formats": [
+    "error_filenumber"
+   ]
+  },
+  "error_fileopen": {
+   "summary": "Ошибка 6: Unable to open file.",
+   "formats": [
+    "error_fileopen"
+   ]
+  },
+  "error_fileoperation": {
+   "summary": "Ошибка 78: Can not perform that operation on a Serial Port.",
+   "formats": [
+    "error_fileoperation"
+   ]
+  },
+  "error_filereset": {
+   "summary": "Ошибка 9: Unable to reset file.",
+   "formats": [
+    "error_filereset"
+   ]
+  },
+  "error_filewrite": {
+   "summary": "Ошибка 8: Unable to write to file.",
+   "formats": [
+    "error_filewrite"
+   ]
+  },
+  "error_folder": {
+   "summary": "Ошибка 28: Invalid directory name.",
+   "formats": [
+    "error_folder"
+   ]
+  },
+  "error_freedb": {
+   "summary": "Ошибка 55: There are no free database connections to allocate.",
+   "formats": [
+    "error_freedb"
+   ]
+  },
+  "error_freedbset": {
+   "summary": "Ошибка 57: There are no free data sets to allocate for that database connection.",
+   "formats": [
+    "error_freedbset"
+   ]
+  },
+  "error_freefile": {
+   "summary": "Ошибка 53: There are no free file numbers to allocate.",
+   "formats": [
+    "error_freefile"
+   ]
+  },
+  "error_freenet": {
+   "summary": "Ошибка 54: There are no free network connections to allocate.",
+   "formats": [
+    "error_freenet"
+   ]
+  },
+  "error_harmoniclist": {
+   "summary": "Ошибка 99: Harmonics list must be one dimensional array with an even number of elements or two dimemsional array with two elements in each row.",
+   "formats": [
+    "error_harmoniclist"
+   ]
+  },
+  "error_harmonicnumber": {
+   "summary": "Ошибка 98: Harmonic number must be an integer greater than zero.",
+   "formats": [
+    "error_harmonicnumber"
+   ]
+  },
+  "error_imagefile": {
+   "summary": "Ошибка 24: Unable to load image file.",
+   "formats": [
+    "error_imagefile"
+   ]
+  },
+  "error_imageresource": {
+   "summary": "Ошибка 87: Specified image resource not found.",
+   "formats": [
+    "error_imageresource"
+   ]
+  },
+  "error_imagesavetype": {
+   "summary": "Ошибка 47: Invalid image save type.",
+   "formats": [
+    "error_imagesavetype"
+   ]
+  },
+  "error_imagescale": {
+   "summary": "Ошибка 63: Image scale must be greater than or equal to zero.",
+   "formats": [
+    "error_imagescale"
+   ]
+  },
+  "error_infinity": {
+   "summary": "Ошибка 29: Operation returned infinity.",
+   "formats": [
+    "error_infinity"
+   ]
+  },
+  "error_integerrange": {
+   "summary": "Ошибка 81: Number exceeds integer range (minimum to maximum).",
+   "formats": [
+    "error_integerrange"
+   ]
+  },
+  "error_invalidkeyname": {
+   "summary": "Ошибка 110: Invalid key name.",
+   "formats": [
+    "error_invalidkeyname"
+   ]
+  },
+  "error_invalidprogname": {
+   "summary": "Ошибка 109: Invalid program name.",
+   "formats": [
+    "error_invalidprogname"
+   ]
+  },
+  "error_invalidresource": {
+   "summary": "Ошибка 89: Specified resource not found.",
+   "formats": [
+    "error_invalidresource"
+   ]
+  },
+  "error_logrange": {
+   "summary": "Ошибка 68: Unable to calculate the logarithm of a number less than or equal to 0.",
+   "formats": [
+    "error_logrange"
+   ]
+  },
+  "error_longrange": {
+   "summary": "Ошибка 80: Number exceeds long integer range (minimum to maximum).",
+   "formats": [
+    "error_longrange"
+   ]
+  },
+  "error_maxrecurse": {
+   "summary": "Ошибка -6: Maximum levels of recursion exceeded.",
+   "formats": [
+    "error_maxrecurse"
+   ]
+  },
+  "error_netaccept": {
+   "summary": "Ошибка 44: Unable to accept network connection.",
+   "formats": [
+    "error_netaccept"
+   ]
+  },
+  "error_netbind": {
+   "summary": "Ошибка 43: Unable to bind network socket.",
+   "formats": [
+    "error_netbind"
+   ]
+  },
+  "error_netconn": {
+   "summary": "Ошибка 38: Unable to connect to network host.",
+   "formats": [
+    "error_netconn"
+   ]
+  },
+  "error_nethost": {
+   "summary": "Ошибка 37: Error finding network host.",
+   "formats": [
+    "error_nethost"
+   ]
+  },
+  "error_netnone": {
+   "summary": "Ошибка 40: Network connection has not been opened.",
+   "formats": [
+    "error_netnone"
+   ]
+  },
+  "error_netread": {
+   "summary": "Ошибка 39: Unable to read from network connection.",
+   "formats": [
+    "error_netread"
+   ]
+  },
+  "error_netsock": {
+   "summary": "Ошибка 36: Error opening network socket.",
+   "formats": [
+    "error_netsock"
+   ]
+  },
+  "error_netsocknumber": {
+   "summary": "Ошибка 45: Invalid Socket Number.",
+   "formats": [
+    "error_netsocknumber"
+   ]
+  },
+  "error_netsockopt": {
+   "summary": "Ошибка 42: Unable to set network socket options.",
+   "formats": [
+    "error_netsockopt"
+   ]
+  },
+  "error_netwrite": {
+   "summary": "Ошибка 41: Unable to write to network connection.",
+   "formats": [
+    "error_netwrite"
+   ]
+  },
+  "error_nextnofor": {
+   "summary": "Ошибка 115: Next without FOR.",
+   "formats": [
+    "error_nextnofor"
+   ]
+  },
+  "error_none": {
+   "summary": "Нет ошибки: Lasterror возвращает 0, пока ошибок не было.",
+   "formats": [
+    "error_none"
+   ]
+  },
+  "error_nosuchfunction": {
+   "summary": "Ошибка -13: No such FUNCTION ….",
+   "formats": [
+    "error_nosuchfunction"
+   ]
+  },
+  "error_nosuchlabel": {
+   "summary": "Ошибка -1: No such label ….",
+   "formats": [
+    "error_nosuchlabel"
+   ]
+  },
+  "error_nosuchsubroutine": {
+   "summary": "Ошибка -12: No such SUBROUTINE ….",
+   "formats": [
+    "error_nosuchsubroutine"
+   ]
+  },
+  "error_notarray": {
+   "summary": "Ошибка -3: Variable … is not an array.",
+   "formats": [
+    "error_notarray"
+   ]
+  },
+  "error_notimplemented": {
+   "summary": "Ошибка 65535: Feature not implemented in this environment.",
+   "formats": [
+    "error_notimplemented"
+   ]
+  },
+  "error_numberconv": {
+   "summary": "Ошибка 35: Unable to convert to number.",
+   "formats": [
+    "error_numberconv"
+   ]
+  },
+  "error_numberexpr": {
+   "summary": "Ошибка 121: Numeric Expression Expected.",
+   "formats": [
+    "error_numberexpr"
+   ]
+  },
+  "error_onedimensional": {
+   "summary": "Ошибка 103: Expects one dimensional array or one dimensional list of elements.",
+   "formats": [
+    "error_onedimensional"
+   ]
+  },
+  "error_onerrorsub": {
+   "summary": "Ошибка -14: SUBROUTINE … expects arguments and therefore can not be used by ONERROR statement.",
+   "formats": [
+    "error_onerrorsub"
+   ]
+  },
+  "error_penwidth": {
+   "summary": "Ошибка 60: Drawing pen width must be a non-negative number.",
+   "formats": [
+    "error_penwidth"
+   ]
+  },
+  "error_permission": {
+   "summary": "Ошибка 46: You do not have permission to use this statement/function.",
+   "formats": [
+    "error_permission"
+   ]
+  },
+  "error_polypoints": {
+   "summary": "Ошибка 23: Not enough points in array for poly()/stamp().",
+   "formats": [
+    "error_polypoints"
+   ]
+  },
+  "error_printernotoff": {
+   "summary": "Ошибка 72: Printing is already on.",
+   "formats": [
+    "error_printernotoff"
+   ]
+  },
+  "error_printernoton": {
+   "summary": "Ошибка 71: Printer is not on.",
+   "formats": [
+    "error_printernoton"
+   ]
+  },
+  "error_printeropen": {
+   "summary": "Ошибка 73: Unable to open printer.",
+   "formats": [
+    "error_printeropen"
+   ]
+  },
+  "error_radix": {
+   "summary": "Ошибка 67: Radix conversion base muse be between 2 and 36.",
+   "formats": [
+    "error_radix"
+   ]
+  },
+  "error_radixstring": {
+   "summary": "Ошибка 66: Unable to convert radix string back to a decimal number.",
+   "formats": [
+    "error_radixstring"
+   ]
+  },
+  "error_refnotassigned": {
+   "summary": "Ошибка 113: Variable … refers to an unassigned variable.",
+   "formats": [
+    "error_refnotassigned"
+   ]
+  },
+  "error_rgb": {
+   "summary": "Ошибка 20: RGB Color values must be in the range of 0 to 255.",
+   "formats": [
+    "error_rgb"
+   ]
+  },
+  "error_serialparameter": {
+   "summary": "Ошибка 79: Invalid serial port parameter.",
+   "formats": [
+    "error_serialparameter"
+   ]
+  },
+  "error_settingmaxkeys": {
+   "summary": "Ошибка 112: The maximum number of keys for this program has been exceeded.",
+   "formats": [
+    "error_settingmaxkeys"
+   ]
+  },
+  "error_settingmaxlen": {
+   "summary": "Ошибка 111: Setting string exceeds maximum length of 16,383 characters.",
+   "formats": [
+    "error_settingmaxlen"
+   ]
+  },
+  "error_settingsgetaccess": {
+   "summary": "Ошибка 107: The program does not have permission to read settings from other program. Check access level from 'Preferences' panel.",
+   "formats": [
+    "error_settingsgetaccess"
+   ]
+  },
+  "error_settingssetaccess": {
+   "summary": "Ошибка 108: The program does not have permission to write settings for other program. Check access level from 'Preferences' panel.",
+   "formats": [
+    "error_settingssetaccess"
+   ]
+  },
+  "error_slicesize": {
+   "summary": "Ошибка 82: Invalid Slice dimensions.",
+   "formats": [
+    "error_slicesize"
+   ]
+  },
+  "error_sounderror": {
+   "summary": "Ошибка 102: используется только как предупреждение.",
+   "formats": [
+    "error_sounderror"
+   ]
+  },
+  "error_soundfile": {
+   "summary": "Ошибка 90: Unable to load sound file.",
+   "formats": [
+    "error_soundfile"
+   ]
+  },
+  "error_soundfileformat": {
+   "summary": "Ошибка 101: используется только как предупреждение.",
+   "formats": [
+    "error_soundfileformat"
+   ]
+  },
+  "error_soundlength": {
+   "summary": "Ошибка 92: используется только как предупреждение.",
+   "formats": [
+    "error_soundlength"
+   ]
+  },
+  "error_soundnotseekable": {
+   "summary": "Ошибка 91: используется только как предупреждение.",
+   "formats": [
+    "error_soundnotseekable"
+   ]
+  },
+  "error_soundresource": {
+   "summary": "Ошибка 88: Specified sound resource not found.",
+   "formats": [
+    "error_soundresource"
+   ]
+  },
+  "error_spritena": {
+   "summary": "Ошибка 26: Sprite has not been assigned.",
+   "formats": [
+    "error_spritena"
+   ]
+  },
+  "error_spritenumber": {
+   "summary": "Ошибка 25: Sprite number out of range.",
+   "formats": [
+    "error_spritenumber"
+   ]
+  },
+  "error_spriteslice": {
+   "summary": "Ошибка 27: Unable to slice image.",
+   "formats": [
+    "error_spriteslice"
+   ]
+  },
+  "error_sqrrange": {
+   "summary": "Ошибка 116: Unable to calculate the root of a negative number.",
+   "formats": [
+    "error_sqrrange"
+   ]
+  },
+  "error_stackunderflow": {
+   "summary": "Ошибка -7: Stack Underflow Error.",
+   "formats": [
+    "error_stackunderflow"
+   ]
+  },
+  "error_string2note": {
+   "summary": "Ошибка 105: Unable to convert string to musical note.",
+   "formats": [
+    "error_string2note"
+   ]
+  },
+  "error_stringconv": {
+   "summary": "Ошибка 118: Unable to convert to a string.",
+   "formats": [
+    "error_stringconv"
+   ]
+  },
+  "error_stringexpr": {
+   "summary": "Ошибка 122: String Expression Expected.",
+   "formats": [
+    "error_stringexpr"
+   ]
+  },
+  "error_stringmaxlen": {
+   "summary": "Ошибка 69: String exceeds maximum length of 16,777,216 characters.",
+   "formats": [
+    "error_stringmaxlen"
+   ]
+  },
+  "error_strstart": {
+   "summary": "Ошибка 17: Starting position less than zero.",
+   "formats": [
+    "error_strstart"
+   ]
+  },
+  "error_toomanysounds": {
+   "summary": "Ошибка 95: Too many sound instances.",
+   "formats": [
+    "error_toomanysounds"
+   ]
+  },
+  "error_unexpectedreturn": {
+   "summary": "Ошибка 114: Unexpected RETURN.",
+   "formats": [
+    "error_unexpectedreturn"
+   ]
+  },
+  "error_unserializeformat": {
+   "summary": "Ошибка -11: Unable to UnSerialize string.",
+   "formats": [
+    "error_unserializeformat"
+   ]
+  },
+  "error_varcircular": {
+   "summary": "Ошибка 86: Circular reference in variable ….",
+   "formats": [
+    "error_varcircular"
+   ]
+  },
+  "error_varnotassigned": {
+   "summary": "Ошибка 13: Variable … has not been assigned a value.",
+   "formats": [
+    "error_varnotassigned"
+   ]
+  },
+  "error_varnull": {
+   "summary": "Ошибка 85: Variable … refers to a non-existent variable.",
+   "formats": [
+    "error_varnull"
+   ]
+  },
+  "error_waveformlogical": {
+   "summary": "Ошибка 104: Creating custom waveform using logical coordinates it request at least 3 elements.",
+   "formats": [
+    "error_waveformlogical"
+   ]
+  },
+  "error_wavobsolete": {
+   "summary": "Ошибка 100: используется только как предупреждение.",
+   "formats": [
+    "error_wavobsolete"
    ]
   },
   "exists": {
@@ -416,6 +1226,12 @@
    "summary": "Splits up string_expression into substrings wherever the regular expression regular_expression occurs.",
    "formats": [
     "variable = explodex ( string_expression , regular_expression )"
+   ]
+  },
+  "false": {
+   "summary": "Ложь: значение 0.",
+   "formats": [
+    "false"
    ]
   },
   "fastgraphics": {
@@ -667,6 +1483,18 @@
     "graphwidth()"
    ]
   },
+  "gray": {
+   "summary": "Серый: ARGB 255, 164, 164, 164.",
+   "formats": [
+    "gray"
+   ]
+  },
+  "green": {
+   "summary": "Зелёный: ARGB 255, 0, 255, 0.",
+   "formats": [
+    "green"
+   ]
+  },
   "hour": {
    "summary": "",
    "formats": [
@@ -794,6 +1622,30 @@
     "imagetransformed image, x1, y1, x2, y2, x3, y3, x4, y4, opacity"
    ]
   },
+  "imagetype_bmp": {
+   "summary": "Тип изображения BMP, значение \"BMP\", для Imgsave.",
+   "formats": [
+    "imagetype_bmp"
+   ]
+  },
+  "imagetype_gif": {
+   "summary": "Тип изображения GIF, значение \"GIF\", для Imgsave.",
+   "formats": [
+    "imagetype_gif"
+   ]
+  },
+  "imagetype_jpg": {
+   "summary": "Тип изображения JPG, значение \"JPG\", для Imgsave.",
+   "formats": [
+    "imagetype_jpg"
+   ]
+  },
+  "imagetype_png": {
+   "summary": "Тип изображения PNG, значение \"PNG\", для Imgsave.",
+   "formats": [
+    "imagetype_png"
+   ]
+  },
   "imagewidth": {
    "summary": "Returns the width of an image in memory.",
    "formats": [
@@ -829,6 +1681,12 @@
     "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } )",
     "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , delimiter_expression )",
     "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , row_delimiter_expression, column_delimiter_expression )"
+   ]
+  },
+  "in": {
+   "summary": "Часть FOR EACH: список, массив или map, по элементам которого проходит цикл.",
+   "formats": [
+    "in"
    ]
   },
   "input": {
@@ -1041,6 +1899,36 @@
     "mouseb()"
    ]
   },
+  "mousebutton_center": {
+   "summary": "Средняя кнопка: Mouseb и Clickb возвращают 4.",
+   "formats": [
+    "mousebutton_center"
+   ]
+  },
+  "mousebutton_doubleclick": {
+   "summary": "Двойной щелчок: Clickb прибавляет 32 к кнопке.",
+   "formats": [
+    "mousebutton_doubleclick"
+   ]
+  },
+  "mousebutton_left": {
+   "summary": "Левая кнопка: Mouseb и Clickb возвращают 1.",
+   "formats": [
+    "mousebutton_left"
+   ]
+  },
+  "mousebutton_none": {
+   "summary": "Нет кнопки: Mouseb и Clickb возвращают 0.",
+   "formats": [
+    "mousebutton_none"
+   ]
+  },
+  "mousebutton_right": {
+   "summary": "Правая кнопка: Mouseb и Clickb возвращают 2.",
+   "formats": [
+    "mousebutton_right"
+   ]
+  },
   "mousex": {
    "summary": "",
    "formats": [
@@ -1123,6 +2011,12 @@
     "netwrite( номер_сокета, строка )"
    ]
   },
+  "next": {
+   "summary": "Завершает блок, начатый оператором FOR или FOR EACH.",
+   "formats": [
+    "next"
+   ]
+  },
   "noise": {
    "summary": "Returns a smooth, repeatable value between -1 and 1 taken from an OpenSimplex noise field.",
    "formats": [
@@ -1168,11 +2062,41 @@
     "openserial open_file_number, port_name, baud_rate, data_bits, stop_bits, parity, flow_control"
    ]
   },
+  "orange": {
+   "summary": "Оранжевый: ARGB 255, 255, 102, 0.",
+   "formats": [
+    "orange"
+   ]
+  },
   "ostype": {
    "summary": "",
    "formats": [
     "ostype()",
     "Will display something like"
+   ]
+  },
+  "ostype_android": {
+   "summary": "Android: Ostype возвращает 3.",
+   "formats": [
+    "ostype_android"
+   ]
+  },
+  "ostype_linux": {
+   "summary": "Linux: Ostype возвращает 1.",
+   "formats": [
+    "ostype_linux"
+   ]
+  },
+  "ostype_macintosh": {
+   "summary": "macOS: Ostype возвращает 2.",
+   "formats": [
+    "ostype_macintosh"
+   ]
+  },
+  "ostype_windows": {
+   "summary": "Windows: Ostype возвращает 0.",
+   "formats": [
+    "ostype_windows"
    ]
   },
   "outputtoolbarvisible": {
@@ -1201,6 +2125,12 @@
    "formats": [
     "penwidth width",
     "penwidth( width )"
+   ]
+  },
+  "pi": {
+   "summary": "Число пи, 3.141592653589793.",
+   "formats": [
+    "pi"
    ]
   },
   "pie": {
@@ -1284,6 +2214,12 @@
     "prompt ( prompt , default_expr)"
    ]
   },
+  "purple": {
+   "summary": "Пурпурный: ARGB 255, 255, 0, 255.",
+   "formats": [
+    "purple"
+   ]
+  },
   "putslice": {
    "summary": "",
    "formats": [
@@ -1333,6 +2269,12 @@
    "formats": [
     "rect x, y, ширина, высота",
     "rect( x, y, ширина, высота )"
+   ]
+  },
+  "red": {
+   "summary": "Красный: ARGB 255, 255, 0, 0.",
+   "formats": [
+    "red"
    ]
   },
   "redim": {
@@ -1499,6 +2441,24 @@
     "size",
     "size()",
     "size( номер_файла )"
+   ]
+  },
+  "slice_all": {
+   "summary": "Значение 0 для Getslice: оба графических слоя, как они выглядят на экране (по умолчанию).",
+   "formats": [
+    "slice_all"
+   ]
+  },
+  "slice_paint": {
+   "summary": "Значение 1 для Getslice: только то, что нарисовала программа, без спрайтов.",
+   "formats": [
+    "slice_paint"
+   ]
+  },
+  "slice_sprite": {
+   "summary": "Значение 2 для Getslice: только спрайты.",
+   "formats": [
+    "slice_sprite"
    ]
   },
   "sort": {
@@ -1852,6 +2812,12 @@
     "stamp x, y, масштаб, угол, { x1, y1, x2, y2, x3, y3 … }"
    ]
   },
+  "step": {
+   "summary": "Часть FOR: на сколько меняется переменная цикла на каждом шаге, 1, если не указано.",
+   "formats": [
+    "step"
+   ]
+  },
   "string": {
    "summary": "",
    "formats": [
@@ -1954,11 +2920,23 @@
     "textwidth ( string_expression )"
    ]
   },
+  "then": {
+   "summary": "Часть IF и ELSEIF: ставится после условия.",
+   "formats": [
+    "then"
+   ]
+  },
   "throwerror": {
    "summary": "Cause a runtime error to occur, with the number given.",
    "formats": [
     "throwerror int_expr",
     "throwerror ( int_expr )"
+   ]
+  },
+  "to": {
+   "summary": "Часть FOR: значение, до которого считает переменная цикла.",
+   "formats": [
+    "to"
    ]
   },
   "tobinary": {
@@ -1989,6 +2967,12 @@
     "return string_expression"
    ]
   },
+  "true": {
+   "summary": "Истина: значение 1.",
+   "formats": [
+    "true"
+   ]
+  },
   "try": {
    "summary": "Execute the statement(s) inside the try.",
    "formats": [
@@ -2003,6 +2987,54 @@
     "type ИмяТипа",
     "    имя_поля, имя_поля ...",
     "end type"
+   ]
+  },
+  "type_array": {
+   "summary": "Переменная-массив: TypeOf возвращает 4.",
+   "formats": [
+    "type_array"
+   ]
+  },
+  "type_float": {
+   "summary": "Дробное число: TypeOf возвращает 2.",
+   "formats": [
+    "type_float"
+   ]
+  },
+  "type_int": {
+   "summary": "Целое число: TypeOf возвращает 1.",
+   "formats": [
+    "type_int"
+   ]
+  },
+  "type_map": {
+   "summary": "Map: TypeOf возвращает 6.",
+   "formats": [
+    "type_map"
+   ]
+  },
+  "type_record": {
+   "summary": "Запись: TypeOf возвращает 7.",
+   "formats": [
+    "type_record"
+   ]
+  },
+  "type_ref": {
+   "summary": "Ссылка на переменную: TypeOf возвращает 5.",
+   "formats": [
+    "type_ref"
+   ]
+  },
+  "type_string": {
+   "summary": "Строка: TypeOf возвращает 3.",
+   "formats": [
+    "type_string"
+   ]
+  },
+  "type_unassigned": {
+   "summary": "Неприсвоенная переменная: TypeOf возвращает 0.",
+   "formats": [
+    "type_unassigned"
    ]
   },
   "typeof": {
@@ -2040,6 +3072,12 @@
     "variable = unserialize ( string_expression )"
    ]
   },
+  "until": {
+   "summary": "Завершает блок, начатый оператором DO: цикл повторяется, пока условие не станет истинным.",
+   "formats": [
+    "until"
+   ]
+  },
   "upper": {
    "summary": "",
    "formats": [
@@ -2065,6 +3103,96 @@
    "formats": [
     "volume уровень",
     "volume( уровень )"
+   ]
+  },
+  "warning_arrayelement": {
+   "summary": "Предупреждение 65642: Element of array … has not been assigned a value.",
+   "formats": [
+    "warning_arrayelement"
+   ]
+  },
+  "warning_booleanconv": {
+   "summary": "Предупреждение 65655: Unable to convert to a Boolean, false used.",
+   "formats": [
+    "warning_booleanconv"
+   ]
+  },
+  "warning_integerrange": {
+   "summary": "Предупреждение 65617: Number exceeds integer range (minimum to maximum), zero used.",
+   "formats": [
+    "warning_integerrange"
+   ]
+  },
+  "warning_longrange": {
+   "summary": "Предупреждение 65616: Number exceeds long integer range (minimum to maximum), zero used.",
+   "formats": [
+    "warning_longrange"
+   ]
+  },
+  "warning_numberconv": {
+   "summary": "Предупреждение 65571: Unable to convert string to number, zero used.",
+   "formats": [
+    "warning_numberconv"
+   ]
+  },
+  "warning_refnotassigned": {
+   "summary": "Предупреждение 65649: Variable … refers to an unassigned variable.",
+   "formats": [
+    "warning_refnotassigned"
+   ]
+  },
+  "warning_sounderror": {
+   "summary": "Предупреждение 65638: Unable to play the sound.",
+   "formats": [
+    "warning_sounderror"
+   ]
+  },
+  "warning_soundfileformat": {
+   "summary": "Предупреждение 65637: Unable to play the selected file.",
+   "formats": [
+    "warning_soundfileformat"
+   ]
+  },
+  "warning_soundlength": {
+   "summary": "Предупреждение 65628: Duration is not available for media file.",
+   "formats": [
+    "warning_soundlength"
+   ]
+  },
+  "warning_soundnotseekable": {
+   "summary": "Предупреждение 65627: Media file is not seekable.",
+   "formats": [
+    "warning_soundnotseekable"
+   ]
+  },
+  "warning_start": {
+   "summary": "65536, первый номер предупреждения: номер предупреждения — это 65536 плюс номер соответствующей ошибки.",
+   "formats": [
+    "warning_start"
+   ]
+  },
+  "warning_string2note": {
+   "summary": "Предупреждение 65641: собственного сообщения нет.",
+   "formats": [
+    "warning_string2note"
+   ]
+  },
+  "warning_stringconv": {
+   "summary": "Предупреждение 65654: Unable to convert to a string, '' used.",
+   "formats": [
+    "warning_stringconv"
+   ]
+  },
+  "warning_varnotassigned": {
+   "summary": "Предупреждение 65549: Variable … has not been assigned a value.",
+   "formats": [
+    "warning_varnotassigned"
+   ]
+  },
+  "warning_wavobsolete": {
+   "summary": "Предупреждение 65636: WAVPLAY suite is obsolete. Use SOUND/SOUNDPLAY/SOUNDPLAYER instead.",
+   "formats": [
+    "warning_wavobsolete"
    ]
   },
   "wavlength": {
@@ -2130,6 +3258,12 @@
     "end while"
    ]
   },
+  "white": {
+   "summary": "Белый: ARGB 255, 255, 255, 255.",
+   "formats": [
+    "white"
+   ]
+  },
   "window": {
    "summary": "Gives the graphics area coordinates of your own choosing.",
    "formats": [
@@ -2170,6 +3304,12 @@
    "formats": [
     "year",
     "year()"
+   ]
+  },
+  "yellow": {
+   "summary": "Жёлтый: ARGB 255, 255, 255, 0.",
+   "formats": [
+    "yellow"
    ]
   },
   "zfill": {
