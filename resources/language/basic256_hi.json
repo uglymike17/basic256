@@ -80,6 +80,24 @@
     "atan ( संख्यात्मक_व्यंजक )"
    ]
   },
+  "begin case": {
+   "summary": "CASE शर्तों का एक ब्लॉक शुरू करता है, जिसे END CASE खत्म करता है: केवल वह पहला CASE चलता है जिसकी शर्त सत्य है।",
+   "formats": [
+    "begin case"
+   ]
+  },
+  "black": {
+   "summary": "काला: ARGB 255, 0, 0, 0।",
+   "formats": [
+    "black"
+   ]
+  },
+  "blue": {
+   "summary": "नीला: ARGB 255, 0, 0, 255।",
+   "formats": [
+    "blue"
+   ]
+  },
   "call": {
    "summary": "",
    "formats": [
@@ -95,6 +113,12 @@
     "(टैब)case बूलियन_व्यंजक",
     "(टैब)else",
     "end case"
+   ]
+  },
+  "catch": {
+   "summary": "TRY का हिस्सा: इसके बाद के स्टेटमेंट तब चलते हैं जब TRY ब्लॉक में कोई त्रुटि होती है।",
+   "formats": [
+    "catch"
    ]
   },
   "ceil": {
@@ -130,6 +154,12 @@
    "formats": [
     "circle x_स्थिति, y_स्थिति, त्रिज्या_व्यंजक",
     "circle ( x_स्थिति, y_स्थिति, त्रिज्या_व्यंजक )"
+   ]
+  },
+  "clear": {
+   "summary": "पारदर्शी: ARGB 0, 0, 0, 0।",
+   "formats": [
+    "clear"
    ]
   },
   "clg": {
@@ -243,6 +273,60 @@
    "formats": [
     "currentdir",
     "currentdir ( )"
+   ]
+  },
+  "cyan": {
+   "summary": "सियान: ARGB 255, 0, 255, 255।",
+   "formats": [
+    "cyan"
+   ]
+  },
+  "darkblue": {
+   "summary": "गहरा नीला: ARGB 255, 0, 0, 128।",
+   "formats": [
+    "darkblue"
+   ]
+  },
+  "darkcyan": {
+   "summary": "गहरा सियान: ARGB 255, 0, 128, 128।",
+   "formats": [
+    "darkcyan"
+   ]
+  },
+  "darkgray": {
+   "summary": "गहरा स्लेटी: ARGB 255, 128, 128, 128।",
+   "formats": [
+    "darkgray"
+   ]
+  },
+  "darkgreen": {
+   "summary": "गहरा हरा: ARGB 255, 0, 128, 0।",
+   "formats": [
+    "darkgreen"
+   ]
+  },
+  "darkorange": {
+   "summary": "गहरा नारंगी: ARGB 255, 176, 61, 0।",
+   "formats": [
+    "darkorange"
+   ]
+  },
+  "darkpurple": {
+   "summary": "गहरा बैंगनी: ARGB 255, 128, 0, 128।",
+   "formats": [
+    "darkpurple"
+   ]
+  },
+  "darkred": {
+   "summary": "गहरा लाल: ARGB 255, 128, 0, 0।",
+   "formats": [
+    "darkred"
+   ]
+  },
+  "darkyellow": {
+   "summary": "गहरा पीला: ARGB 255, 128, 128, 0।",
+   "formats": [
+    "darkyellow"
    ]
   },
   "day": {
@@ -409,6 +493,12 @@
     "ellipse ( x_स्थिति, y_स्थिति, चौड़ाई, ऊँचाई )"
    ]
   },
+  "else": {
+   "summary": "IF और BEGIN CASE का हिस्सा: वे स्टेटमेंट जो तब चलते हैं जब ऊपर की कोई भी शर्त सत्य नहीं थी।",
+   "formats": [
+    "else"
+   ]
+  },
   "elseif": {
    "summary": "कई पंक्तियों वाले If स्टेटमेंट का हिस्सा: एक और शर्त, जो तब जाँची जाती है जब ऊपर वाली सब असत्य थीं।",
    "formats": [
@@ -419,6 +509,726 @@
    "summary": "प्रोग्राम का चलना रोक देता है।",
    "formats": [
     "end"
+   ]
+  },
+  "end case": {
+   "summary": "BEGIN CASE से शुरू हुआ ब्लॉक खत्म करता है।",
+   "formats": [
+    "end case"
+   ]
+  },
+  "end function": {
+   "summary": "FUNCTION से शुरू हुआ ब्लॉक खत्म करता है।",
+   "formats": [
+    "end function"
+   ]
+  },
+  "end if": {
+   "summary": "IF से शुरू हुआ ब्लॉक खत्म करता है।",
+   "formats": [
+    "end if"
+   ]
+  },
+  "end subroutine": {
+   "summary": "SUBROUTINE से शुरू हुआ ब्लॉक खत्म करता है।",
+   "formats": [
+    "end subroutine"
+   ]
+  },
+  "end try": {
+   "summary": "TRY से शुरू हुआ ब्लॉक खत्म करता है।",
+   "formats": [
+    "end try"
+   ]
+  },
+  "end type": {
+   "summary": "TYPE से शुरू हुआ ब्लॉक खत्म करता है।",
+   "formats": [
+    "end type"
+   ]
+  },
+  "end while": {
+   "summary": "WHILE से शुरू हुआ ब्लॉक खत्म करता है।",
+   "formats": [
+    "end while"
+   ]
+  },
+  "eof": {
+   "summary": "जब पढ़ना खुली फ़ाइल के अंत तक पहुँच जाता है तो true लौटाता है (कोई नंबर न देने पर फ़ाइल 0)।",
+   "formats": [
+    "eof"
+   ]
+  },
+  "error_argumentcount": {
+   "summary": "त्रुटि -5: भेजे गए आर्ग्युमेंट की संख्या FUNCTION/SUBROUTINE की परिभाषा से मेल नहीं खाती।",
+   "formats": [
+    "error_argumentcount"
+   ]
+  },
+  "error_arrayelement": {
+   "summary": "त्रुटि 106: ऐरे … के तत्व को अभी कोई मान नहीं दिया गया है।",
+   "formats": [
+    "error_arrayelement"
+   ]
+  },
+  "error_arrayeven": {
+   "summary": "त्रुटि 12: ऐरे का डेटा या तो सम संख्या में तत्वों वाला एक-आयामी हो, या हर पंक्ति में दो तत्वों वाला दो-आयामी हो।",
+   "formats": [
+    "error_arrayeven"
+   ]
+  },
+  "error_arrayexpr": {
+   "summary": "त्रुटि 120: ऐरे व्यंजक अपेक्षित है।",
+   "formats": [
+    "error_arrayexpr"
+   ]
+  },
+  "error_arrayindex": {
+   "summary": "त्रुटि 15: ऐरे … का सूचकांक सीमा से बाहर है।",
+   "formats": [
+    "error_arrayindex"
+   ]
+  },
+  "error_arrayindexmissing": {
+   "summary": "त्रुटि 62: ऐरे चर … का सूचकांक के बिना कोई मान नहीं होता।",
+   "formats": [
+    "error_arrayindexmissing"
+   ]
+  },
+  "error_arraylength2d": {
+   "summary": "त्रुटि 83: दो-आयामी ऐरे की एक अकेली लंबाई नहीं निकाली जा सकती।",
+   "formats": [
+    "error_arraylength2d"
+   ]
+  },
+  "error_arraynitems": {
+   "summary": "त्रुटि 14: ऐरे … की सभी पंक्तियों में तत्वों की संख्या बराबर होनी चाहिए।",
+   "formats": [
+    "error_arraynitems"
+   ]
+  },
+  "error_arraysizelarge": {
+   "summary": "त्रुटि 10: ऐरे … का आयाम बहुत बड़ा है।",
+   "formats": [
+    "error_arraysizelarge"
+   ]
+  },
+  "error_arraysizesmall": {
+   "summary": "त्रुटि 11: ऐरे … का आयाम बहुत छोटा है।",
+   "formats": [
+    "error_arraysizesmall"
+   ]
+  },
+  "error_asinacosrange": {
+   "summary": "त्रुटि 117: [-1.0, +1.0] अंतराल के बाहर के मान का आर्क-साइन या आर्क-कोसाइन नहीं निकाला जा सकता।",
+   "formats": [
+    "error_asinacosrange"
+   ]
+  },
+  "error_booleanconv": {
+   "summary": "त्रुटि 119: बूलियन में नहीं बदला जा सका।",
+   "formats": [
+    "error_booleanconv"
+   ]
+  },
+  "error_dbcolno": {
+   "summary": "त्रुटि 33: स्तंभ संख्या सीमा से बाहर है या स्तंभ का नाम डेटा सेट में नहीं है।",
+   "formats": [
+    "error_dbcolno"
+   ]
+  },
+  "error_dbconnnumber": {
+   "summary": "त्रुटि 56: अमान्य डेटाबेस कनेक्शन संख्या।",
+   "formats": [
+    "error_dbconnnumber"
+   ]
+  },
+  "error_dbnotopen": {
+   "summary": "त्रुटि 32: पहले डेटाबेस खोलना होगा।",
+   "formats": [
+    "error_dbnotopen"
+   ]
+  },
+  "error_dbnotset": {
+   "summary": "त्रुटि 34: पहले रिकॉर्ड सेट खोलना होगा।",
+   "formats": [
+    "error_dbnotset"
+   ]
+  },
+  "error_dbnotsetrow": {
+   "summary": "त्रुटि 59: डेटा पढ़ने से पहले आपको DBROW से डेटा सेट को आगे बढ़ाना होगा।",
+   "formats": [
+    "error_dbnotsetrow"
+   ]
+  },
+  "error_dbopen": {
+   "summary": "त्रुटि 30: SQLITE डेटाबेस नहीं खोला जा सका।",
+   "formats": [
+    "error_dbopen"
+   ]
+  },
+  "error_dbquery": {
+   "summary": "त्रुटि 31: डेटाबेस क्वेरी त्रुटि (संदेश नीचे है)।",
+   "formats": [
+    "error_dbquery"
+   ]
+  },
+  "error_dbsetnumber": {
+   "summary": "त्रुटि 58: अमान्य डेटा सेट संख्या।",
+   "formats": [
+    "error_dbsetnumber"
+   ]
+  },
+  "error_divzero": {
+   "summary": "त्रुटि 50: शून्य से भाग।",
+   "formats": [
+    "error_divzero"
+   ]
+  },
+  "error_download": {
+   "summary": "त्रुटि 93: फ़ाइल डाउनलोड करने में त्रुटि।",
+   "formats": [
+    "error_download"
+   ]
+  },
+  "error_envelopemax": {
+   "summary": "त्रुटि 97: एनवेलप की अधिकतम लंबाई, जो 20 सेकंड है, पार हो गई।",
+   "formats": [
+    "error_envelopemax"
+   ]
+  },
+  "error_envelopeodd": {
+   "summary": "त्रुटि 96: एनवेलप डेटा में कम से कम 4 तत्व होने चाहिए और तत्वों की संख्या सम होनी चाहिए।",
+   "formats": [
+    "error_envelopeodd"
+   ]
+  },
+  "error_expectedarray": {
+   "summary": "त्रुटि 84: ऐरे अपेक्षित है।",
+   "formats": [
+    "error_expectedarray"
+   ]
+  },
+  "error_expectedsound": {
+   "summary": "त्रुटि 94: ध्वनि अपेक्षित है।",
+   "formats": [
+    "error_expectedsound"
+   ]
+  },
+  "error_filenotopen": {
+   "summary": "त्रुटि 7: फ़ाइल खुली नहीं है।",
+   "formats": [
+    "error_filenotopen"
+   ]
+  },
+  "error_filenumber": {
+   "summary": "त्रुटि 5: अमान्य फ़ाइल संख्या।",
+   "formats": [
+    "error_filenumber"
+   ]
+  },
+  "error_fileopen": {
+   "summary": "त्रुटि 6: फ़ाइल नहीं खोली जा सकी।",
+   "formats": [
+    "error_fileopen"
+   ]
+  },
+  "error_fileoperation": {
+   "summary": "त्रुटि 78: यह क्रिया सीरियल पोर्ट पर नहीं की जा सकती।",
+   "formats": [
+    "error_fileoperation"
+   ]
+  },
+  "error_filereset": {
+   "summary": "त्रुटि 9: फ़ाइल रीसेट नहीं की जा सकी।",
+   "formats": [
+    "error_filereset"
+   ]
+  },
+  "error_filewrite": {
+   "summary": "त्रुटि 8: फ़ाइल में लिखा नहीं जा सका।",
+   "formats": [
+    "error_filewrite"
+   ]
+  },
+  "error_folder": {
+   "summary": "त्रुटि 28: अमान्य फ़ोल्डर नाम।",
+   "formats": [
+    "error_folder"
+   ]
+  },
+  "error_freedb": {
+   "summary": "त्रुटि 55: देने के लिए कोई खाली डेटाबेस कनेक्शन नहीं बचा है।",
+   "formats": [
+    "error_freedb"
+   ]
+  },
+  "error_freedbset": {
+   "summary": "त्रुटि 57: इस डेटाबेस कनेक्शन के लिए देने को कोई खाली डेटा सेट नहीं बचा है।",
+   "formats": [
+    "error_freedbset"
+   ]
+  },
+  "error_freefile": {
+   "summary": "त्रुटि 53: देने के लिए कोई खाली फ़ाइल संख्या नहीं बची है।",
+   "formats": [
+    "error_freefile"
+   ]
+  },
+  "error_freenet": {
+   "summary": "त्रुटि 54: देने के लिए कोई खाली नेटवर्क कनेक्शन नहीं बचा है।",
+   "formats": [
+    "error_freenet"
+   ]
+  },
+  "error_harmoniclist": {
+   "summary": "त्रुटि 99: हार्मोनिक सूची या तो सम संख्या में तत्वों वाला एक-आयामी ऐरे हो, या हर पंक्ति में दो तत्वों वाला दो-आयामी ऐरे हो।",
+   "formats": [
+    "error_harmoniclist"
+   ]
+  },
+  "error_harmonicnumber": {
+   "summary": "त्रुटि 98: हार्मोनिक संख्या शून्य से बड़ा पूर्णांक होनी चाहिए।",
+   "formats": [
+    "error_harmonicnumber"
+   ]
+  },
+  "error_imagefile": {
+   "summary": "त्रुटि 24: छवि फ़ाइल लोड नहीं की जा सकी।",
+   "formats": [
+    "error_imagefile"
+   ]
+  },
+  "error_imageresource": {
+   "summary": "त्रुटि 87: बताया गया छवि संसाधन नहीं मिला।",
+   "formats": [
+    "error_imageresource"
+   ]
+  },
+  "error_imagesavetype": {
+   "summary": "त्रुटि 47: छवि सहेजने का अमान्य प्रकार।",
+   "formats": [
+    "error_imagesavetype"
+   ]
+  },
+  "error_imagescale": {
+   "summary": "त्रुटि 63: छवि का स्केल शून्य या उससे अधिक होना चाहिए।",
+   "formats": [
+    "error_imagescale"
+   ]
+  },
+  "error_infinity": {
+   "summary": "त्रुटि 29: क्रिया का परिणाम अनंत आया।",
+   "formats": [
+    "error_infinity"
+   ]
+  },
+  "error_integerrange": {
+   "summary": "त्रुटि 81: Number exceeds integer range (minimum to maximum)।",
+   "formats": [
+    "error_integerrange"
+   ]
+  },
+  "error_invalidkeyname": {
+   "summary": "त्रुटि 110: अमान्य कुंजी नाम।",
+   "formats": [
+    "error_invalidkeyname"
+   ]
+  },
+  "error_invalidprogname": {
+   "summary": "त्रुटि 109: अमान्य प्रोग्राम नाम।",
+   "formats": [
+    "error_invalidprogname"
+   ]
+  },
+  "error_invalidresource": {
+   "summary": "त्रुटि 89: बताया गया संसाधन नहीं मिला।",
+   "formats": [
+    "error_invalidresource"
+   ]
+  },
+  "error_logrange": {
+   "summary": "त्रुटि 68: 0 या उससे छोटी संख्या का लघुगणक नहीं निकाला जा सकता।",
+   "formats": [
+    "error_logrange"
+   ]
+  },
+  "error_longrange": {
+   "summary": "त्रुटि 80: Number exceeds long integer range (minimum to maximum)।",
+   "formats": [
+    "error_longrange"
+   ]
+  },
+  "error_maxrecurse": {
+   "summary": "त्रुटि -6: रिकर्शन के अधिकतम स्तर पार हो गए।",
+   "formats": [
+    "error_maxrecurse"
+   ]
+  },
+  "error_netaccept": {
+   "summary": "त्रुटि 44: नेटवर्क कनेक्शन स्वीकार नहीं किया जा सका।",
+   "formats": [
+    "error_netaccept"
+   ]
+  },
+  "error_netbind": {
+   "summary": "त्रुटि 43: नेटवर्क सॉकेट बाइंड नहीं किया जा सका।",
+   "formats": [
+    "error_netbind"
+   ]
+  },
+  "error_netconn": {
+   "summary": "त्रुटि 38: नेटवर्क होस्ट से जुड़ा नहीं जा सका।",
+   "formats": [
+    "error_netconn"
+   ]
+  },
+  "error_nethost": {
+   "summary": "त्रुटि 37: नेटवर्क होस्ट ढूँढने में त्रुटि।",
+   "formats": [
+    "error_nethost"
+   ]
+  },
+  "error_netnone": {
+   "summary": "त्रुटि 40: नेटवर्क कनेक्शन खोला नहीं गया है।",
+   "formats": [
+    "error_netnone"
+   ]
+  },
+  "error_netread": {
+   "summary": "त्रुटि 39: नेटवर्क कनेक्शन से पढ़ा नहीं जा सका।",
+   "formats": [
+    "error_netread"
+   ]
+  },
+  "error_netsock": {
+   "summary": "त्रुटि 36: नेटवर्क सॉकेट खोलने में त्रुटि।",
+   "formats": [
+    "error_netsock"
+   ]
+  },
+  "error_netsocknumber": {
+   "summary": "त्रुटि 45: अमान्य सॉकेट संख्या।",
+   "formats": [
+    "error_netsocknumber"
+   ]
+  },
+  "error_netsockopt": {
+   "summary": "त्रुटि 42: नेटवर्क सॉकेट के विकल्प सेट नहीं किए जा सके।",
+   "formats": [
+    "error_netsockopt"
+   ]
+  },
+  "error_netwrite": {
+   "summary": "त्रुटि 41: नेटवर्क कनेक्शन में लिखा नहीं जा सका।",
+   "formats": [
+    "error_netwrite"
+   ]
+  },
+  "error_nextnofor": {
+   "summary": "त्रुटि 115: FOR के बिना NEXT।",
+   "formats": [
+    "error_nextnofor"
+   ]
+  },
+  "error_none": {
+   "summary": "कोई त्रुटि नहीं: जब तक कोई त्रुटि नहीं हुई, Lasterror 0 लौटाता है।",
+   "formats": [
+    "error_none"
+   ]
+  },
+  "error_nosuchfunction": {
+   "summary": "त्रुटि -13: … नाम का कोई FUNCTION नहीं है।",
+   "formats": [
+    "error_nosuchfunction"
+   ]
+  },
+  "error_nosuchlabel": {
+   "summary": "त्रुटि -1: … नाम का कोई लेबल नहीं है।",
+   "formats": [
+    "error_nosuchlabel"
+   ]
+  },
+  "error_nosuchsubroutine": {
+   "summary": "त्रुटि -12: … नाम का कोई SUBROUTINE नहीं है।",
+   "formats": [
+    "error_nosuchsubroutine"
+   ]
+  },
+  "error_notarray": {
+   "summary": "त्रुटि -3: चर … ऐरे नहीं है।",
+   "formats": [
+    "error_notarray"
+   ]
+  },
+  "error_notimplemented": {
+   "summary": "त्रुटि 65535: यह सुविधा इस वातावरण में लागू नहीं की गई है।",
+   "formats": [
+    "error_notimplemented"
+   ]
+  },
+  "error_numberconv": {
+   "summary": "त्रुटि 35: संख्या में नहीं बदला जा सका।",
+   "formats": [
+    "error_numberconv"
+   ]
+  },
+  "error_numberexpr": {
+   "summary": "त्रुटि 121: संख्यात्मक व्यंजक अपेक्षित है।",
+   "formats": [
+    "error_numberexpr"
+   ]
+  },
+  "error_onedimensional": {
+   "summary": "त्रुटि 103: एक-आयामी ऐरे या तत्वों की एक-आयामी सूची अपेक्षित है।",
+   "formats": [
+    "error_onedimensional"
+   ]
+  },
+  "error_onerrorsub": {
+   "summary": "त्रुटि -14: SUBROUTINE … आर्ग्युमेंट लेता है, इसलिए ONERROR स्टेटमेंट इसका उपयोग नहीं कर सकता।",
+   "formats": [
+    "error_onerrorsub"
+   ]
+  },
+  "error_penwidth": {
+   "summary": "त्रुटि 60: पेन की चौड़ाई ऋणात्मक नहीं हो सकती।",
+   "formats": [
+    "error_penwidth"
+   ]
+  },
+  "error_permission": {
+   "summary": "त्रुटि 46: आपको यह स्टेटमेंट/फ़ंक्शन उपयोग करने की अनुमति नहीं है।",
+   "formats": [
+    "error_permission"
+   ]
+  },
+  "error_polypoints": {
+   "summary": "त्रुटि 23: poly()/stamp() के लिए ऐरे में पर्याप्त बिंदु नहीं हैं।",
+   "formats": [
+    "error_polypoints"
+   ]
+  },
+  "error_printernotoff": {
+   "summary": "त्रुटि 72: प्रिंटिंग पहले से चालू है।",
+   "formats": [
+    "error_printernotoff"
+   ]
+  },
+  "error_printernoton": {
+   "summary": "त्रुटि 71: प्रिंटर चालू नहीं है।",
+   "formats": [
+    "error_printernoton"
+   ]
+  },
+  "error_printeropen": {
+   "summary": "त्रुटि 73: प्रिंटर नहीं खोला जा सका।",
+   "formats": [
+    "error_printeropen"
+   ]
+  },
+  "error_radix": {
+   "summary": "त्रुटि 67: आधार (radix) बदलने के लिए आधार 2 से 36 के बीच होना चाहिए।",
+   "formats": [
+    "error_radix"
+   ]
+  },
+  "error_radixstring": {
+   "summary": "त्रुटि 66: आधार (radix) वाली स्ट्रिंग को वापस दशमलव संख्या में नहीं बदला जा सका।",
+   "formats": [
+    "error_radixstring"
+   ]
+  },
+  "error_refnotassigned": {
+   "summary": "त्रुटि 113: चर … ऐसे चर की ओर संकेत करता है जिसे कोई मान नहीं दिया गया।",
+   "formats": [
+    "error_refnotassigned"
+   ]
+  },
+  "error_rgb": {
+   "summary": "त्रुटि 20: RGB रंग मान 0 से 255 के बीच होने चाहिए।",
+   "formats": [
+    "error_rgb"
+   ]
+  },
+  "error_serialparameter": {
+   "summary": "त्रुटि 79: अमान्य सीरियल पोर्ट पैरामीटर।",
+   "formats": [
+    "error_serialparameter"
+   ]
+  },
+  "error_settingmaxkeys": {
+   "summary": "त्रुटि 112: इस प्रोग्राम के लिए कुंजियों की अधिकतम संख्या पार हो गई है।",
+   "formats": [
+    "error_settingmaxkeys"
+   ]
+  },
+  "error_settingmaxlen": {
+   "summary": "त्रुटि 111: सेटिंग की स्ट्रिंग 16,383 अक्षरों की अधिकतम लंबाई से बड़ी है।",
+   "formats": [
+    "error_settingmaxlen"
+   ]
+  },
+  "error_settingsgetaccess": {
+   "summary": "त्रुटि 107: प्रोग्राम को दूसरे प्रोग्राम की सेटिंग पढ़ने की अनुमति नहीं है। 'वरीयताएँ' पैनल में पहुँच स्तर जाँचें।",
+   "formats": [
+    "error_settingsgetaccess"
+   ]
+  },
+  "error_settingssetaccess": {
+   "summary": "त्रुटि 108: प्रोग्राम को दूसरे प्रोग्राम के लिए सेटिंग लिखने की अनुमति नहीं है। 'वरीयताएँ' पैनल में पहुँच स्तर जाँचें।",
+   "formats": [
+    "error_settingssetaccess"
+   ]
+  },
+  "error_slicesize": {
+   "summary": "त्रुटि 82: अमान्य स्लाइस आयाम।",
+   "formats": [
+    "error_slicesize"
+   ]
+  },
+  "error_sounderror": {
+   "summary": "त्रुटि 102: केवल चेतावनी के रूप में इस्तेमाल।",
+   "formats": [
+    "error_sounderror"
+   ]
+  },
+  "error_soundfile": {
+   "summary": "त्रुटि 90: ध्वनि फ़ाइल लोड नहीं की जा सकी।",
+   "formats": [
+    "error_soundfile"
+   ]
+  },
+  "error_soundfileformat": {
+   "summary": "त्रुटि 101: केवल चेतावनी के रूप में इस्तेमाल।",
+   "formats": [
+    "error_soundfileformat"
+   ]
+  },
+  "error_soundlength": {
+   "summary": "त्रुटि 92: केवल चेतावनी के रूप में इस्तेमाल।",
+   "formats": [
+    "error_soundlength"
+   ]
+  },
+  "error_soundnotseekable": {
+   "summary": "त्रुटि 91: केवल चेतावनी के रूप में इस्तेमाल।",
+   "formats": [
+    "error_soundnotseekable"
+   ]
+  },
+  "error_soundresource": {
+   "summary": "त्रुटि 88: बताया गया ध्वनि संसाधन नहीं मिला।",
+   "formats": [
+    "error_soundresource"
+   ]
+  },
+  "error_spritena": {
+   "summary": "त्रुटि 26: स्प्राइट को अभी कोई छवि नहीं दी गई है।",
+   "formats": [
+    "error_spritena"
+   ]
+  },
+  "error_spritenumber": {
+   "summary": "त्रुटि 25: स्प्राइट संख्या सीमा से बाहर है।",
+   "formats": [
+    "error_spritenumber"
+   ]
+  },
+  "error_spriteslice": {
+   "summary": "त्रुटि 27: छवि का टुकड़ा नहीं काटा जा सका।",
+   "formats": [
+    "error_spriteslice"
+   ]
+  },
+  "error_sqrrange": {
+   "summary": "त्रुटि 116: ऋणात्मक संख्या का मूल नहीं निकाला जा सकता।",
+   "formats": [
+    "error_sqrrange"
+   ]
+  },
+  "error_stackunderflow": {
+   "summary": "त्रुटि -7: स्टैक अंडरफ़्लो त्रुटि।",
+   "formats": [
+    "error_stackunderflow"
+   ]
+  },
+  "error_string2note": {
+   "summary": "त्रुटि 105: स्ट्रिंग को संगीत स्वर में नहीं बदला जा सका।",
+   "formats": [
+    "error_string2note"
+   ]
+  },
+  "error_stringconv": {
+   "summary": "त्रुटि 118: स्ट्रिंग में नहीं बदला जा सका।",
+   "formats": [
+    "error_stringconv"
+   ]
+  },
+  "error_stringexpr": {
+   "summary": "त्रुटि 122: स्ट्रिंग व्यंजक अपेक्षित है।",
+   "formats": [
+    "error_stringexpr"
+   ]
+  },
+  "error_stringmaxlen": {
+   "summary": "त्रुटि 69: स्ट्रिंग 16,777,216 अक्षरों की अधिकतम लंबाई से बड़ी है।",
+   "formats": [
+    "error_stringmaxlen"
+   ]
+  },
+  "error_strstart": {
+   "summary": "त्रुटि 17: आरंभिक स्थिति शून्य से कम है।",
+   "formats": [
+    "error_strstart"
+   ]
+  },
+  "error_toomanysounds": {
+   "summary": "त्रुटि 95: ध्वनि के बहुत अधिक इंस्टेंस हैं।",
+   "formats": [
+    "error_toomanysounds"
+   ]
+  },
+  "error_unexpectedreturn": {
+   "summary": "त्रुटि 114: अनपेक्षित RETURN।",
+   "formats": [
+    "error_unexpectedreturn"
+   ]
+  },
+  "error_unserializeformat": {
+   "summary": "त्रुटि -11: स्ट्रिंग को UnSerialize नहीं किया जा सका।",
+   "formats": [
+    "error_unserializeformat"
+   ]
+  },
+  "error_varcircular": {
+   "summary": "त्रुटि 86: चर … में चक्रीय संदर्भ है।",
+   "formats": [
+    "error_varcircular"
+   ]
+  },
+  "error_varnotassigned": {
+   "summary": "त्रुटि 13: चर … को अभी कोई मान नहीं दिया गया है।",
+   "formats": [
+    "error_varnotassigned"
+   ]
+  },
+  "error_varnull": {
+   "summary": "त्रुटि 85: चर … ऐसे चर की ओर संकेत करता है जो मौजूद नहीं है।",
+   "formats": [
+    "error_varnull"
+   ]
+  },
+  "error_waveformlogical": {
+   "summary": "त्रुटि 104: तार्किक निर्देशांकों से कस्टम वेवफ़ॉर्म बनाने के लिए कम से कम 3 तत्व चाहिए।",
+   "formats": [
+    "error_waveformlogical"
+   ]
+  },
+  "error_wavobsolete": {
+   "summary": "त्रुटि 100: केवल चेतावनी के रूप में इस्तेमाल।",
+   "formats": [
+    "error_wavobsolete"
    ]
   },
   "exists": {
@@ -462,6 +1272,12 @@
    "summary": "स्ट्रिंग_व्यंजक को वहाँ-वहाँ छोटी स्ट्रिंगों में बाँटता है जहाँ रेगुलर_एक्सप्रेशन मेल खाता है।",
    "formats": [
     "चर = explodex ( स्ट्रिंग_व्यंजक , रेगुलर_एक्सप्रेशन )"
+   ]
+  },
+  "false": {
+   "summary": "असत्य: मान 0।",
+   "formats": [
+    "false"
    ]
   },
   "fastgraphics": {
@@ -718,6 +1534,18 @@
     "graphwidth()"
    ]
   },
+  "gray": {
+   "summary": "स्लेटी: ARGB 255, 164, 164, 164।",
+   "formats": [
+    "gray"
+   ]
+  },
+  "green": {
+   "summary": "हरा: ARGB 255, 0, 255, 0।",
+   "formats": [
+    "green"
+   ]
+  },
   "hour": {
    "summary": "सिस्टम घड़ी के अनुसार दिन का वर्तमान घंटा (0-23) लौटाता है।",
    "formats": [
@@ -845,6 +1673,30 @@
     "imagetransformed इमेज, x1, y1, x2, y2, x3, y3, x4, y4, अपारदर्शिता"
    ]
   },
+  "imagetype_bmp": {
+   "summary": "Imgsave के लिए BMP इमेज प्रकार, मान \"BMP\"।",
+   "formats": [
+    "imagetype_bmp"
+   ]
+  },
+  "imagetype_gif": {
+   "summary": "Imgsave के लिए GIF इमेज प्रकार, मान \"GIF\"।",
+   "formats": [
+    "imagetype_gif"
+   ]
+  },
+  "imagetype_jpg": {
+   "summary": "Imgsave के लिए JPG इमेज प्रकार, मान \"JPG\"।",
+   "formats": [
+    "imagetype_jpg"
+   ]
+  },
+  "imagetype_png": {
+   "summary": "Imgsave के लिए PNG इमेज प्रकार, मान \"PNG\"।",
+   "formats": [
+    "imagetype_png"
+   ]
+  },
   "imagewidth": {
    "summary": "मेमोरी में रखी इमेज की चौड़ाई लौटाता है।",
    "formats": [
@@ -883,6 +1735,12 @@
     "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } )",
     "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , विभाजक_व्यंजक )",
     "implode ( { {x1, y1}, {x2, y2}, {x3, y3} ... } , पंक्ति_विभाजक_व्यंजक, स्तंभ_विभाजक_व्यंजक )"
+   ]
+  },
+  "in": {
+   "summary": "FOR EACH का हिस्सा: वह सूची, ऐरे या मैप जिसके तत्वों पर लूप चलता है।",
+   "formats": [
+    "in"
    ]
   },
   "input": {
@@ -1116,6 +1974,36 @@
     "mouseb ( )"
    ]
   },
+  "mousebutton_center": {
+   "summary": "बीच का बटन: Mouseb और Clickb 4 लौटाते हैं।",
+   "formats": [
+    "mousebutton_center"
+   ]
+  },
+  "mousebutton_doubleclick": {
+   "summary": "डबल क्लिक: Clickb बटन में 32 जोड़ता है।",
+   "formats": [
+    "mousebutton_doubleclick"
+   ]
+  },
+  "mousebutton_left": {
+   "summary": "बायाँ बटन: Mouseb और Clickb 1 लौटाते हैं।",
+   "formats": [
+    "mousebutton_left"
+   ]
+  },
+  "mousebutton_none": {
+   "summary": "कोई बटन नहीं: Mouseb और Clickb 0 लौटाते हैं।",
+   "formats": [
+    "mousebutton_none"
+   ]
+  },
+  "mousebutton_right": {
+   "summary": "दायाँ बटन: Mouseb और Clickb 2 लौटाते हैं।",
+   "formats": [
+    "mousebutton_right"
+   ]
+  },
   "mousex": {
    "summary": "ग्राफ़िक्स आउटपुट के ऊपर माउस पॉइंटर की वर्तमान या पिछली x स्थिति लौटाता है।",
    "formats": [
@@ -1196,6 +2084,12 @@
     "netwrite ( नेटवर्क_सॉकेट_संख्या, स्ट्रिंग_व्यंजक )"
    ]
   },
+  "next": {
+   "summary": "FOR या FOR EACH से शुरू हुआ ब्लॉक खत्म करता है।",
+   "formats": [
+    "next"
+   ]
+  },
   "noise": {
    "summary": "OpenSimplex नॉइज़ फ़ील्ड से लिया गया -1 और 1 के बीच का एक स्मूथ, दोहराया जा सकने वाला मान लौटाता है।",
    "formats": [
@@ -1247,11 +2141,41 @@
     "openserial खुली_फ़ाइल_संख्या, पोर्ट_नाम, बॉड_दर, डेटा_बिट, स्टॉप_बिट, पैरिटी, प्रवाह_नियंत्रण"
    ]
   },
+  "orange": {
+   "summary": "नारंगी: ARGB 255, 255, 102, 0।",
+   "formats": [
+    "orange"
+   ]
+  },
   "ostype": {
    "summary": "उस ऑपरेटिंग सिस्टम/सॉफ़्टवेयर वातावरण को दर्शाने वाली संख्या लौटाता है जिसके लिए यह BASIC256 एक्ज़िक्यूटेबल फ़ाइल कंपाइल की गई थी।",
    "formats": [
     "ostype",
     "ostype ( )"
+   ]
+  },
+  "ostype_android": {
+   "summary": "Android: Ostype 3 लौटाता है।",
+   "formats": [
+    "ostype_android"
+   ]
+  },
+  "ostype_linux": {
+   "summary": "Linux: Ostype 1 लौटाता है।",
+   "formats": [
+    "ostype_linux"
+   ]
+  },
+  "ostype_macintosh": {
+   "summary": "macOS: Ostype 2 लौटाता है।",
+   "formats": [
+    "ostype_macintosh"
+   ]
+  },
+  "ostype_windows": {
+   "summary": "Windows: Ostype 0 लौटाता है।",
+   "formats": [
+    "ostype_windows"
    ]
   },
   "outputtoolbarvisible": {
@@ -1280,6 +2204,12 @@
    "formats": [
     "penwidth चौड़ाई",
     "penwidth( चौड़ाई )"
+   ]
+  },
+  "pi": {
+   "summary": "संख्या pi, 3.141592653589793।",
+   "formats": [
+    "pi"
    ]
   },
   "pie": {
@@ -1370,6 +2300,12 @@
     "prompt ( संदेश , डिफ़ॉल्ट_व्यंजक)"
    ]
   },
+  "purple": {
+   "summary": "बैंगनी: ARGB 255, 255, 0, 255।",
+   "formats": [
+    "purple"
+   ]
+  },
   "putslice": {
    "summary": "स्लाइस ऐरे में रखे ग्राफ़िक्स को स्क्रीन पर x,y पर रखता है, जो पेंट होने वाली जगह का ऊपरी बायाँ कोना है।",
    "formats": [
@@ -1421,6 +2357,12 @@
    "formats": [
     "rect x_स्थिति,y_स्थिति,चौड़ाई,ऊँचाई",
     "rect ( x_स्थिति, y_स्थिति, चौड़ाई, ऊँचाई )"
+   ]
+  },
+  "red": {
+   "summary": "लाल: ARGB 255, 255, 0, 0।",
+   "formats": [
+    "red"
    ]
   },
   "redim": {
@@ -1589,6 +2531,24 @@
     "size",
     "size ( )",
     "size ( खुली_फ़ाइल_संख्या )"
+   ]
+  },
+  "slice_all": {
+   "summary": "Getslice के लिए मान 0: दोनों ग्राफ़िक्स परतें, जैसी वे स्क्रीन पर दिखती हैं (डिफ़ॉल्ट)।",
+   "formats": [
+    "slice_all"
+   ]
+  },
+  "slice_paint": {
+   "summary": "Getslice के लिए मान 1: केवल वह जो प्रोग्राम ने बनाया है, स्प्राइट के बिना।",
+   "formats": [
+    "slice_paint"
+   ]
+  },
+  "slice_sprite": {
+   "summary": "Getslice के लिए मान 2: केवल स्प्राइट।",
+   "formats": [
+    "slice_sprite"
    ]
   },
   "sort": {
@@ -1975,6 +2935,12 @@
     "stamp (x_स्थिति, y_स्थिति, पैमाना_व्यंजक, घुमाव_व्यंजक, { {x1, y1}, {x2, y2}, {x3, y3} ... } )"
    ]
   },
+  "step": {
+   "summary": "FOR का हिस्सा: हर बार लूप चर कितना बदलता है, न लिखने पर 1।",
+   "formats": [
+    "step"
+   ]
+  },
   "string": {
    "summary": "किसी संख्या का स्ट्रिंग रूप लौटाता है।",
    "formats": [
@@ -2077,11 +3043,23 @@
     "textwidth ( स्ट्रिंग_व्यंजक )"
    ]
   },
+  "then": {
+   "summary": "IF और ELSEIF का हिस्सा: शर्त के बाद आता है।",
+   "formats": [
+    "then"
+   ]
+  },
   "throwerror": {
    "summary": "दिए गए नंबर के साथ एक रनटाइम त्रुटि पैदा करता है।",
    "formats": [
     "throwerror पूर्णांक_व्यंजक",
     "throwerror ( पूर्णांक_व्यंजक )"
+   ]
+  },
+  "to": {
+   "summary": "FOR का हिस्सा: वह मान जहाँ तक लूप चर गिनता है।",
+   "formats": [
+    "to"
    ]
   },
   "tobinary": {
@@ -2114,6 +3092,12 @@
     "trim ( स्ट्रिंग_व्यंजक )"
    ]
   },
+  "true": {
+   "summary": "सत्य: मान 1।",
+   "formats": [
+    "true"
+   ]
+  },
   "try": {
    "summary": "try के अंदर के स्टेटमेंट चलाता है।",
    "formats": [
@@ -2128,6 +3112,54 @@
     "type प्रकार_नाम",
     "    फ़ील्ड_नाम, फ़ील्ड_नाम ...",
     "end type"
+   ]
+  },
+  "type_array": {
+   "summary": "ऐरे चर: TypeOf 4 लौटाता है।",
+   "formats": [
+    "type_array"
+   ]
+  },
+  "type_float": {
+   "summary": "दशमलव संख्या: TypeOf 2 लौटाता है।",
+   "formats": [
+    "type_float"
+   ]
+  },
+  "type_int": {
+   "summary": "पूर्णांक: TypeOf 1 लौटाता है।",
+   "formats": [
+    "type_int"
+   ]
+  },
+  "type_map": {
+   "summary": "मैप: TypeOf 6 लौटाता है।",
+   "formats": [
+    "type_map"
+   ]
+  },
+  "type_record": {
+   "summary": "रिकॉर्ड: TypeOf 7 लौटाता है।",
+   "formats": [
+    "type_record"
+   ]
+  },
+  "type_ref": {
+   "summary": "चर संदर्भ: TypeOf 5 लौटाता है।",
+   "formats": [
+    "type_ref"
+   ]
+  },
+  "type_string": {
+   "summary": "स्ट्रिंग: TypeOf 3 लौटाता है।",
+   "formats": [
+    "type_string"
+   ]
+  },
+  "type_unassigned": {
+   "summary": "बिना मान वाला चर: TypeOf 0 लौटाता है।",
+   "formats": [
+    "type_unassigned"
    ]
   },
   "typeof": {
@@ -2165,6 +3197,12 @@
     "चर = unserialize ( स्ट्रिंग_व्यंजक )"
    ]
   },
+  "until": {
+   "summary": "DO से शुरू हुआ ब्लॉक खत्म करता है: लूप तब तक दोबारा चलता है जब तक शर्त सत्य न हो।",
+   "formats": [
+    "until"
+   ]
+  },
   "upper": {
    "summary": "स्ट्रिंग_व्यंजक को उसके सारे वर्णमाला अक्षर बड़े अक्षरों (upper case) में बदलकर लौटाता है।",
    "formats": [
@@ -2190,6 +3228,96 @@
    "formats": [
     "volume धनात्मक_पूर्णांक_व्यंजक",
     "volume ( धनात्मक_पूर्णांक_व्यंजक )"
+   ]
+  },
+  "warning_arrayelement": {
+   "summary": "चेतावनी 65642: ऐरे … के तत्व को अभी कोई मान नहीं दिया गया है।",
+   "formats": [
+    "warning_arrayelement"
+   ]
+  },
+  "warning_booleanconv": {
+   "summary": "चेतावनी 65655: बूलियन में नहीं बदला जा सका, false उपयोग किया गया।",
+   "formats": [
+    "warning_booleanconv"
+   ]
+  },
+  "warning_integerrange": {
+   "summary": "चेतावनी 65617: Number exceeds integer range (minimum to maximum), zero used।",
+   "formats": [
+    "warning_integerrange"
+   ]
+  },
+  "warning_longrange": {
+   "summary": "चेतावनी 65616: Number exceeds long integer range (minimum to maximum), zero used।",
+   "formats": [
+    "warning_longrange"
+   ]
+  },
+  "warning_numberconv": {
+   "summary": "चेतावनी 65571: स्ट्रिंग को संख्या में नहीं बदला जा सका, शून्य उपयोग किया गया।",
+   "formats": [
+    "warning_numberconv"
+   ]
+  },
+  "warning_refnotassigned": {
+   "summary": "चेतावनी 65649: चर … ऐसे चर की ओर संकेत करता है जिसे कोई मान नहीं दिया गया।",
+   "formats": [
+    "warning_refnotassigned"
+   ]
+  },
+  "warning_sounderror": {
+   "summary": "चेतावनी 65638: ध्वनि चलाई नहीं जा सकी।",
+   "formats": [
+    "warning_sounderror"
+   ]
+  },
+  "warning_soundfileformat": {
+   "summary": "चेतावनी 65637: चुनी गई फ़ाइल चलाई नहीं जा सकी।",
+   "formats": [
+    "warning_soundfileformat"
+   ]
+  },
+  "warning_soundlength": {
+   "summary": "चेतावनी 65628: मीडिया फ़ाइल की अवधि उपलब्ध नहीं है।",
+   "formats": [
+    "warning_soundlength"
+   ]
+  },
+  "warning_soundnotseekable": {
+   "summary": "चेतावनी 65627: मीडिया फ़ाइल में आगे-पीछे नहीं जाया जा सकता।",
+   "formats": [
+    "warning_soundnotseekable"
+   ]
+  },
+  "warning_start": {
+   "summary": "65536, पहला चेतावनी नंबर: चेतावनी का नंबर 65536 और मेल खाने वाली त्रुटि के नंबर का योग है।",
+   "formats": [
+    "warning_start"
+   ]
+  },
+  "warning_string2note": {
+   "summary": "चेतावनी 65641: इसका अपना कोई संदेश नहीं।",
+   "formats": [
+    "warning_string2note"
+   ]
+  },
+  "warning_stringconv": {
+   "summary": "चेतावनी 65654: स्ट्रिंग में नहीं बदला जा सका, '' उपयोग किया गया।",
+   "formats": [
+    "warning_stringconv"
+   ]
+  },
+  "warning_varnotassigned": {
+   "summary": "चेतावनी 65549: चर … को अभी कोई मान नहीं दिया गया है।",
+   "formats": [
+    "warning_varnotassigned"
+   ]
+  },
+  "warning_wavobsolete": {
+   "summary": "चेतावनी 65636: WAVPLAY समूह अप्रचलित है। इसके बजाय SOUND/SOUNDPLAY/SOUNDPLAYER का उपयोग करें।",
+   "formats": [
+    "warning_wavobsolete"
    ]
   },
   "wavlength": {
@@ -2253,6 +3381,12 @@
     "end while"
    ]
   },
+  "white": {
+   "summary": "सफ़ेद: ARGB 255, 255, 255, 255।",
+   "formats": [
+    "white"
+   ]
+  },
   "window": {
    "summary": "ग्राफ़िक्स क्षेत्र को आपकी अपनी पसंद के निर्देशांक देता है।",
    "formats": [
@@ -2293,6 +3427,12 @@
    "formats": [
     "year",
     "year ( )"
+   ]
+  },
+  "yellow": {
+   "summary": "पीला: ARGB 255, 255, 255, 0।",
+   "formats": [
+    "yellow"
    ]
   },
   "zfill": {

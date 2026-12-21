@@ -1266,7 +1266,7 @@
    },
    "noArgsColonRule": true,
    "doc": "case",
-   "summary": "The case structure allows the programmer to create a structure to test multiple conditions.",
+   "summary": "Starts a block of CASE conditions that END CASE ends: only the first CASE whose condition is true runs.",
    "description": "The case structure allows the programmer to create a structure to test multiple conditions. Only the first true condition is executed and all of the other conditions are skipped. If there is an optional else as the last condition this will be executed if no other conditions are met.",
    "seeAlso": [
     "call",
@@ -1308,6 +1308,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Black: ARGB 255, 0, 0, 0.",
    "hidden": false
   },
   {
@@ -1323,6 +1324,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Blue: ARGB 255, 0, 0, 255.",
    "hidden": false
   },
   {
@@ -1473,7 +1475,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "try",
-   "summary": "Execute the statement(s) inside the try.",
+   "summary": "Part of TRY: the statements after it run when an error happens in the TRY block.",
    "description": "Execute the statement(s) inside the try. If a runtime error or a warning happens, the rest of the try part is skipped and the program jumps to the code in the catch. If nothing goes wrong, the catch part is skipped. Either way the program carries on after end try, which may also be written endtry.",
    "seeAlso": [
     "errorcodes",
@@ -1811,6 +1813,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Transparent: ARGB 0, 0, 0, 0.",
    "hidden": false
   },
   {
@@ -2670,6 +2673,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Cyan: ARGB 255, 0, 255, 255.",
    "hidden": false
   },
   {
@@ -2685,6 +2689,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark blue: ARGB 255, 0, 0, 128.",
    "hidden": false
   },
   {
@@ -2700,6 +2705,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark cyan: ARGB 255, 0, 128, 128.",
    "hidden": false
   },
   {
@@ -2716,6 +2722,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark grey: ARGB 255, 128, 128, 128.",
    "hidden": false
   },
   {
@@ -2731,6 +2738,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark green: ARGB 255, 0, 128, 0.",
    "hidden": false
   },
   {
@@ -2746,6 +2754,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark orange: ARGB 255, 176, 61, 0.",
    "hidden": false
   },
   {
@@ -2761,6 +2770,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark purple: ARGB 255, 128, 0, 128.",
    "hidden": false
   },
   {
@@ -2776,6 +2786,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark red: ARGB 255, 128, 0, 0.",
    "hidden": false
   },
   {
@@ -2791,6 +2802,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark yellow: ARGB 255, 128, 128, 0.",
    "hidden": false
   },
   {
@@ -4036,7 +4048,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "else",
-   "summary": "Part of the If statement.",
+   "summary": "Part of IF and BEGIN CASE: the statements that run when no condition above it was true.",
    "description": "Part of the If statement. See If.",
    "hidden": false
   },
@@ -4145,7 +4157,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "case",
-   "summary": "The case structure allows the programmer to create a structure to test multiple conditions.",
+   "summary": "Ends a block started by BEGIN CASE.",
    "description": "The case structure allows the programmer to create a structure to test multiple conditions. Only the first true condition is executed and all of the other conditions are skipped. If there is an optional else as the last condition this will be executed if no other conditions are met.",
    "seeAlso": [
     "call",
@@ -4286,7 +4298,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "try",
-   "summary": "Execute the statement(s) inside the try.",
+   "summary": "Ends a block started by TRY.",
    "description": "Execute the statement(s) inside the try. If a runtime error or a warning happens, the rest of the try part is skipped and the program jumps to the code in the catch. If nothing goes wrong, the catch part is skipped. Either way the program carries on after end try, which may also be written endtry.",
    "seeAlso": [
     "errorcodes",
@@ -4372,6 +4384,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "eof",
+   "summary": "Returns true when reading has reached the end of the open file (file 0 if no number is given).",
    "hidden": false
   },
   {
@@ -4387,6 +4400,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -5: Number of arguments passed does not match FUNCTION/SUBROUTINE definition.",
    "hidden": false
   },
   {
@@ -4402,6 +4416,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 106: Element of array … has not been assigned a value.",
    "hidden": false
   },
   {
@@ -4417,6 +4432,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 12: Array data must be one dimensional with an even number of elements or two dimemsional with two elements in each row.",
    "hidden": false
   },
   {
@@ -4432,6 +4448,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 120: Array Expression Expected.",
    "hidden": false
   },
   {
@@ -4447,6 +4464,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 15: Array … index out of bounds.",
    "hidden": false
   },
   {
@@ -4462,6 +4480,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 62: Array variable … has no value without an index.",
    "hidden": false
   },
   {
@@ -4477,6 +4496,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 83: Can not get a single length of a two dimensional array.",
    "hidden": false
   },
   {
@@ -4492,6 +4512,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 14: Array … rows must have the same number of items.",
    "hidden": false
   },
   {
@@ -4507,6 +4528,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 10: Array … dimension too large.",
    "hidden": false
   },
   {
@@ -4522,6 +4544,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 11: Array … dimension too small.",
    "hidden": false
   },
   {
@@ -4537,6 +4560,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 117: Unable to calculate the arc-sine or arc-cosine of a value outside the interval [-1.0, +1.0].",
    "hidden": false
   },
   {
@@ -4552,6 +4576,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 119: Unable to convert to a Boolean.",
    "hidden": false
   },
   {
@@ -4567,6 +4592,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 33: Column number out of range or column name not in data set.",
    "hidden": false
   },
   {
@@ -4582,6 +4608,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 56: Invalid Database Connection Number.",
    "hidden": false
   },
   {
@@ -4597,6 +4624,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 32: Database must be opened first.",
    "hidden": false
   },
   {
@@ -4612,6 +4640,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 34: Record set must be opened first.",
    "hidden": false
   },
   {
@@ -4627,6 +4656,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 59: You must advance the data set using DBROW before you can read data from it.",
    "hidden": false
   },
   {
@@ -4642,6 +4672,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 30: Unable to open SQLITE database.",
    "hidden": false
   },
   {
@@ -4657,6 +4688,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 31: Database query error (message follows).",
    "hidden": false
   },
   {
@@ -4672,6 +4704,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 58: Invalid data set number.",
    "hidden": false
   },
   {
@@ -4687,6 +4720,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 50: Division by zero.",
    "hidden": false
   },
   {
@@ -4702,6 +4736,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 93: Error downloading file.",
    "hidden": false
   },
   {
@@ -4717,6 +4752,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 97: It was exceeded the maximum length of an envelope, which is 20 seconds.",
    "hidden": false
   },
   {
@@ -4732,6 +4768,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 96: Envelope data must contain at least 4 elements and an even number of elements.",
    "hidden": false
   },
   {
@@ -4747,6 +4784,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 84: Expected array.",
    "hidden": false
   },
   {
@@ -4762,6 +4800,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 94: Expected sound.",
    "hidden": false
   },
   {
@@ -4777,6 +4816,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 7: File not open.",
    "hidden": false
   },
   {
@@ -4792,6 +4832,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 5: Invalid File Number.",
    "hidden": false
   },
   {
@@ -4807,6 +4848,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 6: Unable to open file.",
    "hidden": false
   },
   {
@@ -4822,6 +4864,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 78: Can not perform that operation on a Serial Port.",
    "hidden": false
   },
   {
@@ -4837,6 +4880,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 9: Unable to reset file.",
    "hidden": false
   },
   {
@@ -4852,6 +4896,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 8: Unable to write to file.",
    "hidden": false
   },
   {
@@ -4867,6 +4912,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 28: Invalid directory name.",
    "hidden": false
   },
   {
@@ -4882,6 +4928,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 55: There are no free database connections to allocate.",
    "hidden": false
   },
   {
@@ -4897,6 +4944,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 57: There are no free data sets to allocate for that database connection.",
    "hidden": false
   },
   {
@@ -4912,6 +4960,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 53: There are no free file numbers to allocate.",
    "hidden": false
   },
   {
@@ -4927,6 +4976,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 54: There are no free network connections to allocate.",
    "hidden": false
   },
   {
@@ -4942,6 +4992,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 99: Harmonics list must be one dimensional array with an even number of elements or two dimemsional array with two elements in each row.",
    "hidden": false
   },
   {
@@ -4957,6 +5008,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 98: Harmonic number must be an integer greater than zero.",
    "hidden": false
   },
   {
@@ -4972,6 +5024,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 24: Unable to load image file.",
    "hidden": false
   },
   {
@@ -4987,6 +5040,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 87: Specified image resource not found.",
    "hidden": false
   },
   {
@@ -5002,6 +5056,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 47: Invalid image save type.",
    "hidden": false
   },
   {
@@ -5017,6 +5072,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 63: Image scale must be greater than or equal to zero.",
    "hidden": false
   },
   {
@@ -5032,6 +5088,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 29: Operation returned infinity.",
    "hidden": false
   },
   {
@@ -5047,6 +5104,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 81: Number exceeds integer range (minimum to maximum).",
    "hidden": false
   },
   {
@@ -5062,6 +5120,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 110: Invalid key name.",
    "hidden": false
   },
   {
@@ -5077,6 +5136,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 109: Invalid program name.",
    "hidden": false
   },
   {
@@ -5092,6 +5152,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 89: Specified resource not found.",
    "hidden": false
   },
   {
@@ -5107,6 +5168,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 68: Unable to calculate the logarithm of a number less than or equal to 0.",
    "hidden": false
   },
   {
@@ -5122,6 +5184,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 80: Number exceeds long integer range (minimum to maximum).",
    "hidden": false
   },
   {
@@ -5137,6 +5200,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -6: Maximum levels of recursion exceeded.",
    "hidden": false
   },
   {
@@ -5152,6 +5216,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 44: Unable to accept network connection.",
    "hidden": false
   },
   {
@@ -5167,6 +5232,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 43: Unable to bind network socket.",
    "hidden": false
   },
   {
@@ -5182,6 +5248,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 38: Unable to connect to network host.",
    "hidden": false
   },
   {
@@ -5197,6 +5264,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 37: Error finding network host.",
    "hidden": false
   },
   {
@@ -5212,6 +5280,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 40: Network connection has not been opened.",
    "hidden": false
   },
   {
@@ -5227,6 +5296,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 39: Unable to read from network connection.",
    "hidden": false
   },
   {
@@ -5242,6 +5312,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 36: Error opening network socket.",
    "hidden": false
   },
   {
@@ -5257,6 +5328,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 45: Invalid Socket Number.",
    "hidden": false
   },
   {
@@ -5272,6 +5344,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 42: Unable to set network socket options.",
    "hidden": false
   },
   {
@@ -5287,6 +5360,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 41: Unable to write to network connection.",
    "hidden": false
   },
   {
@@ -5302,6 +5376,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 115: Next without FOR.",
    "hidden": false
   },
   {
@@ -5317,6 +5392,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "No error: Lasterror returns 0 while no error has happened.",
    "hidden": false
   },
   {
@@ -5332,6 +5408,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -13: No such FUNCTION ….",
    "hidden": false
   },
   {
@@ -5347,6 +5424,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -1: No such label ….",
    "hidden": false
   },
   {
@@ -5362,6 +5440,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -12: No such SUBROUTINE ….",
    "hidden": false
   },
   {
@@ -5377,6 +5456,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -3: Variable … is not an array.",
    "hidden": false
   },
   {
@@ -5392,6 +5472,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 65535: Feature not implemented in this environment.",
    "hidden": false
   },
   {
@@ -5407,6 +5488,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 35: Unable to convert to number.",
    "hidden": false
   },
   {
@@ -5422,6 +5504,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 121: Numeric Expression Expected.",
    "hidden": false
   },
   {
@@ -5437,6 +5520,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 103: Expects one dimensional array or one dimensional list of elements.",
    "hidden": false
   },
   {
@@ -5452,6 +5536,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -14: SUBROUTINE … expects arguments and therefore can not be used by ONERROR statement.",
    "hidden": false
   },
   {
@@ -5467,6 +5552,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 60: Drawing pen width must be a non-negative number.",
    "hidden": false
   },
   {
@@ -5482,6 +5568,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 46: You do not have permission to use this statement/function.",
    "hidden": false
   },
   {
@@ -5497,6 +5584,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 23: Not enough points in array for poly()/stamp().",
    "hidden": false
   },
   {
@@ -5512,6 +5600,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 72: Printing is already on.",
    "hidden": false
   },
   {
@@ -5527,6 +5616,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 71: Printer is not on.",
    "hidden": false
   },
   {
@@ -5542,6 +5632,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 73: Unable to open printer.",
    "hidden": false
   },
   {
@@ -5557,6 +5648,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 67: Radix conversion base muse be between 2 and 36.",
    "hidden": false
   },
   {
@@ -5572,6 +5664,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 66: Unable to convert radix string back to a decimal number.",
    "hidden": false
   },
   {
@@ -5587,6 +5680,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 113: Variable … refers to an unassigned variable.",
    "hidden": false
   },
   {
@@ -5602,6 +5696,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 20: RGB Color values must be in the range of 0 to 255.",
    "hidden": false
   },
   {
@@ -5617,6 +5712,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 79: Invalid serial port parameter.",
    "hidden": false
   },
   {
@@ -5632,6 +5728,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 112: The maximum number of keys for this program has been exceeded.",
    "hidden": false
   },
   {
@@ -5647,6 +5744,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 111: Setting string exceeds maximum length of 16,383 characters.",
    "hidden": false
   },
   {
@@ -5662,6 +5760,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 107: The program does not have permission to read settings from other program. Check access level from 'Preferences' panel.",
    "hidden": false
   },
   {
@@ -5677,6 +5776,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 108: The program does not have permission to write settings for other program. Check access level from 'Preferences' panel.",
    "hidden": false
   },
   {
@@ -5692,6 +5792,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 82: Invalid Slice dimensions.",
    "hidden": false
   },
   {
@@ -5707,6 +5808,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 102: only used as a warning.",
    "hidden": false
   },
   {
@@ -5722,6 +5824,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 90: Unable to load sound file.",
    "hidden": false
   },
   {
@@ -5737,6 +5840,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 101: only used as a warning.",
    "hidden": false
   },
   {
@@ -5752,6 +5856,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 92: only used as a warning.",
    "hidden": false
   },
   {
@@ -5767,6 +5872,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 91: only used as a warning.",
    "hidden": false
   },
   {
@@ -5782,6 +5888,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 88: Specified sound resource not found.",
    "hidden": false
   },
   {
@@ -5797,6 +5904,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 26: Sprite has not been assigned.",
    "hidden": false
   },
   {
@@ -5812,6 +5920,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 25: Sprite number out of range.",
    "hidden": false
   },
   {
@@ -5827,6 +5936,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 27: Unable to slice image.",
    "hidden": false
   },
   {
@@ -5842,6 +5952,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 116: Unable to calculate the root of a negative number.",
    "hidden": false
   },
   {
@@ -5857,6 +5968,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -7: Stack Underflow Error.",
    "hidden": false
   },
   {
@@ -5872,6 +5984,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 105: Unable to convert string to musical note.",
    "hidden": false
   },
   {
@@ -5887,6 +6000,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 118: Unable to convert to a string.",
    "hidden": false
   },
   {
@@ -5902,6 +6016,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 122: String Expression Expected.",
    "hidden": false
   },
   {
@@ -5917,6 +6032,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 69: String exceeds maximum length of 16,777,216 characters.",
    "hidden": false
   },
   {
@@ -5932,6 +6048,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 17: Starting position less than zero.",
    "hidden": false
   },
   {
@@ -5947,6 +6064,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 95: Too many sound instances.",
    "hidden": false
   },
   {
@@ -5962,6 +6080,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 114: Unexpected RETURN.",
    "hidden": false
   },
   {
@@ -5977,6 +6096,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -11: Unable to UnSerialize string.",
    "hidden": false
   },
   {
@@ -5992,6 +6112,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 86: Circular reference in variable ….",
    "hidden": false
   },
   {
@@ -6007,6 +6128,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 13: Variable … has not been assigned a value.",
    "hidden": false
   },
   {
@@ -6022,6 +6144,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 85: Variable … refers to a non-existent variable.",
    "hidden": false
   },
   {
@@ -6037,6 +6160,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 104: Creating custom waveform using logical coordinates it request at least 3 elements.",
    "hidden": false
   },
   {
@@ -6052,6 +6176,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 100: only used as a warning.",
    "hidden": false
   },
   {
@@ -6477,6 +6602,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "booleanconstants",
+   "summary": "False: the value 0.",
    "hidden": false
   },
   {
@@ -8279,6 +8405,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Grey: ARGB 255, 164, 164, 164.",
    "hidden": false
   },
   {
@@ -8294,6 +8421,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Green: ARGB 255, 0, 255, 0.",
    "hidden": false
   },
   {
@@ -9743,6 +9871,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "imagetypeconstants",
+   "summary": "The BMP image type, the value \"BMP\", for Imgsave.",
    "hidden": false
   },
   {
@@ -9758,6 +9887,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "imagetypeconstants",
+   "summary": "The GIF image type, the value \"GIF\", for Imgsave.",
    "hidden": false
   },
   {
@@ -9773,6 +9903,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "imagetypeconstants",
+   "summary": "The JPG image type, the value \"JPG\", for Imgsave.",
    "hidden": false
   },
   {
@@ -9788,6 +9919,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "imagetypeconstants",
+   "summary": "The PNG image type, the value \"PNG\", for Imgsave.",
    "hidden": false
   },
   {
@@ -10104,7 +10236,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "foreach",
-   "summary": "The FOREACH and NEXT commands are used to loop through the elementf of a list, an array, or a maap.",
+   "summary": "Part of FOR EACH: the list, array or map whose elements the loop goes through.",
    "description": "The FOREACH and NEXT commands are used to loop through the elementf of a list, an array, or a maap. Each element will be returned in the variable.",
    "seeAlso": [
     "case",
@@ -12373,6 +12505,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "Middle button: Mouseb and Clickb return 4.",
    "hidden": false
   },
   {
@@ -12388,6 +12521,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "Double click: Clickb adds 32 to the button.",
    "hidden": false
   },
   {
@@ -12403,6 +12537,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "Left button: Mouseb and Clickb return 1.",
    "hidden": false
   },
   {
@@ -12418,6 +12553,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "No button: Mouseb and Clickb return 0.",
    "hidden": false
   },
   {
@@ -12433,6 +12569,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "Right button: Mouseb and Clickb return 2.",
    "hidden": false
   },
   {
@@ -13619,6 +13756,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Orange: ARGB 255, 255, 102, 0.",
    "hidden": false
   },
   {
@@ -13674,6 +13812,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "ostypeconstants",
+   "summary": "Android: Ostype returns 3.",
    "hidden": false
   },
   {
@@ -13689,6 +13828,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "ostypeconstants",
+   "summary": "Linux: Ostype returns 1.",
    "hidden": false
   },
   {
@@ -13704,6 +13844,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "ostypeconstants",
+   "summary": "macOS: Ostype returns 2.",
    "hidden": false
   },
   {
@@ -13719,6 +13860,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "ostypeconstants",
+   "summary": "Windows: Ostype returns 0.",
    "hidden": false
   },
   {
@@ -13921,6 +14063,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "numericconstants",
+   "summary": "The number pi, 3.141592653589793.",
    "hidden": false
   },
   {
@@ -14484,6 +14627,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Purple: ARGB 255, 255, 0, 255.",
    "hidden": false
   },
   {
@@ -14944,6 +15088,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Red: ARGB 255, 255, 0, 0.",
    "hidden": false
   },
   {
@@ -16584,6 +16729,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "sliceconstants",
+   "summary": "Value 0 for Getslice: both graphics layers, as they appear on the screen (the default).",
    "hidden": false
   },
   {
@@ -16599,6 +16745,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "sliceconstants",
+   "summary": "Value 1 for Getslice: only what the program has painted, without the sprites.",
    "hidden": false
   },
   {
@@ -16614,6 +16761,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "sliceconstants",
+   "summary": "Value 2 for Getslice: only the sprites.",
    "hidden": false
   },
   {
@@ -19458,7 +19606,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "for",
-   "summary": "The FOR and NEXT commands are used in conjunction to execute a command or group of commands a specified number of times.",
+   "summary": "Part of FOR: how much the loop variable changes each time round, 1 if it is left out.",
    "description": "The FOR and NEXT commands are used in conjunction to execute a command or group of commands a specified number of times. When the FOR command is first encountered, the variable is set to start_expression.\\ After each NEXT command, variable is incremented by 1 (the default), or by step_expression if the optional STEP is used, until the variable is greater than stop_expression for positive step values, or less than stop_expression for negative step values.",
    "seeAlso": [
     "case",
@@ -20355,7 +20503,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "then",
-   "summary": "Part of the If statement.",
+   "summary": "Part of IF and ELSEIF: comes after the condition.",
    "description": "Part of the If statement. See If.",
    "hidden": false
   },
@@ -20416,7 +20564,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "for",
-   "summary": "The FOR and NEXT commands are used in conjunction to execute a command or group of commands a specified number of times.",
+   "summary": "Part of FOR: the value the loop variable counts to.",
    "description": "The FOR and NEXT commands are used in conjunction to execute a command or group of commands a specified number of times. When the FOR command is first encountered, the variable is set to start_expression.\\ After each NEXT command, variable is incremented by 1 (the default), or by step_expression if the optional STEP is used, until the variable is greater than stop_expression for positive step values, or less than stop_expression for negative step values.",
    "seeAlso": [
     "case",
@@ -20684,6 +20832,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "booleanconstants",
+   "summary": "True: the value 1.",
    "hidden": false
   },
   {
@@ -20780,6 +20929,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Array Variable: TypeOf returns 4.",
    "hidden": false
   },
   {
@@ -20795,6 +20945,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Decimal Number: TypeOf returns 2.",
    "hidden": false
   },
   {
@@ -20811,6 +20962,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Integer: TypeOf returns 1.",
    "hidden": false
   },
   {
@@ -20826,6 +20978,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Map: TypeOf returns 6.",
    "hidden": false
   },
   {
@@ -20841,6 +20994,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Record: TypeOf returns 7.",
    "hidden": false
   },
   {
@@ -20856,6 +21010,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Variable Reference: TypeOf returns 5.",
    "hidden": false
   },
   {
@@ -20871,6 +21026,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "String: TypeOf returns 3.",
    "hidden": false
   },
   {
@@ -20886,6 +21042,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Unassigned Variable: TypeOf returns 0.",
    "hidden": false
   },
   {
@@ -21144,7 +21301,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "until",
-   "summary": "Ends a block started by DO.",
+   "summary": "Ends a block started by DO: the loop runs again until the condition is true.",
    "description": "Ends a block started by DO. See Do.",
    "hidden": false
   },
@@ -21346,6 +21503,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65642: Element of array … has not been assigned a value.",
    "hidden": false
   },
   {
@@ -21361,6 +21519,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65655: Unable to convert to a Boolean, false used.",
    "hidden": false
   },
   {
@@ -21376,6 +21535,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65617: Number exceeds integer range (minimum to maximum), zero used.",
    "hidden": false
   },
   {
@@ -21391,6 +21551,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65616: Number exceeds long integer range (minimum to maximum), zero used.",
    "hidden": false
   },
   {
@@ -21406,6 +21567,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65571: Unable to convert string to number, zero used.",
    "hidden": false
   },
   {
@@ -21421,6 +21583,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65649: Variable … refers to an unassigned variable.",
    "hidden": false
   },
   {
@@ -21436,6 +21599,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65638: Unable to play the sound.",
    "hidden": false
   },
   {
@@ -21451,6 +21615,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65637: Unable to play the selected file.",
    "hidden": false
   },
   {
@@ -21466,6 +21631,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65628: Duration is not available for media file.",
    "hidden": false
   },
   {
@@ -21481,6 +21647,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65627: Media file is not seekable.",
    "hidden": false
   },
   {
@@ -21496,6 +21663,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "65536, the first warning number: a warning's number is 65536 plus the number of the matching error.",
    "hidden": false
   },
   {
@@ -21511,6 +21679,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65641: no message of its own.",
    "hidden": false
   },
   {
@@ -21526,6 +21695,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65654: Unable to convert to a string, '' used.",
    "hidden": false
   },
   {
@@ -21541,6 +21711,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65549: Variable … has not been assigned a value.",
    "hidden": false
   },
   {
@@ -21556,6 +21727,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65636: WAVPLAY suite is obsolete. Use SOUND/SOUNDPLAY/SOUNDPLAYER instead.",
    "hidden": false
   },
   {
@@ -21955,6 +22127,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "White: ARGB 255, 255, 255, 255.",
    "hidden": false
   },
   {
@@ -22304,6 +22477,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Yellow: ARGB 255, 255, 255, 0.",
    "hidden": false
   },
   {
