@@ -2,6 +2,102 @@
  "schema": 1,
  "language": "nl",
  "keywords": {
+  "&": {
+   "summary": "Bitsgewijze EN: de bits die in beide gehele getallen aan staan. Staat er aan een kant een string, dan plakt het de twee aan elkaar tot één string.",
+   "formats": [
+    "&"
+   ]
+  },
+  "&=": {
+   "summary": "Bitsgewijze EN in een variabele: a &= b is hetzelfde als a = a & b.",
+   "formats": [
+    "&="
+   ]
+  },
+  "*=": {
+   "summary": "Vermenigvuldigt een variabele: a *= b is hetzelfde als a = a * b.",
+   "formats": [
+    "*="
+   ]
+  },
+  "++": {
+   "summary": "Telt 1 op bij een numerieke variabele: ++a geeft de nieuwe waarde, a++ de waarde van ervoor.",
+   "formats": [
+    "++"
+   ]
+  },
+  "+=": {
+   "summary": "Telt op bij een variabele, of plakt een string achteraan: a += b is hetzelfde als a = a + b.",
+   "formats": [
+    "+="
+   ]
+  },
+  "--": {
+   "summary": "Trekt 1 af van een numerieke variabele: --a geeft de nieuwe waarde, a-- de waarde van ervoor.",
+   "formats": [
+    "--"
+   ]
+  },
+  "-=": {
+   "summary": "Trekt af van een variabele: a -= b is hetzelfde als a = a - b.",
+   "formats": [
+    "-="
+   ]
+  },
+  "/=": {
+   "summary": "Deelt een variabele: a /= b is hetzelfde als a = a / b.",
+   "formats": [
+    "/="
+   ]
+  },
+  ";": {
+   "summary": "Plakt twee waarden aan elkaar tot één string en maakt van getallen tekst.",
+   "formats": [
+    ";"
+   ]
+  },
+  ";=": {
+   "summary": "Plakt als string achter een variabele: a ;= b is hetzelfde als a = a ; b.",
+   "formats": [
+    ";="
+   ]
+  },
+  "<<": {
+   "summary": "Naar links schuiven: a << n schuift de bits van het gehele getal a n plaatsen naar links.",
+   "formats": [
+    "<<"
+   ]
+  },
+  "<=": {
+   "summary": "Kleiner dan of gelijk aan: waar als de linkerwaarde niet groter is dan de rechter.",
+   "formats": [
+    "<="
+   ]
+  },
+  "<>": {
+   "summary": "Niet gelijk aan: waar als de twee waarden verschillen.",
+   "formats": [
+    "<>"
+   ]
+  },
+  ">=": {
+   "summary": "Groter dan of gelijk aan: waar als de linkerwaarde niet kleiner is dan de rechter.",
+   "formats": [
+    ">="
+   ]
+  },
+  ">>": {
+   "summary": "Naar rechts schuiven: a >> n schuift de bits van het gehele getal a n plaatsen naar rechts.",
+   "formats": [
+    ">>"
+   ]
+  },
+  "\\": {
+   "summary": "Gehele deling: a \\ b is hoeveel keer b helemaal in a past.",
+   "formats": [
+    "\\"
+   ]
+  },
   "abs": {
    "summary": "Dit is een wiskundige functie.\\ Geeft de absolute waarde (wat is dat nu weer) terug van een numerieke uitdrukking.",
    "formats": [
@@ -19,6 +115,12 @@
    "formats": [
     "alert vraag",
     "alert ( vraag )"
+   ]
+  },
+  "and": {
+   "summary": "Logische EN: waar als beide voorwaarden waar zijn.",
+   "formats": [
+    "and"
    ]
   },
   "arc": {
@@ -59,6 +161,12 @@
    "summary": "Verandert het eerste karakter van een string van uitdrukking naar een getal die de ASCII waarde weergeeft.",
    "formats": [
     "asc ( uitdrukking )"
+   ]
+  },
+  "ascending": {
+   "summary": "Optie van SORT: kleinste eerst. Dit is de standaard.",
+   "formats": [
+    "ascending"
    ]
   },
   "asin": {
@@ -102,7 +210,7 @@
    ]
   },
   "call": {
-   "summary": "",
+   "summary": "Roept een subroutine aan en geeft die de waarden uit de lijst van uitdrukkingen mee.",
    "formats": [
     "call naam_subroutine ( lijst_van_uitdrukkingen )",
     "call naam_subroutine"
@@ -269,6 +377,13 @@
     "count ( hooiberg , regex )"
    ]
   },
+  "cross": {
+   "summary": "Geeft het uitwendig product (cross product) terug van twee vectoren in tabellen.",
+   "formats": [
+    "vectorA cross vectorB",
+    "geeft een tabel terug als beide vectoren drie elementen hebben, en een decimale_uitdrukking of gehele_uitdrukking als ze er twee hebben."
+   ]
+  },
   "currentdir": {
    "summary": "Geeft het volledig gekwalificeerd pad naar de werking directory van BASIC-256",
    "formats": [
@@ -415,6 +530,12 @@
     "degrees ( expression )"
    ]
   },
+  "descending": {
+   "summary": "Optie van SORT: grootste eerst.",
+   "formats": [
+    "descending"
+   ]
+  },
   "dim": {
    "summary": "met deze functie wordt een één-dimensionele tabel van getal lang aangemaakt of een twee-dimensionele tabel die je via (rij,kolom) kan bereiken.\\ Afhankelijk van de definitie wordt een numerieke of string tabel aangemaakt.\\ Het eerste element van de tabel heeft altijd een index = 0 .",
    "formats": [
@@ -436,6 +557,13 @@
    "formats": [
     "do",
     "until booleaanse_uitdrukking"
+   ]
+  },
+  "dot": {
+   "summary": "Geeft het inwendig product (dot product) van twee vectoren terug — de twee tabellen element per element vermenigvuldigd en opgeteld.",
+   "formats": [
+    "vectorA dot vectorB",
+    "geeft decimale_uitdrukking of gehele_uitdrukking terug, afhankelijk van het type van de elementen."
    ]
   },
   "editvisible": {
@@ -1370,6 +1498,14 @@
     "end function"
    ]
   },
+  "getarraybase": {
+   "summary": "Geeft de array base terug die nu geldt — 0 of 1 — zoals ingesteld met de opdracht ArrayBase.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
   "getbrushcolor": {
    "summary": "Geeft de ARGB-waarde terug van de huidige kleur van het tekenpenseel (zoals laatst ingesteld met de opdracht color).",
    "formats": [
@@ -1545,6 +1681,12 @@
     "end if"
    ]
   },
+  "ignorecase": {
+   "summary": "Optie van SORT: vergelijkt strings zonder op hoofdletters en kleine letters te letten.",
+   "formats": [
+    "ignorecase"
+   ]
+  },
   "imageautocrop": {
    "summary": "Snijdt een gelijkmatige rand weg van een afbeelding in het geheugen, zodat ze krimpt tot de kleinste rechthoek waarin de interessante inhoud past.",
    "formats": [
@@ -1710,6 +1852,12 @@
     "in"
    ]
   },
+  "include": {
+   "summary": "Laadt een extern bronbestand in het programma tijdens het compileren (als je op de knop Uitvoeren drukt).",
+   "formats": [
+    "include \"file_name\""
+   ]
+  },
   "input": {
    "summary": "De input opdracht wacht tot de gebruiker iets intijpt op het klavier en op ‘return’ of ‘enter’ klikt.",
    "formats": [
@@ -1717,6 +1865,24 @@
     "input uitdrukking, numericvariable",
     "input stringvariable",
     "input numericvarvariable"
+   ]
+  },
+  "input float": {
+   "summary": "Zoals INPUT, maar bewaart wat er getypt wordt altijd als decimaal getal.",
+   "formats": [
+    "input float"
+   ]
+  },
+  "input int": {
+   "summary": "Zoals INPUT, maar bewaart wat er getypt wordt altijd als geheel getal.",
+   "formats": [
+    "input int"
+   ]
+  },
+  "input string": {
+   "summary": "Zoals INPUT, maar bewaart wat er getypt wordt altijd als string, ook als het op een getal lijkt.",
+   "formats": [
+    "input string"
    ]
   },
   "instr": {
@@ -1807,6 +1973,12 @@
     "length( string )"
    ]
   },
+  "let": {
+   "summary": "Woord dat je mag weglaten vóór een toewijzing: let a = 99 doet hetzelfde als a = 99.",
+   "formats": [
+    "let"
+   ]
+  },
   "line": {
    "summary": "Met deze functie teken je een … lijn :-)",
    "formats": [
@@ -1867,6 +2039,36 @@
     "map lijst_van_variabelen"
    ]
   },
+  "mat add": {
+   "summary": "Telt twee matrices element per element op, of telt een getal op bij elk element.",
+   "formats": [
+    "mat add"
+   ]
+  },
+  "mat inv": {
+   "summary": "Zet de inverse van een vierkante matrix in de doeltabel.",
+   "formats": [
+    "mat inv"
+   ]
+  },
+  "mat mul": {
+   "summary": "Vermenigvuldigt twee matrices (het matrixproduct), of elk element met een getal.",
+   "formats": [
+    "mat mul"
+   ]
+  },
+  "mat sub": {
+   "summary": "Trekt een matrix element per element af van een andere, of een getal van elk element.",
+   "formats": [
+    "mat sub"
+   ]
+  },
+  "mat trn": {
+   "summary": "Zet de getransponeerde van een matrix in de doeltabel: rijen worden kolommen.",
+   "formats": [
+    "mat trn"
+   ]
+  },
   "maximize": {
    "summary": "Maakt het hoofdvenster van BASIC-256 — het venster met de editor, het Tekst Venster en het Grafisch Venster — vanuit een programma zo groot mogelijk, of zet het terug.",
    "formats": [
@@ -1906,6 +2108,12 @@
    "formats": [
     "mkdir tekst_uitdrukking",
     "mkdir ( tekst_uitdrukking )"
+   ]
+  },
+  "mod": {
+   "summary": "Modulo: a mod b is de rest van de gehele deling van a door b, hetzelfde als a % b.",
+   "formats": [
+    "mod"
    ]
   },
   "month": {
@@ -2054,6 +2262,12 @@
     "geeft decimale_uitdrukking terug."
    ]
   },
+  "not": {
+   "summary": "Logische NIET: waar als de voorwaarde onwaar is.",
+   "formats": [
+    "not"
+   ]
+  },
   "offerror": {
    "summary": "Zet de foutafhandeling af.",
    "formats": [
@@ -2075,6 +2289,18 @@
     "open(bestandsnr, bestand)"
    ]
   },
+  "openb": {
+   "summary": "Opent een bestand om te lezen en te schrijven in binair veilige modus, de juiste voor Readbyte en Writebyte.",
+   "formats": [
+    "openb"
+   ]
+  },
+  "openfiledialog": {
+   "summary": "Toont het systeemvenster om een bestaand bestand te kiezen en geeft de naam terug, of \"\" als er geen gekozen is.",
+   "formats": [
+    "openfiledialog"
+   ]
+  },
   "openserial": {
    "summary": "Deze opdracht opent een seriële poort op je computer voor invoer en uitvoer.",
    "formats": [
@@ -2084,6 +2310,12 @@
     "openserial open_file_number, port_name, baud_rate, data_bits, stop_bits",
     "openserial open_bestandsnummer, poortnaam, baudrate, databits, stopbits, pariteit",
     "openserial open_bestandsnummer, poortnaam, baudrate, databits, stopbits, pariteit, flowcontrol"
+   ]
+  },
+  "or": {
+   "summary": "Logische OF: waar als minstens een van de voorwaarden waar is.",
+   "formats": [
+    "or"
    ]
   },
   "orange": {
@@ -2328,6 +2560,19 @@
     "refresh"
    ]
   },
+  "regexminimal": {
+   "summary": "Laat reguliere expressies voor de rest van het programma zo weinig mogelijk (true) of zo veel mogelijk (false, de standaard) overeenkomen.",
+   "formats": [
+    "regexminimal"
+   ]
+  },
+  "rem": {
+   "summary": "Een opmerking op een regel.",
+   "formats": [
+    "rem opmerking",
+    "# opmerking"
+   ]
+  },
   "replace": {
    "summary": "Dankzij deze functie kan je in een hooiber string de oudestring vervangen door een nieuwestring.",
    "formats": [
@@ -2392,6 +2637,12 @@
    "formats": [
     "rtrim ( tekst_uitdrukking )",
     "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "savefiledialog": {
+   "summary": "Toont het systeemvenster om een bestandsnaam te kiezen om in op te slaan en geeft die terug, of \"\" als er geen gekozen is.",
+   "formats": [
+    "savefiledialog"
    ]
   },
   "say": {
@@ -3355,6 +3606,12 @@
     "writeline ( filenumber, string )"
    ]
   },
+  "xor": {
+   "summary": "Logische exclusieve OF: waar als precies een van de twee voorwaarden waar is.",
+   "formats": [
+    "xor"
+   ]
+  },
   "year": {
    "summary": "Geeft het jaartal terug van de huidige systeemdatum.",
    "formats": [
@@ -3373,6 +3630,18 @@
    "formats": [
     "zfill ( tekst_uitdrukking, lengte_uitdrukking)",
     "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "|": {
+   "summary": "Bitsgewijze OF: de bits die in minstens een van de gehele getallen aan staan.",
+   "formats": [
+    "|"
+   ]
+  },
+  "~": {
+   "summary": "Bitsgewijze NIET: draait elke bit van een geheel getal om.",
+   "formats": [
+    "~"
    ]
   }
  }

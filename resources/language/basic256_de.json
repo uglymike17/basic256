@@ -2,6 +2,102 @@
  "schema": 1,
  "language": "de",
  "keywords": {
+  "&": {
+   "summary": "Bitweises UND: die Bits, die in beiden Ganzzahlen gesetzt sind. Steht auf einer Seite eine Zeichenkette, fügt es beide zu einer Zeichenkette zusammen.",
+   "formats": [
+    "&"
+   ]
+  },
+  "&=": {
+   "summary": "Bitweises UND in eine Variable: a &= b ist dasselbe wie a = a & b.",
+   "formats": [
+    "&="
+   ]
+  },
+  "*=": {
+   "summary": "Multipliziert eine Variable: a *= b ist dasselbe wie a = a * b.",
+   "formats": [
+    "*="
+   ]
+  },
+  "++": {
+   "summary": "Erhöht eine numerische Variable um 1: ++a liefert den neuen Wert, a++ den Wert davor.",
+   "formats": [
+    "++"
+   ]
+  },
+  "+=": {
+   "summary": "Addiert zu einer Variablen oder hängt eine Zeichenkette an: a += b ist dasselbe wie a = a + b.",
+   "formats": [
+    "+="
+   ]
+  },
+  "--": {
+   "summary": "Verringert eine numerische Variable um 1: --a liefert den neuen Wert, a-- den Wert davor.",
+   "formats": [
+    "--"
+   ]
+  },
+  "-=": {
+   "summary": "Zieht von einer Variablen ab: a -= b ist dasselbe wie a = a - b.",
+   "formats": [
+    "-="
+   ]
+  },
+  "/=": {
+   "summary": "Dividiert eine Variable: a /= b ist dasselbe wie a = a / b.",
+   "formats": [
+    "/="
+   ]
+  },
+  ";": {
+   "summary": "Fügt zwei Werte zu einer Zeichenkette zusammen und macht dabei Zahlen zu Text.",
+   "formats": [
+    ";"
+   ]
+  },
+  ";=": {
+   "summary": "Hängt als Zeichenkette an eine Variable an: a ;= b ist dasselbe wie a = a ; b.",
+   "formats": [
+    ";="
+   ]
+  },
+  "<<": {
+   "summary": "Linksverschiebung: a << n schiebt die Bits der Ganzzahl a um n Stellen nach links.",
+   "formats": [
+    "<<"
+   ]
+  },
+  "<=": {
+   "summary": "Kleiner oder gleich: wahr, wenn der linke Wert nicht größer als der rechte ist.",
+   "formats": [
+    "<="
+   ]
+  },
+  "<>": {
+   "summary": "Ungleich: wahr, wenn sich die beiden Werte unterscheiden.",
+   "formats": [
+    "<>"
+   ]
+  },
+  ">=": {
+   "summary": "Größer oder gleich: wahr, wenn der linke Wert nicht kleiner als der rechte ist.",
+   "formats": [
+    ">="
+   ]
+  },
+  ">>": {
+   "summary": "Rechtsverschiebung: a >> n schiebt die Bits der Ganzzahl a um n Stellen nach rechts.",
+   "formats": [
+    ">>"
+   ]
+  },
+  "\\": {
+   "summary": "Ganzzahlige Division: a \\ b gibt an, wie oft b ganz in a passt.",
+   "formats": [
+    "\\"
+   ]
+  },
   "abs": {
    "summary": "Gibt den Absolutwert (Betrag) eines numerischen Ausdrucks zurück.",
    "formats": [
@@ -21,6 +117,12 @@
    "formats": [
     "alert Eingabeaufforderung",
     "alert ( Eingabeaufforderung )"
+   ]
+  },
+  "and": {
+   "summary": "Logisches UND: wahr, wenn beide Bedingungen wahr sind.",
+   "formats": [
+    "and"
    ]
   },
   "arc": {
@@ -62,6 +164,12 @@
    "formats": [
     "asc ( Zeichenketten_Ausdruck )",
     "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
+  "ascending": {
+   "summary": "Option von SORT: das Kleinste zuerst. Das ist die Voreinstellung.",
+   "formats": [
+    "ascending"
    ]
   },
   "asin": {
@@ -285,6 +393,13 @@
     "gibt Ganzzahl_Ausdruck zurück"
    ]
   },
+  "cross": {
+   "summary": "Gibt das Kreuzprodukt zweier Vektoren zurück, die in Arrays stehen.",
+   "formats": [
+    "VektorA cross VektorB",
+    "gibt ein Array zurück, wenn beide Vektoren drei Elemente haben, und einen Gleitkomma_Ausdruck oder Ganzzahl_Ausdruck, wenn beide zwei haben."
+   ]
+  },
   "currentdir": {
    "summary": "Gibt den vollständigen Pfad des aktuellen Verzeichnisses von BASIC-256 zurück.",
    "formats": [
@@ -469,6 +584,12 @@
     "gibt Gleitkomma_Ausdruck zurück"
    ]
   },
+  "descending": {
+   "summary": "Option von SORT: das Größte zuerst.",
+   "formats": [
+    "descending"
+   ]
+  },
   "dim": {
    "summary": "Legt ein neues eindimensionales Array der Länge Ganzzahl an oder ein zweidimensionales Array, das über Zeile und Spalte angesprochen wird.",
    "formats": [
@@ -503,6 +624,13 @@
    "formats": [
     "do",
     "until boolescher_Ausdruck"
+   ]
+  },
+  "dot": {
+   "summary": "Gibt das Skalarprodukt zweier Vektoren zurück – die beiden Arrays werden Element für Element multipliziert und die Produkte addiert.",
+   "formats": [
+    "VektorA dot VektorB",
+    "gibt Gleitkomma_Ausdruck oder Ganzzahl_Ausdruck zurück, je nach Typ der Elemente."
    ]
   },
   "editvisible": {
@@ -1441,6 +1569,14 @@
     "end function"
    ]
   },
+  "getarraybase": {
+   "summary": "Gibt die aktuell gültige Array-Basis zurück – 0 oder 1 –, wie sie mit der Anweisung ArrayBase festgelegt wurde.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )",
+    "gibt Ganzzahl_Ausdruck zurück"
+   ]
+  },
   "getbrushcolor": {
    "summary": "Gibt den ARGB-Wert der aktuellen Pinselfarbe zurück (zuletzt mit der Anweisung color gesetzt).",
    "formats": [
@@ -1626,6 +1762,12 @@
     "end if"
    ]
   },
+  "ignorecase": {
+   "summary": "Option von SORT: vergleicht Zeichenketten ohne Rücksicht auf Groß- und Kleinschreibung.",
+   "formats": [
+    "ignorecase"
+   ]
+  },
   "imageautocrop": {
    "summary": "Schneidet einen einheitlichen Rand von einem Bild im Speicher ab und verkleinert es auf das kleinste Rechteck, das den interessanten Inhalt enthält.",
    "formats": [
@@ -1802,6 +1944,12 @@
     "in"
    ]
   },
+  "include": {
+   "summary": "Lädt beim Übersetzen (wenn die Ausführen-Schaltfläche gedrückt wird) eine externe Quelldatei in das Programm.",
+   "formats": [
+    "include \"Dateiname\""
+   ]
+  },
   "input": {
    "summary": "Wartet, bis der Benutzer eine Textzeile in das Textfenster eingibt.",
    "formats": [
@@ -1829,6 +1977,24 @@
     "input string Array_Variable \\ [Index ]",
     "input string Eingabeaufforderung, Array_Variable \\ [Zeilenindex, Spaltenindex ]",
     "input string Array_Variable \\ [Zeilenindex, Spaltenindex ]"
+   ]
+  },
+  "input float": {
+   "summary": "Wie INPUT, speichert die Eingabe aber immer als Dezimalzahl.",
+   "formats": [
+    "input float"
+   ]
+  },
+  "input int": {
+   "summary": "Wie INPUT, speichert die Eingabe aber immer als Ganzzahl.",
+   "formats": [
+    "input int"
+   ]
+  },
+  "input string": {
+   "summary": "Wie INPUT, speichert die Eingabe aber immer als Zeichenkette, auch wenn sie wie eine Zahl aussieht.",
+   "formats": [
+    "input string"
    ]
   },
   "instr": {
@@ -1933,6 +2099,12 @@
     "gibt Ganzzahl_Ausdruck zurück"
    ]
   },
+  "let": {
+   "summary": "Optionales Wort vor einer Zuweisung: let a = 99 bewirkt dasselbe wie a = 99.",
+   "formats": [
+    "let"
+   ]
+  },
   "line": {
    "summary": "Zeichnet mit der aktuellen Stiftfarbe eine Linie vom Punkt (x1_Position, y1_Position) zum Punkt (x2_Position, y2_Position).",
    "formats": [
@@ -1996,6 +2168,36 @@
     "map globale_Variablenliste"
    ]
   },
+  "mat add": {
+   "summary": "Addiert zwei Matrizen Element für Element oder addiert eine Zahl zu jedem Element.",
+   "formats": [
+    "mat add"
+   ]
+  },
+  "mat inv": {
+   "summary": "Legt die Inverse einer quadratischen Matrix im Ziel-Array ab.",
+   "formats": [
+    "mat inv"
+   ]
+  },
+  "mat mul": {
+   "summary": "Multipliziert zwei Matrizen (das Matrizenprodukt) oder jedes Element mit einer Zahl.",
+   "formats": [
+    "mat mul"
+   ]
+  },
+  "mat sub": {
+   "summary": "Zieht eine Matrix Element für Element von einer anderen ab oder eine Zahl von jedem Element.",
+   "formats": [
+    "mat sub"
+   ]
+  },
+  "mat trn": {
+   "summary": "Legt die Transponierte einer Matrix im Ziel-Array ab: Zeilen werden zu Spalten.",
+   "formats": [
+    "mat trn"
+   ]
+  },
   "maximize": {
    "summary": "Maximiert das Hauptfenster von BASIC-256 – das, in dem Editor, Textfenster und Grafikfenster liegen – aus einem Programm heraus oder stellt es wieder her.",
    "formats": [
@@ -2038,6 +2240,12 @@
    "formats": [
     "mkdir Zeichenketten_Ausdruck",
     "mkdir ( Zeichenketten_Ausdruck )"
+   ]
+  },
+  "mod": {
+   "summary": "Modulo: a mod b ist der Rest der ganzzahligen Division von a durch b, dasselbe wie a % b.",
+   "formats": [
+    "mod"
    ]
   },
   "month": {
@@ -2193,6 +2401,12 @@
     "gibt Gleitkomma_Ausdruck zurück"
    ]
   },
+  "not": {
+   "summary": "Logisches NICHT: wahr, wenn die Bedingung falsch ist.",
+   "formats": [
+    "not"
+   ]
+  },
   "offerror": {
    "summary": "Entfernt die zuletzt mit der Anweisung OnError festgelegte Fehlerbehandlung.",
    "formats": [
@@ -2219,6 +2433,18 @@
     "openb(offene_Dateinummer, Dateiname)"
    ]
   },
+  "openb": {
+   "summary": "Öffnet eine Datei zum Lesen und Schreiben im binärsicheren Modus, dem richtigen für Readbyte und Writebyte.",
+   "formats": [
+    "openb"
+   ]
+  },
+  "openfiledialog": {
+   "summary": "Zeigt den Systemdialog zum Auswählen einer vorhandenen Datei und gibt ihren Namen zurück, oder \"\", wenn keine gewählt wurde.",
+   "formats": [
+    "openfiledialog"
+   ]
+  },
   "openserial": {
    "summary": "Diese Anweisung öffnet eine serielle Schnittstelle deines Computers für Ein- und Ausgabe.",
    "formats": [
@@ -2228,6 +2454,12 @@
     "openserial offene_Dateinummer, Portname, Baudrate, Datenbits, Stoppbits",
     "openserial offene_Dateinummer, Portname, Baudrate, Datenbits, Stoppbits, Parität",
     "openserial offene_Dateinummer, Portname, Baudrate, Datenbits, Stoppbits, Parität, Flusssteuerung"
+   ]
+  },
+  "or": {
+   "summary": "Logisches ODER: wahr, wenn mindestens eine der Bedingungen wahr ist.",
+   "formats": [
+    "or"
    ]
   },
   "orange": {
@@ -2492,6 +2724,19 @@
     "refresh"
    ]
   },
+  "regexminimal": {
+   "summary": "Lässt reguläre Ausdrücke für den Rest des Programms so wenig wie möglich (true) oder so viel wie möglich (false, die Voreinstellung) erfassen.",
+   "formats": [
+    "regexminimal"
+   ]
+  },
+  "rem": {
+   "summary": "Zeilenkommentar.",
+   "formats": [
+    "rem Kommentar",
+    "# Kommentar"
+   ]
+  },
   "replace": {
    "summary": "Gibt eine neue Zeichenkette zurück, in der jedes Vorkommen von alte_Zeichenkette in der Zeichenkette Heuhaufen durch neue_Zeichenkette ersetzt ist.",
    "formats": [
@@ -2561,6 +2806,12 @@
    "formats": [
     "rtrim ( Zeichenketten_Ausdruck )",
     "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "savefiledialog": {
+   "summary": "Zeigt den Systemdialog zum Auswählen eines Dateinamens zum Speichern und gibt ihn zurück, oder \"\", wenn keiner gewählt wurde.",
+   "formats": [
+    "savefiledialog"
    ]
   },
   "say": {
@@ -3577,6 +3828,12 @@
     "writeline ( offene_Dateinummer, Zeichenketten_Ausdruck )"
    ]
   },
+  "xor": {
+   "summary": "Logisches exklusives ODER: wahr, wenn genau eine der beiden Bedingungen wahr ist.",
+   "formats": [
+    "xor"
+   ]
+  },
   "year": {
    "summary": "Gibt das aktuelle Jahr laut Systemuhr als vierstellige Zahl zurück.",
    "formats": [
@@ -3596,6 +3853,18 @@
    "formats": [
     "zfill ( Zeichenketten_Ausdruck, Längen_Ausdruck)",
     "gibt Zeichenketten_Ausdruck zurück"
+   ]
+  },
+  "|": {
+   "summary": "Bitweises ODER: die Bits, die in mindestens einer der Ganzzahlen gesetzt sind.",
+   "formats": [
+    "|"
+   ]
+  },
+  "~": {
+   "summary": "Bitweises NICHT: kehrt jedes Bit einer Ganzzahl um.",
+   "formats": [
+    "~"
    ]
   }
  }

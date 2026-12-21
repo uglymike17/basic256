@@ -315,7 +315,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Conjunction",
+   "summary": "Bitwise AND: the bits set in both integers. With a string on either side it joins the two into one string.",
    "description": "Returns the bits set in both integer a and integer b. If one or both values are strings the ampersand operator will concatenate the strings into a single string.",
    "example": "a & b",
    "hidden": false
@@ -333,7 +333,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Bitwise And into a Variable",
+   "summary": "Bitwise AND into a variable: a &= b is the same as a = a & b.",
    "description": "Same as a = a & 12. If either value is not a number the ampersand concatenates instead, so s$ &= \"x\" appends to a string.",
    "example": "a &= 12",
    "hidden": false
@@ -351,7 +351,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Multiply a Variable",
+   "summary": "Multiplies a variable: a *= b is the same as a = a * b.",
    "description": "Same as a = a * 2",
    "example": "a *= 2",
    "hidden": false
@@ -384,7 +384,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Increment Prefix / Increment Suffix",
+   "summary": "Adds 1 to a numeric variable: ++a gives the new value, a++ the value it had before.",
    "description": "Increment (add one) the the variable and return the value after the increment. (may be applied ONLY to numeric variables or array elements) Return the value of the variable and then increment the variable by one for the next time it is accessed. (may be applied ONLY to numeric variables or array elements)",
    "example": "++a\na++",
    "hidden": false
@@ -402,7 +402,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Add to a Variable / Concatenate to a Variable",
+   "summary": "Adds to a variable, or adds a string to its end: a += b is the same as a = a + b.",
    "description": "Same as a = a + 7 Same as f = f + “.”",
    "example": "a += 7\nf += “.”",
    "hidden": false
@@ -435,7 +435,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "",
+   "summary": "Subtracts 1 from a numeric variable: --a gives the new value, a-- the value it had before.",
    "hidden": false
   },
   {
@@ -451,7 +451,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Subtract from a Variable",
+   "summary": "Subtracts from a variable: a -= b is the same as a = a - b.",
    "description": "Same as a = a - 9",
    "example": "a -= 9",
    "hidden": false
@@ -469,7 +469,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Divide a Variable",
+   "summary": "Divides a variable: a /= b is the same as a = a / b.",
    "description": "Same as a = a / 8",
    "example": "a /= 8",
    "hidden": false
@@ -487,7 +487,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "stringoperators",
-   "summary": "Concatenation",
+   "summary": "Joins two values into one string, turning numbers into text.",
    "description": "Always concatenates (converts numbers to strings)",
    "example": "a ; b",
    "hidden": false
@@ -505,7 +505,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Concatenate to a Variable",
+   "summary": "Joins onto a variable as a string: a ;= b is the same as a = a ; b.",
    "description": "Same as f$ = f$ ; 9. Always concatenates, converting numbers to strings.",
    "example": "f$ ;= 9",
    "hidden": false
@@ -523,7 +523,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Shift Left",
+   "summary": "Shift left: a << n moves the bits of the integer a n places to the left.",
    "description": "Returns the bits of integer a moved b places to the left. Each place doubles the value.",
    "example": "a << b",
    "hidden": false
@@ -541,7 +541,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "comparisonoperators",
-   "summary": "Less Than or Equal",
+   "summary": "Less than or equal: true when the left value is not greater than the right one.",
    "example": "a <= b",
    "hidden": false
   },
@@ -558,7 +558,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "comparisonoperators",
-   "summary": "Not Equal",
+   "summary": "Not equal: true when the two values differ.",
    "example": "a <> b",
    "hidden": false
   },
@@ -575,7 +575,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "comparisonoperators",
-   "summary": "Greater Than or Equal",
+   "summary": "Greater than or equal: true when the left value is not less than the right one.",
    "example": "a >= b",
    "hidden": false
   },
@@ -592,7 +592,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Shift Right",
+   "summary": "Shift right: a >> n moves the bits of the integer a n places to the right.",
    "description": "Returns the bits of integer a moved b places to the right. Each place halves the value, discarding the bits shifted off the end.",
    "example": "a >> b",
    "hidden": false
@@ -610,7 +610,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "arithmeticoperators",
-   "summary": "Integer Division",
+   "summary": "Integer division: a \\ b is how many whole times b goes into a.",
    "description": "Returns the number of whole times that b goes into a.",
    "example": "a \\ b",
    "hidden": false
@@ -772,7 +772,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "logicaloperators",
-   "summary": "Logical Conjunction",
+   "summary": "Logical AND: true when both conditions are true.",
    "example": "a AND b",
    "hidden": false
   },
@@ -1073,7 +1073,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "sort",
-   "summary": "Sorts an array in place, so the array itself is put in order and nothing is returned.",
+   "summary": "SORT option: smallest first. This is the default.",
    "seeAlso": [
     "arraybase",
     "arraylength",
@@ -1371,7 +1371,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "call",
-   "summary": "",
+   "summary": "Calls a subroutine, passing it the values in the expression list.",
    "seeAlso": [
     "case",
     "continuedo",
@@ -3564,7 +3564,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "sort",
-   "summary": "Sorts an array in place, so the array itself is put in order and nothing is returned.",
+   "summary": "SORT option: largest first.",
    "seeAlso": [
     "arraybase",
     "arraylength",
@@ -8618,7 +8618,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "sort",
-   "summary": "Sorts an array in place, so the array itself is put in order and nothing is returned.",
+   "summary": "SORT option: compares strings without regard to upper and lower case.",
    "seeAlso": [
     "arraybase",
     "arraylength",
@@ -10391,7 +10391,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "input",
-   "summary": "Waits for the user to type a line of text into the text output window.",
+   "summary": "Like INPUT, but always stores what is typed as a decimal number.",
    "description": "Waits for the user to type a line of text into the text output window. When the user hits the enter or return key, the user’s input is stored in to a variable.\\ Using just INPUT, if the user types a valid number it will be converted and stored as either an integer or a float. If INPUT is unable to convert what is typed, it will be saved as a string.\\ You may force the type conversion by specifying INPUT FLOAT, INPUT INTEGER, or INPUT STRING.\\ User may optionally be prompted for the input by prompt.\\ References to array elements may also be specified.",
    "seeAlso": [
     "alert",
@@ -10447,7 +10447,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "input",
-   "summary": "Waits for the user to type a line of text into the text output window.",
+   "summary": "Like INPUT, but always stores what is typed as an integer.",
    "description": "Waits for the user to type a line of text into the text output window. When the user hits the enter or return key, the user’s input is stored in to a variable.\\ Using just INPUT, if the user types a valid number it will be converted and stored as either an integer or a float. If INPUT is unable to convert what is typed, it will be saved as a string.\\ You may force the type conversion by specifying INPUT FLOAT, INPUT INTEGER, or INPUT STRING.\\ User may optionally be prompted for the input by prompt.\\ References to array elements may also be specified.",
    "seeAlso": [
     "alert",
@@ -10501,7 +10501,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "input",
-   "summary": "Waits for the user to type a line of text into the text output window.",
+   "summary": "Like INPUT, but always stores what is typed as a string, even if it looks like a number.",
    "description": "Waits for the user to type a line of text into the text output window. When the user hits the enter or return key, the user’s input is stored in to a variable.\\ Using just INPUT, if the user types a valid number it will be converted and stored as either an integer or a float. If INPUT is unable to convert what is typed, it will be saved as a string.\\ You may force the type conversion by specifying INPUT FLOAT, INPUT INTEGER, or INPUT STRING.\\ User may optionally be prompted for the input by prompt.\\ References to array elements may also be specified.",
    "seeAlso": [
     "alert",
@@ -11289,6 +11289,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "variables",
+   "summary": "Optional word in front of an assignment: let a = 99 does the same as a = 99.",
    "hidden": false
   },
   {
@@ -11825,7 +11826,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Adds two matrices element by element, or adds a number to every element.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -11875,7 +11876,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Puts the inverse of a square matrix into the destination array.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -11929,7 +11930,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Multiplies two matrices (the matrix product), or every element by a number.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -11983,7 +11984,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Subtracts one matrix from another element by element, or a number from every element.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -12033,7 +12034,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Puts the transpose of a matrix into the destination array: rows become columns.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -12416,7 +12417,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "arithmeticoperators",
-   "summary": "Modulo",
+   "summary": "Modulo: a mod b is the remainder of the integer division of a by b, the same as a % b.",
    "description": "Returns the remainder of the integer division of a and b. Word form of `%`.",
    "example": "a mod b",
    "hidden": false
@@ -13219,7 +13220,7 @@
    "operator": "prefix",
    "noArgsColonRule": false,
    "doc": "logicaloperators",
-   "summary": "Logical Negation",
+   "summary": "Logical NOT: true when the condition is false.",
    "example": "NOT a",
    "hidden": false
   },
@@ -13442,7 +13443,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "open",
-   "summary": "Opens a file for reading and writing.",
+   "summary": "Opens a file for reading and writing in binary-safe mode, the one to use with Readbyte and Writebyte.",
    "description": "Opens a file for reading and writing. The file_name is specified as a string, and may be an absolute or relative path. If the file number is not specified file number zero (0) will be used.\\ Openb opens the file in a “binary safe” mode. This type of file open is recommended for files where the Readbyte and Writebyte statements are used for input/output.",
    "seeAlso": [
     "changedir",
@@ -13503,7 +13504,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "opensavefiledialog",
-   "summary": "Displays a system dialog that allows a user to select an existing file (open/save) or a new file name (save).",
+   "summary": "Shows the system dialog for choosing an existing file and returns its name, or \"\" if none was chosen.",
    "description": "Displays a system dialog that allows a user to select an existing file (open/save) or a new file name (save). The function has three parameters: 1) a prompt message that will be displayed in the top of the dialog window, 2) the path or filename where the dialog box opens to, and 3) a string containing filters for specific file types.",
    "seeAlso": [
     "changedir",
@@ -13739,7 +13740,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "logicaloperators",
-   "summary": "Logical Disjunction",
+   "summary": "Logical OR: true when at least one of the conditions is true.",
    "example": "a OR b",
    "hidden": false
   },
@@ -15407,7 +15408,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "regexminimal",
-   "summary": "The underlying Regular Expression library (QRegExp) does not support the use of a ‘?’ to define if a repetition is greedy or lazy, but this property may be set for each RegExp use.",
+   "summary": "Makes regular expressions match as little as possible (true) or as much as possible (false, the default) for the rest of the program.",
    "description": "The underlying Regular Expression library (QRegExp) does not support the use of a ‘?’ to define if a repetition is greedy or lazy, but this property may be set for each RegExp use. The regexminimal statement will set the behavious for all statements using regular expressions until the termination of the program. The default value is false specifying the “greedy” nature.",
    "seeAlso": [
     "editvisible",
@@ -16139,7 +16140,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "opensavefiledialog",
-   "summary": "Displays a system dialog that allows a user to select an existing file (open/save) or a new file name (save).",
+   "summary": "Shows the system dialog for choosing a file name to save to and returns it, or \"\" if none was chosen.",
    "description": "Displays a system dialog that allows a user to select an existing file (open/save) or a new file name (save). The function has three parameters: 1) a prompt message that will be displayed in the top of the dialog window, 2) the path or filename where the dialog box opens to, and 3) a string containing filters for specific file types.",
    "seeAlso": [
     "changedir",
@@ -20660,7 +20661,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "tohex",
-   "summary": "",
+   "summary": "Converts the integer part of a number into a hexadecimal (base 16) string.",
    "seeAlso": [
     "frombinary",
     "fromhex",
@@ -20700,7 +20701,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "tooctal",
-   "summary": "",
+   "summary": "Converts the integer part of a number into an octal (base 8) string.",
    "seeAlso": [
     "frombinary",
     "fromhex",
@@ -22425,7 +22426,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "logicaloperators",
-   "summary": "Logical Exclusive Disjunction",
+   "summary": "Logical exclusive OR: true when exactly one of the two conditions is true.",
    "example": "a XOR b",
    "hidden": false
   },
@@ -22559,7 +22560,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Disjunction",
+   "summary": "Bitwise OR: the bits set in either integer.",
    "description": "Returns the bits of integer a or integer b.",
    "example": "a | b",
    "hidden": false
@@ -22592,7 +22593,7 @@
    "operator": "prefix",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Negation",
+   "summary": "Bitwise NOT: turns every bit of an integer the other way.",
    "example": "~a",
    "hidden": false
   }
