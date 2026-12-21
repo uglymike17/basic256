@@ -934,6 +934,10 @@
 %token B256GETPENWIDTH
 %token B256GETSETTING
 %token B256GETSLICE
+%token B256GIFBEGIN
+%token B256GIFEND
+%token B256GIFFRAME
+%token B256GIFRECORDING
 %token B256GLOBAL
 %token B256GOSUB
 %token B256GOTO
@@ -965,6 +969,7 @@
 %token B256IMAGESMOOTH
 %token B256IMAGETRANSFORMED
 %token B256IMAGETYPE_BMP
+%token B256IMAGETYPE_GIF
 %token B256IMAGETYPE_JPG
 %token B256IMAGETYPE_PNG
 %token B256IMAGEWIDTH
@@ -1131,17 +1136,23 @@
 %token B256SOUNDWAVEFORM
 %token B256SPRITECOLLIDE
 %token B256SPRITEDIM
+%token B256SPRITEFRAME
+%token B256SPRITEFRAMES
 %token B256SPRITEH
 %token B256SPRITEHIDE
 %token B256SPRITELOAD
 %token B256SPRITEMOVE
 %token B256SPRITEO
+%token B256SPRITEPLAY
+%token B256SPRITEPLAYING
 %token B256SPRITEPLACE
 %token B256SPRITEPOLY
 %token B256SPRITER
 %token B256SPRITES
 %token B256SPRITESHOW
 %token B256SPRITESLICE
+%token B256SPRITESPEED
+%token B256SPRITESTOP
 %token B256SPRITETEXT
 %token B256SPRITEV
 %token B256SPRITEW
@@ -2372,6 +2383,7 @@ expr_numeric:
 	| B256MINUTE args_none { addOp(OP_MINUTE); }
 	| B256SECOND args_none { addOp(OP_SECOND); }
 	| B256GRAPHWIDTH args_none { addOp(OP_GRAPHWIDTH); }
+	| B256GIFRECORDING args_none { addOp(OP_GIFRECORDING); }
 	| B256GRAPHHEIGHT args_none { addOp(OP_GRAPHHEIGHT); }
 	| B256TEXTCOL args_none { addOp(OP_TEXTCOL); }
 	| B256TEXTROW args_none { addOp(OP_TEXTROW); }
@@ -2426,6 +2438,9 @@ expr_numeric:
 	| B256SPRITER '(' expr ')' { addOp(OP_SPRITER); }
 	| B256SPRITES '(' expr ')' { addOp(OP_SPRITES); }
 	| B256SPRITEO '(' expr ')' { addOp(OP_SPRITEO); }
+	| B256SPRITEFRAME '(' expr ')' { addOp(OP_SPRITEFRAME); }
+	| B256SPRITEFRAMES '(' expr ')' { addOp(OP_SPRITEFRAMES); }
+	| B256SPRITEPLAYING '(' expr ')' { addOp(OP_SPRITEPLAYING); }
 	| B256DBROW args_none {
 		addIntOp(OP_PUSHINT,0);	// default db number
 		addIntOp(OP_PUSHINT,0);	// default dbset number
@@ -2750,6 +2765,7 @@ expr_string:
 	| B256RTRIM '(' expr ')' { addOp(OP_RTRIM); }
 	| B256TRIM '(' expr ')' { addOp(OP_TRIM); }
 	| B256IMAGETYPE_BMP args_none { addStringOp(OP_PUSHSTRING, IMAGETYPE_BMP); }
+	| B256IMAGETYPE_GIF args_none { addStringOp(OP_PUSHSTRING, IMAGETYPE_GIF); }
 	| B256IMAGETYPE_JPG args_none { addStringOp(OP_PUSHSTRING, IMAGETYPE_JPG); }
 	| B256IMAGETYPE_PNG args_none { addStringOp(OP_PUSHSTRING, IMAGETYPE_PNG); }
 	| B256SOUNDLOAD '(' expr ')' {
@@ -2918,6 +2934,9 @@ statement:
 	| frameratestmt
 	| foreachstmt
 	| functionstmt
+	| gifbeginstmt
+	| gifendstmt
+	| gifframestmt
 	| globalstmt
 	| gosubstmt
 	| gotostmt
@@ -3011,6 +3030,10 @@ statement:
 	| spritepolystmt
 	| spriteshowstmt
 	| spriteslicestmt
+	| spriteplaystmt
+	| spritestopstmt
+	| spriteframestmt
+	| spritespeedstmt
 	| spritetextstmt
 	| stampstmt
 	| subroutinestmt
@@ -3660,6 +3683,36 @@ graphsizestmt:
 			}
 			| B256GRAPHSIZE args_eee {
 					addOp(OP_GRAPHSIZE);
+			}
+			;
+
+gifbeginstmt:
+			B256GIFBEGIN expr {
+				addIntOp(OP_PUSHINT, 4);	// default delay: 4/100 s, 25 frames a second
+				addIntOp(OP_PUSHINT, 0);	// default loops: for ever
+				addOp(OP_GIFBEGIN);
+			}
+			| B256GIFBEGIN args_ee {
+				addIntOp(OP_PUSHINT, 0);	// default loops: for ever
+				addOp(OP_GIFBEGIN);
+			}
+			| B256GIFBEGIN args_eee {
+				addOp(OP_GIFBEGIN);
+			}
+			;
+
+gifframestmt:
+			B256GIFFRAME args_none {
+				addOp(OP_GIFFRAME);
+			}
+			| B256GIFFRAME expr {
+				addOp(OP_GIFFRAMEDELAY);
+			}
+			;
+
+gifendstmt:
+			B256GIFEND args_none {
+				addOp(OP_GIFEND);
 			}
 			;
 
@@ -4987,6 +5040,39 @@ spriteshowstmt:
 			}
 			;
 
+spriteplaystmt:
+			B256SPRITEPLAY expr {
+				addIntOp(OP_PUSHINT, 0);	// loops: forever
+				addIntOp(OP_PUSHINT, 0);	// mode: forward
+				addOp(OP_SPRITEPLAY);
+			}
+			| B256SPRITEPLAY args_ee {
+				addIntOp(OP_PUSHINT, 0);	// mode: forward
+				addOp(OP_SPRITEPLAY);
+			}
+			| B256SPRITEPLAY args_eee {
+				addOp(OP_SPRITEPLAY);
+			}
+			;
+
+spritestopstmt:
+			B256SPRITESTOP expr {
+				addOp(OP_SPRITESTOP);
+			}
+			;
+
+spriteframestmt:
+			B256SPRITEFRAME args_ee {
+				addOp(OP_SPRITESETFRAME);
+			}
+			;
+
+spritespeedstmt:
+			B256SPRITESPEED args_ee {
+				addOp(OP_SPRITESPEED);
+			}
+			;
+
 clickclearstmt:
 			B256CLICKCLEAR args_none {
 				addOp(OP_CLICKCLEAR);
@@ -5143,7 +5229,8 @@ portoutstmt:
 
 imgsavestmt:
 			B256IMGSAVE expr  {
-				addStringOp(OP_PUSHSTRING, "PNG");
+				// no type: OP_IMGSAVE picks GIF for a .gif file, PNG otherwise
+				addStringOp(OP_PUSHSTRING, "");
 				addOp(OP_IMGSAVE);
 			}
 			| B256IMGSAVE args_ee {

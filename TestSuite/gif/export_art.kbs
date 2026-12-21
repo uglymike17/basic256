@@ -1,0 +1,30 @@
+# export_art.kbs - generative art recorded as a seamless looping GIF
+#
+# Twelve circles circle the centre, breathing in and out, while their
+# colours go once round the colour wheel. Everything that moves is a sine
+# or cosine of t, and t goes once round (0 to 2 pi) over the recording, so
+# the last frame leads straight back into the first and the GIF loops
+# without a jump. This is the program of the documentation's "Export an
+# animation as a GIF" tutorial.
+
+graphsize 400, 400
+fastgraphics
+frames = 90
+
+gifbegin "petals.gif", 4
+for f = 0 to frames - 1
+   t = f / frames * 2 * pi
+   clg rgb(10, 10, 30)
+   for k = 0 to 11
+      a = k * pi / 6 + t
+      r = 120 + 40 * sin(3 * t + k)
+      color hsv((k * 30 + f * 4) % 360, 70, 100, 60)
+      circle 200 + r * cos(a), 200 + r * sin(a), 30 + 15 * sin(2 * t + k)
+   next k
+   color white
+   circle 200, 200, 20 + 8 * sin(2 * t)
+   refresh
+   gifframe
+next f
+gifend
+print "petals.gif: " + frames + " frames"

@@ -163,6 +163,7 @@
   ],
   "imagetype": [
    "imagetype_bmp",
+   "imagetype_gif",
    "imagetype_jpg",
    "imagetype_png"
   ],
@@ -314,7 +315,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Conjunction",
+   "summary": "Bitwise AND: the bits set in both integers. With a string on either side it joins the two into one string.",
    "description": "Returns the bits set in both integer a and integer b. If one or both values are strings the ampersand operator will concatenate the strings into a single string.",
    "example": "a & b",
    "hidden": false
@@ -332,7 +333,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Bitwise And into a Variable",
+   "summary": "Bitwise AND into a variable: a &= b is the same as a = a & b.",
    "description": "Same as a = a & 12. If either value is not a number the ampersand concatenates instead, so s$ &= \"x\" appends to a string.",
    "example": "a &= 12",
    "hidden": false
@@ -350,7 +351,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Multiply a Variable",
+   "summary": "Multiplies a variable: a *= b is the same as a = a * b.",
    "description": "Same as a = a * 2",
    "example": "a *= 2",
    "hidden": false
@@ -383,7 +384,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Increment Prefix / Increment Suffix",
+   "summary": "Adds 1 to a numeric variable: ++a gives the new value, a++ the value it had before.",
    "description": "Increment (add one) the the variable and return the value after the increment. (may be applied ONLY to numeric variables or array elements) Return the value of the variable and then increment the variable by one for the next time it is accessed. (may be applied ONLY to numeric variables or array elements)",
    "example": "++a\na++",
    "hidden": false
@@ -401,7 +402,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Add to a Variable / Concatenate to a Variable",
+   "summary": "Adds to a variable, or adds a string to its end: a += b is the same as a = a + b.",
    "description": "Same as a = a + 7 Same as f = f + “.”",
    "example": "a += 7\nf += “.”",
    "hidden": false
@@ -434,7 +435,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "",
+   "summary": "Subtracts 1 from a numeric variable: --a gives the new value, a-- the value it had before.",
    "hidden": false
   },
   {
@@ -450,7 +451,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Subtract from a Variable",
+   "summary": "Subtracts from a variable: a -= b is the same as a = a - b.",
    "description": "Same as a = a - 9",
    "example": "a -= 9",
    "hidden": false
@@ -468,7 +469,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Divide a Variable",
+   "summary": "Divides a variable: a /= b is the same as a = a / b.",
    "description": "Same as a = a / 8",
    "example": "a /= 8",
    "hidden": false
@@ -486,7 +487,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "stringoperators",
-   "summary": "Concatenation",
+   "summary": "Joins two values into one string, turning numbers into text.",
    "description": "Always concatenates (converts numbers to strings)",
    "example": "a ; b",
    "hidden": false
@@ -504,7 +505,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "variableoperators",
-   "summary": "Concatenate to a Variable",
+   "summary": "Joins onto a variable as a string: a ;= b is the same as a = a ; b.",
    "description": "Same as f$ = f$ ; 9. Always concatenates, converting numbers to strings.",
    "example": "f$ ;= 9",
    "hidden": false
@@ -522,7 +523,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Shift Left",
+   "summary": "Shift left: a << n moves the bits of the integer a n places to the left.",
    "description": "Returns the bits of integer a moved b places to the left. Each place doubles the value.",
    "example": "a << b",
    "hidden": false
@@ -540,7 +541,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "comparisonoperators",
-   "summary": "Less Than or Equal",
+   "summary": "Less than or equal: true when the left value is not greater than the right one.",
    "example": "a <= b",
    "hidden": false
   },
@@ -557,7 +558,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "comparisonoperators",
-   "summary": "Not Equal",
+   "summary": "Not equal: true when the two values differ.",
    "example": "a <> b",
    "hidden": false
   },
@@ -574,7 +575,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "comparisonoperators",
-   "summary": "Greater Than or Equal",
+   "summary": "Greater than or equal: true when the left value is not less than the right one.",
    "example": "a >= b",
    "hidden": false
   },
@@ -591,7 +592,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Shift Right",
+   "summary": "Shift right: a >> n moves the bits of the integer a n places to the right.",
    "description": "Returns the bits of integer a moved b places to the right. Each place halves the value, discarding the bits shifted off the end.",
    "example": "a >> b",
    "hidden": false
@@ -609,7 +610,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "arithmeticoperators",
-   "summary": "Integer Division",
+   "summary": "Integer division: a \\ b is how many whole times b goes into a.",
    "description": "Returns the number of whole times that b goes into a.",
    "example": "a \\ b",
    "hidden": false
@@ -771,7 +772,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "logicaloperators",
-   "summary": "Logical Conjunction",
+   "summary": "Logical AND: true when both conditions are true.",
    "example": "a AND b",
    "hidden": false
   },
@@ -1072,7 +1073,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "sort",
-   "summary": "Sorts an array in place, so the array itself is put in order and nothing is returned.",
+   "summary": "SORT option: smallest first. This is the default.",
    "seeAlso": [
     "arraybase",
     "arraylength",
@@ -1265,7 +1266,7 @@
    },
    "noArgsColonRule": true,
    "doc": "case",
-   "summary": "The case structure allows the programmer to create a structure to test multiple conditions.",
+   "summary": "Starts a block of CASE conditions that END CASE ends: only the first CASE whose condition is true runs.",
    "description": "The case structure allows the programmer to create a structure to test multiple conditions. Only the first true condition is executed and all of the other conditions are skipped. If there is an optional else as the last condition this will be executed if no other conditions are met.",
    "seeAlso": [
     "call",
@@ -1307,6 +1308,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Black: ARGB 255, 0, 0, 0.",
    "hidden": false
   },
   {
@@ -1322,6 +1324,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Blue: ARGB 255, 0, 0, 255.",
    "hidden": false
   },
   {
@@ -1368,7 +1371,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "call",
-   "summary": "",
+   "summary": "Calls a subroutine, passing it the values in the expression list.",
    "seeAlso": [
     "case",
     "continuedo",
@@ -1472,7 +1475,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "try",
-   "summary": "Execute the statement(s) inside the try.",
+   "summary": "Part of TRY: the statements after it run when an error happens in the TRY block.",
    "description": "Execute the statement(s) inside the try. If a runtime error or a warning happens, the rest of the try part is skipped and the program jumps to the code in the catch. If nothing goes wrong, the catch part is skipped. Either way the program carries on after end try, which may also be written endtry.",
    "seeAlso": [
     "errorcodes",
@@ -1810,6 +1813,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Transparent: ARGB 0, 0, 0, 0.",
    "hidden": false
   },
   {
@@ -2669,6 +2673,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Cyan: ARGB 255, 0, 255, 255.",
    "hidden": false
   },
   {
@@ -2684,6 +2689,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark blue: ARGB 255, 0, 0, 128.",
    "hidden": false
   },
   {
@@ -2699,6 +2705,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark cyan: ARGB 255, 0, 128, 128.",
    "hidden": false
   },
   {
@@ -2715,6 +2722,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark grey: ARGB 255, 128, 128, 128.",
    "hidden": false
   },
   {
@@ -2730,6 +2738,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark green: ARGB 255, 0, 128, 0.",
    "hidden": false
   },
   {
@@ -2745,6 +2754,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark orange: ARGB 255, 176, 61, 0.",
    "hidden": false
   },
   {
@@ -2760,6 +2770,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark purple: ARGB 255, 128, 0, 128.",
    "hidden": false
   },
   {
@@ -2775,6 +2786,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark red: ARGB 255, 128, 0, 0.",
    "hidden": false
   },
   {
@@ -2790,6 +2802,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Dark yellow: ARGB 255, 128, 128, 0.",
    "hidden": false
   },
   {
@@ -3551,7 +3564,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "sort",
-   "summary": "Sorts an array in place, so the array itself is put in order and nothing is returned.",
+   "summary": "SORT option: largest first.",
    "seeAlso": [
     "arraybase",
     "arraylength",
@@ -4035,7 +4048,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "else",
-   "summary": "Part of the If statement.",
+   "summary": "Part of IF and BEGIN CASE: the statements that run when no condition above it was true.",
    "description": "Part of the If statement. See If.",
    "hidden": false
   },
@@ -4067,6 +4080,7 @@
    "doc": "elseif",
    "summary": "Part of the multi-line If statement: another condition to test when the ones above it were false.",
    "description": "Part of the multi-line If statement. An If block can have any number of ElseIf condition Then branches before its optional Else; only the first branch whose condition is true runs, and a condition is only evaluated if every one above it was false. See If.",
+   "since": "2.4.0",
    "hidden": false
   },
   {
@@ -4143,7 +4157,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "case",
-   "summary": "The case structure allows the programmer to create a structure to test multiple conditions.",
+   "summary": "Ends a block started by BEGIN CASE.",
    "description": "The case structure allows the programmer to create a structure to test multiple conditions. Only the first true condition is executed and all of the other conditions are skipped. If there is an optional else as the last condition this will be executed if no other conditions are met.",
    "seeAlso": [
     "call",
@@ -4284,7 +4298,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "try",
-   "summary": "Execute the statement(s) inside the try.",
+   "summary": "Ends a block started by TRY.",
    "description": "Execute the statement(s) inside the try. If a runtime error or a warning happens, the rest of the try part is skipped and the program jumps to the code in the catch. If nothing goes wrong, the catch part is skipped. Either way the program carries on after end try, which may also be written endtry.",
    "seeAlso": [
     "errorcodes",
@@ -4370,6 +4384,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "eof",
+   "summary": "Returns true when reading has reached the end of the open file (file 0 if no number is given).",
    "hidden": false
   },
   {
@@ -4385,6 +4400,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -5: Number of arguments passed does not match FUNCTION/SUBROUTINE definition.",
    "hidden": false
   },
   {
@@ -4400,6 +4416,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 106: Element of array … has not been assigned a value.",
    "hidden": false
   },
   {
@@ -4415,6 +4432,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 12: Array data must be one dimensional with an even number of elements or two dimemsional with two elements in each row.",
    "hidden": false
   },
   {
@@ -4430,6 +4448,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 120: Array Expression Expected.",
    "hidden": false
   },
   {
@@ -4445,6 +4464,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 15: Array … index out of bounds.",
    "hidden": false
   },
   {
@@ -4460,6 +4480,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 62: Array variable … has no value without an index.",
    "hidden": false
   },
   {
@@ -4475,6 +4496,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 83: Can not get a single length of a two dimensional array.",
    "hidden": false
   },
   {
@@ -4490,6 +4512,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 14: Array … rows must have the same number of items.",
    "hidden": false
   },
   {
@@ -4505,6 +4528,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 10: Array … dimension too large.",
    "hidden": false
   },
   {
@@ -4520,6 +4544,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 11: Array … dimension too small.",
    "hidden": false
   },
   {
@@ -4535,6 +4560,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 117: Unable to calculate the arc-sine or arc-cosine of a value outside the interval [-1.0, +1.0].",
    "hidden": false
   },
   {
@@ -4550,6 +4576,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 119: Unable to convert to a Boolean.",
    "hidden": false
   },
   {
@@ -4565,6 +4592,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 33: Column number out of range or column name not in data set.",
    "hidden": false
   },
   {
@@ -4580,6 +4608,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 56: Invalid Database Connection Number.",
    "hidden": false
   },
   {
@@ -4595,6 +4624,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 32: Database must be opened first.",
    "hidden": false
   },
   {
@@ -4610,6 +4640,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 34: Record set must be opened first.",
    "hidden": false
   },
   {
@@ -4625,6 +4656,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 59: You must advance the data set using DBROW before you can read data from it.",
    "hidden": false
   },
   {
@@ -4640,6 +4672,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 30: Unable to open SQLITE database.",
    "hidden": false
   },
   {
@@ -4655,6 +4688,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 31: Database query error (message follows).",
    "hidden": false
   },
   {
@@ -4670,6 +4704,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 58: Invalid data set number.",
    "hidden": false
   },
   {
@@ -4685,6 +4720,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 50: Division by zero.",
    "hidden": false
   },
   {
@@ -4700,6 +4736,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 93: Error downloading file.",
    "hidden": false
   },
   {
@@ -4715,6 +4752,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 97: It was exceeded the maximum length of an envelope, which is 20 seconds.",
    "hidden": false
   },
   {
@@ -4730,6 +4768,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 96: Envelope data must contain at least 4 elements and an even number of elements.",
    "hidden": false
   },
   {
@@ -4745,6 +4784,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 84: Expected array.",
    "hidden": false
   },
   {
@@ -4760,6 +4800,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 94: Expected sound.",
    "hidden": false
   },
   {
@@ -4775,6 +4816,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 7: File not open.",
    "hidden": false
   },
   {
@@ -4790,6 +4832,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 5: Invalid File Number.",
    "hidden": false
   },
   {
@@ -4805,6 +4848,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 6: Unable to open file.",
    "hidden": false
   },
   {
@@ -4820,6 +4864,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 78: Can not perform that operation on a Serial Port.",
    "hidden": false
   },
   {
@@ -4835,6 +4880,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 9: Unable to reset file.",
    "hidden": false
   },
   {
@@ -4850,6 +4896,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 8: Unable to write to file.",
    "hidden": false
   },
   {
@@ -4865,6 +4912,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 28: Invalid directory name.",
    "hidden": false
   },
   {
@@ -4880,6 +4928,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 55: There are no free database connections to allocate.",
    "hidden": false
   },
   {
@@ -4895,6 +4944,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 57: There are no free data sets to allocate for that database connection.",
    "hidden": false
   },
   {
@@ -4910,6 +4960,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 53: There are no free file numbers to allocate.",
    "hidden": false
   },
   {
@@ -4925,6 +4976,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 54: There are no free network connections to allocate.",
    "hidden": false
   },
   {
@@ -4940,6 +4992,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 99: Harmonics list must be one dimensional array with an even number of elements or two dimemsional array with two elements in each row.",
    "hidden": false
   },
   {
@@ -4955,6 +5008,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 98: Harmonic number must be an integer greater than zero.",
    "hidden": false
   },
   {
@@ -4970,6 +5024,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 24: Unable to load image file.",
    "hidden": false
   },
   {
@@ -4985,6 +5040,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 87: Specified image resource not found.",
    "hidden": false
   },
   {
@@ -5000,6 +5056,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 47: Invalid image save type.",
    "hidden": false
   },
   {
@@ -5015,6 +5072,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 63: Image scale must be greater than or equal to zero.",
    "hidden": false
   },
   {
@@ -5030,6 +5088,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 29: Operation returned infinity.",
    "hidden": false
   },
   {
@@ -5045,6 +5104,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 81: Number exceeds integer range (minimum to maximum).",
    "hidden": false
   },
   {
@@ -5060,6 +5120,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 110: Invalid key name.",
    "hidden": false
   },
   {
@@ -5075,6 +5136,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 109: Invalid program name.",
    "hidden": false
   },
   {
@@ -5090,6 +5152,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 89: Specified resource not found.",
    "hidden": false
   },
   {
@@ -5105,6 +5168,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 68: Unable to calculate the logarithm of a number less than or equal to 0.",
    "hidden": false
   },
   {
@@ -5120,6 +5184,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 80: Number exceeds long integer range (minimum to maximum).",
    "hidden": false
   },
   {
@@ -5135,6 +5200,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -6: Maximum levels of recursion exceeded.",
    "hidden": false
   },
   {
@@ -5150,6 +5216,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 44: Unable to accept network connection.",
    "hidden": false
   },
   {
@@ -5165,6 +5232,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 43: Unable to bind network socket.",
    "hidden": false
   },
   {
@@ -5180,6 +5248,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 38: Unable to connect to network host.",
    "hidden": false
   },
   {
@@ -5195,6 +5264,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 37: Error finding network host.",
    "hidden": false
   },
   {
@@ -5210,6 +5280,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 40: Network connection has not been opened.",
    "hidden": false
   },
   {
@@ -5225,6 +5296,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 39: Unable to read from network connection.",
    "hidden": false
   },
   {
@@ -5240,6 +5312,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 36: Error opening network socket.",
    "hidden": false
   },
   {
@@ -5255,6 +5328,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 45: Invalid Socket Number.",
    "hidden": false
   },
   {
@@ -5270,6 +5344,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 42: Unable to set network socket options.",
    "hidden": false
   },
   {
@@ -5285,6 +5360,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 41: Unable to write to network connection.",
    "hidden": false
   },
   {
@@ -5300,6 +5376,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 115: Next without FOR.",
    "hidden": false
   },
   {
@@ -5315,6 +5392,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "No error: Lasterror returns 0 while no error has happened.",
    "hidden": false
   },
   {
@@ -5330,6 +5408,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -13: No such FUNCTION ….",
    "hidden": false
   },
   {
@@ -5345,6 +5424,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -1: No such label ….",
    "hidden": false
   },
   {
@@ -5360,6 +5440,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -12: No such SUBROUTINE ….",
    "hidden": false
   },
   {
@@ -5375,6 +5456,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -3: Variable … is not an array.",
    "hidden": false
   },
   {
@@ -5390,6 +5472,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 65535: Feature not implemented in this environment.",
    "hidden": false
   },
   {
@@ -5405,6 +5488,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 35: Unable to convert to number.",
    "hidden": false
   },
   {
@@ -5420,6 +5504,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 121: Numeric Expression Expected.",
    "hidden": false
   },
   {
@@ -5435,6 +5520,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 103: Expects one dimensional array or one dimensional list of elements.",
    "hidden": false
   },
   {
@@ -5450,6 +5536,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -14: SUBROUTINE … expects arguments and therefore can not be used by ONERROR statement.",
    "hidden": false
   },
   {
@@ -5465,6 +5552,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 60: Drawing pen width must be a non-negative number.",
    "hidden": false
   },
   {
@@ -5480,6 +5568,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 46: You do not have permission to use this statement/function.",
    "hidden": false
   },
   {
@@ -5495,6 +5584,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 23: Not enough points in array for poly()/stamp().",
    "hidden": false
   },
   {
@@ -5510,6 +5600,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 72: Printing is already on.",
    "hidden": false
   },
   {
@@ -5525,6 +5616,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 71: Printer is not on.",
    "hidden": false
   },
   {
@@ -5540,6 +5632,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 73: Unable to open printer.",
    "hidden": false
   },
   {
@@ -5555,6 +5648,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 67: Radix conversion base muse be between 2 and 36.",
    "hidden": false
   },
   {
@@ -5570,6 +5664,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 66: Unable to convert radix string back to a decimal number.",
    "hidden": false
   },
   {
@@ -5585,6 +5680,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 113: Variable … refers to an unassigned variable.",
    "hidden": false
   },
   {
@@ -5600,6 +5696,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 20: RGB Color values must be in the range of 0 to 255.",
    "hidden": false
   },
   {
@@ -5615,6 +5712,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 79: Invalid serial port parameter.",
    "hidden": false
   },
   {
@@ -5630,6 +5728,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 112: The maximum number of keys for this program has been exceeded.",
    "hidden": false
   },
   {
@@ -5645,6 +5744,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 111: Setting string exceeds maximum length of 16,383 characters.",
    "hidden": false
   },
   {
@@ -5660,6 +5760,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 107: The program does not have permission to read settings from other program. Check access level from 'Preferences' panel.",
    "hidden": false
   },
   {
@@ -5675,6 +5776,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 108: The program does not have permission to write settings for other program. Check access level from 'Preferences' panel.",
    "hidden": false
   },
   {
@@ -5690,6 +5792,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 82: Invalid Slice dimensions.",
    "hidden": false
   },
   {
@@ -5705,6 +5808,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 102: only used as a warning.",
    "hidden": false
   },
   {
@@ -5720,6 +5824,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 90: Unable to load sound file.",
    "hidden": false
   },
   {
@@ -5735,6 +5840,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 101: only used as a warning.",
    "hidden": false
   },
   {
@@ -5750,6 +5856,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 92: only used as a warning.",
    "hidden": false
   },
   {
@@ -5765,6 +5872,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 91: only used as a warning.",
    "hidden": false
   },
   {
@@ -5780,6 +5888,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 88: Specified sound resource not found.",
    "hidden": false
   },
   {
@@ -5795,6 +5904,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 26: Sprite has not been assigned.",
    "hidden": false
   },
   {
@@ -5810,6 +5920,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 25: Sprite number out of range.",
    "hidden": false
   },
   {
@@ -5825,6 +5936,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 27: Unable to slice image.",
    "hidden": false
   },
   {
@@ -5840,6 +5952,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 116: Unable to calculate the root of a negative number.",
    "hidden": false
   },
   {
@@ -5855,6 +5968,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -7: Stack Underflow Error.",
    "hidden": false
   },
   {
@@ -5870,6 +5984,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 105: Unable to convert string to musical note.",
    "hidden": false
   },
   {
@@ -5885,6 +6000,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 118: Unable to convert to a string.",
    "hidden": false
   },
   {
@@ -5900,6 +6016,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 122: String Expression Expected.",
    "hidden": false
   },
   {
@@ -5915,6 +6032,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 69: String exceeds maximum length of 16,777,216 characters.",
    "hidden": false
   },
   {
@@ -5930,6 +6048,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 17: Starting position less than zero.",
    "hidden": false
   },
   {
@@ -5945,6 +6064,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 95: Too many sound instances.",
    "hidden": false
   },
   {
@@ -5960,6 +6080,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 114: Unexpected RETURN.",
    "hidden": false
   },
   {
@@ -5975,6 +6096,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error -11: Unable to UnSerialize string.",
    "hidden": false
   },
   {
@@ -5990,6 +6112,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 86: Circular reference in variable ….",
    "hidden": false
   },
   {
@@ -6005,6 +6128,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 13: Variable … has not been assigned a value.",
    "hidden": false
   },
   {
@@ -6020,6 +6144,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 85: Variable … refers to a non-existent variable.",
    "hidden": false
   },
   {
@@ -6035,6 +6160,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 104: Creating custom waveform using logical coordinates it request at least 3 elements.",
    "hidden": false
   },
   {
@@ -6050,6 +6176,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Error 100: only used as a warning.",
    "hidden": false
   },
   {
@@ -6475,6 +6602,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "booleanconstants",
+   "summary": "False: the value 0.",
    "hidden": false
   },
   {
@@ -7689,6 +7817,198 @@
    "hidden": false
   },
   {
+   "name": "gifbegin",
+   "token": "B256GIFBEGIN",
+   "spellings": [
+    "gifbegin"
+   ],
+   "match": "gifbegin",
+   "kind": "statement",
+   "category": "graphics",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "gifbegin file_name",
+     "parens": "none",
+     "params": [
+      {
+       "name": "file_name",
+       "type": "string"
+      }
+     ],
+     "grammar": "B256GIFBEGIN expr"
+    },
+    {
+     "context": "statement",
+     "syntax": "gifbegin file_name, delay",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "file_name",
+       "type": "string"
+      },
+      {
+       "name": "delay",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256GIFBEGIN args_ee"
+    },
+    {
+     "context": "statement",
+     "syntax": "gifbegin file_name, delay, loops",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "file_name",
+       "type": "string"
+      },
+      {
+       "name": "delay",
+       "type": "integer"
+      },
+      {
+       "name": "loops",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256GIFBEGIN args_eee"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "gifbegin",
+   "summary": "Starts recording an animated GIF file of the graphics output window.",
+   "description": "Starts recording an animated GIF file of the graphics output window. After gifbegin, each Gifframe adds what the window shows as one frame, and Gifend finishes the file.",
+   "example": "graphsize 300, 200\ngifbegin \"bounce.gif\", 3        # 3/100 s a frame, played for ever\nfor x = 20 to 280 step 4\n   clg white\n   color red\n   circle x, 100, 20\n   gifframe\nnext x\ngifend\nprint \"bounce.gif has been written\"",
+   "seeAlso": [
+    "exportgif",
+    "gifend",
+    "gifframe",
+    "gifrecording",
+    "imgsave",
+    "spriteload"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "gifend",
+   "token": "B256GIFEND",
+   "spellings": [
+    "gifend"
+   ],
+   "match": "gifend",
+   "kind": "statement",
+   "category": "graphics",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "gifend",
+     "parens": "optional",
+     "params": [],
+     "grammar": "B256GIFEND args_none"
+    }
+   ],
+   "noArgsColonRule": true,
+   "doc": "gifend",
+   "summary": "Finishes the GIF recording that Gifbegin started, writes the rest of the file and closes it.",
+   "description": "Finishes the GIF recording that Gifbegin started, writes the rest of the file and closes it. The file can then be opened in a web browser or an image viewer, or loaded back into a program with Spriteload, which plays it as an animated sprite.",
+   "example": "graphsize 160, 120\ngifbegin \"spin.gif\"\nfor a = 0 to 355 step 5\n   clg black\n   color hsv(a, 100, 100)\n   line 80, 60, 80 + 50 * cos(radians(a)), 60 + 50 * sin(radians(a))\n   gifframe\nnext a\ngifend\n\n# load it back and play it as a sprite\nspritedim 1\nspriteload 0, \"spin.gif\"\nprint spriteframes(0) + \" frames\"\nspriteplace 0, 80, 60\nspriteshow 0\nspriteplay 0",
+   "seeAlso": [
+    "exportgif",
+    "gifbegin",
+    "gifframe",
+    "gifrecording",
+    "imgsave",
+    "spriteload"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "gifframe",
+   "token": "B256GIFFRAME",
+   "spellings": [
+    "gifframe"
+   ],
+   "match": "gifframe",
+   "kind": "statement",
+   "category": "graphics",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "gifframe",
+     "parens": "optional",
+     "params": [],
+     "grammar": "B256GIFFRAME args_none"
+    },
+    {
+     "context": "statement",
+     "syntax": "gifframe delay",
+     "parens": "none",
+     "params": [
+      {
+       "name": "delay",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256GIFFRAME expr"
+    }
+   ],
+   "noArgsColonRule": true,
+   "doc": "gifframe",
+   "summary": "Adds one frame to the GIF recording that Gifbegin started: a picture of the graphics output window as it is now.",
+   "example": "graphsize 200, 200\ngifbegin \"countdown.gif\", 100, 1     # one second a frame, played once\nfor n = 5 to 1 step -1\n   clg white\n   color black\n   font \"Arial\", 60, 75\n   text 80, 50, n\n   gifframe\nnext n\nclg yellow\ngifframe 300                       # the last frame stays for three seconds\ngifend",
+   "seeAlso": [
+    "exportgif",
+    "gifbegin",
+    "gifend",
+    "gifrecording",
+    "imgsave",
+    "spriteload"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "gifrecording",
+   "token": "B256GIFRECORDING",
+   "spellings": [
+    "gifrecording"
+   ],
+   "match": "gifrecording",
+   "kind": "function",
+   "category": "graphics",
+   "module": null,
+   "forms": [
+    {
+     "context": "expression",
+     "syntax": "gifrecording",
+     "parens": "optional",
+     "params": [],
+     "returns": "boolean",
+     "grammar": "B256GIFRECORDING args_none"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "gifrecording",
+   "summary": "Returns true while a GIF recording started by Gifbegin is open, and false before it and after Gifend.",
+   "example": "subroutine snap()\n   # add a frame, but only when a recording is on\n   if gifrecording() then gifframe\nend subroutine\n\ngifbegin \"steps.gif\", 50\nfor t = 1 to 4\n   color hsv(t * 90, 100, 100)\n   rect t * 40, 40, 30, 30\n   call snap()\nnext t\ngifend\ncall snap()                 # does nothing now\nprint gifrecording()        # false",
+   "seeAlso": [
+    "exportgif",
+    "gifbegin",
+    "gifend",
+    "gifframe",
+    "imgsave",
+    "spriteload"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
    "name": "global",
    "token": "B256GLOBAL",
    "spellings": [
@@ -8085,6 +8405,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Grey: ARGB 255, 164, 164, 164.",
    "hidden": false
   },
   {
@@ -8100,6 +8421,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Green: ARGB 255, 0, 255, 0.",
    "hidden": false
   },
   {
@@ -8296,7 +8618,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "sort",
-   "summary": "Sorts an array in place, so the array itself is put in order and nothing is returned.",
+   "summary": "SORT option: compares strings without regard to upper and lower case.",
    "seeAlso": [
     "arraybase",
     "arraylength",
@@ -9549,6 +9871,23 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "imagetypeconstants",
+   "summary": "The BMP image type, the value \"BMP\", for Imgsave.",
+   "hidden": false
+  },
+  {
+   "name": "imagetype_gif",
+   "token": "B256IMAGETYPE_GIF",
+   "spellings": [
+    "imagetype_gif"
+   ],
+   "match": "imagetype_gif",
+   "kind": "constant",
+   "group": "imagetype",
+   "category": "constants",
+   "module": null,
+   "noArgsColonRule": false,
+   "doc": "imagetypeconstants",
+   "summary": "The GIF image type, the value \"GIF\", for Imgsave.",
    "hidden": false
   },
   {
@@ -9564,6 +9903,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "imagetypeconstants",
+   "summary": "The JPG image type, the value \"JPG\", for Imgsave.",
    "hidden": false
   },
   {
@@ -9579,6 +9919,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "imagetypeconstants",
+   "summary": "The PNG image type, the value \"PNG\", for Imgsave.",
    "hidden": false
   },
   {
@@ -9895,7 +10236,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "foreach",
-   "summary": "The FOREACH and NEXT commands are used to loop through the elementf of a list, an array, or a maap.",
+   "summary": "Part of FOR EACH: the list, array or map whose elements the loop goes through.",
    "description": "The FOREACH and NEXT commands are used to loop through the elementf of a list, an array, or a maap. Each element will be returned in the variable.",
    "seeAlso": [
     "case",
@@ -10050,7 +10391,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "input",
-   "summary": "Waits for the user to type a line of text into the text output window.",
+   "summary": "Like INPUT, but always stores what is typed as a decimal number.",
    "description": "Waits for the user to type a line of text into the text output window. When the user hits the enter or return key, the user’s input is stored in to a variable.\\ Using just INPUT, if the user types a valid number it will be converted and stored as either an integer or a float. If INPUT is unable to convert what is typed, it will be saved as a string.\\ You may force the type conversion by specifying INPUT FLOAT, INPUT INTEGER, or INPUT STRING.\\ User may optionally be prompted for the input by prompt.\\ References to array elements may also be specified.",
    "seeAlso": [
     "alert",
@@ -10106,7 +10447,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "input",
-   "summary": "Waits for the user to type a line of text into the text output window.",
+   "summary": "Like INPUT, but always stores what is typed as an integer.",
    "description": "Waits for the user to type a line of text into the text output window. When the user hits the enter or return key, the user’s input is stored in to a variable.\\ Using just INPUT, if the user types a valid number it will be converted and stored as either an integer or a float. If INPUT is unable to convert what is typed, it will be saved as a string.\\ You may force the type conversion by specifying INPUT FLOAT, INPUT INTEGER, or INPUT STRING.\\ User may optionally be prompted for the input by prompt.\\ References to array elements may also be specified.",
    "seeAlso": [
     "alert",
@@ -10160,7 +10501,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "input",
-   "summary": "Waits for the user to type a line of text into the text output window.",
+   "summary": "Like INPUT, but always stores what is typed as a string, even if it looks like a number.",
    "description": "Waits for the user to type a line of text into the text output window. When the user hits the enter or return key, the user’s input is stored in to a variable.\\ Using just INPUT, if the user types a valid number it will be converted and stored as either an integer or a float. If INPUT is unable to convert what is typed, it will be saved as a string.\\ You may force the type conversion by specifying INPUT FLOAT, INPUT INTEGER, or INPUT STRING.\\ User may optionally be prompted for the input by prompt.\\ References to array elements may also be specified.",
    "seeAlso": [
     "alert",
@@ -10948,6 +11289,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "variables",
+   "summary": "Optional word in front of an assignment: let a = 99 does the same as a = 99.",
    "hidden": false
   },
   {
@@ -11484,7 +11826,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Adds two matrices element by element, or adds a number to every element.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -11534,7 +11876,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Puts the inverse of a square matrix into the destination array.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -11588,7 +11930,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Multiplies two matrices (the matrix product), or every element by a number.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -11642,7 +11984,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Subtracts one matrix from another element by element, or a number from every element.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -11692,7 +12034,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "mat",
-   "summary": "The mat statements do arithmetic on whole arrays at once.",
+   "summary": "Puts the transpose of a matrix into the destination array: rows become columns.",
    "description": "The mat statements do arithmetic on whole arrays at once. They are not a new kind of variable — the matrices are ordinary BASIC-256 arrays, made with Dim and read back with square brackets like any other array.",
    "seeAlso": [
     "arraybase",
@@ -12075,7 +12417,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "arithmeticoperators",
-   "summary": "Modulo",
+   "summary": "Modulo: a mod b is the remainder of the integer division of a by b, the same as a % b.",
    "description": "Returns the remainder of the integer division of a and b. Word form of `%`.",
    "example": "a mod b",
    "hidden": false
@@ -12164,6 +12506,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "Middle button: Mouseb and Clickb return 4.",
    "hidden": false
   },
   {
@@ -12179,6 +12522,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "Double click: Clickb adds 32 to the button.",
    "hidden": false
   },
   {
@@ -12194,6 +12538,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "Left button: Mouseb and Clickb return 1.",
    "hidden": false
   },
   {
@@ -12209,6 +12554,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "No button: Mouseb and Clickb return 0.",
    "hidden": false
   },
   {
@@ -12224,6 +12570,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "mousebuttonconstants",
+   "summary": "Right button: Mouseb and Clickb return 2.",
    "hidden": false
   },
   {
@@ -12873,7 +13220,7 @@
    "operator": "prefix",
    "noArgsColonRule": false,
    "doc": "logicaloperators",
-   "summary": "Logical Negation",
+   "summary": "Logical NOT: true when the condition is false.",
    "example": "NOT a",
    "hidden": false
   },
@@ -13096,7 +13443,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "open",
-   "summary": "Opens a file for reading and writing.",
+   "summary": "Opens a file for reading and writing in binary-safe mode, the one to use with Readbyte and Writebyte.",
    "description": "Opens a file for reading and writing. The file_name is specified as a string, and may be an absolute or relative path. If the file number is not specified file number zero (0) will be used.\\ Openb opens the file in a “binary safe” mode. This type of file open is recommended for files where the Readbyte and Writebyte statements are used for input/output.",
    "seeAlso": [
     "changedir",
@@ -13157,7 +13504,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "opensavefiledialog",
-   "summary": "Displays a system dialog that allows a user to select an existing file (open/save) or a new file name (save).",
+   "summary": "Shows the system dialog for choosing an existing file and returns its name, or \"\" if none was chosen.",
    "description": "Displays a system dialog that allows a user to select an existing file (open/save) or a new file name (save). The function has three parameters: 1) a prompt message that will be displayed in the top of the dialog window, 2) the path or filename where the dialog box opens to, and 3) a string containing filters for specific file types.",
    "seeAlso": [
     "changedir",
@@ -13393,7 +13740,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "logicaloperators",
-   "summary": "Logical Disjunction",
+   "summary": "Logical OR: true when at least one of the conditions is true.",
    "example": "a OR b",
    "hidden": false
   },
@@ -13410,6 +13757,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Orange: ARGB 255, 255, 102, 0.",
    "hidden": false
   },
   {
@@ -13465,6 +13813,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "ostypeconstants",
+   "summary": "Android: Ostype returns 3.",
    "hidden": false
   },
   {
@@ -13480,6 +13829,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "ostypeconstants",
+   "summary": "Linux: Ostype returns 1.",
    "hidden": false
   },
   {
@@ -13495,6 +13845,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "ostypeconstants",
+   "summary": "macOS: Ostype returns 2.",
    "hidden": false
   },
   {
@@ -13510,6 +13861,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "ostypeconstants",
+   "summary": "Windows: Ostype returns 0.",
    "hidden": false
   },
   {
@@ -13712,6 +14064,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "numericconstants",
+   "summary": "The number pi, 3.141592653589793.",
    "hidden": false
   },
   {
@@ -14275,6 +14628,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Purple: ARGB 255, 255, 0, 255.",
    "hidden": false
   },
   {
@@ -14735,6 +15089,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Red: ARGB 255, 255, 0, 0.",
    "hidden": false
   },
   {
@@ -15053,7 +15408,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "regexminimal",
-   "summary": "The underlying Regular Expression library (QRegExp) does not support the use of a ‘?’ to define if a repetition is greedy or lazy, but this property may be set for each RegExp use.",
+   "summary": "Makes regular expressions match as little as possible (true) or as much as possible (false, the default) for the rest of the program.",
    "description": "The underlying Regular Expression library (QRegExp) does not support the use of a ‘?’ to define if a repetition is greedy or lazy, but this property may be set for each RegExp use. The regexminimal statement will set the behavious for all statements using regular expressions until the termination of the program. The default value is false specifying the “greedy” nature.",
    "seeAlso": [
     "editvisible",
@@ -15785,7 +16140,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "opensavefiledialog",
-   "summary": "Displays a system dialog that allows a user to select an existing file (open/save) or a new file name (save).",
+   "summary": "Shows the system dialog for choosing a file name to save to and returns it, or \"\" if none was chosen.",
    "description": "Displays a system dialog that allows a user to select an existing file (open/save) or a new file name (save). The function has three parameters: 1) a prompt message that will be displayed in the top of the dialog window, 2) the path or filename where the dialog box opens to, and 3) a string containing filters for specific file types.",
    "seeAlso": [
     "changedir",
@@ -16375,6 +16730,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "sliceconstants",
+   "summary": "Value 0 for Getslice: both graphics layers, as they appear on the screen (the default).",
    "hidden": false
   },
   {
@@ -16390,6 +16746,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "sliceconstants",
+   "summary": "Value 1 for Getslice: only what the program has painted, without the sprites.",
    "hidden": false
   },
   {
@@ -16405,6 +16762,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "sliceconstants",
+   "summary": "Value 2 for Getslice: only the sprites.",
    "hidden": false
   },
   {
@@ -17736,6 +18094,106 @@
    "hidden": false
   },
   {
+   "name": "spriteframe",
+   "token": "B256SPRITEFRAME",
+   "spellings": [
+    "spriteframe"
+   ],
+   "match": "spriteframe",
+   "kind": "statement",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "expression",
+     "syntax": "spriteframe(sprite_number)",
+     "parens": "required",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "returns": "integer",
+     "grammar": "B256SPRITEFRAME '(' expr ')'"
+    },
+    {
+     "context": "statement",
+     "syntax": "spriteframe sprite_number, frame_number",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      },
+      {
+       "name": "frame_number",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256SPRITEFRAME args_ee"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spriteframe",
+   "summary": "Shows one frame of an animated sprite (statement), or returns the number of the frame it is showing (function).",
+   "description": "As a statement, shows frame frame_number of a sprite, counting from 0, whether it is playing or not; a playing sprite carries on from there. As a function, returns the number of the frame the sprite is showing: it moves on with time while the sprite plays. A sprite with one frame, or with no picture yet, returns 0.",
+   "example": "# step through the frames with the arrow keys\nspritedim 1\nspriteload 0, \"walker.gif\"\nspriteplace 0, 150, 150\nspriteshow 0\nwhile true\n   k = key\n   if k = 16777236 then spriteframe 0, (spriteframe(0) + 1) % spriteframes(0)\n   if k = 16777234 then spriteframe 0, (spriteframe(0) + spriteframes(0) - 1) % spriteframes(0)\n   pause .02\nend while",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframes",
+    "spriteload",
+    "spriteplay",
+    "spriteplaying",
+    "spritespeed",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "spriteframes",
+   "token": "B256SPRITEFRAMES",
+   "spellings": [
+    "spriteframes"
+   ],
+   "match": "spriteframes",
+   "kind": "function",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "expression",
+     "syntax": "spriteframes(sprite_number)",
+     "parens": "required",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "returns": "integer",
+     "grammar": "B256SPRITEFRAMES '(' expr ')'"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spriteframes",
+   "summary": "Returns how many frames a sprite has.",
+   "description": "Returns how many frames a sprite has. A sprite loaded from an animated GIF with Spriteload has one frame for each picture in the file; any other sprite has 1. A sprite with no picture yet returns 0.",
+   "example": "spritedim 1\nspriteload 0, \"walker.gif\"\nprint \"walker.gif has \" + spriteframes(0) + \" frames\"",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteload",
+    "spriteplay",
+    "spriteplaying",
+    "spritespeed",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
    "name": "spriteh",
    "token": "B256SPRITEH",
    "spellings": [
@@ -18224,6 +18682,125 @@
    "hidden": false
   },
   {
+   "name": "spriteplay",
+   "token": "B256SPRITEPLAY",
+   "spellings": [
+    "spriteplay"
+   ],
+   "match": "spriteplay",
+   "kind": "statement",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "spriteplay sprite_number",
+     "parens": "none",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "grammar": "B256SPRITEPLAY expr"
+    },
+    {
+     "context": "statement",
+     "syntax": "spriteplay sprite_number, loops",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      },
+      {
+       "name": "loops",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256SPRITEPLAY args_ee"
+    },
+    {
+     "context": "statement",
+     "syntax": "spriteplay sprite_number, loops, mode",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      },
+      {
+       "name": "loops",
+       "type": "integer"
+      },
+      {
+       "name": "mode",
+       "type": "integer"
+      }
+     ],
+     "grammar": "B256SPRITEPLAY args_eee"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spriteplay",
+   "summary": "Starts playing the frames of an animated sprite, from the frame it is showing now.",
+   "description": "Starts playing the frames of an animated sprite, from the frame it is showing now. A sprite gets its frames from an animated GIF loaded with Spriteload; it does not play until spriteplay is used.",
+   "example": "spritedim 1\nspriteload 0, \"walker.gif\"\nspriteplace 0, 150, 150\nspriteshow 0\nspriteplay 0              # forward, for ever\npause 3\nspriteplay 0, 2, 1        # ping-pong, twice, then stop on frame 0\nwhile spriteplaying(0)\n   pause .1\nend while\nprint \"done\"",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteframes",
+    "spriteload",
+    "spriteplaying",
+    "spritespeed",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "spriteplaying",
+   "token": "B256SPRITEPLAYING",
+   "spellings": [
+    "spriteplaying"
+   ],
+   "match": "spriteplaying",
+   "kind": "function",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "expression",
+     "syntax": "spriteplaying(sprite_number)",
+     "parens": "required",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "returns": "boolean",
+     "grammar": "B256SPRITEPLAYING '(' expr ')'"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spriteplaying",
+   "summary": "Returns true while a sprite's animation is playing, and false before Spriteplay is used, after Spritestop, and once an animation given a number of loops has played them all.",
+   "description": "Returns true while a sprite's animation is playing, and false before Spriteplay is used, after Spritestop, and once an animation given a number of loops has played them all. A sprite with no picture yet returns false.",
+   "example": "spritedim 1\nspriteload 0, \"explosion.gif\"\nspriteplace 0, 150, 150\nspriteshow 0\nspriteplay 0, 1           # once\nwhile spriteplaying(0)\n   pause .05\nend while\nspritehide 0",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteframes",
+    "spriteload",
+    "spriteplay",
+    "spritespeed",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
    "name": "spritepoly",
    "token": "B256SPRITEPOLY",
    "spellings": [
@@ -18493,6 +19070,92 @@
     "spritey"
    ],
    "since": "0.9.6o",
+   "hidden": false
+  },
+  {
+   "name": "spritespeed",
+   "token": "B256SPRITESPEED",
+   "spellings": [
+    "spritespeed"
+   ],
+   "match": "spritespeed",
+   "kind": "statement",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "spritespeed sprite_number, factor",
+     "parens": "optional",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      },
+      {
+       "name": "factor",
+       "type": "number"
+      }
+     ],
+     "grammar": "B256SPRITESPEED args_ee"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spritespeed",
+   "summary": "Sets how fast an animated sprite plays, as a multiple of the speed stored in its GIF file: 1 is the normal speed, 2 twice as fast, 0.5 half as fast.",
+   "description": "Sets how fast an animated sprite plays, as a multiple of the speed stored in its GIF file: 1 is the normal speed, 2 twice as fast, 0.5 half as fast. The factor must be greater than 0; 0 or a negative number raises error 150.",
+   "example": "spritedim 2\nspriteload 0, \"walker.gif\"\nspriteload 1, \"walker.gif\"\nspriteplace 0, 100, 150\nspriteplace 1, 250, 150\nspriteshow 0\nspriteshow 1\nspriteplay 0\nspriteplay 1\nspritespeed 1, 2          # sprite 1 walks twice as fast",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteframes",
+    "spriteload",
+    "spriteplay",
+    "spriteplaying",
+    "spritestop"
+   ],
+   "since": "2.4.0",
+   "hidden": false
+  },
+  {
+   "name": "spritestop",
+   "token": "B256SPRITESTOP",
+   "spellings": [
+    "spritestop"
+   ],
+   "match": "spritestop",
+   "kind": "statement",
+   "category": "sprites",
+   "module": null,
+   "forms": [
+    {
+     "context": "statement",
+     "syntax": "spritestop sprite_number",
+     "parens": "none",
+     "params": [
+      {
+       "name": "sprite_number",
+       "type": "any"
+      }
+     ],
+     "grammar": "B256SPRITESTOP expr"
+    }
+   ],
+   "noArgsColonRule": false,
+   "doc": "spritestop",
+   "summary": "Stops an animated sprite that is playing.",
+   "description": "Stops an animated sprite that is playing. The frame it is showing stays on the screen, and Spriteframe returns its number. Spriteplay starts it again from that frame.",
+   "example": "spritedim 1\nspriteload 0, \"walker.gif\"\nspriteshow 0\nspriteplay 0\npause 2\nspritestop 0\nprint \"stopped on frame \" + spriteframe(0)",
+   "seeAlso": [
+    "animatedgifs",
+    "spriteframe",
+    "spriteframes",
+    "spriteload",
+    "spriteplay",
+    "spriteplaying",
+    "spritespeed"
+   ],
+   "since": "2.4.0",
    "hidden": false
   },
   {
@@ -18944,7 +19607,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "for",
-   "summary": "The FOR and NEXT commands are used in conjunction to execute a command or group of commands a specified number of times.",
+   "summary": "Part of FOR: how much the loop variable changes each time round, 1 if it is left out.",
    "description": "The FOR and NEXT commands are used in conjunction to execute a command or group of commands a specified number of times. When the FOR command is first encountered, the variable is set to start_expression.\\ After each NEXT command, variable is incremented by 1 (the default), or by step_expression if the optional STEP is used, until the variable is greater than stop_expression for positive step values, or less than stop_expression for negative step values.",
    "seeAlso": [
     "case",
@@ -19841,7 +20504,7 @@
    ],
    "noArgsColonRule": true,
    "doc": "then",
-   "summary": "Part of the If statement.",
+   "summary": "Part of IF and ELSEIF: comes after the condition.",
    "description": "Part of the If statement. See If.",
    "hidden": false
   },
@@ -19902,7 +20565,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "for",
-   "summary": "The FOR and NEXT commands are used in conjunction to execute a command or group of commands a specified number of times.",
+   "summary": "Part of FOR: the value the loop variable counts to.",
    "description": "The FOR and NEXT commands are used in conjunction to execute a command or group of commands a specified number of times. When the FOR command is first encountered, the variable is set to start_expression.\\ After each NEXT command, variable is incremented by 1 (the default), or by step_expression if the optional STEP is used, until the variable is greater than stop_expression for positive step values, or less than stop_expression for negative step values.",
    "seeAlso": [
     "case",
@@ -19998,7 +20661,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "tohex",
-   "summary": "",
+   "summary": "Converts the integer part of a number into a hexadecimal (base 16) string.",
    "seeAlso": [
     "frombinary",
     "fromhex",
@@ -20038,7 +20701,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "tooctal",
-   "summary": "",
+   "summary": "Converts the integer part of a number into an octal (base 8) string.",
    "seeAlso": [
     "frombinary",
     "fromhex",
@@ -20170,6 +20833,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "booleanconstants",
+   "summary": "True: the value 1.",
    "hidden": false
   },
   {
@@ -20266,6 +20930,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Array Variable: TypeOf returns 4.",
    "hidden": false
   },
   {
@@ -20281,6 +20946,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Decimal Number: TypeOf returns 2.",
    "hidden": false
   },
   {
@@ -20297,6 +20963,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Integer: TypeOf returns 1.",
    "hidden": false
   },
   {
@@ -20312,6 +20979,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Map: TypeOf returns 6.",
    "hidden": false
   },
   {
@@ -20327,6 +20995,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Record: TypeOf returns 7.",
    "hidden": false
   },
   {
@@ -20342,6 +21011,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Variable Reference: TypeOf returns 5.",
    "hidden": false
   },
   {
@@ -20357,6 +21027,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "String: TypeOf returns 3.",
    "hidden": false
   },
   {
@@ -20372,6 +21043,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "typeofconstants",
+   "summary": "Unassigned Variable: TypeOf returns 0.",
    "hidden": false
   },
   {
@@ -20630,7 +21302,7 @@
    ],
    "noArgsColonRule": false,
    "doc": "until",
-   "summary": "Ends a block started by DO.",
+   "summary": "Ends a block started by DO: the loop runs again until the condition is true.",
    "description": "Ends a block started by DO. See Do.",
    "hidden": false
   },
@@ -20832,6 +21504,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65642: Element of array … has not been assigned a value.",
    "hidden": false
   },
   {
@@ -20847,6 +21520,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65655: Unable to convert to a Boolean, false used.",
    "hidden": false
   },
   {
@@ -20862,6 +21536,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65617: Number exceeds integer range (minimum to maximum), zero used.",
    "hidden": false
   },
   {
@@ -20877,6 +21552,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65616: Number exceeds long integer range (minimum to maximum), zero used.",
    "hidden": false
   },
   {
@@ -20892,6 +21568,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65571: Unable to convert string to number, zero used.",
    "hidden": false
   },
   {
@@ -20907,6 +21584,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65649: Variable … refers to an unassigned variable.",
    "hidden": false
   },
   {
@@ -20922,6 +21600,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65638: Unable to play the sound.",
    "hidden": false
   },
   {
@@ -20937,6 +21616,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65637: Unable to play the selected file.",
    "hidden": false
   },
   {
@@ -20952,6 +21632,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65628: Duration is not available for media file.",
    "hidden": false
   },
   {
@@ -20967,6 +21648,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65627: Media file is not seekable.",
    "hidden": false
   },
   {
@@ -20982,6 +21664,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "65536, the first warning number: a warning's number is 65536 plus the number of the matching error.",
    "hidden": false
   },
   {
@@ -20997,6 +21680,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65641: no message of its own.",
    "hidden": false
   },
   {
@@ -21012,6 +21696,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65654: Unable to convert to a string, '' used.",
    "hidden": false
   },
   {
@@ -21027,6 +21712,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65549: Variable … has not been assigned a value.",
    "hidden": false
   },
   {
@@ -21042,6 +21728,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "errorcodesconstants",
+   "summary": "Warning 65636: WAVPLAY suite is obsolete. Use SOUND/SOUNDPLAY/SOUNDPLAYER instead.",
    "hidden": false
   },
   {
@@ -21441,6 +22128,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "White: ARGB 255, 255, 255, 255.",
    "hidden": false
   },
   {
@@ -21738,7 +22426,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "logicaloperators",
-   "summary": "Logical Exclusive Disjunction",
+   "summary": "Logical exclusive OR: true when exactly one of the two conditions is true.",
    "example": "a XOR b",
    "hidden": false
   },
@@ -21790,6 +22478,7 @@
    "module": null,
    "noArgsColonRule": false,
    "doc": "colorconstants",
+   "summary": "Yellow: ARGB 255, 255, 255, 0.",
    "hidden": false
   },
   {
@@ -21871,7 +22560,7 @@
    "operator": "binary",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Disjunction",
+   "summary": "Bitwise OR: the bits set in either integer.",
    "description": "Returns the bits of integer a or integer b.",
    "example": "a | b",
    "hidden": false
@@ -21904,7 +22593,7 @@
    "operator": "prefix",
    "noArgsColonRule": false,
    "doc": "bitwiseoperators",
-   "summary": "Bitwise Negation",
+   "summary": "Bitwise NOT: turns every bit of an integer the other way.",
    "example": "~a",
    "hidden": false
   }

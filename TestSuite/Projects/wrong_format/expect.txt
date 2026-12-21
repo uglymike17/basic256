@@ -1,0 +1,2 @@
+# expect-exit: 1
+# expect-stderr: "format" must be "basic256-project"

@@ -48,6 +48,8 @@
         <file>icons/24x24/web.png</file>
         <file>icons/16x16/document.png</file>
         <file>icons/22x22/document.png</file>
+        <file>icons/16x16/preview.png</file>
+        <file>icons/24x24/preview.png</file>
         <file>icons/16x16/clear.png</file>
         <file>icons/24x24/clear.png</file>
         <file>icons/16x16/grid.png</file>
@@ -90,6 +92,17 @@
         <file alias="language/basic256_nl.json">language/basic256_nl.json</file>
         <file alias="language/basic256_pt.json">language/basic256_pt.json</file>
         <file alias="language/basic256_ru.json">language/basic256_ru.json</file>
+        <!-- File > New Project templates, copied by BasicProject::create(); project.json is written from code -->
+        <file>templates/empty/main.kbs</file>
+        <file>templates/empty/Documentation/README.md</file>
+        <file>templates/multimodule/main.kbs</file>
+        <file>templates/multimodule/Modules/greetings.kbs</file>
+        <file>templates/multimodule/Documentation/README.md</file>
+        <file>templates/game/main.kbs</file>
+        <file>templates/game/Modules/edges.kbs</file>
+        <file>templates/game/Assets/ball.png</file>
+        <file>templates/game/Assets/bounce.wav</file>
+        <file>templates/game/Documentation/README.md</file>
     </qresource>
 
 </RCC>

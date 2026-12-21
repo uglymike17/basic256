@@ -2,6 +2,102 @@
  "schema": 1,
  "language": "fr",
  "keywords": {
+  "&": {
+   "summary": "ET bit à bit : les bits à 1 dans les deux entiers. Avec une chaîne d'un côté ou de l'autre, il réunit les deux en une seule chaîne.",
+   "formats": [
+    "&"
+   ]
+  },
+  "&=": {
+   "summary": "ET bit à bit dans une variable : a &= b revient à a = a & b.",
+   "formats": [
+    "&="
+   ]
+  },
+  "*=": {
+   "summary": "Multiplie une variable : a *= b revient à a = a * b.",
+   "formats": [
+    "*="
+   ]
+  },
+  "++": {
+   "summary": "Ajoute 1 à une variable numérique : ++a donne la nouvelle valeur, a++ celle d'avant.",
+   "formats": [
+    "++"
+   ]
+  },
+  "+=": {
+   "summary": "Ajoute à une variable, ou ajoute une chaîne à la fin : a += b revient à a = a + b.",
+   "formats": [
+    "+="
+   ]
+  },
+  "--": {
+   "summary": "Retire 1 à une variable numérique : --a donne la nouvelle valeur, a-- celle d'avant.",
+   "formats": [
+    "--"
+   ]
+  },
+  "-=": {
+   "summary": "Soustrait d'une variable : a -= b revient à a = a - b.",
+   "formats": [
+    "-="
+   ]
+  },
+  "/=": {
+   "summary": "Divise une variable : a /= b revient à a = a / b.",
+   "formats": [
+    "/="
+   ]
+  },
+  ";": {
+   "summary": "Réunit deux valeurs en une seule chaîne, en transformant les nombres en texte.",
+   "formats": [
+    ";"
+   ]
+  },
+  ";=": {
+   "summary": "Ajoute à une variable sous forme de chaîne : a ;= b revient à a = a ; b.",
+   "formats": [
+    ";="
+   ]
+  },
+  "<<": {
+   "summary": "Décalage à gauche : a << n déplace les bits de l'entier a de n positions vers la gauche.",
+   "formats": [
+    "<<"
+   ]
+  },
+  "<=": {
+   "summary": "Inférieur ou égal : vrai quand la valeur de gauche n'est pas plus grande que celle de droite.",
+   "formats": [
+    "<="
+   ]
+  },
+  "<>": {
+   "summary": "Différent : vrai quand les deux valeurs sont différentes.",
+   "formats": [
+    "<>"
+   ]
+  },
+  ">=": {
+   "summary": "Supérieur ou égal : vrai quand la valeur de gauche n'est pas plus petite que celle de droite.",
+   "formats": [
+    ">="
+   ]
+  },
+  ">>": {
+   "summary": "Décalage à droite : a >> n déplace les bits de l'entier a de n positions vers la droite.",
+   "formats": [
+    ">>"
+   ]
+  },
+  "\\": {
+   "summary": "Division entière : a \\ b est le nombre de fois entières que b entre dans a.",
+   "formats": [
+    "\\"
+   ]
+  },
   "abs": {
    "summary": "Retourne la valeur absolue d’une expression numérique.",
    "formats": [
@@ -19,6 +115,12 @@
    "formats": [
     "alert message",
     "alert ( message )"
+   ]
+  },
+  "and": {
+   "summary": "ET logique : vrai quand les deux conditions sont vraies.",
+   "formats": [
+    "and"
    ]
   },
   "arc": {
@@ -45,10 +147,24 @@
     "Le tableau peut aussi s’écrire variable[]."
    ]
   },
+  "as": {
+   "summary": "Indique le type d'enregistrement dans DIM nom AS NomType et REDIM nom AS NomType.",
+   "formats": [
+    "dim variable as NomType",
+    "dim variable[expression] as NomType",
+    "redim variable[expression] as NomType"
+   ]
+  },
   "asc": {
    "summary": "Convertit le premier caractère d’une chaîne en sa valeur ASCII (= un nombre entier).",
    "formats": [
     "asc ( expression )"
+   ]
+  },
+  "ascending": {
+   "summary": "Option de SORT : du plus petit au plus grand. C'est l'ordre par défaut.",
+   "formats": [
+    "ascending"
    ]
   },
   "asin": {
@@ -73,6 +189,24 @@
     "atan ( expression )"
    ]
   },
+  "begin case": {
+   "summary": "Commence un bloc de conditions CASE terminé par END CASE : seul le premier CASE dont la condition est vraie est exécuté.",
+   "formats": [
+    "begin case"
+   ]
+  },
+  "black": {
+   "summary": "Noir : ARGB 255, 0, 0, 0.",
+   "formats": [
+    "black"
+   ]
+  },
+  "blue": {
+   "summary": "Bleu : ARGB 255, 0, 0, 255.",
+   "formats": [
+    "blue"
+   ]
+  },
   "call": {
    "summary": "Appel le sous-programme subroutinename avec éventuellement une liste de paramètres expression list.",
    "formats": [
@@ -88,6 +222,12 @@
     "(tab)case expression_booléenne",
     "(tab)else",
     "end case"
+   ]
+  },
+  "catch": {
+   "summary": "Partie de TRY : les instructions qui le suivent sont exécutées quand une erreur se produit dans le bloc TRY.",
+   "formats": [
+    "catch"
    ]
   },
   "ceil": {
@@ -120,6 +260,12 @@
    "summary": "Trace un cercle dont les coordonnées du centre sont x,y et le rayon r.",
    "formats": [
     "circle x,y,r"
+   ]
+  },
+  "clear": {
+   "summary": "Transparent : ARGB 0, 0, 0, 0.",
+   "formats": [
+    "clear"
    ]
   },
   "clg": {
@@ -226,11 +372,72 @@
     "countx ( Chainedecaracteres , regex )"
    ]
   },
+  "cross": {
+   "summary": "Retourne le produit vectoriel de deux vecteurs contenus dans des tableaux.",
+   "formats": [
+    "vecteurA cross vecteurB",
+    "retourne un tableau quand les deux vecteurs ont trois éléments, et une expression_décimale ou une expression_entière quand ils en ont deux."
+   ]
+  },
   "currentdir": {
    "summary": "Retourne le chemin complet du répertoire courant.",
    "formats": [
     "currentdir",
     "currentdir ( )"
+   ]
+  },
+  "cyan": {
+   "summary": "Cyan : ARGB 255, 0, 255, 255.",
+   "formats": [
+    "cyan"
+   ]
+  },
+  "darkblue": {
+   "summary": "Bleu foncé : ARGB 255, 0, 0, 128.",
+   "formats": [
+    "darkblue"
+   ]
+  },
+  "darkcyan": {
+   "summary": "Cyan foncé : ARGB 255, 0, 128, 128.",
+   "formats": [
+    "darkcyan"
+   ]
+  },
+  "darkgray": {
+   "summary": "Gris foncé : ARGB 255, 128, 128, 128.",
+   "formats": [
+    "darkgray"
+   ]
+  },
+  "darkgreen": {
+   "summary": "Vert foncé : ARGB 255, 0, 128, 0.",
+   "formats": [
+    "darkgreen"
+   ]
+  },
+  "darkorange": {
+   "summary": "Orange foncé : ARGB 255, 176, 61, 0.",
+   "formats": [
+    "darkorange"
+   ]
+  },
+  "darkpurple": {
+   "summary": "Violet foncé : ARGB 255, 128, 0, 128.",
+   "formats": [
+    "darkpurple"
+   ]
+  },
+  "darkred": {
+   "summary": "Rouge foncé : ARGB 255, 128, 0, 0.",
+   "formats": [
+    "darkred"
+   ]
+  },
+  "darkyellow": {
+   "summary": "Jaune foncé : ARGB 255, 128, 128, 0.",
+   "formats": [
+    "darkyellow"
    ]
   },
   "day": {
@@ -317,6 +524,12 @@
     "degrees ( expression )"
    ]
   },
+  "descending": {
+   "summary": "Option de SORT : du plus grand au plus petit.",
+   "formats": [
+    "descending"
+   ]
+  },
   "dim": {
    "summary": "Retourne un nouveau tableau à 1 dimension de longueur integer ou à 2 dimensions qui peut être adressé par row et column.",
    "formats": [
@@ -340,6 +553,13 @@
     "until expression_booléenne"
    ]
   },
+  "dot": {
+   "summary": "Retourne le produit scalaire de deux vecteurs — les deux tableaux multipliés élément par élément, puis additionnés.",
+   "formats": [
+    "vecteurA dot vecteurB",
+    "retourne une expression_décimale ou une expression_entière selon le type des éléments."
+   ]
+  },
   "editvisible": {
    "summary": "Contrôle l’option “Éditeur de code” du menu “affichage” de l’environnement de programmation BASIC-256.",
    "formats": [
@@ -354,10 +574,742 @@
     "ellipse ( position_x, position_y, largeur, hauteur )"
    ]
   },
+  "else": {
+   "summary": "Partie de IF et de BEGIN CASE : les instructions exécutées quand aucune condition au-dessus n'était vraie.",
+   "formats": [
+    "else"
+   ]
+  },
+  "elseif": {
+   "summary": "Partie de l'instruction If sur plusieurs lignes : une autre condition à tester quand celles au-dessus étaient fausses.",
+   "formats": [
+    "elseif expression_booléenne then"
+   ]
+  },
   "end": {
    "summary": "Termine l’exécution du programme.",
    "formats": [
     "end"
+   ]
+  },
+  "end case": {
+   "summary": "Termine un bloc commencé par BEGIN CASE.",
+   "formats": [
+    "end case"
+   ]
+  },
+  "end function": {
+   "summary": "Termine un bloc commencé par FUNCTION.",
+   "formats": [
+    "end function"
+   ]
+  },
+  "end if": {
+   "summary": "Termine un bloc commencé par IF.",
+   "formats": [
+    "end if"
+   ]
+  },
+  "end subroutine": {
+   "summary": "Termine un bloc commencé par SUBROUTINE.",
+   "formats": [
+    "end subroutine"
+   ]
+  },
+  "end try": {
+   "summary": "Termine un bloc commencé par TRY.",
+   "formats": [
+    "end try"
+   ]
+  },
+  "end type": {
+   "summary": "Termine un bloc commencé par TYPE.",
+   "formats": [
+    "end type"
+   ]
+  },
+  "end while": {
+   "summary": "Termine un bloc commencé par WHILE.",
+   "formats": [
+    "end while"
+   ]
+  },
+  "eof": {
+   "summary": "Retourne true quand la lecture a atteint la fin du fichier ouvert (le fichier 0 si aucun numéro n'est donné).",
+   "formats": [
+    "eof"
+   ]
+  },
+  "error_argumentcount": {
+   "summary": "Erreur -5 : Number of arguments passed does not match FUNCTION/SUBROUTINE definition.",
+   "formats": [
+    "error_argumentcount"
+   ]
+  },
+  "error_arrayelement": {
+   "summary": "Erreur 106 : Element of array … has not been assigned a value.",
+   "formats": [
+    "error_arrayelement"
+   ]
+  },
+  "error_arrayeven": {
+   "summary": "Erreur 12 : Array data must be one dimensional with an even number of elements or two dimemsional with two elements in each row.",
+   "formats": [
+    "error_arrayeven"
+   ]
+  },
+  "error_arrayexpr": {
+   "summary": "Erreur 120 : Array Expression Expected.",
+   "formats": [
+    "error_arrayexpr"
+   ]
+  },
+  "error_arrayindex": {
+   "summary": "Erreur 15 : Array … index out of bounds.",
+   "formats": [
+    "error_arrayindex"
+   ]
+  },
+  "error_arrayindexmissing": {
+   "summary": "Erreur 62 : Array variable … has no value without an index.",
+   "formats": [
+    "error_arrayindexmissing"
+   ]
+  },
+  "error_arraylength2d": {
+   "summary": "Erreur 83 : Can not get a single length of a two dimensional array.",
+   "formats": [
+    "error_arraylength2d"
+   ]
+  },
+  "error_arraynitems": {
+   "summary": "Erreur 14 : Array … rows must have the same number of items.",
+   "formats": [
+    "error_arraynitems"
+   ]
+  },
+  "error_arraysizelarge": {
+   "summary": "Erreur 10 : Array … dimension too large.",
+   "formats": [
+    "error_arraysizelarge"
+   ]
+  },
+  "error_arraysizesmall": {
+   "summary": "Erreur 11 : Array … dimension too small.",
+   "formats": [
+    "error_arraysizesmall"
+   ]
+  },
+  "error_asinacosrange": {
+   "summary": "Erreur 117 : Unable to calculate the arc-sine or arc-cosine of a value outside the interval [-1.0, +1.0].",
+   "formats": [
+    "error_asinacosrange"
+   ]
+  },
+  "error_booleanconv": {
+   "summary": "Erreur 119 : Unable to convert to a Boolean.",
+   "formats": [
+    "error_booleanconv"
+   ]
+  },
+  "error_dbcolno": {
+   "summary": "Erreur 33 : Column number out of range or column name not in data set.",
+   "formats": [
+    "error_dbcolno"
+   ]
+  },
+  "error_dbconnnumber": {
+   "summary": "Erreur 56 : Invalid Database Connection Number.",
+   "formats": [
+    "error_dbconnnumber"
+   ]
+  },
+  "error_dbnotopen": {
+   "summary": "Erreur 32 : Database must be opened first.",
+   "formats": [
+    "error_dbnotopen"
+   ]
+  },
+  "error_dbnotset": {
+   "summary": "Erreur 34 : Record set must be opened first.",
+   "formats": [
+    "error_dbnotset"
+   ]
+  },
+  "error_dbnotsetrow": {
+   "summary": "Erreur 59 : You must advance the data set using DBROW before you can read data from it.",
+   "formats": [
+    "error_dbnotsetrow"
+   ]
+  },
+  "error_dbopen": {
+   "summary": "Erreur 30 : Unable to open SQLITE database.",
+   "formats": [
+    "error_dbopen"
+   ]
+  },
+  "error_dbquery": {
+   "summary": "Erreur 31 : Database query error (message follows).",
+   "formats": [
+    "error_dbquery"
+   ]
+  },
+  "error_dbsetnumber": {
+   "summary": "Erreur 58 : Invalid data set number.",
+   "formats": [
+    "error_dbsetnumber"
+   ]
+  },
+  "error_divzero": {
+   "summary": "Erreur 50 : Division by zero.",
+   "formats": [
+    "error_divzero"
+   ]
+  },
+  "error_download": {
+   "summary": "Erreur 93 : Error downloading file.",
+   "formats": [
+    "error_download"
+   ]
+  },
+  "error_envelopemax": {
+   "summary": "Erreur 97 : It was exceeded the maximum length of an envelope, which is 20 seconds.",
+   "formats": [
+    "error_envelopemax"
+   ]
+  },
+  "error_envelopeodd": {
+   "summary": "Erreur 96 : Envelope data must contain at least 4 elements and an even number of elements.",
+   "formats": [
+    "error_envelopeodd"
+   ]
+  },
+  "error_expectedarray": {
+   "summary": "Erreur 84 : Expected array.",
+   "formats": [
+    "error_expectedarray"
+   ]
+  },
+  "error_expectedsound": {
+   "summary": "Erreur 94 : Expected sound.",
+   "formats": [
+    "error_expectedsound"
+   ]
+  },
+  "error_filenotopen": {
+   "summary": "Erreur 7 : File not open.",
+   "formats": [
+    "error_filenotopen"
+   ]
+  },
+  "error_filenumber": {
+   "summary": "Erreur 5 : Invalid File Number.",
+   "formats": [
+    "error_filenumber"
+   ]
+  },
+  "error_fileopen": {
+   "summary": "Erreur 6 : Unable to open file.",
+   "formats": [
+    "error_fileopen"
+   ]
+  },
+  "error_fileoperation": {
+   "summary": "Erreur 78 : Can not perform that operation on a Serial Port.",
+   "formats": [
+    "error_fileoperation"
+   ]
+  },
+  "error_filereset": {
+   "summary": "Erreur 9 : Unable to reset file.",
+   "formats": [
+    "error_filereset"
+   ]
+  },
+  "error_filewrite": {
+   "summary": "Erreur 8 : Unable to write to file.",
+   "formats": [
+    "error_filewrite"
+   ]
+  },
+  "error_folder": {
+   "summary": "Erreur 28 : Invalid directory name.",
+   "formats": [
+    "error_folder"
+   ]
+  },
+  "error_freedb": {
+   "summary": "Erreur 55 : There are no free database connections to allocate.",
+   "formats": [
+    "error_freedb"
+   ]
+  },
+  "error_freedbset": {
+   "summary": "Erreur 57 : There are no free data sets to allocate for that database connection.",
+   "formats": [
+    "error_freedbset"
+   ]
+  },
+  "error_freefile": {
+   "summary": "Erreur 53 : There are no free file numbers to allocate.",
+   "formats": [
+    "error_freefile"
+   ]
+  },
+  "error_freenet": {
+   "summary": "Erreur 54 : There are no free network connections to allocate.",
+   "formats": [
+    "error_freenet"
+   ]
+  },
+  "error_harmoniclist": {
+   "summary": "Erreur 99 : Harmonics list must be one dimensional array with an even number of elements or two dimemsional array with two elements in each row.",
+   "formats": [
+    "error_harmoniclist"
+   ]
+  },
+  "error_harmonicnumber": {
+   "summary": "Erreur 98 : Harmonic number must be an integer greater than zero.",
+   "formats": [
+    "error_harmonicnumber"
+   ]
+  },
+  "error_imagefile": {
+   "summary": "Erreur 24 : Unable to load image file.",
+   "formats": [
+    "error_imagefile"
+   ]
+  },
+  "error_imageresource": {
+   "summary": "Erreur 87 : Specified image resource not found.",
+   "formats": [
+    "error_imageresource"
+   ]
+  },
+  "error_imagesavetype": {
+   "summary": "Erreur 47 : Invalid image save type.",
+   "formats": [
+    "error_imagesavetype"
+   ]
+  },
+  "error_imagescale": {
+   "summary": "Erreur 63 : Image scale must be greater than or equal to zero.",
+   "formats": [
+    "error_imagescale"
+   ]
+  },
+  "error_infinity": {
+   "summary": "Erreur 29 : Operation returned infinity.",
+   "formats": [
+    "error_infinity"
+   ]
+  },
+  "error_integerrange": {
+   "summary": "Erreur 81 : Number exceeds integer range (minimum to maximum).",
+   "formats": [
+    "error_integerrange"
+   ]
+  },
+  "error_invalidkeyname": {
+   "summary": "Erreur 110 : Invalid key name.",
+   "formats": [
+    "error_invalidkeyname"
+   ]
+  },
+  "error_invalidprogname": {
+   "summary": "Erreur 109 : Invalid program name.",
+   "formats": [
+    "error_invalidprogname"
+   ]
+  },
+  "error_invalidresource": {
+   "summary": "Erreur 89 : Specified resource not found.",
+   "formats": [
+    "error_invalidresource"
+   ]
+  },
+  "error_logrange": {
+   "summary": "Erreur 68 : Unable to calculate the logarithm of a number less than or equal to 0.",
+   "formats": [
+    "error_logrange"
+   ]
+  },
+  "error_longrange": {
+   "summary": "Erreur 80 : Number exceeds long integer range (minimum to maximum).",
+   "formats": [
+    "error_longrange"
+   ]
+  },
+  "error_maxrecurse": {
+   "summary": "Erreur -6 : Maximum levels of recursion exceeded.",
+   "formats": [
+    "error_maxrecurse"
+   ]
+  },
+  "error_netaccept": {
+   "summary": "Erreur 44 : Unable to accept network connection.",
+   "formats": [
+    "error_netaccept"
+   ]
+  },
+  "error_netbind": {
+   "summary": "Erreur 43 : Unable to bind network socket.",
+   "formats": [
+    "error_netbind"
+   ]
+  },
+  "error_netconn": {
+   "summary": "Erreur 38 : Unable to connect to network host.",
+   "formats": [
+    "error_netconn"
+   ]
+  },
+  "error_nethost": {
+   "summary": "Erreur 37 : Error finding network host.",
+   "formats": [
+    "error_nethost"
+   ]
+  },
+  "error_netnone": {
+   "summary": "Erreur 40 : Network connection has not been opened.",
+   "formats": [
+    "error_netnone"
+   ]
+  },
+  "error_netread": {
+   "summary": "Erreur 39 : Unable to read from network connection.",
+   "formats": [
+    "error_netread"
+   ]
+  },
+  "error_netsock": {
+   "summary": "Erreur 36 : Error opening network socket.",
+   "formats": [
+    "error_netsock"
+   ]
+  },
+  "error_netsocknumber": {
+   "summary": "Erreur 45 : Invalid Socket Number.",
+   "formats": [
+    "error_netsocknumber"
+   ]
+  },
+  "error_netsockopt": {
+   "summary": "Erreur 42 : Unable to set network socket options.",
+   "formats": [
+    "error_netsockopt"
+   ]
+  },
+  "error_netwrite": {
+   "summary": "Erreur 41 : Unable to write to network connection.",
+   "formats": [
+    "error_netwrite"
+   ]
+  },
+  "error_nextnofor": {
+   "summary": "Erreur 115 : Next without FOR.",
+   "formats": [
+    "error_nextnofor"
+   ]
+  },
+  "error_none": {
+   "summary": "Aucune erreur : Lasterror retourne 0 tant qu'aucune erreur ne s'est produite.",
+   "formats": [
+    "error_none"
+   ]
+  },
+  "error_nosuchfunction": {
+   "summary": "Erreur -13 : No such FUNCTION ….",
+   "formats": [
+    "error_nosuchfunction"
+   ]
+  },
+  "error_nosuchlabel": {
+   "summary": "Erreur -1 : No such label ….",
+   "formats": [
+    "error_nosuchlabel"
+   ]
+  },
+  "error_nosuchsubroutine": {
+   "summary": "Erreur -12 : No such SUBROUTINE ….",
+   "formats": [
+    "error_nosuchsubroutine"
+   ]
+  },
+  "error_notarray": {
+   "summary": "Erreur -3 : Variable … is not an array.",
+   "formats": [
+    "error_notarray"
+   ]
+  },
+  "error_notimplemented": {
+   "summary": "Erreur 65535 : Feature not implemented in this environment.",
+   "formats": [
+    "error_notimplemented"
+   ]
+  },
+  "error_numberconv": {
+   "summary": "Erreur 35 : Unable to convert to number.",
+   "formats": [
+    "error_numberconv"
+   ]
+  },
+  "error_numberexpr": {
+   "summary": "Erreur 121 : Numeric Expression Expected.",
+   "formats": [
+    "error_numberexpr"
+   ]
+  },
+  "error_onedimensional": {
+   "summary": "Erreur 103 : Expects one dimensional array or one dimensional list of elements.",
+   "formats": [
+    "error_onedimensional"
+   ]
+  },
+  "error_onerrorsub": {
+   "summary": "Erreur -14 : SUBROUTINE … expects arguments and therefore can not be used by ONERROR statement.",
+   "formats": [
+    "error_onerrorsub"
+   ]
+  },
+  "error_penwidth": {
+   "summary": "Erreur 60 : Drawing pen width must be a non-negative number.",
+   "formats": [
+    "error_penwidth"
+   ]
+  },
+  "error_permission": {
+   "summary": "Erreur 46 : You do not have permission to use this statement/function.",
+   "formats": [
+    "error_permission"
+   ]
+  },
+  "error_polypoints": {
+   "summary": "Erreur 23 : Not enough points in array for poly()/stamp().",
+   "formats": [
+    "error_polypoints"
+   ]
+  },
+  "error_printernotoff": {
+   "summary": "Erreur 72 : Printing is already on.",
+   "formats": [
+    "error_printernotoff"
+   ]
+  },
+  "error_printernoton": {
+   "summary": "Erreur 71 : Printer is not on.",
+   "formats": [
+    "error_printernoton"
+   ]
+  },
+  "error_printeropen": {
+   "summary": "Erreur 73 : Unable to open printer.",
+   "formats": [
+    "error_printeropen"
+   ]
+  },
+  "error_radix": {
+   "summary": "Erreur 67 : Radix conversion base muse be between 2 and 36.",
+   "formats": [
+    "error_radix"
+   ]
+  },
+  "error_radixstring": {
+   "summary": "Erreur 66 : Unable to convert radix string back to a decimal number.",
+   "formats": [
+    "error_radixstring"
+   ]
+  },
+  "error_refnotassigned": {
+   "summary": "Erreur 113 : Variable … refers to an unassigned variable.",
+   "formats": [
+    "error_refnotassigned"
+   ]
+  },
+  "error_rgb": {
+   "summary": "Erreur 20 : RGB Color values must be in the range of 0 to 255.",
+   "formats": [
+    "error_rgb"
+   ]
+  },
+  "error_serialparameter": {
+   "summary": "Erreur 79 : Invalid serial port parameter.",
+   "formats": [
+    "error_serialparameter"
+   ]
+  },
+  "error_settingmaxkeys": {
+   "summary": "Erreur 112 : The maximum number of keys for this program has been exceeded.",
+   "formats": [
+    "error_settingmaxkeys"
+   ]
+  },
+  "error_settingmaxlen": {
+   "summary": "Erreur 111 : Setting string exceeds maximum length of 16,383 characters.",
+   "formats": [
+    "error_settingmaxlen"
+   ]
+  },
+  "error_settingsgetaccess": {
+   "summary": "Erreur 107 : The program does not have permission to read settings from other program. Check access level from 'Preferences' panel.",
+   "formats": [
+    "error_settingsgetaccess"
+   ]
+  },
+  "error_settingssetaccess": {
+   "summary": "Erreur 108 : The program does not have permission to write settings for other program. Check access level from 'Preferences' panel.",
+   "formats": [
+    "error_settingssetaccess"
+   ]
+  },
+  "error_slicesize": {
+   "summary": "Erreur 82 : Invalid Slice dimensions.",
+   "formats": [
+    "error_slicesize"
+   ]
+  },
+  "error_sounderror": {
+   "summary": "Erreur 102 : utilisé seulement comme avertissement.",
+   "formats": [
+    "error_sounderror"
+   ]
+  },
+  "error_soundfile": {
+   "summary": "Erreur 90 : Unable to load sound file.",
+   "formats": [
+    "error_soundfile"
+   ]
+  },
+  "error_soundfileformat": {
+   "summary": "Erreur 101 : utilisé seulement comme avertissement.",
+   "formats": [
+    "error_soundfileformat"
+   ]
+  },
+  "error_soundlength": {
+   "summary": "Erreur 92 : utilisé seulement comme avertissement.",
+   "formats": [
+    "error_soundlength"
+   ]
+  },
+  "error_soundnotseekable": {
+   "summary": "Erreur 91 : utilisé seulement comme avertissement.",
+   "formats": [
+    "error_soundnotseekable"
+   ]
+  },
+  "error_soundresource": {
+   "summary": "Erreur 88 : Specified sound resource not found.",
+   "formats": [
+    "error_soundresource"
+   ]
+  },
+  "error_spritena": {
+   "summary": "Erreur 26 : Sprite has not been assigned.",
+   "formats": [
+    "error_spritena"
+   ]
+  },
+  "error_spritenumber": {
+   "summary": "Erreur 25 : Sprite number out of range.",
+   "formats": [
+    "error_spritenumber"
+   ]
+  },
+  "error_spriteslice": {
+   "summary": "Erreur 27 : Unable to slice image.",
+   "formats": [
+    "error_spriteslice"
+   ]
+  },
+  "error_sqrrange": {
+   "summary": "Erreur 116 : Unable to calculate the root of a negative number.",
+   "formats": [
+    "error_sqrrange"
+   ]
+  },
+  "error_stackunderflow": {
+   "summary": "Erreur -7 : Stack Underflow Error.",
+   "formats": [
+    "error_stackunderflow"
+   ]
+  },
+  "error_string2note": {
+   "summary": "Erreur 105 : Unable to convert string to musical note.",
+   "formats": [
+    "error_string2note"
+   ]
+  },
+  "error_stringconv": {
+   "summary": "Erreur 118 : Unable to convert to a string.",
+   "formats": [
+    "error_stringconv"
+   ]
+  },
+  "error_stringexpr": {
+   "summary": "Erreur 122 : String Expression Expected.",
+   "formats": [
+    "error_stringexpr"
+   ]
+  },
+  "error_stringmaxlen": {
+   "summary": "Erreur 69 : String exceeds maximum length of 16,777,216 characters.",
+   "formats": [
+    "error_stringmaxlen"
+   ]
+  },
+  "error_strstart": {
+   "summary": "Erreur 17 : Starting position less than zero.",
+   "formats": [
+    "error_strstart"
+   ]
+  },
+  "error_toomanysounds": {
+   "summary": "Erreur 95 : Too many sound instances.",
+   "formats": [
+    "error_toomanysounds"
+   ]
+  },
+  "error_unexpectedreturn": {
+   "summary": "Erreur 114 : Unexpected RETURN.",
+   "formats": [
+    "error_unexpectedreturn"
+   ]
+  },
+  "error_unserializeformat": {
+   "summary": "Erreur -11 : Unable to UnSerialize string.",
+   "formats": [
+    "error_unserializeformat"
+   ]
+  },
+  "error_varcircular": {
+   "summary": "Erreur 86 : Circular reference in variable ….",
+   "formats": [
+    "error_varcircular"
+   ]
+  },
+  "error_varnotassigned": {
+   "summary": "Erreur 13 : Variable … has not been assigned a value.",
+   "formats": [
+    "error_varnotassigned"
+   ]
+  },
+  "error_varnull": {
+   "summary": "Erreur 85 : Variable … refers to a non-existent variable.",
+   "formats": [
+    "error_varnull"
+   ]
+  },
+  "error_waveformlogical": {
+   "summary": "Erreur 104 : Creating custom waveform using logical coordinates it request at least 3 elements.",
+   "formats": [
+    "error_waveformlogical"
+   ]
+  },
+  "error_wavobsolete": {
+   "summary": "Erreur 100 : utilisé seulement comme avertissement.",
+   "formats": [
+    "error_wavobsolete"
    ]
   },
   "exists": {
@@ -404,6 +1356,12 @@
    "formats": [
     "stringarrayvariable$ = explodex ( string , regex )",
     "arrayvariable$ = explodex ( string , regex )"
+   ]
+  },
+  "false": {
+   "summary": "Faux : la valeur 0.",
+   "formats": [
+    "false"
    ]
   },
   "fastgraphics": {
@@ -528,6 +1486,14 @@
     "end function"
    ]
   },
+  "getarraybase": {
+   "summary": "Retourne la base de tableau actuellement en vigueur — 0 ou 1 — telle que fixée par l’instruction ArrayBase.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )",
+    "retourne une expression_entière"
+   ]
+  },
   "getbrushcolor": {
    "summary": "Retourne la valeur ARGB (aplha red green blue) du pinceau de dessin actuel.",
    "formats": [
@@ -573,6 +1539,38 @@
    "summary": "Retourne une chaîne de caractères qui contient la représentation hexadécimale du rectangle définit par le paramètres.",
    "formats": [
     "getslice(x, y, largeur, hauteur)"
+   ]
+  },
+  "gifbegin": {
+   "summary": "Commence l'enregistrement d'un fichier GIF animé de la fenêtre graphique.",
+   "formats": [
+    "gifbegin nom_fichier",
+    "gifbegin nom_fichier, délai",
+    "gifbegin ( nom_fichier, délai )",
+    "gifbegin nom_fichier, délai, boucles",
+    "gifbegin ( nom_fichier, délai, boucles )"
+   ]
+  },
+  "gifend": {
+   "summary": "Termine l'enregistrement GIF commencé par Gifbegin, écrit le reste du fichier et le ferme.",
+   "formats": [
+    "gifend"
+   ]
+  },
+  "gifframe": {
+   "summary": "Ajoute une image à l'enregistrement GIF commencé par Gifbegin : une image de la fenêtre graphique telle qu'elle est maintenant.",
+   "formats": [
+    "gifframe",
+    "gifframe délai",
+    "gifframe ( délai )"
+   ]
+  },
+  "gifrecording": {
+   "summary": "Retourne true tant qu'un enregistrement GIF commencé avec Gifbegin est ouvert, et false avant et après Gifend.",
+   "formats": [
+    "gifrecording ( )",
+    "gifrecording",
+    "retourne une expression_booléenne"
    ]
   },
   "global": {
@@ -628,6 +1626,18 @@
     "graphwidth()"
    ]
   },
+  "gray": {
+   "summary": "Gris : ARGB 255, 164, 164, 164.",
+   "formats": [
+    "gray"
+   ]
+  },
+  "green": {
+   "summary": "Vert : ARGB 255, 0, 255, 0.",
+   "formats": [
+    "green"
+   ]
+  },
   "hour": {
    "summary": "Renvoie l’heure courante de l’horloge système (0-23).",
    "formats": [
@@ -655,6 +1665,12 @@
     "if expression_booléenne then",
     "else",
     "end if"
+   ]
+  },
+  "ignorecase": {
+   "summary": "Option de SORT : compare les chaînes sans tenir compte des majuscules et des minuscules.",
+   "formats": [
+    "ignorecase"
    ]
   },
   "imageautocrop": {
@@ -761,6 +1777,30 @@
     "imagetransformed image, x1, y1, x2, y2, x3, y3, x4, y4, opacité"
    ]
   },
+  "imagetype_bmp": {
+   "summary": "Le type d'image BMP, la valeur \"BMP\", pour Imgsave.",
+   "formats": [
+    "imagetype_bmp"
+   ]
+  },
+  "imagetype_gif": {
+   "summary": "Le type d'image GIF, la valeur \"GIF\", pour Imgsave.",
+   "formats": [
+    "imagetype_gif"
+   ]
+  },
+  "imagetype_jpg": {
+   "summary": "Le type d'image JPG, la valeur \"JPG\", pour Imgsave.",
+   "formats": [
+    "imagetype_jpg"
+   ]
+  },
+  "imagetype_png": {
+   "summary": "Le type d'image PNG, la valeur \"PNG\", pour Imgsave.",
+   "formats": [
+    "imagetype_png"
+   ]
+  },
   "imagewidth": {
    "summary": "Retourne la largeur d’une image en mémoire.",
    "formats": [
@@ -792,6 +1832,18 @@
     "implode ( arrayvariable , delimiter )"
    ]
   },
+  "in": {
+   "summary": "Partie de FOR EACH : la liste, le tableau ou la map dont la boucle parcourt les éléments.",
+   "formats": [
+    "in"
+   ]
+  },
+  "include": {
+   "summary": "Insère dans le programme un fichier source externe au moment de la compilation (quand on appuie sur le bouton Exécuter).",
+   "formats": [
+    "include \"nom_fichier\""
+   ]
+  },
   "input": {
    "summary": "Attend que l’utilisateur tape une ligne de texte au clavier dans la fenêtre d’affichage texte de l’environnement.",
    "formats": [
@@ -799,6 +1851,24 @@
     "input expression, variablenumerique",
     "input variablechainedecaracteres",
     "input variablenumerique"
+   ]
+  },
+  "input float": {
+   "summary": "Comme INPUT, mais range toujours ce qui est tapé comme nombre décimal.",
+   "formats": [
+    "input float"
+   ]
+  },
+  "input int": {
+   "summary": "Comme INPUT, mais range toujours ce qui est tapé comme entier.",
+   "formats": [
+    "input int"
+   ]
+  },
+  "input string": {
+   "summary": "Comme INPUT, mais range toujours ce qui est tapé comme chaîne, même si cela ressemble à un nombre.",
+   "formats": [
+    "input string"
    ]
   },
   "instr": {
@@ -888,6 +1958,12 @@
     "length( string )"
    ]
   },
+  "let": {
+   "summary": "Mot facultatif devant une affectation : let a = 99 fait la même chose que a = 99.",
+   "formats": [
+    "let"
+   ]
+  },
   "line": {
    "summary": "Trace une ligne reliant les points x0,y0 et x1, y1.",
    "formats": [
@@ -948,6 +2024,36 @@
     "map liste_de_variables"
    ]
   },
+  "mat add": {
+   "summary": "Additionne deux matrices élément par élément, ou ajoute un nombre à chaque élément.",
+   "formats": [
+    "mat add"
+   ]
+  },
+  "mat inv": {
+   "summary": "Place l'inverse d'une matrice carrée dans le tableau de destination.",
+   "formats": [
+    "mat inv"
+   ]
+  },
+  "mat mul": {
+   "summary": "Multiplie deux matrices (le produit matriciel), ou chaque élément par un nombre.",
+   "formats": [
+    "mat mul"
+   ]
+  },
+  "mat sub": {
+   "summary": "Soustrait une matrice d'une autre élément par élément, ou un nombre de chaque élément.",
+   "formats": [
+    "mat sub"
+   ]
+  },
+  "mat trn": {
+   "summary": "Place la transposée d'une matrice dans le tableau de destination : les lignes deviennent des colonnes.",
+   "formats": [
+    "mat trn"
+   ]
+  },
   "maximize": {
    "summary": "Agrandit ou restaure, depuis un programme, la fenêtre principale de BASIC-256 — celle qui contient les fenêtres d’édition, de sortie texte et de sortie graphique.",
    "formats": [
@@ -989,6 +2095,12 @@
     "mkdir ( expression_chaîne )"
    ]
   },
+  "mod": {
+   "summary": "Modulo : a mod b est le reste de la division entière de a par b, comme a % b.",
+   "formats": [
+    "mod"
+   ]
+  },
   "month": {
    "summary": "Renvoie le mois en cours de l’horloge système (0-11 : 0=janvier, 1=février, … 11=décembre).",
    "formats": [
@@ -1001,6 +2113,36 @@
    "formats": [
     "mouseb",
     "mouseb()"
+   ]
+  },
+  "mousebutton_center": {
+   "summary": "Bouton du milieu : Mouseb et Clickb retournent 4.",
+   "formats": [
+    "mousebutton_center"
+   ]
+  },
+  "mousebutton_doubleclick": {
+   "summary": "Double-clic : Clickb ajoute 32 au bouton.",
+   "formats": [
+    "mousebutton_doubleclick"
+   ]
+  },
+  "mousebutton_left": {
+   "summary": "Bouton gauche : Mouseb et Clickb retournent 1.",
+   "formats": [
+    "mousebutton_left"
+   ]
+  },
+  "mousebutton_none": {
+   "summary": "Aucun bouton : Mouseb et Clickb retournent 0.",
+   "formats": [
+    "mousebutton_none"
+   ]
+  },
+  "mousebutton_right": {
+   "summary": "Bouton droit : Mouseb et Clickb retournent 2.",
+   "formats": [
+    "mousebutton_right"
    ]
   },
   "mousex": {
@@ -1084,6 +2226,12 @@
     "netwrite ( socket_number, string )"
    ]
   },
+  "next": {
+   "summary": "Termine un bloc commencé par FOR ou FOR EACH.",
+   "formats": [
+    "next"
+   ]
+  },
   "noise": {
    "summary": "Retourne une valeur lisse et reproductible comprise entre -1 et 1, tirée d’un champ de bruit OpenSimplex.",
    "formats": [
@@ -1096,6 +2244,12 @@
    "formats": [
     "norm ( vecteur )",
     "retourne une expression_décimale."
+   ]
+  },
+  "not": {
+   "summary": "NON logique : vrai quand la condition est fausse.",
+   "formats": [
+    "not"
    ]
   },
   "offerror": {
@@ -1123,6 +2277,18 @@
     "openb(numerofichier, nomfichier)"
    ]
   },
+  "openb": {
+   "summary": "Ouvre un fichier en lecture et en écriture en mode binaire sûr, celui à utiliser avec Readbyte et Writebyte.",
+   "formats": [
+    "openb"
+   ]
+  },
+  "openfiledialog": {
+   "summary": "Affiche la boîte de dialogue du système pour choisir un fichier existant et retourne son nom, ou \"\" si aucun n'a été choisi.",
+   "formats": [
+    "openfiledialog"
+   ]
+  },
   "openserial": {
    "summary": "Cette instruction ouvre un port série de votre ordinateur en entrée et en sortie.",
    "formats": [
@@ -1134,11 +2300,47 @@
     "openserial numéro_fichier, nom_port, débit_bauds, bits_données, bits_arrêt, parité, contrôle_flux"
    ]
   },
+  "or": {
+   "summary": "OU logique : vrai quand au moins une des conditions est vraie.",
+   "formats": [
+    "or"
+   ]
+  },
+  "orange": {
+   "summary": "Orange : ARGB 255, 255, 102, 0.",
+   "formats": [
+    "orange"
+   ]
+  },
   "ostype": {
    "summary": "Retourne un nombre qui caractérise pour quel système d’exploitation BASIC256 a été compilé.",
    "formats": [
     "ostype",
     "ostype ( )"
+   ]
+  },
+  "ostype_android": {
+   "summary": "Android : Ostype retourne 3.",
+   "formats": [
+    "ostype_android"
+   ]
+  },
+  "ostype_linux": {
+   "summary": "Linux : Ostype retourne 1.",
+   "formats": [
+    "ostype_linux"
+   ]
+  },
+  "ostype_macintosh": {
+   "summary": "macOS : Ostype retourne 2.",
+   "formats": [
+    "ostype_macintosh"
+   ]
+  },
+  "ostype_windows": {
+   "summary": "Windows : Ostype retourne 0.",
+   "formats": [
+    "ostype_windows"
    ]
   },
   "outputtoolbarvisible": {
@@ -1167,6 +2369,12 @@
    "formats": [
     "penwidth epaisseur",
     "penwidth( epaisseur )"
+   ]
+  },
+  "pi": {
+   "summary": "Le nombre pi, 3.141592653589793.",
+   "formats": [
+    "pi"
    ]
   },
   "pie": {
@@ -1249,6 +2457,12 @@
     "prompt ( message , default)"
    ]
   },
+  "purple": {
+   "summary": "Violet : ARGB 255, 255, 0, 255.",
+   "formats": [
+    "purple"
+   ]
+  },
   "putslice": {
    "summary": "Dessine le graphique stocké dans chainedecaracteres$ sur la fenêtre graphique aux coordonnées x, y.",
    "formats": [
@@ -1300,6 +2514,12 @@
     "rect ( x, y, largeur, hauteur )"
    ]
   },
+  "red": {
+   "summary": "Rouge : ARGB 255, 255, 0, 0.",
+   "formats": [
+    "red"
+   ]
+  },
   "redim": {
    "summary": "Redimensionne un tableau déjà créé en préservant les données.",
    "formats": [
@@ -1323,6 +2543,19 @@
    "summary": "Met à jour la fenêtre d’affichage graphique pour dessiner toutes les commandes graphiques passées depuis le dernier appel de refresh.\\ Cette fonction n’est utilisable qu’en mode Fastgraphics.",
    "formats": [
     "refresh"
+   ]
+  },
+  "regexminimal": {
+   "summary": "Fait correspondre les expressions régulières au plus court (true) ou au plus long (false, par défaut) pour le reste du programme.",
+   "formats": [
+    "regexminimal"
+   ]
+  },
+  "rem": {
+   "summary": "Ligne de commentaire pour aider à comprendre le code.",
+   "formats": [
+    "rem commentaire",
+    "# commentaire"
    ]
   },
   "replace": {
@@ -1385,6 +2618,12 @@
    "formats": [
     "rtrim ( expression_chaîne )",
     "retourne une expression_chaîne"
+   ]
+  },
+  "savefiledialog": {
+   "summary": "Affiche la boîte de dialogue du système pour choisir un nom de fichier où enregistrer et le retourne, ou \"\" si aucun n'a été choisi.",
+   "formats": [
+    "savefiledialog"
    ]
   },
   "say": {
@@ -1465,6 +2704,24 @@
     "size",
     "size()",
     "size(numerofichier)"
+   ]
+  },
+  "slice_all": {
+   "summary": "Valeur 0 pour Getslice : les deux couches graphiques, telles qu'elles apparaissent à l'écran (par défaut).",
+   "formats": [
+    "slice_all"
+   ]
+  },
+  "slice_paint": {
+   "summary": "Valeur 1 pour Getslice : seulement ce que le programme a dessiné, sans les sprites.",
+   "formats": [
+    "slice_paint"
+   ]
+  },
+  "slice_sprite": {
+   "summary": "Valeur 2 pour Getslice : seulement les sprites.",
+   "formats": [
+    "slice_sprite"
    ]
   },
   "sort": {
@@ -1659,6 +2916,22 @@
     "spritedim ( n )"
    ]
   },
+  "spriteframe": {
+   "summary": "Affiche une image d'un sprite animé. Retourne le numéro de l'image qu'affiche un sprite, compté à partir de 0.",
+   "formats": [
+    "spriteframe numéro_sprite, numéro_image",
+    "spriteframe ( numéro_sprite, numéro_image )",
+    "spriteframe ( numéro_sprite )",
+    "retourne une expression_entière"
+   ]
+  },
+  "spriteframes": {
+   "summary": "Retourne le nombre d'images d'un sprite.",
+   "formats": [
+    "spriteframes ( numéro_sprite )",
+    "retourne une expression_entière"
+   ]
+  },
   "spriteh": {
    "summary": "Retourne la hauteur en pixel du “sprite” numerosprite chargé en mémoire.",
    "formats": [
@@ -1700,6 +2973,23 @@
     "spriteplace ( numerosprite, x, y )"
    ]
   },
+  "spriteplay": {
+   "summary": "Joue les images d'un sprite animé, en commençant par l'image qu'il affiche.",
+   "formats": [
+    "spriteplay numéro_sprite",
+    "spriteplay numéro_sprite, boucles",
+    "spriteplay ( numéro_sprite, boucles )",
+    "spriteplay numéro_sprite, boucles, mode",
+    "spriteplay ( numéro_sprite, boucles, mode )"
+   ]
+  },
+  "spriteplaying": {
+   "summary": "Retourne true tant que l'animation d'un sprite joue, et false avant l'utilisation de Spriteplay, après Spritestop et dès qu'une animation avec un nombre de boucles les a toutes jouées.",
+   "formats": [
+    "spriteplaying ( numéro_sprite )",
+    "retourne une expression_booléenne"
+   ]
+  },
   "spritepoly": {
    "summary": "Crée un sprite à partir d’une liste de points qui représentent un polygone.",
    "formats": [
@@ -1735,6 +3025,20 @@
    "formats": [
     "spriteslice numerosprite, x, y, largeur, hauteur",
     "spriteslice ( numerosprite, x, y, largeur, hauteur )"
+   ]
+  },
+  "spritespeed": {
+   "summary": "Fixe la vitesse à laquelle un sprite animé joue, comme multiple de la vitesse enregistrée dans son fichier GIF : 1 est la vitesse normale, 2 deux fois plus vite, 0.5 deux fois moins vite.",
+   "formats": [
+    "spritespeed numéro_sprite, facteur",
+    "spritespeed ( numéro_sprite, facteur )"
+   ]
+  },
+  "spritestop": {
+   "summary": "Arrête un sprite animé en cours de lecture.",
+   "formats": [
+    "spritestop numéro_sprite",
+    "spritestop ( numéro_sprite )"
    ]
   },
   "spritetext": {
@@ -1786,6 +3090,12 @@
     "stamp x, y, echelle, {x1, y1, x2, y2, x3, y3 …}",
     "stamp x, y, echelle, rotation, tableau",
     "stamp x, y, echelle, rotation, {x1, y1, x2, y2, x3, y3 …}"
+   ]
+  },
+  "step": {
+   "summary": "Partie de FOR : de combien la variable de boucle change à chaque tour, 1 s'il est omis.",
+   "formats": [
+    "step"
    ]
   },
   "string": {
@@ -1894,11 +3204,23 @@
     "textwidth ( string )"
    ]
   },
+  "then": {
+   "summary": "Partie de IF et de ELSEIF : se place après la condition.",
+   "formats": [
+    "then"
+   ]
+  },
   "throwerror": {
    "summary": "Simule une erreur d’exécution.",
    "formats": [
     "throwerror ( integer )",
     "throwerror integer"
+   ]
+  },
+  "to": {
+   "summary": "Partie de FOR : la valeur jusqu'à laquelle compte la variable de boucle.",
+   "formats": [
+    "to"
    ]
   },
   "tobinary": {
@@ -1930,6 +3252,12 @@
     "retourne une expression_chaîne"
    ]
   },
+  "true": {
+   "summary": "Vrai : la valeur 1.",
+   "formats": [
+    "true"
+   ]
+  },
   "try": {
    "summary": "Exécute les instruction(s) du try.",
    "formats": [
@@ -1944,6 +3272,54 @@
     "type NomType",
     "    nom_champ, nom_champ ...",
     "end type"
+   ]
+  },
+  "type_array": {
+   "summary": "Variable tableau : TypeOf retourne 4.",
+   "formats": [
+    "type_array"
+   ]
+  },
+  "type_float": {
+   "summary": "Nombre décimal : TypeOf retourne 2.",
+   "formats": [
+    "type_float"
+   ]
+  },
+  "type_int": {
+   "summary": "Entier : TypeOf retourne 1.",
+   "formats": [
+    "type_int"
+   ]
+  },
+  "type_map": {
+   "summary": "Map (tableau associatif) : TypeOf retourne 6.",
+   "formats": [
+    "type_map"
+   ]
+  },
+  "type_record": {
+   "summary": "Enregistrement : TypeOf retourne 7.",
+   "formats": [
+    "type_record"
+   ]
+  },
+  "type_ref": {
+   "summary": "Référence de variable : TypeOf retourne 5.",
+   "formats": [
+    "type_ref"
+   ]
+  },
+  "type_string": {
+   "summary": "Chaîne : TypeOf retourne 3.",
+   "formats": [
+    "type_string"
+   ]
+  },
+  "type_unassigned": {
+   "summary": "Variable non affectée : TypeOf retourne 0.",
+   "formats": [
+    "type_unassigned"
    ]
   },
   "typeof": {
@@ -1984,6 +3360,12 @@
     "retourne une liste de valeurs à affecter à une variable (ce qui crée un tableau)"
    ]
   },
+  "until": {
+   "summary": "Termine un bloc commencé par DO : la boucle recommence jusqu'à ce que la condition soit vraie.",
+   "formats": [
+    "until"
+   ]
+  },
   "upper": {
    "summary": "Retourne la chaîne de caractère string avec tous les caractères alphabétiques convertis en majuscule.",
    "formats": [
@@ -2009,6 +3391,96 @@
    "formats": [
     "volume niveau",
     "volume ( niveau )"
+   ]
+  },
+  "warning_arrayelement": {
+   "summary": "Avertissement 65642 : Element of array … has not been assigned a value.",
+   "formats": [
+    "warning_arrayelement"
+   ]
+  },
+  "warning_booleanconv": {
+   "summary": "Avertissement 65655 : Unable to convert to a Boolean, false used.",
+   "formats": [
+    "warning_booleanconv"
+   ]
+  },
+  "warning_integerrange": {
+   "summary": "Avertissement 65617 : Number exceeds integer range (minimum to maximum), zero used.",
+   "formats": [
+    "warning_integerrange"
+   ]
+  },
+  "warning_longrange": {
+   "summary": "Avertissement 65616 : Number exceeds long integer range (minimum to maximum), zero used.",
+   "formats": [
+    "warning_longrange"
+   ]
+  },
+  "warning_numberconv": {
+   "summary": "Avertissement 65571 : Unable to convert string to number, zero used.",
+   "formats": [
+    "warning_numberconv"
+   ]
+  },
+  "warning_refnotassigned": {
+   "summary": "Avertissement 65649 : Variable … refers to an unassigned variable.",
+   "formats": [
+    "warning_refnotassigned"
+   ]
+  },
+  "warning_sounderror": {
+   "summary": "Avertissement 65638 : Unable to play the sound.",
+   "formats": [
+    "warning_sounderror"
+   ]
+  },
+  "warning_soundfileformat": {
+   "summary": "Avertissement 65637 : Unable to play the selected file.",
+   "formats": [
+    "warning_soundfileformat"
+   ]
+  },
+  "warning_soundlength": {
+   "summary": "Avertissement 65628 : Duration is not available for media file.",
+   "formats": [
+    "warning_soundlength"
+   ]
+  },
+  "warning_soundnotseekable": {
+   "summary": "Avertissement 65627 : Media file is not seekable.",
+   "formats": [
+    "warning_soundnotseekable"
+   ]
+  },
+  "warning_start": {
+   "summary": "65536, le premier numéro d'avertissement : le numéro d'un avertissement est 65536 plus le numéro de l'erreur correspondante.",
+   "formats": [
+    "warning_start"
+   ]
+  },
+  "warning_string2note": {
+   "summary": "Avertissement 65641 : utilisé seulement comme avertissement.",
+   "formats": [
+    "warning_string2note"
+   ]
+  },
+  "warning_stringconv": {
+   "summary": "Avertissement 65654 : Unable to convert to a string, '' used.",
+   "formats": [
+    "warning_stringconv"
+   ]
+  },
+  "warning_varnotassigned": {
+   "summary": "Avertissement 65549 : Variable … has not been assigned a value.",
+   "formats": [
+    "warning_varnotassigned"
+   ]
+  },
+  "warning_wavobsolete": {
+   "summary": "Avertissement 65636 : WAVPLAY suite is obsolete. Use SOUND/SOUNDPLAY/SOUNDPLAYER instead.",
+   "formats": [
+    "warning_wavobsolete"
    ]
   },
   "wavlength": {
@@ -2074,6 +3546,12 @@
     "end while"
    ]
   },
+  "white": {
+   "summary": "Blanc : ARGB 255, 255, 255, 255.",
+   "formats": [
+    "white"
+   ]
+  },
   "window": {
    "summary": "Donne à la zone graphique des coordonnées de votre choix.",
    "formats": [
@@ -2109,6 +3587,12 @@
     "writeline ( numerofichier, chainedecaracteres )"
    ]
   },
+  "xor": {
+   "summary": "OU exclusif logique : vrai quand exactement une des deux conditions est vraie.",
+   "formats": [
+    "xor"
+   ]
+  },
   "year": {
    "summary": "Renvoie l’année en cours de l’horloge système sur 4 chiffres.",
    "formats": [
@@ -2116,11 +3600,29 @@
     "year()"
    ]
   },
+  "yellow": {
+   "summary": "Jaune : ARGB 255, 255, 255, 0.",
+   "formats": [
+    "yellow"
+   ]
+  },
   "zfill": {
    "summary": "Retourne une chaîne justifiée à droite d’au moins expression_longueur caractères, complétée par des zéros à gauche.",
    "formats": [
     "zfill ( expression_chaîne, expression_longueur)",
     "retourne une expression_chaîne"
+   ]
+  },
+  "|": {
+   "summary": "OU bit à bit : les bits à 1 dans l'un ou l'autre entier.",
+   "formats": [
+    "|"
+   ]
+  },
+  "~": {
+   "summary": "NON bit à bit : inverse chaque bit d'un entier.",
+   "formats": [
+    "~"
    ]
   }
  }

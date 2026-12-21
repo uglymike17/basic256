@@ -36,7 +36,10 @@ namespace ProgramCheck {
 	// GUI thread while no program is running or being debugged - RunController
 	// compiles on that thread and the interpreter frees those globals before it
 	// reports the run finished.
-	QVector<CompileMessage> compile(const QString &code, const QString &folder);
+	// sourceFile is the program's own path ("" = not saved yet); inside the
+	// active project its INCLUDEs are looked for the way a project run does.
+	QVector<CompileMessage> compile(const QString &code, const QString &folder,
+		const QString &sourceFile = QString());
 }
 
 #endif	// __PROGRAMCHECK_H

@@ -2,6 +2,102 @@
  "schema": 1,
  "language": "nl",
  "keywords": {
+  "&": {
+   "summary": "Bitsgewijze EN: de bits die in beide gehele getallen aan staan. Staat er aan een kant een string, dan plakt het de twee aan elkaar tot één string.",
+   "formats": [
+    "&"
+   ]
+  },
+  "&=": {
+   "summary": "Bitsgewijze EN in een variabele: a &= b is hetzelfde als a = a & b.",
+   "formats": [
+    "&="
+   ]
+  },
+  "*=": {
+   "summary": "Vermenigvuldigt een variabele: a *= b is hetzelfde als a = a * b.",
+   "formats": [
+    "*="
+   ]
+  },
+  "++": {
+   "summary": "Telt 1 op bij een numerieke variabele: ++a geeft de nieuwe waarde, a++ de waarde van ervoor.",
+   "formats": [
+    "++"
+   ]
+  },
+  "+=": {
+   "summary": "Telt op bij een variabele, of plakt een string achteraan: a += b is hetzelfde als a = a + b.",
+   "formats": [
+    "+="
+   ]
+  },
+  "--": {
+   "summary": "Trekt 1 af van een numerieke variabele: --a geeft de nieuwe waarde, a-- de waarde van ervoor.",
+   "formats": [
+    "--"
+   ]
+  },
+  "-=": {
+   "summary": "Trekt af van een variabele: a -= b is hetzelfde als a = a - b.",
+   "formats": [
+    "-="
+   ]
+  },
+  "/=": {
+   "summary": "Deelt een variabele: a /= b is hetzelfde als a = a / b.",
+   "formats": [
+    "/="
+   ]
+  },
+  ";": {
+   "summary": "Plakt twee waarden aan elkaar tot één string en maakt van getallen tekst.",
+   "formats": [
+    ";"
+   ]
+  },
+  ";=": {
+   "summary": "Plakt als string achter een variabele: a ;= b is hetzelfde als a = a ; b.",
+   "formats": [
+    ";="
+   ]
+  },
+  "<<": {
+   "summary": "Naar links schuiven: a << n schuift de bits van het gehele getal a n plaatsen naar links.",
+   "formats": [
+    "<<"
+   ]
+  },
+  "<=": {
+   "summary": "Kleiner dan of gelijk aan: waar als de linkerwaarde niet groter is dan de rechter.",
+   "formats": [
+    "<="
+   ]
+  },
+  "<>": {
+   "summary": "Niet gelijk aan: waar als de twee waarden verschillen.",
+   "formats": [
+    "<>"
+   ]
+  },
+  ">=": {
+   "summary": "Groter dan of gelijk aan: waar als de linkerwaarde niet kleiner is dan de rechter.",
+   "formats": [
+    ">="
+   ]
+  },
+  ">>": {
+   "summary": "Naar rechts schuiven: a >> n schuift de bits van het gehele getal a n plaatsen naar rechts.",
+   "formats": [
+    ">>"
+   ]
+  },
+  "\\": {
+   "summary": "Gehele deling: a \\ b is hoeveel keer b helemaal in a past.",
+   "formats": [
+    "\\"
+   ]
+  },
   "abs": {
    "summary": "Dit is een wiskundige functie.\\ Geeft de absolute waarde (wat is dat nu weer) terug van een numerieke uitdrukking.",
    "formats": [
@@ -19,6 +115,12 @@
    "formats": [
     "alert vraag",
     "alert ( vraag )"
+   ]
+  },
+  "and": {
+   "summary": "Logische EN: waar als beide voorwaarden waar zijn.",
+   "formats": [
+    "and"
    ]
   },
   "arc": {
@@ -47,10 +149,24 @@
     "De tabel mag je ook schrijven als variabele[]."
    ]
   },
+  "as": {
+   "summary": "Noemt het recordtype in DIM naam AS TypeNaam en REDIM naam AS TypeNaam.",
+   "formats": [
+    "dim variabele as TypeNaam",
+    "dim variabele[uitdrukking] as TypeNaam",
+    "redim variabele[uitdrukking] as TypeNaam"
+   ]
+  },
   "asc": {
    "summary": "Verandert het eerste karakter van een string van uitdrukking naar een getal die de ASCII waarde weergeeft.",
    "formats": [
     "asc ( uitdrukking )"
+   ]
+  },
+  "ascending": {
+   "summary": "Optie van SORT: kleinste eerst. Dit is de standaard.",
+   "formats": [
+    "ascending"
    ]
   },
   "asin": {
@@ -75,8 +191,26 @@
     "atan ( uitdrukking )"
    ]
   },
+  "begin case": {
+   "summary": "Begint een blok CASE-voorwaarden dat END CASE afsluit: alleen de eerste CASE waarvan de voorwaarde waar is, wordt uitgevoerd.",
+   "formats": [
+    "begin case"
+   ]
+  },
+  "black": {
+   "summary": "Zwart: ARGB 255, 0, 0, 0.",
+   "formats": [
+    "black"
+   ]
+  },
+  "blue": {
+   "summary": "Blauw: ARGB 255, 0, 0, 255.",
+   "formats": [
+    "blue"
+   ]
+  },
   "call": {
-   "summary": "",
+   "summary": "Roept een subroutine aan en geeft die de waarden uit de lijst van uitdrukkingen mee.",
    "formats": [
     "call naam_subroutine ( lijst_van_uitdrukkingen )",
     "call naam_subroutine"
@@ -90,6 +224,12 @@
     "(tab)case booleaanse_uitdrukking",
     "(tab)else",
     "end case"
+   ]
+  },
+  "catch": {
+   "summary": "Deel van TRY: de opdrachten erna worden uitgevoerd als er in het TRY-blok een fout optreedt.",
+   "formats": [
+    "catch"
    ]
   },
   "ceil": {
@@ -124,6 +264,12 @@
    "summary": "Hiermee ga je dus een cirkel tekenen die het middelpunt heeft op de x,y coördinaat in het grafisch venster, met een straal van r",
    "formats": [
     "circle x,y,r"
+   ]
+  },
+  "clear": {
+   "summary": "Transparant: ARGB 0, 0, 0, 0.",
+   "formats": [
+    "clear"
    ]
   },
   "clg": {
@@ -231,11 +377,72 @@
     "count ( hooiberg , regex )"
    ]
   },
+  "cross": {
+   "summary": "Geeft het uitwendig product (cross product) terug van twee vectoren in tabellen.",
+   "formats": [
+    "vectorA cross vectorB",
+    "geeft een tabel terug als beide vectoren drie elementen hebben, en een decimale_uitdrukking of gehele_uitdrukking als ze er twee hebben."
+   ]
+  },
   "currentdir": {
    "summary": "Geeft het volledig gekwalificeerd pad naar de werking directory van BASIC-256",
    "formats": [
     "currentdir",
     "currentdir ( )"
+   ]
+  },
+  "cyan": {
+   "summary": "Cyaan: ARGB 255, 0, 255, 255.",
+   "formats": [
+    "cyan"
+   ]
+  },
+  "darkblue": {
+   "summary": "Donkerblauw: ARGB 255, 0, 0, 128.",
+   "formats": [
+    "darkblue"
+   ]
+  },
+  "darkcyan": {
+   "summary": "Donkercyaan: ARGB 255, 0, 128, 128.",
+   "formats": [
+    "darkcyan"
+   ]
+  },
+  "darkgray": {
+   "summary": "Donkergrijs: ARGB 255, 128, 128, 128.",
+   "formats": [
+    "darkgray"
+   ]
+  },
+  "darkgreen": {
+   "summary": "Donkergroen: ARGB 255, 0, 128, 0.",
+   "formats": [
+    "darkgreen"
+   ]
+  },
+  "darkorange": {
+   "summary": "Donkeroranje: ARGB 255, 176, 61, 0.",
+   "formats": [
+    "darkorange"
+   ]
+  },
+  "darkpurple": {
+   "summary": "Donkerpaars: ARGB 255, 128, 0, 128.",
+   "formats": [
+    "darkpurple"
+   ]
+  },
+  "darkred": {
+   "summary": "Donkerrood: ARGB 255, 128, 0, 0.",
+   "formats": [
+    "darkred"
+   ]
+  },
+  "darkyellow": {
+   "summary": "Donkergeel: ARGB 255, 128, 128, 0.",
+   "formats": [
+    "darkyellow"
    ]
   },
   "day": {
@@ -323,6 +530,12 @@
     "degrees ( expression )"
    ]
   },
+  "descending": {
+   "summary": "Optie van SORT: grootste eerst.",
+   "formats": [
+    "descending"
+   ]
+  },
   "dim": {
    "summary": "met deze functie wordt een één-dimensionele tabel van getal lang aangemaakt of een twee-dimensionele tabel die je via (rij,kolom) kan bereiken.\\ Afhankelijk van de definitie wordt een numerieke of string tabel aangemaakt.\\ Het eerste element van de tabel heeft altijd een index = 0 .",
    "formats": [
@@ -346,6 +559,13 @@
     "until booleaanse_uitdrukking"
    ]
   },
+  "dot": {
+   "summary": "Geeft het inwendig product (dot product) van twee vectoren terug — de twee tabellen element per element vermenigvuldigd en opgeteld.",
+   "formats": [
+    "vectorA dot vectorB",
+    "geeft decimale_uitdrukking of gehele_uitdrukking terug, afhankelijk van het type van de elementen."
+   ]
+  },
   "editvisible": {
    "summary": "De opdracht zet de ‘zichtbaar optie’ voor het Editvenster(waar het programma wordt geschreven) aan of uit.",
    "formats": [
@@ -360,10 +580,742 @@
     "ellipse ( x_position, y_position, breedte, hoogte )"
    ]
   },
+  "else": {
+   "summary": "Deel van IF en BEGIN CASE: de opdrachten die worden uitgevoerd als geen enkele voorwaarde erboven waar was.",
+   "formats": [
+    "else"
+   ]
+  },
+  "elseif": {
+   "summary": "Deel van de If-opdracht over meerdere regels: nog een voorwaarde om te testen als de voorwaarden erboven onwaar waren.",
+   "formats": [
+    "elseif booleaanse_uitdrukking then"
+   ]
+  },
   "end": {
    "summary": "Dez opdracht stop de uitvoering van het programma",
    "formats": [
     "end"
+   ]
+  },
+  "end case": {
+   "summary": "Sluit een blok af dat met BEGIN CASE begonnen is.",
+   "formats": [
+    "end case"
+   ]
+  },
+  "end function": {
+   "summary": "Sluit een blok af dat met FUNCTION begonnen is.",
+   "formats": [
+    "end function"
+   ]
+  },
+  "end if": {
+   "summary": "Sluit een blok af dat met IF begonnen is.",
+   "formats": [
+    "end if"
+   ]
+  },
+  "end subroutine": {
+   "summary": "Sluit een blok af dat met SUBROUTINE begonnen is.",
+   "formats": [
+    "end subroutine"
+   ]
+  },
+  "end try": {
+   "summary": "Sluit een blok af dat met TRY begonnen is.",
+   "formats": [
+    "end try"
+   ]
+  },
+  "end type": {
+   "summary": "Sluit een blok af dat met TYPE begonnen is.",
+   "formats": [
+    "end type"
+   ]
+  },
+  "end while": {
+   "summary": "Sluit een blok af dat met WHILE begonnen is.",
+   "formats": [
+    "end while"
+   ]
+  },
+  "eof": {
+   "summary": "Geeft true terug als het lezen het einde van het geopende bestand heeft bereikt (bestand 0 als je geen nummer geeft).",
+   "formats": [
+    "eof"
+   ]
+  },
+  "error_argumentcount": {
+   "summary": "Fout -5: Number of arguments passed does not match FUNCTION/SUBROUTINE definition.",
+   "formats": [
+    "error_argumentcount"
+   ]
+  },
+  "error_arrayelement": {
+   "summary": "Fout 106: Element of array … has not been assigned a value.",
+   "formats": [
+    "error_arrayelement"
+   ]
+  },
+  "error_arrayeven": {
+   "summary": "Fout 12: Array data must be one dimensional with an even number of elements or two dimemsional with two elements in each row.",
+   "formats": [
+    "error_arrayeven"
+   ]
+  },
+  "error_arrayexpr": {
+   "summary": "Fout 120: Array Expression Expected.",
+   "formats": [
+    "error_arrayexpr"
+   ]
+  },
+  "error_arrayindex": {
+   "summary": "Fout 15: Array … index out of bounds.",
+   "formats": [
+    "error_arrayindex"
+   ]
+  },
+  "error_arrayindexmissing": {
+   "summary": "Fout 62: Array variable … has no value without an index.",
+   "formats": [
+    "error_arrayindexmissing"
+   ]
+  },
+  "error_arraylength2d": {
+   "summary": "Fout 83: Can not get a single length of a two dimensional array.",
+   "formats": [
+    "error_arraylength2d"
+   ]
+  },
+  "error_arraynitems": {
+   "summary": "Fout 14: Array … rows must have the same number of items.",
+   "formats": [
+    "error_arraynitems"
+   ]
+  },
+  "error_arraysizelarge": {
+   "summary": "Fout 10: Array … dimension too large.",
+   "formats": [
+    "error_arraysizelarge"
+   ]
+  },
+  "error_arraysizesmall": {
+   "summary": "Fout 11: Array … dimension too small.",
+   "formats": [
+    "error_arraysizesmall"
+   ]
+  },
+  "error_asinacosrange": {
+   "summary": "Fout 117: Unable to calculate the arc-sine or arc-cosine of a value outside the interval [-1.0, +1.0].",
+   "formats": [
+    "error_asinacosrange"
+   ]
+  },
+  "error_booleanconv": {
+   "summary": "Fout 119: Unable to convert to a Boolean.",
+   "formats": [
+    "error_booleanconv"
+   ]
+  },
+  "error_dbcolno": {
+   "summary": "Fout 33: Column number out of range or column name not in data set.",
+   "formats": [
+    "error_dbcolno"
+   ]
+  },
+  "error_dbconnnumber": {
+   "summary": "Fout 56: Invalid Database Connection Number.",
+   "formats": [
+    "error_dbconnnumber"
+   ]
+  },
+  "error_dbnotopen": {
+   "summary": "Fout 32: Database must be opened first.",
+   "formats": [
+    "error_dbnotopen"
+   ]
+  },
+  "error_dbnotset": {
+   "summary": "Fout 34: Record set must be opened first.",
+   "formats": [
+    "error_dbnotset"
+   ]
+  },
+  "error_dbnotsetrow": {
+   "summary": "Fout 59: You must advance the data set using DBROW before you can read data from it.",
+   "formats": [
+    "error_dbnotsetrow"
+   ]
+  },
+  "error_dbopen": {
+   "summary": "Fout 30: Unable to open SQLITE database.",
+   "formats": [
+    "error_dbopen"
+   ]
+  },
+  "error_dbquery": {
+   "summary": "Fout 31: Database query error (message follows).",
+   "formats": [
+    "error_dbquery"
+   ]
+  },
+  "error_dbsetnumber": {
+   "summary": "Fout 58: Invalid data set number.",
+   "formats": [
+    "error_dbsetnumber"
+   ]
+  },
+  "error_divzero": {
+   "summary": "Fout 50: Division by zero.",
+   "formats": [
+    "error_divzero"
+   ]
+  },
+  "error_download": {
+   "summary": "Fout 93: Error downloading file.",
+   "formats": [
+    "error_download"
+   ]
+  },
+  "error_envelopemax": {
+   "summary": "Fout 97: It was exceeded the maximum length of an envelope, which is 20 seconds.",
+   "formats": [
+    "error_envelopemax"
+   ]
+  },
+  "error_envelopeodd": {
+   "summary": "Fout 96: Envelope data must contain at least 4 elements and an even number of elements.",
+   "formats": [
+    "error_envelopeodd"
+   ]
+  },
+  "error_expectedarray": {
+   "summary": "Fout 84: Expected array.",
+   "formats": [
+    "error_expectedarray"
+   ]
+  },
+  "error_expectedsound": {
+   "summary": "Fout 94: Expected sound.",
+   "formats": [
+    "error_expectedsound"
+   ]
+  },
+  "error_filenotopen": {
+   "summary": "Fout 7: File not open.",
+   "formats": [
+    "error_filenotopen"
+   ]
+  },
+  "error_filenumber": {
+   "summary": "Fout 5: Invalid File Number.",
+   "formats": [
+    "error_filenumber"
+   ]
+  },
+  "error_fileopen": {
+   "summary": "Fout 6: Unable to open file.",
+   "formats": [
+    "error_fileopen"
+   ]
+  },
+  "error_fileoperation": {
+   "summary": "Fout 78: Can not perform that operation on a Serial Port.",
+   "formats": [
+    "error_fileoperation"
+   ]
+  },
+  "error_filereset": {
+   "summary": "Fout 9: Unable to reset file.",
+   "formats": [
+    "error_filereset"
+   ]
+  },
+  "error_filewrite": {
+   "summary": "Fout 8: Unable to write to file.",
+   "formats": [
+    "error_filewrite"
+   ]
+  },
+  "error_folder": {
+   "summary": "Fout 28: Invalid directory name.",
+   "formats": [
+    "error_folder"
+   ]
+  },
+  "error_freedb": {
+   "summary": "Fout 55: There are no free database connections to allocate.",
+   "formats": [
+    "error_freedb"
+   ]
+  },
+  "error_freedbset": {
+   "summary": "Fout 57: There are no free data sets to allocate for that database connection.",
+   "formats": [
+    "error_freedbset"
+   ]
+  },
+  "error_freefile": {
+   "summary": "Fout 53: There are no free file numbers to allocate.",
+   "formats": [
+    "error_freefile"
+   ]
+  },
+  "error_freenet": {
+   "summary": "Fout 54: There are no free network connections to allocate.",
+   "formats": [
+    "error_freenet"
+   ]
+  },
+  "error_harmoniclist": {
+   "summary": "Fout 99: Harmonics list must be one dimensional array with an even number of elements or two dimemsional array with two elements in each row.",
+   "formats": [
+    "error_harmoniclist"
+   ]
+  },
+  "error_harmonicnumber": {
+   "summary": "Fout 98: Harmonic number must be an integer greater than zero.",
+   "formats": [
+    "error_harmonicnumber"
+   ]
+  },
+  "error_imagefile": {
+   "summary": "Fout 24: Unable to load image file.",
+   "formats": [
+    "error_imagefile"
+   ]
+  },
+  "error_imageresource": {
+   "summary": "Fout 87: Specified image resource not found.",
+   "formats": [
+    "error_imageresource"
+   ]
+  },
+  "error_imagesavetype": {
+   "summary": "Fout 47: Invalid image save type.",
+   "formats": [
+    "error_imagesavetype"
+   ]
+  },
+  "error_imagescale": {
+   "summary": "Fout 63: Image scale must be greater than or equal to zero.",
+   "formats": [
+    "error_imagescale"
+   ]
+  },
+  "error_infinity": {
+   "summary": "Fout 29: Operation returned infinity.",
+   "formats": [
+    "error_infinity"
+   ]
+  },
+  "error_integerrange": {
+   "summary": "Fout 81: Number exceeds integer range (minimum to maximum).",
+   "formats": [
+    "error_integerrange"
+   ]
+  },
+  "error_invalidkeyname": {
+   "summary": "Fout 110: Invalid key name.",
+   "formats": [
+    "error_invalidkeyname"
+   ]
+  },
+  "error_invalidprogname": {
+   "summary": "Fout 109: Invalid program name.",
+   "formats": [
+    "error_invalidprogname"
+   ]
+  },
+  "error_invalidresource": {
+   "summary": "Fout 89: Specified resource not found.",
+   "formats": [
+    "error_invalidresource"
+   ]
+  },
+  "error_logrange": {
+   "summary": "Fout 68: Unable to calculate the logarithm of a number less than or equal to 0.",
+   "formats": [
+    "error_logrange"
+   ]
+  },
+  "error_longrange": {
+   "summary": "Fout 80: Number exceeds long integer range (minimum to maximum).",
+   "formats": [
+    "error_longrange"
+   ]
+  },
+  "error_maxrecurse": {
+   "summary": "Fout -6: Maximum levels of recursion exceeded.",
+   "formats": [
+    "error_maxrecurse"
+   ]
+  },
+  "error_netaccept": {
+   "summary": "Fout 44: Unable to accept network connection.",
+   "formats": [
+    "error_netaccept"
+   ]
+  },
+  "error_netbind": {
+   "summary": "Fout 43: Unable to bind network socket.",
+   "formats": [
+    "error_netbind"
+   ]
+  },
+  "error_netconn": {
+   "summary": "Fout 38: Unable to connect to network host.",
+   "formats": [
+    "error_netconn"
+   ]
+  },
+  "error_nethost": {
+   "summary": "Fout 37: Error finding network host.",
+   "formats": [
+    "error_nethost"
+   ]
+  },
+  "error_netnone": {
+   "summary": "Fout 40: Network connection has not been opened.",
+   "formats": [
+    "error_netnone"
+   ]
+  },
+  "error_netread": {
+   "summary": "Fout 39: Unable to read from network connection.",
+   "formats": [
+    "error_netread"
+   ]
+  },
+  "error_netsock": {
+   "summary": "Fout 36: Error opening network socket.",
+   "formats": [
+    "error_netsock"
+   ]
+  },
+  "error_netsocknumber": {
+   "summary": "Fout 45: Invalid Socket Number.",
+   "formats": [
+    "error_netsocknumber"
+   ]
+  },
+  "error_netsockopt": {
+   "summary": "Fout 42: Unable to set network socket options.",
+   "formats": [
+    "error_netsockopt"
+   ]
+  },
+  "error_netwrite": {
+   "summary": "Fout 41: Unable to write to network connection.",
+   "formats": [
+    "error_netwrite"
+   ]
+  },
+  "error_nextnofor": {
+   "summary": "Fout 115: Next without FOR.",
+   "formats": [
+    "error_nextnofor"
+   ]
+  },
+  "error_none": {
+   "summary": "Geen fout: Lasterror geeft 0 terug zolang er geen fout is opgetreden.",
+   "formats": [
+    "error_none"
+   ]
+  },
+  "error_nosuchfunction": {
+   "summary": "Fout -13: No such FUNCTION ….",
+   "formats": [
+    "error_nosuchfunction"
+   ]
+  },
+  "error_nosuchlabel": {
+   "summary": "Fout -1: No such label ….",
+   "formats": [
+    "error_nosuchlabel"
+   ]
+  },
+  "error_nosuchsubroutine": {
+   "summary": "Fout -12: No such SUBROUTINE ….",
+   "formats": [
+    "error_nosuchsubroutine"
+   ]
+  },
+  "error_notarray": {
+   "summary": "Fout -3: Variable … is not an array.",
+   "formats": [
+    "error_notarray"
+   ]
+  },
+  "error_notimplemented": {
+   "summary": "Fout 65535: Feature not implemented in this environment.",
+   "formats": [
+    "error_notimplemented"
+   ]
+  },
+  "error_numberconv": {
+   "summary": "Fout 35: Unable to convert to number.",
+   "formats": [
+    "error_numberconv"
+   ]
+  },
+  "error_numberexpr": {
+   "summary": "Fout 121: Numeric Expression Expected.",
+   "formats": [
+    "error_numberexpr"
+   ]
+  },
+  "error_onedimensional": {
+   "summary": "Fout 103: Expects one dimensional array or one dimensional list of elements.",
+   "formats": [
+    "error_onedimensional"
+   ]
+  },
+  "error_onerrorsub": {
+   "summary": "Fout -14: SUBROUTINE … expects arguments and therefore can not be used by ONERROR statement.",
+   "formats": [
+    "error_onerrorsub"
+   ]
+  },
+  "error_penwidth": {
+   "summary": "Fout 60: Drawing pen width must be a non-negative number.",
+   "formats": [
+    "error_penwidth"
+   ]
+  },
+  "error_permission": {
+   "summary": "Fout 46: You do not have permission to use this statement/function.",
+   "formats": [
+    "error_permission"
+   ]
+  },
+  "error_polypoints": {
+   "summary": "Fout 23: Not enough points in array for poly()/stamp().",
+   "formats": [
+    "error_polypoints"
+   ]
+  },
+  "error_printernotoff": {
+   "summary": "Fout 72: Printing is already on.",
+   "formats": [
+    "error_printernotoff"
+   ]
+  },
+  "error_printernoton": {
+   "summary": "Fout 71: Printer is not on.",
+   "formats": [
+    "error_printernoton"
+   ]
+  },
+  "error_printeropen": {
+   "summary": "Fout 73: Unable to open printer.",
+   "formats": [
+    "error_printeropen"
+   ]
+  },
+  "error_radix": {
+   "summary": "Fout 67: Radix conversion base muse be between 2 and 36.",
+   "formats": [
+    "error_radix"
+   ]
+  },
+  "error_radixstring": {
+   "summary": "Fout 66: Unable to convert radix string back to a decimal number.",
+   "formats": [
+    "error_radixstring"
+   ]
+  },
+  "error_refnotassigned": {
+   "summary": "Fout 113: Variable … refers to an unassigned variable.",
+   "formats": [
+    "error_refnotassigned"
+   ]
+  },
+  "error_rgb": {
+   "summary": "Fout 20: RGB Color values must be in the range of 0 to 255.",
+   "formats": [
+    "error_rgb"
+   ]
+  },
+  "error_serialparameter": {
+   "summary": "Fout 79: Invalid serial port parameter.",
+   "formats": [
+    "error_serialparameter"
+   ]
+  },
+  "error_settingmaxkeys": {
+   "summary": "Fout 112: The maximum number of keys for this program has been exceeded.",
+   "formats": [
+    "error_settingmaxkeys"
+   ]
+  },
+  "error_settingmaxlen": {
+   "summary": "Fout 111: Setting string exceeds maximum length of 16,383 characters.",
+   "formats": [
+    "error_settingmaxlen"
+   ]
+  },
+  "error_settingsgetaccess": {
+   "summary": "Fout 107: The program does not have permission to read settings from other program. Check access level from 'Preferences' panel.",
+   "formats": [
+    "error_settingsgetaccess"
+   ]
+  },
+  "error_settingssetaccess": {
+   "summary": "Fout 108: The program does not have permission to write settings for other program. Check access level from 'Preferences' panel.",
+   "formats": [
+    "error_settingssetaccess"
+   ]
+  },
+  "error_slicesize": {
+   "summary": "Fout 82: Invalid Slice dimensions.",
+   "formats": [
+    "error_slicesize"
+   ]
+  },
+  "error_sounderror": {
+   "summary": "Fout 102: alleen als waarschuwing gebruikt.",
+   "formats": [
+    "error_sounderror"
+   ]
+  },
+  "error_soundfile": {
+   "summary": "Fout 90: Unable to load sound file.",
+   "formats": [
+    "error_soundfile"
+   ]
+  },
+  "error_soundfileformat": {
+   "summary": "Fout 101: alleen als waarschuwing gebruikt.",
+   "formats": [
+    "error_soundfileformat"
+   ]
+  },
+  "error_soundlength": {
+   "summary": "Fout 92: alleen als waarschuwing gebruikt.",
+   "formats": [
+    "error_soundlength"
+   ]
+  },
+  "error_soundnotseekable": {
+   "summary": "Fout 91: alleen als waarschuwing gebruikt.",
+   "formats": [
+    "error_soundnotseekable"
+   ]
+  },
+  "error_soundresource": {
+   "summary": "Fout 88: Specified sound resource not found.",
+   "formats": [
+    "error_soundresource"
+   ]
+  },
+  "error_spritena": {
+   "summary": "Fout 26: Sprite has not been assigned.",
+   "formats": [
+    "error_spritena"
+   ]
+  },
+  "error_spritenumber": {
+   "summary": "Fout 25: Sprite number out of range.",
+   "formats": [
+    "error_spritenumber"
+   ]
+  },
+  "error_spriteslice": {
+   "summary": "Fout 27: Unable to slice image.",
+   "formats": [
+    "error_spriteslice"
+   ]
+  },
+  "error_sqrrange": {
+   "summary": "Fout 116: Unable to calculate the root of a negative number.",
+   "formats": [
+    "error_sqrrange"
+   ]
+  },
+  "error_stackunderflow": {
+   "summary": "Fout -7: Stack Underflow Error.",
+   "formats": [
+    "error_stackunderflow"
+   ]
+  },
+  "error_string2note": {
+   "summary": "Fout 105: Unable to convert string to musical note.",
+   "formats": [
+    "error_string2note"
+   ]
+  },
+  "error_stringconv": {
+   "summary": "Fout 118: Unable to convert to a string.",
+   "formats": [
+    "error_stringconv"
+   ]
+  },
+  "error_stringexpr": {
+   "summary": "Fout 122: String Expression Expected.",
+   "formats": [
+    "error_stringexpr"
+   ]
+  },
+  "error_stringmaxlen": {
+   "summary": "Fout 69: String exceeds maximum length of 16,777,216 characters.",
+   "formats": [
+    "error_stringmaxlen"
+   ]
+  },
+  "error_strstart": {
+   "summary": "Fout 17: Starting position less than zero.",
+   "formats": [
+    "error_strstart"
+   ]
+  },
+  "error_toomanysounds": {
+   "summary": "Fout 95: Too many sound instances.",
+   "formats": [
+    "error_toomanysounds"
+   ]
+  },
+  "error_unexpectedreturn": {
+   "summary": "Fout 114: Unexpected RETURN.",
+   "formats": [
+    "error_unexpectedreturn"
+   ]
+  },
+  "error_unserializeformat": {
+   "summary": "Fout -11: Unable to UnSerialize string.",
+   "formats": [
+    "error_unserializeformat"
+   ]
+  },
+  "error_varcircular": {
+   "summary": "Fout 86: Circular reference in variable ….",
+   "formats": [
+    "error_varcircular"
+   ]
+  },
+  "error_varnotassigned": {
+   "summary": "Fout 13: Variable … has not been assigned a value.",
+   "formats": [
+    "error_varnotassigned"
+   ]
+  },
+  "error_varnull": {
+   "summary": "Fout 85: Variable … refers to a non-existent variable.",
+   "formats": [
+    "error_varnull"
+   ]
+  },
+  "error_waveformlogical": {
+   "summary": "Fout 104: Creating custom waveform using logical coordinates it request at least 3 elements.",
+   "formats": [
+    "error_waveformlogical"
+   ]
+  },
+  "error_wavobsolete": {
+   "summary": "Fout 100: alleen als waarschuwing gebruikt.",
+   "formats": [
+    "error_wavobsolete"
    ]
   },
   "exists": {
@@ -410,6 +1362,12 @@
    "formats": [
     "stringarrayvariable$ = explodex ( string , regex )",
     "arrayvariable$ = explodex ( string , regex )"
+   ]
+  },
+  "false": {
+   "summary": "Onwaar: de waarde 0.",
+   "formats": [
+    "false"
    ]
   },
   "fastgraphics": {
@@ -540,6 +1498,14 @@
     "end function"
    ]
   },
+  "getarraybase": {
+   "summary": "Geeft de array base terug die nu geldt — 0 of 1 — zoals ingesteld met de opdracht ArrayBase.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
   "getbrushcolor": {
    "summary": "Geeft de ARGB-waarde terug van de huidige kleur van het tekenpenseel (zoals laatst ingesteld met de opdracht color).",
    "formats": [
@@ -587,6 +1553,38 @@
    "summary": "de functie geeft een string terug die de hexadecimale representatie is van een vierhoek, op basis van de parameters die opgegeven zijn.\\ De string bestaat uit verschillende onderdelen:",
    "formats": [
     "getslice(x, y, breedte, hoogte)"
+   ]
+  },
+  "gifbegin": {
+   "summary": "Begint een geanimeerd GIF-bestand van het grafisch venster op te nemen.",
+   "formats": [
+    "gifbegin bestandsnaam",
+    "gifbegin bestandsnaam, vertraging",
+    "gifbegin ( bestandsnaam, vertraging )",
+    "gifbegin bestandsnaam, vertraging, herhalingen",
+    "gifbegin ( bestandsnaam, vertraging, herhalingen )"
+   ]
+  },
+  "gifend": {
+   "summary": "Beëindigt de GIF-opname die Gifbegin gestart heeft, schrijft de rest van het bestand en sluit het.",
+   "formats": [
+    "gifend"
+   ]
+  },
+  "gifframe": {
+   "summary": "Voegt een beeld toe aan de GIF-opname die Gifbegin gestart heeft: een afbeelding van het grafisch venster zoals het nu is.",
+   "formats": [
+    "gifframe",
+    "gifframe vertraging",
+    "gifframe ( vertraging )"
+   ]
+  },
+  "gifrecording": {
+   "summary": "Geeft true terug zolang een GIF-opname die met Gifbegin gestart is open is, en false daarvoor en na Gifend.",
+   "formats": [
+    "gifrecording ( )",
+    "gifrecording",
+    "geeft booleaanse_uitdrukking terug"
    ]
   },
   "global": {
@@ -642,6 +1640,18 @@
     "graphwidth()"
    ]
   },
+  "gray": {
+   "summary": "Grijs: ARGB 255, 164, 164, 164.",
+   "formats": [
+    "gray"
+   ]
+  },
+  "green": {
+   "summary": "Groen: ARGB 255, 0, 255, 0.",
+   "formats": [
+    "green"
+   ]
+  },
   "hour": {
    "summary": "Geeft het uur terug op basis van de tijd van de computer (0-23).",
    "formats": [
@@ -669,6 +1679,12 @@
     "if booleaanse_uitdrukking then",
     "else",
     "end if"
+   ]
+  },
+  "ignorecase": {
+   "summary": "Optie van SORT: vergelijkt strings zonder op hoofdletters en kleine letters te letten.",
+   "formats": [
+    "ignorecase"
    ]
   },
   "imageautocrop": {
@@ -775,6 +1791,30 @@
     "imagetransformed afbeelding, x1, y1, x2, y2, x3, y3, x4, y4, doorzichtigheid"
    ]
   },
+  "imagetype_bmp": {
+   "summary": "Het afbeeldingstype BMP, de waarde \"BMP\", voor Imgsave.",
+   "formats": [
+    "imagetype_bmp"
+   ]
+  },
+  "imagetype_gif": {
+   "summary": "Het afbeeldingstype GIF, de waarde \"GIF\", voor Imgsave.",
+   "formats": [
+    "imagetype_gif"
+   ]
+  },
+  "imagetype_jpg": {
+   "summary": "Het afbeeldingstype JPG, de waarde \"JPG\", voor Imgsave.",
+   "formats": [
+    "imagetype_jpg"
+   ]
+  },
+  "imagetype_png": {
+   "summary": "Het afbeeldingstype PNG, de waarde \"PNG\", voor Imgsave.",
+   "formats": [
+    "imagetype_png"
+   ]
+  },
   "imagewidth": {
    "summary": "Geeft de breedte van een afbeelding in het geheugen terug.",
    "formats": [
@@ -806,6 +1846,18 @@
     "implode ( arrayvariabele , baken )"
    ]
   },
+  "in": {
+   "summary": "Deel van FOR EACH: de lijst, tabel of map waarvan de lus de elementen doorloopt.",
+   "formats": [
+    "in"
+   ]
+  },
+  "include": {
+   "summary": "Laadt een extern bronbestand in het programma tijdens het compileren (als je op de knop Uitvoeren drukt).",
+   "formats": [
+    "include \"file_name\""
+   ]
+  },
   "input": {
    "summary": "De input opdracht wacht tot de gebruiker iets intijpt op het klavier en op ‘return’ of ‘enter’ klikt.",
    "formats": [
@@ -813,6 +1865,24 @@
     "input uitdrukking, numericvariable",
     "input stringvariable",
     "input numericvarvariable"
+   ]
+  },
+  "input float": {
+   "summary": "Zoals INPUT, maar bewaart wat er getypt wordt altijd als decimaal getal.",
+   "formats": [
+    "input float"
+   ]
+  },
+  "input int": {
+   "summary": "Zoals INPUT, maar bewaart wat er getypt wordt altijd als geheel getal.",
+   "formats": [
+    "input int"
+   ]
+  },
+  "input string": {
+   "summary": "Zoals INPUT, maar bewaart wat er getypt wordt altijd als string, ook als het op een getal lijkt.",
+   "formats": [
+    "input string"
    ]
   },
   "instr": {
@@ -903,6 +1973,12 @@
     "length( string )"
    ]
   },
+  "let": {
+   "summary": "Woord dat je mag weglaten vóór een toewijzing: let a = 99 doet hetzelfde als a = 99.",
+   "formats": [
+    "let"
+   ]
+  },
   "line": {
    "summary": "Met deze functie teken je een … lijn :-)",
    "formats": [
@@ -963,6 +2039,36 @@
     "map lijst_van_variabelen"
    ]
   },
+  "mat add": {
+   "summary": "Telt twee matrices element per element op, of telt een getal op bij elk element.",
+   "formats": [
+    "mat add"
+   ]
+  },
+  "mat inv": {
+   "summary": "Zet de inverse van een vierkante matrix in de doeltabel.",
+   "formats": [
+    "mat inv"
+   ]
+  },
+  "mat mul": {
+   "summary": "Vermenigvuldigt twee matrices (het matrixproduct), of elk element met een getal.",
+   "formats": [
+    "mat mul"
+   ]
+  },
+  "mat sub": {
+   "summary": "Trekt een matrix element per element af van een andere, of een getal van elk element.",
+   "formats": [
+    "mat sub"
+   ]
+  },
+  "mat trn": {
+   "summary": "Zet de getransponeerde van een matrix in de doeltabel: rijen worden kolommen.",
+   "formats": [
+    "mat trn"
+   ]
+  },
   "maximize": {
    "summary": "Maakt het hoofdvenster van BASIC-256 — het venster met de editor, het Tekst Venster en het Grafisch Venster — vanuit een programma zo groot mogelijk, of zet het terug.",
    "formats": [
@@ -1004,6 +2110,12 @@
     "mkdir ( tekst_uitdrukking )"
    ]
   },
+  "mod": {
+   "summary": "Modulo: a mod b is de rest van de gehele deling van a door b, hetzelfde als a % b.",
+   "formats": [
+    "mod"
+   ]
+  },
   "month": {
    "summary": "Geeft de maand terug op basis van de tijd van de computer.",
    "formats": [
@@ -1016,6 +2128,36 @@
    "formats": [
     "mouseb",
     "mouseb()"
+   ]
+  },
+  "mousebutton_center": {
+   "summary": "Middelste knop: Mouseb en Clickb geven 4 terug.",
+   "formats": [
+    "mousebutton_center"
+   ]
+  },
+  "mousebutton_doubleclick": {
+   "summary": "Dubbelklik: Clickb telt 32 op bij de knop.",
+   "formats": [
+    "mousebutton_doubleclick"
+   ]
+  },
+  "mousebutton_left": {
+   "summary": "Linkerknop: Mouseb en Clickb geven 1 terug.",
+   "formats": [
+    "mousebutton_left"
+   ]
+  },
+  "mousebutton_none": {
+   "summary": "Geen knop: Mouseb en Clickb geven 0 terug.",
+   "formats": [
+    "mousebutton_none"
+   ]
+  },
+  "mousebutton_right": {
+   "summary": "Rechterknop: Mouseb en Clickb geven 2 terug.",
+   "formats": [
+    "mousebutton_right"
    ]
   },
   "mousex": {
@@ -1099,6 +2241,12 @@
     "netwrite ( socket_number, string )"
    ]
   },
+  "next": {
+   "summary": "Sluit een blok af dat met FOR of FOR EACH begonnen is.",
+   "formats": [
+    "next"
+   ]
+  },
   "noise": {
    "summary": "Geeft een vloeiende waarde tussen -1 en 1 terug, die altijd hetzelfde is voor dezelfde coördinaat en die uit een OpenSimplex-ruisveld komt.",
    "formats": [
@@ -1112,6 +2260,12 @@
    "formats": [
     "norm ( vector )",
     "geeft decimale_uitdrukking terug."
+   ]
+  },
+  "not": {
+   "summary": "Logische NIET: waar als de voorwaarde onwaar is.",
+   "formats": [
+    "not"
    ]
   },
   "offerror": {
@@ -1135,6 +2289,18 @@
     "open(bestandsnr, bestand)"
    ]
   },
+  "openb": {
+   "summary": "Opent een bestand om te lezen en te schrijven in binair veilige modus, de juiste voor Readbyte en Writebyte.",
+   "formats": [
+    "openb"
+   ]
+  },
+  "openfiledialog": {
+   "summary": "Toont het systeemvenster om een bestaand bestand te kiezen en geeft de naam terug, of \"\" als er geen gekozen is.",
+   "formats": [
+    "openfiledialog"
+   ]
+  },
   "openserial": {
    "summary": "Deze opdracht opent een seriële poort op je computer voor invoer en uitvoer.",
    "formats": [
@@ -1146,10 +2312,46 @@
     "openserial open_bestandsnummer, poortnaam, baudrate, databits, stopbits, pariteit, flowcontrol"
    ]
   },
+  "or": {
+   "summary": "Logische OF: waar als minstens een van de voorwaarden waar is.",
+   "formats": [
+    "or"
+   ]
+  },
+  "orange": {
+   "summary": "Oranje: ARGB 255, 255, 102, 0.",
+   "formats": [
+    "orange"
+   ]
+  },
   "ostype": {
    "summary": "Geeft een nummer terug die weergeeft op welk operating system/software deze BASIC256 applicatie gemaakt werd.",
    "formats": [
     "ostype ( )"
+   ]
+  },
+  "ostype_android": {
+   "summary": "Android: Ostype geeft 3 terug.",
+   "formats": [
+    "ostype_android"
+   ]
+  },
+  "ostype_linux": {
+   "summary": "Linux: Ostype geeft 1 terug.",
+   "formats": [
+    "ostype_linux"
+   ]
+  },
+  "ostype_macintosh": {
+   "summary": "macOS: Ostype geeft 2 terug.",
+   "formats": [
+    "ostype_macintosh"
+   ]
+  },
+  "ostype_windows": {
+   "summary": "Windows: Ostype geeft 0 terug.",
+   "formats": [
+    "ostype_windows"
    ]
   },
   "outputtoolbarvisible": {
@@ -1178,6 +2380,12 @@
    "formats": [
     "penwidth breedte",
     "penwidth( breedte )"
+   ]
+  },
+  "pi": {
+   "summary": "Het getal pi, 3.141592653589793.",
+   "formats": [
+    "pi"
    ]
   },
   "pie": {
@@ -1263,6 +2471,12 @@
     "geeft tekst_uitdrukking terug"
    ]
   },
+  "purple": {
+   "summary": "Paars: ARGB 255, 255, 0, 255.",
+   "formats": [
+    "purple"
+   ]
+  },
   "putslice": {
    "summary": "Met deze functie toon je de tekening die je in een vorge stap in een slice string hebt gezet.",
    "formats": [
@@ -1315,6 +2529,12 @@
     "rect ( x, y, breedte,hoogte )"
    ]
   },
+  "red": {
+   "summary": "Rood: ARGB 255, 255, 0, 0.",
+   "formats": [
+    "red"
+   ]
+  },
   "redim": {
    "summary": "De functie past de dimensie aan van een eerder aangemaakte tabel, mét behoud van gegevens.\\ Indien de array groter wordt, dan worden de nieuwe elementen in de tabel met 0 of met ’’ ( lege string) geïnitialiseerd.",
    "formats": [
@@ -1338,6 +2558,19 @@
    "summary": "Deze functie ververst het grafisch venster om alles te tonen wat sinds het laatste refresh commando werd getekend.",
    "formats": [
     "refresh"
+   ]
+  },
+  "regexminimal": {
+   "summary": "Laat reguliere expressies voor de rest van het programma zo weinig mogelijk (true) of zo veel mogelijk (false, de standaard) overeenkomen.",
+   "formats": [
+    "regexminimal"
+   ]
+  },
+  "rem": {
+   "summary": "Een opmerking op een regel.",
+   "formats": [
+    "rem opmerking",
+    "# opmerking"
    ]
   },
   "replace": {
@@ -1404,6 +2637,12 @@
    "formats": [
     "rtrim ( tekst_uitdrukking )",
     "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "savefiledialog": {
+   "summary": "Toont het systeemvenster om een bestandsnaam te kiezen om in op te slaan en geeft die terug, of \"\" als er geen gekozen is.",
+   "formats": [
+    "savefiledialog"
    ]
   },
   "say": {
@@ -1484,6 +2723,24 @@
     "size",
     "size()",
     "size(filenumber)"
+   ]
+  },
+  "slice_all": {
+   "summary": "Waarde 0 voor Getslice: beide grafische lagen, zoals ze op het scherm staan (standaard).",
+   "formats": [
+    "slice_all"
+   ]
+  },
+  "slice_paint": {
+   "summary": "Waarde 1 voor Getslice: alleen wat het programma getekend heeft, zonder de sprites.",
+   "formats": [
+    "slice_paint"
+   ]
+  },
+  "slice_sprite": {
+   "summary": "Waarde 2 voor Getslice: alleen de sprites.",
+   "formats": [
+    "slice_sprite"
    ]
   },
   "sort": {
@@ -1678,6 +2935,22 @@
     "spritedim ( n )"
    ]
   },
+  "spriteframe": {
+   "summary": "Toont één beeld van een geanimeerde sprite. Geeft het nummer terug van het beeld dat een sprite toont, geteld vanaf 0.",
+   "formats": [
+    "spriteframe spritenummer, beeldnummer",
+    "spriteframe ( spritenummer, beeldnummer )",
+    "spriteframe ( spritenummer )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
+  "spriteframes": {
+   "summary": "Geeft terug hoeveel beelden een sprite heeft.",
+   "formats": [
+    "spriteframes ( spritenummer )",
+    "geeft gehele_uitdrukking terug"
+   ]
+  },
   "spriteh": {
    "summary": "De functie geeft de hoogte in pixels van een geladen sprite.",
    "formats": [
@@ -1719,6 +2992,23 @@
     "spriteplace ( spritenummer, x, y )"
    ]
   },
+  "spriteplay": {
+   "summary": "Speelt de beelden van een geanimeerde sprite af, te beginnen bij het beeld dat hij op dat moment toont.",
+   "formats": [
+    "spriteplay spritenummer",
+    "spriteplay spritenummer, herhalingen",
+    "spriteplay ( spritenummer, herhalingen )",
+    "spriteplay spritenummer, herhalingen, modus",
+    "spriteplay ( spritenummer, herhalingen, modus )"
+   ]
+  },
+  "spriteplaying": {
+   "summary": "Geeft true terug zolang de animatie van een sprite speelt, en false voordat je Spriteplay gebruikt, na Spritestop en zodra een animatie met een aantal herhalingen die allemaal gespeeld heeft.",
+   "formats": [
+    "spriteplaying ( spritenummer )",
+    "geeft booleaanse_uitdrukking terug"
+   ]
+  },
   "spritepoly": {
    "summary": "Maakt een sprite uit een lijst met punten die samen een veelhoek vormen.",
    "formats": [
@@ -1756,6 +3046,20 @@
    "formats": [
     "spriteslice spritenummer, x, y, breedte, hoogte",
     "spriteslice ( spritenummer, x, y, breedte, hoogte )"
+   ]
+  },
+  "spritespeed": {
+   "summary": "Legt vast hoe snel een geanimeerde sprite speelt, als veelvoud van de snelheid die in zijn GIF-bestand staat: 1 is de normale snelheid, 2 twee keer zo snel, 0.5 half zo snel.",
+   "formats": [
+    "spritespeed spritenummer, factor",
+    "spritespeed ( spritenummer, factor )"
+   ]
+  },
+  "spritestop": {
+   "summary": "Stopt een geanimeerde sprite die aan het spelen is.",
+   "formats": [
+    "spritestop spritenummer",
+    "spritestop ( spritenummer )"
    ]
   },
   "spritetext": {
@@ -1807,6 +3111,12 @@
     "stamp x, y, schaal, {x1, y1, x2, y2, x3, y3 …}",
     "stamp x, y, schaal, rotatie, array",
     "stamp x, y, schaal, rotatie, {x1, y1, x2, y2, x3, y3 …}"
+   ]
+  },
+  "step": {
+   "summary": "Deel van FOR: hoeveel de lusvariabele elke ronde verandert, 1 als je het weglaat.",
+   "formats": [
+    "step"
    ]
   },
   "string": {
@@ -1912,11 +3222,23 @@
     "textwidth ( string )"
    ]
   },
+  "then": {
+   "summary": "Deel van IF en ELSEIF: staat na de voorwaarde.",
+   "formats": [
+    "then"
+   ]
+  },
   "throwerror": {
    "summary": "Laat een fout gebeuren tijdens de uitvoering, met het opgegeven nummer.",
    "formats": [
     "throwerror int_expr",
     "throwerror ( int_expr )"
+   ]
+  },
+  "to": {
+   "summary": "Deel van FOR: de waarde tot waar de lusvariabele telt.",
+   "formats": [
+    "to"
    ]
   },
   "tobinary": {
@@ -1948,6 +3270,12 @@
     "geeft tekst_uitdrukking terug"
    ]
   },
+  "true": {
+   "summary": "Waar: de waarde 1.",
+   "formats": [
+    "true"
+   ]
+  },
   "try": {
    "summary": "Voert de opdracht(en) in het try-deel uit.",
    "formats": [
@@ -1962,6 +3290,54 @@
     "type TypeNaam",
     "    veldnaam, veldnaam ...",
     "end type"
+   ]
+  },
+  "type_array": {
+   "summary": "Tabelvariabele: TypeOf geeft 4 terug.",
+   "formats": [
+    "type_array"
+   ]
+  },
+  "type_float": {
+   "summary": "Decimaal getal: TypeOf geeft 2 terug.",
+   "formats": [
+    "type_float"
+   ]
+  },
+  "type_int": {
+   "summary": "Geheel getal: TypeOf geeft 1 terug.",
+   "formats": [
+    "type_int"
+   ]
+  },
+  "type_map": {
+   "summary": "Map: TypeOf geeft 6 terug.",
+   "formats": [
+    "type_map"
+   ]
+  },
+  "type_record": {
+   "summary": "Record: TypeOf geeft 7 terug.",
+   "formats": [
+    "type_record"
+   ]
+  },
+  "type_ref": {
+   "summary": "Verwijzing naar een variabele: TypeOf geeft 5 terug.",
+   "formats": [
+    "type_ref"
+   ]
+  },
+  "type_string": {
+   "summary": "String: TypeOf geeft 3 terug.",
+   "formats": [
+    "type_string"
+   ]
+  },
+  "type_unassigned": {
+   "summary": "Variabele zonder waarde: TypeOf geeft 0 terug.",
+   "formats": [
+    "type_unassigned"
    ]
   },
   "typeof": {
@@ -2002,6 +3378,12 @@
     "geeft een lijst met waarden terug, die je aan een variabele toekent (daarmee maak je een tabel)"
    ]
   },
+  "until": {
+   "summary": "Sluit een blok af dat met DO begonnen is: de lus loopt opnieuw tot de voorwaarde waar is.",
+   "formats": [
+    "until"
+   ]
+  },
   "upper": {
    "summary": "Geeft de string terug waarin alle kleine letters door grote letters werden vervangen.",
    "formats": [
@@ -2028,6 +3410,96 @@
    "formats": [
     "volume niveau",
     "volume ( niveau )"
+   ]
+  },
+  "warning_arrayelement": {
+   "summary": "Waarschuwing 65642: Element of array … has not been assigned a value.",
+   "formats": [
+    "warning_arrayelement"
+   ]
+  },
+  "warning_booleanconv": {
+   "summary": "Waarschuwing 65655: Unable to convert to a Boolean, false used.",
+   "formats": [
+    "warning_booleanconv"
+   ]
+  },
+  "warning_integerrange": {
+   "summary": "Waarschuwing 65617: Number exceeds integer range (minimum to maximum), zero used.",
+   "formats": [
+    "warning_integerrange"
+   ]
+  },
+  "warning_longrange": {
+   "summary": "Waarschuwing 65616: Number exceeds long integer range (minimum to maximum), zero used.",
+   "formats": [
+    "warning_longrange"
+   ]
+  },
+  "warning_numberconv": {
+   "summary": "Waarschuwing 65571: Unable to convert string to number, zero used.",
+   "formats": [
+    "warning_numberconv"
+   ]
+  },
+  "warning_refnotassigned": {
+   "summary": "Waarschuwing 65649: Variable … refers to an unassigned variable.",
+   "formats": [
+    "warning_refnotassigned"
+   ]
+  },
+  "warning_sounderror": {
+   "summary": "Waarschuwing 65638: Unable to play the sound.",
+   "formats": [
+    "warning_sounderror"
+   ]
+  },
+  "warning_soundfileformat": {
+   "summary": "Waarschuwing 65637: Unable to play the selected file.",
+   "formats": [
+    "warning_soundfileformat"
+   ]
+  },
+  "warning_soundlength": {
+   "summary": "Waarschuwing 65628: Duration is not available for media file.",
+   "formats": [
+    "warning_soundlength"
+   ]
+  },
+  "warning_soundnotseekable": {
+   "summary": "Waarschuwing 65627: Media file is not seekable.",
+   "formats": [
+    "warning_soundnotseekable"
+   ]
+  },
+  "warning_start": {
+   "summary": "65536, het eerste waarschuwingsnummer: het nummer van een waarschuwing is 65536 plus het nummer van de bijbehorende fout.",
+   "formats": [
+    "warning_start"
+   ]
+  },
+  "warning_string2note": {
+   "summary": "Waarschuwing 65641: geen eigen melding.",
+   "formats": [
+    "warning_string2note"
+   ]
+  },
+  "warning_stringconv": {
+   "summary": "Waarschuwing 65654: Unable to convert to a string, '' used.",
+   "formats": [
+    "warning_stringconv"
+   ]
+  },
+  "warning_varnotassigned": {
+   "summary": "Waarschuwing 65549: Variable … has not been assigned a value.",
+   "formats": [
+    "warning_varnotassigned"
+   ]
+  },
+  "warning_wavobsolete": {
+   "summary": "Waarschuwing 65636: WAVPLAY suite is obsolete. Use SOUND/SOUNDPLAY/SOUNDPLAYER instead.",
+   "formats": [
+    "warning_wavobsolete"
    ]
   },
   "wavlength": {
@@ -2093,6 +3565,12 @@
     "end while"
    ]
   },
+  "white": {
+   "summary": "Wit: ARGB 255, 255, 255, 255.",
+   "formats": [
+    "white"
+   ]
+  },
   "window": {
    "summary": "Geeft het grafische venster coördinaten die je zelf kiest.",
    "formats": [
@@ -2128,6 +3606,12 @@
     "writeline ( filenumber, string )"
    ]
   },
+  "xor": {
+   "summary": "Logische exclusieve OF: waar als precies een van de twee voorwaarden waar is.",
+   "formats": [
+    "xor"
+   ]
+  },
   "year": {
    "summary": "Geeft het jaartal terug van de huidige systeemdatum.",
    "formats": [
@@ -2135,11 +3619,29 @@
     "year ( )"
    ]
   },
+  "yellow": {
+   "summary": "Geel: ARGB 255, 255, 255, 0.",
+   "formats": [
+    "yellow"
+   ]
+  },
   "zfill": {
    "summary": "Geeft een rechts uitgelijnde string terug van minstens lengte_uitdrukking tekens, met nullen links aangevuld.",
    "formats": [
     "zfill ( tekst_uitdrukking, lengte_uitdrukking)",
     "geeft tekst_uitdrukking terug"
+   ]
+  },
+  "|": {
+   "summary": "Bitsgewijze OF: de bits die in minstens een van de gehele getallen aan staan.",
+   "formats": [
+    "|"
+   ]
+  },
+  "~": {
+   "summary": "Bitsgewijze NIET: draait elke bit van een geheel getal om.",
+   "formats": [
+    "~"
    ]
   }
  }

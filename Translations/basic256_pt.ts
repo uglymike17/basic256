@@ -146,6 +146,65 @@
     </message>
 </context>
 <context>
+    <name>Error</name>
+    <message>
+        <source>Image format not supported by this installation</source>
+        <translation>Formato de imagem não suportado por esta instalação</translation>
+    </message>
+    <message>
+        <source>Animated image is too large to load (its frames need more than 256 MB)</source>
+        <translation>A imagem animada é demasiado grande para carregar (os seus fotogramas precisam de mais de 256 MB)</translation>
+    </message>
+    <message>
+        <source>Sprite frame number out of range</source>
+        <translation>Número de fotograma do sprite fora do intervalo</translation>
+    </message>
+    <message>
+        <source>SPRITEPLAY loops must be -1 or more and its mode 0, 1 or 2</source>
+        <translation>Em SPRITEPLAY as repetições têm de ser -1 ou mais e o modo 0, 1 ou 2</translation>
+    </message>
+    <message>
+        <source>Sprite speed must be greater than zero</source>
+        <translation>A velocidade do sprite tem de ser maior que zero</translation>
+    </message>
+    <message>
+        <source>No GIF recording is open (GIFBEGIN starts one)</source>
+        <translation>Não há nenhuma gravação GIF aberta (GIFBEGIN inicia uma)</translation>
+    </message>
+    <message>
+        <source>A GIF recording is already open (GIFEND finishes it)</source>
+        <translation>Já há uma gravação GIF aberta (GIFEND termina-a)</translation>
+    </message>
+    <message>
+        <source>GIF delay must be from 1 to 65535 hundredths of a second</source>
+        <translation>O atraso do GIF tem de ser de 1 a 65535 centésimos de segundo</translation>
+    </message>
+    <message>
+        <source>GIF loops must be from 0 to 65535</source>
+        <translation>As repetições do GIF têm de ser de 0 a 65535</translation>
+    </message>
+    <message>
+        <source>Unable to create the GIF file</source>
+        <translation>Não foi possível criar o ficheiro GIF</translation>
+    </message>
+    <message>
+        <source>Unable to write the GIF file</source>
+        <translation>Não foi possível escrever o ficheiro GIF</translation>
+    </message>
+    <message>
+        <source>Graphics size changed during GIF recording</source>
+        <translation>O tamanho dos gráficos mudou durante a gravação GIF</translation>
+    </message>
+    <message>
+        <source>A GIF recording can hold at most 3000 frames</source>
+        <translation>Uma gravação GIF pode ter no máximo 3000 fotogramas</translation>
+    </message>
+    <message>
+        <source>GIF recording has no frames (GIFFRAME adds one)</source>
+        <translation>A gravação GIF não tem fotogramas (GIFFRAME acrescenta um)</translation>
+    </message>
+</context>
+<context>
     <name>Interpreter</name>
     <message>
         <location filename="../Interpreter.cpp" line="143"/>
@@ -654,6 +713,14 @@
         <source>Error in bytecode during label referencing at line </source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>The letter case of the include file name differs from the file on disk; this program will fail on Linux, Raspberry Pi and in the browser</source>
+        <translation>As maiúsculas e minúsculas do nome do ficheiro incluído são diferentes das do ficheiro no disco; este programa vai falhar no Linux, no Raspberry Pi e no navegador</translation>
+    </message>
+    <message>
+        <source>The GIF file %1 could not be written.</source>
+        <translation>Não foi possível escrever o ficheiro GIF %1.</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -666,6 +733,110 @@
         <location filename="../MainWindow.cpp" line="507"/>
         <source>Do you want to discard your changes?</source>
         <translation>Quer rejeitar as alterações?</translation>
+    </message>
+    <message>
+        <source>Open Project</source>
+        <translation>Abrir projeto</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>AVISO</translation>
+    </message>
+    <message>
+        <source>(missing)</source>
+        <translation>(em falta)</translation>
+    </message>
+    <message>
+        <source>BASIC-256 project</source>
+        <translation>Projeto BASIC-256</translation>
+    </message>
+    <message>
+        <source>Save Project</source>
+        <translation>Guardar projeto</translation>
+    </message>
+    <message>
+        <source>Some of the project could not be saved:</source>
+        <translation>Parte do projeto não pôde ser guardada:</translation>
+    </message>
+    <message>
+        <source>Close Project</source>
+        <translation>Fechar projeto</translation>
+    </message>
+    <message>
+        <source>These files of the project &apos;%1&apos; have unsaved changes:</source>
+        <translation>Estes ficheiros do projeto &apos;%1&apos; têm alterações por guardar:</translation>
+    </message>
+    <message>
+        <source>Set as Project Main File</source>
+        <translation>Definir como ficheiro principal do projeto</translation>
+    </message>
+    <message>
+        <source>project.json has unsaved changes in a tab. Save or close project.json first.</source>
+        <translation>project.json tem alterações por guardar num separador. Guarde ou feche primeiro project.json.</translation>
+    </message>
+    <message>
+        <source>%1 is now the project&apos;s main file.</source>
+        <translation>%1 é agora o ficheiro principal do projeto.</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Executar</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; was not found. Choose a new main file?</source>
+        <translation>O ficheiro principal do projeto, &apos;%1&apos;, não foi encontrado. Escolher um novo ficheiro principal?</translation>
+    </message>
+    <message>
+        <source>Choose the project&apos;s main file</source>
+        <translation>Escolha o ficheiro principal do projeto</translation>
+    </message>
+    <message>
+        <source>BASIC-256 file </source>
+        <translation>Ficheiro BASIC-256 </translation>
+    </message>
+    <message>
+        <source>The main file must be a .kbs file inside the project folder.</source>
+        <translation>O ficheiro principal tem de ser um ficheiro .kbs dentro da pasta do projeto.</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projeto</translation>
+    </message>
+    <message>
+        <source>project.json has a problem: %1</source>
+        <translation>project.json tem um problema: %1</translation>
+    </message>
+    <message>
+        <source>The previous settings stay in use until it is fixed.</source>
+        <translation>As definições anteriores continuam em uso até que seja corrigido.</translation>
+    </message>
+    <message>
+        <source>Set as Main File</source>
+        <translation>Definir como ficheiro principal</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Unsaved Changes</source>
+        <translation>Alterações por guardar</translation>
+    </message>
+    <message>
+        <source>These files have unsaved changes:</source>
+        <translation>Estes ficheiros têm alterações por guardar:</translation>
+    </message>
+    <message>
+        <source>%1 could not be saved, so nothing was changed.</source>
+        <translation>Não foi possível guardar %1, por isso nada foi alterado.</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Mudar o nome</translation>
+    </message>
+    <message>
+        <source>project.json still names the old main file, %1. Use Set as Main File to choose it again.</source>
+        <translation>project.json ainda indica o ficheiro principal antigo, %1. Use Definir como ficheiro principal para o escolher de novo.</translation>
     </message>
 </context>
 <context>
@@ -1110,6 +1281,10 @@
     <message>
         <source>Check the program while typing and underline its errors</source>
         <translation>Verificar o programa ao escrever e sublinhar os erros</translation>
+    </message>
+    <message>
+        <source>Save project files automatically before Run</source>
+        <translation>Guardar automaticamente os ficheiros do projeto antes de Executar</translation>
     </message>
 </context>
 <context>
@@ -1648,8 +1823,52 @@ Por favor, veja a configuração da impressora.</translation>
         <translation>No ficheiro CONTRIBUTORS pode ver a lista de programadores e tradutores deste projeto.</translation>
     </message>
     <message>
+        <source>Animated GIFs are written with msf_gif by Miles Fogle, under the MIT licence or in the public domain.</source>
+        <translation>Os GIF animados são escritos com o msf_gif de Miles Fogle, com a licença MIT ou no domínio público.</translation>
+    </message>
+    <message>
         <source>This program is free software under the GNU General Public License, either version 3 of the License, or (at your option) any later version. You should have received a copy of the license along with this program; if not, see &lt;a href=&quot;https://www.gnu.org/licenses/&quot;&gt;https://www.gnu.org/licenses/&lt;/a&gt;.</source>
         <translation>Este programa é software livre ao abrigo da GNU General Public License, na versão 3 da licença ou (à sua escolha) em qualquer versão posterior. Deverá ter recebido uma cópia da licença juntamente com este programa; caso contrário, consulte &lt;a href=&quot;https://www.gnu.org/licenses/&quot;&gt;https://www.gnu.org/licenses/&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <source>BASIC file &lt;name.kbs&gt;, or a project folder / project.json</source>
+        <translation>Ficheiro BASIC &lt;nome.kbs&gt;, ou uma pasta de projeto / project.json</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projeto</translation>
+    </message>
+    <message>
+        <source>New Pro&amp;ject...</source>
+        <translation>Novo pro&amp;jeto...</translation>
+    </message>
+    <message>
+        <source>Open Projec&amp;t...</source>
+        <translation>Abrir proje&amp;to...</translation>
+    </message>
+    <message>
+        <source>Re&amp;cent Projects</source>
+        <translation>Pr&amp;ojetos recentes</translation>
+    </message>
+    <message>
+        <source>Sa&amp;ve Project</source>
+        <translation>Guar&amp;dar projeto</translation>
+    </message>
+    <message>
+        <source>C&amp;lose Project</source>
+        <translation>Fechar &amp;projeto</translation>
+    </message>
+    <message>
+        <source>Set as Project &amp;Main File</source>
+        <translation>Definir como ficheiro principa&amp;l do projeto</translation>
+    </message>
+    <message>
+        <source>&amp;Project Window</source>
+        <translation>Janela de &amp;projeto</translation>
+    </message>
+    <message>
+        <source>Run Current &amp;File</source>
+        <translation>Executar ficheiro &amp;atual</translation>
     </message>
 </context>
 <context>
@@ -1748,6 +1967,18 @@ Por favor, veja a configuração da impressora.</translation>
         <location filename="../RunController.cpp" line="521"/>
         <source>Password:</source>
         <translation>Palavra passe:</translation>
+    </message>
+    <message>
+        <source>Unable to read the project&apos;s main file &apos;%1&apos;</source>
+        <translation>Não é possível ler o ficheiro principal do projeto, &apos;%1&apos;</translation>
+    </message>
+    <message>
+        <source>COMPILE ERROR</source>
+        <translation>ERRO DE COMPILAÇÃO</translation>
+    </message>
+    <message>
+        <source>Note: unsaved changes in %1 are not used by this run.</source>
+        <translation>Nota: as alterações por guardar em %1 não são usadas nesta execução.</translation>
     </message>
 </context>
 <context>
@@ -2008,6 +2239,10 @@ Por favor, veja a configuração da impressora.</translation>
         <source>There is no subroutine called %1</source>
         <translation>Não existe nenhuma subrotina chamada %1</translation>
     </message>
+    <message>
+        <source>%1 comes from %2: add INCLUDE &quot;%2&quot;</source>
+        <translation>%1 vem de %2: acrescente INCLUDE &quot;%2&quot;</translation>
+    </message>
 </context>
 <context>
     <name>CodeHinter</name>
@@ -2018,6 +2253,546 @@ Por favor, veja a configuração da impressora.</translation>
     <message>
         <source>Warning:</source>
         <translation>Aviso:</translation>
+    </message>
+</context>
+<context>
+    <name>AssetPreview</name>
+    <message>
+        <source>Picture</source>
+        <translation>Imagem</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>Copiar caminho</translation>
+    </message>
+    <message>
+        <source>Insert Path at Cursor</source>
+        <translation>Inserir caminho no cursor</translation>
+    </message>
+    <message>
+        <source>This picture could not be read: %1</source>
+        <translation>Não foi possível ler esta imagem: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BasicProject</name>
+    <message>
+        <source>&apos;%1&apos; is not a BASIC-256 project (it has no %2).</source>
+        <translation>&apos;%1&apos; não é um projeto BASIC-256 (não tem %2).</translation>
+    </message>
+    <message>
+        <source>Unable to read %1.</source>
+        <translation>Não é possível ler %1.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid JSON: %1 at character %2.</source>
+        <translation>project.json não é JSON válido: %1 no carácter %2.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: it must hold a JSON object.</source>
+        <translation>project.json não é válido: tem de conter um objeto JSON.</translation>
+    </message>
+    <message>
+        <source>project.json is not a BASIC-256 project file: &quot;format&quot; must be &quot;%1&quot;.</source>
+        <translation>project.json não é um ficheiro de projeto BASIC-256: &quot;format&quot; tem de ser &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: &quot;formatVersion&quot; must be a whole number of 1 or more.</source>
+        <translation>project.json não é válido: &quot;formatVersion&quot; tem de ser um número inteiro igual ou superior a 1.</translation>
+    </message>
+    <message>
+        <source>This project was made with a newer version of BASIC-256 (project format %1).</source>
+        <translation>Este projeto foi criado com uma versão mais recente do BASIC-256 (formato de projeto %1).</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: &quot;main&quot; must name the program to run.</source>
+        <translation>project.json não é válido: &quot;main&quot; tem de indicar o programa a executar.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: the main file &apos;%1&apos; must be a path inside the project folder, written with &apos;/&apos;.</source>
+        <translation>project.json não é válido: o ficheiro principal &apos;%1&apos; tem de ser um caminho dentro da pasta do projeto, escrito com &apos;/&apos;.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; was not found.</source>
+        <translation>O ficheiro principal do projeto, &apos;%1&apos;, não foi encontrado.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; is not a file.</source>
+        <translation>O ficheiro principal do projeto, &apos;%1&apos;, não é um ficheiro.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; does not end in .kbs.</source>
+        <translation>O ficheiro principal do projeto, &apos;%1&apos;, não termina em .kbs.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: &quot;folders&quot; must be a JSON object.</source>
+        <translation>project.json não é válido: &quot;folders&quot; tem de ser um objeto JSON.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: folders.%1 must be a path inside the project folder, written with &apos;/&apos;.</source>
+        <translation>project.json não é válido: folders.%1 tem de ser um caminho dentro da pasta do projeto, escrito com &apos;/&apos;.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s minVersion &apos;%1&apos; is not a version number like 2.4.0.</source>
+        <translation>A minVersion do projeto, &apos;%1&apos;, não é um número de versão como 2.4.0.</translation>
+    </message>
+    <message>
+        <source>This project needs BASIC-256 %1 or newer; some of it may not work in this version.</source>
+        <translation>Este projeto precisa do BASIC-256 %1 ou mais recente; parte dele pode não funcionar nesta versão.</translation>
+    </message>
+    <message>
+        <source>Unable to save %1: %2</source>
+        <translation>Não é possível guardar %1: %2</translation>
+    </message>
+    <message>
+        <source>Type a name for the project.</source>
+        <translation>Escreva um nome para o projeto.</translation>
+    </message>
+    <message>
+        <source>The name can be at most 64 characters long.</source>
+        <translation>O nome pode ter no máximo 64 caracteres.</translation>
+    </message>
+    <message>
+        <source>The name cannot start or end with a space.</source>
+        <translation>O nome não pode começar nem terminar com um espaço.</translation>
+    </message>
+    <message>
+        <source>The name can only contain letters, digits, spaces, &apos;-&apos; and &apos;_&apos;.</source>
+        <translation>O nome só pode conter letras, algarismos, espaços, &apos;-&apos; e &apos;_&apos;.</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is a reserved name on Windows; choose another.</source>
+        <translation>&apos;%1&apos; é um nome reservado no Windows; escolha outro.</translation>
+    </message>
+    <message>
+        <source>Choose a location for the project.</source>
+        <translation>Escolha uma localização para o projeto.</translation>
+    </message>
+    <message>
+        <source>There is no project template called &apos;%1&apos;.</source>
+        <translation>Não existe nenhum modelo de projeto chamado &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>%1 already exists and is not a folder.</source>
+        <translation>%1 já existe e não é uma pasta.</translation>
+    </message>
+    <message>
+        <source>The folder %1 already exists and is not empty.</source>
+        <translation>A pasta %1 já existe e não está vazia.</translation>
+    </message>
+    <message>
+        <source>Unable to create the folder %1.</source>
+        <translation>Não é possível criar a pasta %1.</translation>
+    </message>
+    <message>
+        <source>Unable to read the project template file %1.</source>
+        <translation>Não é possível ler o ficheiro de modelo de projeto %1.</translation>
+    </message>
+    <message>
+        <source>Unable to write %1.</source>
+        <translation>Não é possível escrever %1.</translation>
+    </message>
+</context>
+<context>
+    <name>NewProjectDialog</name>
+    <message>
+        <source>New Project</source>
+        <translation>Novo projeto</translation>
+    </message>
+    <message>
+        <source>Project &amp;name:</source>
+        <translation>&amp;Nome do projeto:</translation>
+    </message>
+    <message>
+        <source>&amp;Browse...</source>
+        <translation>&amp;Procurar...</translation>
+    </message>
+    <message>
+        <source>&amp;Location:</source>
+        <translation>&amp;Localização:</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Vazio</translation>
+    </message>
+    <message>
+        <source>Multi-module</source>
+        <translation>Vários módulos</translation>
+    </message>
+    <message>
+        <source>Game with assets</source>
+        <translation>Jogo com imagem e som</translation>
+    </message>
+    <message>
+        <source>&amp;Template:</source>
+        <translation>&amp;Modelo:</translation>
+    </message>
+    <message>
+        <source>Will create:</source>
+        <translation>Vai ser criado:</translation>
+    </message>
+    <message>
+        <source>A main file that prints a greeting, and a Documentation folder for notes.</source>
+        <translation>Um ficheiro principal que escreve uma saudação, e uma pasta Documentation para notas.</translation>
+    </message>
+    <message>
+        <source>A main file that includes a module from the Modules folder and uses its function.</source>
+        <translation>Um ficheiro principal que inclui um módulo da pasta Modules e usa a sua função.</translation>
+    </message>
+    <message>
+        <source>A ball you move with the arrow keys, with its picture and sound in the Assets folder.</source>
+        <translation>Uma bola que move com as setas, com a sua imagem e o seu som na pasta Assets.</translation>
+    </message>
+    <message>
+        <source>Choose a location for the project.</source>
+        <translation>Escolha uma localização para o projeto.</translation>
+    </message>
+    <message>
+        <source>%1 already exists and is not a folder.</source>
+        <translation>%1 já existe e não é uma pasta.</translation>
+    </message>
+    <message>
+        <source>The folder %1 already exists and is not empty.</source>
+        <translation>A pasta %1 já existe e não está vazia.</translation>
+    </message>
+    <message>
+        <source>Choose where to create the project</source>
+        <translation>Escolha onde criar o projeto</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectFileOps</name>
+    <message>
+        <source>project.json holds the project&apos;s settings and cannot be renamed, moved or deleted.</source>
+        <translation>project.json guarda as definições do projeto e não pode ser renomeado, movido nem eliminado.</translation>
+    </message>
+    <message>
+        <source>The project folder itself cannot be renamed, moved or deleted here.</source>
+        <translation>A própria pasta do projeto não pode ser renomeada, movida nem eliminada aqui.</translation>
+    </message>
+    <message>
+        <source>%1 is not inside the project folder.</source>
+        <translation>%1 não está dentro da pasta do projeto.</translation>
+    </message>
+    <message>
+        <source>Unable to copy %1 to %2.</source>
+        <translation>Não é possível copiar %1 para %2.</translation>
+    </message>
+    <message>
+        <source>Unable to create the folder %1.</source>
+        <translation>Não é possível criar a pasta %1.</translation>
+    </message>
+    <message>
+        <source>%1 was copied to %2 but could not be removed from where it was.</source>
+        <translation>%1 foi copiado para %2, mas não pôde ser removido de onde estava.</translation>
+    </message>
+    <message>
+        <source>Type a name.</source>
+        <translation>Escreva um nome.</translation>
+    </message>
+    <message>
+        <source>The name can be at most 128 characters long.</source>
+        <translation>O nome pode ter no máximo 128 caracteres.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain control characters.</source>
+        <translation>O nome não pode conter caracteres de controlo.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain any of these characters: %1</source>
+        <translation>O nome não pode conter nenhum destes caracteres: %1</translation>
+    </message>
+    <message>
+        <source>The name cannot start or end with a space.</source>
+        <translation>O nome não pode começar nem terminar com um espaço.</translation>
+    </message>
+    <message>
+        <source>The name cannot start or end with a dot.</source>
+        <translation>O nome não pode começar nem terminar com um ponto.</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is a reserved name on Windows; choose another.</source>
+        <translation>&apos;%1&apos; é um nome reservado no Windows; escolha outro.</translation>
+    </message>
+    <message>
+        <source>There is already a file or folder called &apos;%1&apos; here.</source>
+        <translation>Já existe aqui um ficheiro ou uma pasta chamada &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>Unable to write %1.</source>
+        <translation>Não é possível escrever %1.</translation>
+    </message>
+    <message>
+        <source>Unable to replace %1.</source>
+        <translation>Não é possível substituir %1.</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there.</source>
+        <translation>%1 já não existe.</translation>
+    </message>
+    <message>
+        <source>A folder cannot be copied into itself.</source>
+        <translation>Uma pasta não pode ser copiada para dentro de si mesma.</translation>
+    </message>
+    <message>
+        <source>%1 is not a folder.</source>
+        <translation>%1 não é uma pasta.</translation>
+    </message>
+    <message>
+        <source>A folder cannot be moved into itself or into one of its own folders.</source>
+        <translation>Uma pasta não pode ser movida para dentro de si mesma nem de uma das suas próprias pastas.</translation>
+    </message>
+    <message>
+        <source>Unable to rename %1 to &apos;%2&apos;.</source>
+        <translation>Não é possível mudar o nome de %1 para &apos;%2&apos;.</translation>
+    </message>
+    <message>
+        <source>%1 could not be moved to the trash.</source>
+        <translation>Não foi possível mover %1 para o lixo.</translation>
+    </message>
+    <message>
+        <source>Unable to delete %1.</source>
+        <translation>Não é possível eliminar %1.</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectTreeModel</name>
+    <message>
+        <source>Main file %1 Run starts here</source>
+        <translation>Ficheiro principal %1 Executar começa aqui</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectWin</name>
+    <message>
+        <source>No project is open. A project keeps a program&apos;s files, modules, pictures and sounds together in one folder.</source>
+        <translation>Nenhum projeto está aberto. Um projeto junta numa pasta os ficheiros, módulos, imagens e sons de um programa.</translation>
+    </message>
+    <message>
+        <source>New Project...</source>
+        <translation>Novo projeto...</translation>
+    </message>
+    <message>
+        <source>Open Project...</source>
+        <translation>Abrir projeto...</translation>
+    </message>
+    <message>
+        <source>New Project</source>
+        <translation>Novo projeto</translation>
+    </message>
+    <message>
+        <source>Open Project</source>
+        <translation>Abrir projeto</translation>
+    </message>
+    <message>
+        <source>Project files</source>
+        <translation>Ficheiros do projeto</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Open with System Application</source>
+        <translation>Abrir com a aplicação do sistema</translation>
+    </message>
+    <message>
+        <source>Show in Explorer</source>
+        <translation>Mostrar no Explorador</translation>
+    </message>
+    <message>
+        <source>Show in Finder</source>
+        <translation>Mostrar no Finder</translation>
+    </message>
+    <message>
+        <source>Show in File Manager</source>
+        <translation>Mostrar no gestor de ficheiros</translation>
+    </message>
+    <message>
+        <source>Insert Path at Cursor</source>
+        <translation>Inserir caminho no cursor</translation>
+    </message>
+    <message>
+        <source>Copy Relative Path</source>
+        <translation>Copiar caminho relativo</translation>
+    </message>
+    <message>
+        <source>Set as Main File</source>
+        <translation>Definir como ficheiro principal</translation>
+    </message>
+    <message>
+        <source>New Module...</source>
+        <translation>Novo módulo...</translation>
+    </message>
+    <message>
+        <source>New Folder...</source>
+        <translation>Nova pasta...</translation>
+    </message>
+    <message>
+        <source>Add Existing Files...</source>
+        <translation>Adicionar ficheiros existentes...</translation>
+    </message>
+    <message>
+        <source>Rename...</source>
+        <translation>Mudar o nome...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projeto</translation>
+    </message>
+    <message>
+        <source>%1 could not be played: %2</source>
+        <translation>Não foi possível reproduzir %1: %2</translation>
+    </message>
+    <message>
+        <source>Playing %1. Double-click it again to stop.</source>
+        <translation>A reproduzir %1. Faça duplo clique outra vez para parar.</translation>
+    </message>
+    <message>
+        <source>There is already a file or folder called &apos;%1&apos; here.</source>
+        <translation>Já existe aqui um ficheiro ou uma pasta chamada &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>New Module</source>
+        <translation>Novo módulo</translation>
+    </message>
+    <message>
+        <source>Name of the new module:</source>
+        <translation>Nome do novo módulo:</translation>
+    </message>
+    <message>
+        <source>module of %1</source>
+        <translation>módulo de %1</translation>
+    </message>
+    <message>
+        <source>Include it from another file with:</source>
+        <translation>Inclua-o a partir de outro ficheiro com:</translation>
+    </message>
+    <message>
+        <source>New Folder</source>
+        <translation>Nova pasta</translation>
+    </message>
+    <message>
+        <source>Name of the new folder:</source>
+        <translation>Nome da nova pasta:</translation>
+    </message>
+    <message>
+        <source>the project folder</source>
+        <translation>a pasta do projeto</translation>
+    </message>
+    <message>
+        <source>Name in use</source>
+        <translation>Nome em uso</translation>
+    </message>
+    <message>
+        <source>There is already a folder called &apos;%1&apos; in %2.</source>
+        <translation>Já existe uma pasta chamada &apos;%1&apos; em %2.</translation>
+    </message>
+    <message>
+        <source>There is already a file called &apos;%1&apos; in %2.</source>
+        <translation>Já existe um ficheiro chamado &apos;%1&apos; em %2.</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Substituir</translation>
+    </message>
+    <message>
+        <source>Keep Both</source>
+        <translation>Manter ambos</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Ignorar</translation>
+    </message>
+    <message>
+        <source>Apply to all</source>
+        <translation>Aplicar a todos</translation>
+    </message>
+    <message>
+        <source>Add Files</source>
+        <translation>Adicionar ficheiros</translation>
+    </message>
+    <message>
+        <source>The folder &apos;%1&apos; is too big to add to a project: a folder may hold at most %2 files and %3 MB.</source>
+        <translation>A pasta &apos;%1&apos; é demasiado grande para ser adicionada a um projeto: uma pasta pode ter no máximo %2 ficheiros e %3 MB.</translation>
+    </message>
+    <message>
+        <source>These are already in the project:</source>
+        <translation>Estes já estão no projeto:</translation>
+    </message>
+    <message>
+        <source>To move a file inside the project, drag it onto a folder in the Project window.</source>
+        <translation>Para mover um ficheiro dentro do projeto, arraste-o para uma pasta na janela Projeto.</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>Mover</translation>
+    </message>
+    <message>
+        <source>Add Existing Files</source>
+        <translation>Adicionar ficheiros existentes</translation>
+    </message>
+    <message>
+        <source>Rename Folder</source>
+        <translation>Mudar o nome da pasta</translation>
+    </message>
+    <message>
+        <source>Rename File</source>
+        <translation>Mudar o nome do ficheiro</translation>
+    </message>
+    <message>
+        <source>New name:</source>
+        <translation>Novo nome:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; does not end in .kbs. It will no longer be treated as a program. Rename it anyway?</source>
+        <translation>&apos;%1&apos; não termina em .kbs e deixará de ser tratado como um programa. Mudar o nome mesmo assim?</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Mudar o nome</translation>
+    </message>
+    <message>
+        <source>Move the empty folder &apos;%1&apos; to the trash?</source>
+        <translation>Mover a pasta vazia &apos;%1&apos; para o lixo?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move the folder &apos;%1&apos; and its %n file(s) to the trash?</source>
+        <translation>
+            <numerusform>Mover a pasta &apos;%1&apos; e o seu %n ficheiro para o lixo?</numerusform>
+            <numerusform>Mover a pasta &apos;%1&apos; e os seus %n ficheiros para o lixo?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move &apos;%1&apos; to the trash?</source>
+        <translation>Mover &apos;%1&apos; para o lixo?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move these %n items to the trash?</source>
+        <translation>
+            <numerusform>Mover este %n item para o lixo?</numerusform>
+            <numerusform>Mover estes %n itens para o lixo?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The project will have no main file until you choose a new one.</source>
+        <translation>O projeto vai ficar sem ficheiro principal até escolher um novo.</translation>
+    </message>
+    <message>
+        <source>The trash is not available here. Delete permanently? This cannot be undone.</source>
+        <translation>O lixo não está disponível aqui. Eliminar definitivamente? Isto não pode ser anulado.</translation>
+    </message>
+    <message>
+        <source>Delete Permanently</source>
+        <translation>Eliminar definitivamente</translation>
+    </message>
+    <message>
+        <source>project.json holds the project&apos;s settings, so it cannot be renamed or deleted.</source>
+        <translation>project.json guarda as definições do projeto, por isso não pode ser renomeado nem eliminado.</translation>
     </message>
 </context>
 </TS>

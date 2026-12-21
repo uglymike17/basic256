@@ -647,7 +647,7 @@ def parse_dispatch():
 
 GROUP_CATEGORY = {"graphics": "graphics", "sound": "sound", "sprite": "sprites", "file": "files",
                   "textoutput": "text output", "database": "database", "network": "network",
-                  "system": "system"}
+                  "system": "system", "gif": "graphics"}
 
 
 # ---------------------------------------------------------------------------

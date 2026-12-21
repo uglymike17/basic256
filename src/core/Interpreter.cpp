@@ -15,6 +15,7 @@
  **/
 
 #include "InterpreterPrivate.h"
+#include "IncludeResolver.h"
 
 Error *error;	// define the extern here
 
@@ -392,6 +393,18 @@ QString Interpreter::opname(int op) {
 	case OP_SPRITEW : return QString("OP_SPRITEW");
 	case OP_SPRITEX : return QString("OP_SPRITEX");
 	case OP_SPRITEY : return QString("OP_SPRITEY");
+	case OP_SPRITEPLAY : return QString("OP_SPRITEPLAY");
+	case OP_SPRITESTOP : return QString("OP_SPRITESTOP");
+	case OP_SPRITESETFRAME : return QString("OP_SPRITESETFRAME");
+	case OP_SPRITEFRAME : return QString("OP_SPRITEFRAME");
+	case OP_SPRITEFRAMES : return QString("OP_SPRITEFRAMES");
+	case OP_SPRITEPLAYING : return QString("OP_SPRITEPLAYING");
+	case OP_SPRITESPEED : return QString("OP_SPRITESPEED");
+	case OP_GIFBEGIN : return QString("OP_GIFBEGIN");
+	case OP_GIFFRAME : return QString("OP_GIFFRAME");
+	case OP_GIFFRAMEDELAY : return QString("OP_GIFFRAMEDELAY");
+	case OP_GIFEND : return QString("OP_GIFEND");
+	case OP_GIFRECORDING : return QString("OP_GIFRECORDING");
 	case OP_SQR : return QString("OP_SQR");
 	case OP_STACKDUP : return QString("OP_STACKDUP");
 	case OP_STACKDUP2 : return QString("OP_STACKDUP2");
@@ -1140,6 +1153,9 @@ QString Interpreter::compileWarningText(int warning) {
 	case COMPWARNING_DEPRECATED_REF:
 		msg += tr("You should use REF() when passing arguments, not in the SUBROUTINE/FUNCTION definition");
 		break;
+	case COMPWARNING_INCLUDECASE:
+		msg += tr("The letter case of the include file name differs from the file on disk; this program will fail on Linux, Raspberry Pi and in the browser");
+		break;
 
 	default:
 		msg += tr("Unknown compiler warning #") + QString::number(warning);
@@ -1338,7 +1354,7 @@ QString Interpreter::errorSymbolName() {
 	return QStringLiteral("?");
 }
 
-int Interpreter::compileProgram(char *code) {
+int Interpreter::compileProgram(char *code, const QString &sourceFile) {
 	if (initializeBasicParse() != 0) {
 		emit(outputError(tr("COMPILE ERROR") + QStringLiteral(": ") + tr("Out of memory") + QStringLiteral(".\n")));
 		return -1;
@@ -1346,6 +1362,8 @@ int Interpreter::compileProgram(char *code) {
 	// include_exec_path = QCoreApplication::applicationDirPath().toUtf8().data();
 	static QByteArray execPathUtf8 = QCoreApplication::applicationDirPath().toUtf8();
 	include_exec_path = execPathUtf8.data();
+	// tells INCLUDE whether this is a project's program (see IncludeResolver.h)
+	basic256_include_begin(sourceFile.toUtf8().constData());
 		int result = basicParse(code);
 	//
 	// display warnings from compile and free the lexing file name string
@@ -1556,6 +1574,16 @@ Interpreter::cleanup() {
 	}
 
 	delete(convert);
+
+	// a GIF recording the program left open (no GIFEND, STOP or an error) is
+	// written out, so the frames recorded so far are not lost
+	if (gif.isRecording()) {
+		const QString giffile = gif.fileName();
+		if (finishGifRecording() == GifRecorder::WriteFailed) {
+			emit(outputError(tr("The GIF file %1 could not be written.").arg(giffile) + "\n"));
+		}
+	}
+
 	// Clean up sprites
 	sprites.clear();
 	
@@ -1665,7 +1693,11 @@ Interpreter::run() {
 	settingsAllowSetting = settings.value(SETTINGSALLOWSETTING, SETTINGSALLOWSETTINGDEFAULT).toBool();
 	settingsAllowPort = settings.value(SETTINGSALLOWPORT, SETTINGSALLOWPORTDEFAULT).toInt();
 	settingsNetListenAny = settings.value(SETTINGSNETLISTENANY, SETTINGSNETLISTENANYDEFAULT).toBool();
-	// the file rule is anchored to the folder the program was loaded from
+	// the file rule is anchored to the folder the program was loaded from.
+	// A project run relies on this: RunController makes the project root the
+	// current folder before compiling, so the whole project -- Assets/,
+	// Modules/, every subfolder -- is the program root and its files are used
+	// without a permission prompt. FileSecurity itself knows nothing of projects.
 	fileSecurity.startRun(QDir::currentPath(), settings.value(SETTINGSALLOWFILE, SETTINGSALLOWFILEDEFAULT).toInt());
 	settingsSettingsAccess = settings.value(SETTINGSSETTINGSACCESS, SETTINGSSETTINGSACCESSDEFAULT).toInt();
 	settingsSettingsMax = settings.value(SETTINGSSETTINGSMAX, SETTINGSSETTINGSMAXDEFAULT).toInt();
@@ -1730,6 +1762,21 @@ void Interpreter::autoRefresh() {
 	// up (see nextop in execByteCode), so a lone drawing is still shown at once.
 	graphicsPending = true;
 	if (std::chrono::steady_clock::now() - lastGraphicsUpdate >= GRAPHICS_FRAME) waitForGraphics();
+}
+
+bool Interpreter::sleepShowingAnimations(std::chrono::steady_clock::time_point finish) {
+	// PAUSE and FRAMERATE. While a sprite on screen is playing (outside
+	// FASTGRAPHICS), sleep a frame at a time and show it moving between
+	// them, rather than freezing it for the whole wait. Returns false, as
+	// Sleeper does, when a stop cut the wait short.
+	while (sprites.animating() && !fastgraphics && guiState != GUISTATESILENT) {
+		std::chrono::steady_clock::time_point next = lastGraphicsUpdate + GRAPHICS_FRAME;
+		if (next >= finish) break;
+		if (!sleeper->sleepUntil(next)) return false;
+		if (status == R_STOPPING) return false;
+		waitForGraphics();
+	}
+	return sleeper->sleepUntil(finish);
 }
 
 void Interpreter::flushGraphics() {
@@ -1839,8 +1886,10 @@ Interpreter::execByteCode() {
 nextop:
 	if (status == R_STOPPING) return 0;
 
-	// a drawing is waiting to be shown - show it once a frame has passed
-	if (graphicsPending && std::chrono::steady_clock::now() - lastGraphicsUpdate >= GRAPHICS_FRAME) waitForGraphics();
+	// a drawing is waiting to be shown, or an animated sprite is playing on
+	// screen - show it once a frame has passed
+	if ((graphicsPending || (sprites.animating() && !fastgraphics))
+		&& std::chrono::steady_clock::now() - lastGraphicsUpdate >= GRAPHICS_FRAME) waitForGraphics();
 
 	// if errnum is set then handle the last thrown error
 	if (error->pending()) {
@@ -3295,7 +3344,14 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 					double val = stack->popDouble();
 					if (val > 0) {
 						flushGraphics();
-						sleeper->sleepSeconds(val);
+						if (sprites.animating() && !fastgraphics) {
+							if (val > 86400.0) val = 86400.0;	// as Sleeper::sleepSeconds
+							sleepShowingAnimations(std::chrono::steady_clock::now() +
+								std::chrono::duration_cast<std::chrono::steady_clock::duration>(
+									std::chrono::duration<double>(val)));
+						} else {
+							sleeper->sleepSeconds(val);
+						}
 					}
 				}
 				break;
@@ -3329,7 +3385,7 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 						// A deadline already past returns at once, which is how a small
 						// overrun is clawed back over the following frames.
 						flushGraphics();
-						sleeper->sleepUntil(frameDeadline);
+						sleepShowingAnimations(frameDeadline);
 						frameDeadline += period;
 					}
 				}
@@ -5399,7 +5455,23 @@ fprintf(stderr,"in foreach map %d\n", d->map->data.size());
 				case OP_SPRITER:
 				case OP_SPRITES:
 				case OP_SPRITEO:
+				case OP_SPRITEPLAY:
+				case OP_SPRITESTOP:
+				case OP_SPRITESETFRAME:
+				case OP_SPRITEFRAME:
+				case OP_SPRITEFRAMES:
+				case OP_SPRITEPLAYING:
+				case OP_SPRITESPEED:
 					execSpriteOp(opcode);
+					break;
+
+				// GIF recording: the work is done in Interpreter_gif.cpp
+				case OP_GIFBEGIN:
+				case OP_GIFFRAME:
+				case OP_GIFFRAMEDELAY:
+				case OP_GIFEND:
+				case OP_GIFRECORDING:
+					execGifOp(opcode);
 					break;
 
 				// Text output: the work is done in Interpreter_textoutput.cpp

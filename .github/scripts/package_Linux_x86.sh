@@ -94,6 +94,13 @@ set -euo pipefail
           -extra-plugins=texttospeech,multimedia,imageformats \
           --appimage-extract-and-run
 
+        # IMGLOAD and SPRITELOAD read GIFs through Qt's gif plugin. The CI
+        # TestSuite runs the unpackaged build, which finds Qt's own plugins,
+        # so a package without it would only fail on a user's machine
+        if [ ! -f Basic256/plugins/imageformats/libqgif.so ]; then
+          echo "ERROR: plugins/imageformats/libqgif.so is missing from the package"; exit 1
+        fi
+
         # Ensure the binary actually lives in Basic256/ alongside the libraries
         if [ ! -f "Basic256/basic256" ] && [ -f "build/basic256" ]; then
             cp build/basic256 Basic256/

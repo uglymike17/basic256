@@ -60,6 +60,15 @@ set -euo pipefail
           echo "ERROR: the SQLite driver has unresolved dependencies (above)"; exit 1
         fi
 
+        # The same for GIF pictures (IMGLOAD, SPRITELOAD): Qt's gif plugin
+        GIFPLUGIN=Basic256/plugins/imageformats/libqgif.so
+        if [ ! -f "$GIFPLUGIN" ]; then
+          echo "ERROR: $GIFPLUGIN is missing from the package"; exit 1
+        fi
+        if LD_LIBRARY_PATH=Basic256/lib ldd "$GIFPLUGIN" 2>&1 | grep -i "not found"; then
+          echo "ERROR: the GIF plugin has unresolved dependencies (above)"; exit 1
+        fi
+
         # The GTK platform theme is how the IDE follows a dark desktop. GTK
         # must come from the user's system, never from the package.
         if [ ! -f Basic256/plugins/platformthemes/libqgtk3.so ]; then

@@ -72,6 +72,9 @@ class RunController : public QObject
   void showEditorForDebug();
   void pauseRun();
   void startRun();
+  // Run > Run Current File: in a project, the tab in front rather than main,
+  // still from the project root with project INCLUDE rules
+  void startRunCurrentFile();
   void stopRun();				// user pressed the stop button
   void stopRunFinalized(bool ok);		// called when interperter finally finished stoprun and pass if there was an error or not
   void stepThrough();
@@ -94,6 +97,7 @@ class RunController : public QObject
   void dialogAllowFile(QString, QString);
   void dialogOpenFileDialog(QString, QString, QString);
   void dialogSaveFileDialog(QString, QString, QString);
+  void offerDownload(QString, QByteArray);	// WASM: GIFEND hands the browser its file
   void playSound(QString, bool);
   void playSound(std::vector<std::vector<double>>, bool);
   void loadSoundFromArray(QString, QByteArray*);
@@ -114,6 +118,42 @@ class RunController : public QObject
 
  private:
   void showPreferencesWindow(bool advanced);
+
+  // Decides what a Run means. Project mode: the current editor's file is inside the
+  // active project -> run the project's main with the project root as current folder.
+  // Otherwise: today's behaviour.
+  struct RunTarget {
+    QString code;
+    QString sourceFile;    // absolute; "" for an unsaved program
+    QString folder;        // becomes the current folder ("" = leave it)
+    QString title;
+    BasicEdit *editor;     // the tab errors and the debugger point at
+    bool editorShowsCode;  // editor holds code, so its line numbers are the run's
+    bool projectMode;
+    QString error;         // set when there is nothing to run (main unreadable)
+  };
+  // forceCurrentFile (Run Current File): in project mode run current itself,
+  // still from the project root and with project INCLUDE rules
+  RunTarget resolveRunTarget(BasicEdit *current, bool forceCurrentFile = false);
+  void runProgram(bool forceCurrentFile);
+  // compile what target names; false (and the run stopped) on any error
+  bool compileTarget(const RunTarget &target);
+  void connectRunEditor(const RunTarget &target);
+  // Run/Debug in the full IDE on a file of the project, whose main file has
+  // neither a tab nor a file on disk any more (renamed or deleted outside
+  // the IDE): the user is asked for a new main instead of getting a compile
+  // error, and the run starts again once one is chosen
+  bool projectMainMissing(bool forceCurrentFile) const;
+  // Before Run/Debug of a project in the full IDE: with the preference
+  // "Save project files automatically before Run" on (the default), save the
+  // project first -- false if that failed, and the run must not start.
+  bool saveProjectBeforeRun();
+  // With it off: say which unsaved tabs the run does not see, since a run
+  // reads its included files from disk
+  void noteUnsavedProjectFiles(const RunTarget &target);
+  // false while the run's editor is not showing the code being run (a project
+  // run of a main that has no tab): its breakpoints are not the run's
+  bool currentEditorShowsCode = true;
   Interpreter *i;
   bool paused;
   run_status oldStatus;

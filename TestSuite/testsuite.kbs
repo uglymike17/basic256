@@ -336,6 +336,12 @@ call section("Sprites")
 ###################################################
 include "testsuite_sprite_include.kbs"
 
+section_gif:
+###################################################
+call section("GIF Pictures and Animated Sprites")
+###################################################
+include "testsuite_gif_include.kbs"
+
 section_dir:
 ###################################################
 call section("Directory and File-System Checks")

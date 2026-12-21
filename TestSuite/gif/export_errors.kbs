@@ -1,0 +1,81 @@
+# export_errors.kbs - every GIF export error, caught and printed
+#
+# Each TRY makes one mistake; the CATCH prints the error number and message.
+# The program runs to the end and leaves no file behind.
+
+graphsize 200, 150
+
+subroutine show(what$)
+   print what$ + ": error " + lasterror + " - " + lasterrormessage
+end subroutine
+
+try
+   gifframe
+catch
+   call show("GIFFRAME before GIFBEGIN")
+end try
+
+try
+   gifend
+catch
+   call show("GIFEND before GIFBEGIN")
+end try
+
+try
+   gifbegin "export_errors.gif", 0
+catch
+   call show("GIFBEGIN with delay 0")
+end try
+
+try
+   gifbegin "export_errors.gif", 4, -1
+catch
+   call show("GIFBEGIN with loops -1")
+end try
+
+try
+   gifbegin "no_such_folder/export_errors.gif"
+catch
+   call show("GIFBEGIN to a folder that does not exist")
+end try
+
+gifbegin "export_errors.gif"
+
+try
+   gifbegin "export_errors2.gif"
+catch
+   call show("GIFBEGIN while recording")
+end try
+
+try
+   gifframe 0
+catch
+   call show("GIFFRAME with delay 0")
+end try
+
+try
+   graphsize 300, 150
+catch
+   call show("GRAPHSIZE while recording")
+end try
+
+try
+   gifend
+catch
+   call show("GIFEND with no frames")
+end try
+
+graphsize 2, 2
+gifbegin "export_errors.gif", 1
+for t = 1 to 3000
+   gifframe
+next t
+try
+   gifframe
+catch
+   call show("frame 3001")
+end try
+gifend
+kill "export_errors.gif"
+
+print "recording open at the end: " + gifrecording()

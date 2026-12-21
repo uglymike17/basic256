@@ -32,6 +32,7 @@
 #include <QCommandLineOption>
 #include <QCommandLineParser>
 #include <QFileInfo>
+#include <QImageReader>
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QLoggingCategory>
@@ -229,6 +230,14 @@ int main(int argc, char *argv[]) {
     // or accepts a speechSynthesis utterance from inside a gesture handler, and
     // by the time SOUND or SAY executes there is no gesture left to use.
     WasmMediaUnlock::install();
+
+    // The picture formats this build reads, for bug reports - and the WASM
+    // smoke test fails unless "gif" is among them (IMGLOAD, SPRITELOAD).
+    {
+        QStringList formats;
+        for (const QByteArray &f : QImageReader::supportedImageFormats()) formats << QString::fromLatin1(f);
+        WasmLaunch::consoleLog(WasmLaunch::ConsoleLevel::Log, QStringLiteral("image formats: ") + formats.join(QLatin1Char(' ')));
+    }
 #endif
 
 #if defined(WIN32) && !defined(WIN32PORTABLE)
@@ -240,7 +249,7 @@ int main(int argc, char *argv[]) {
     parser.setApplicationDescription(QObject::tr("BASIC-256 is an easy to use version of BASIC designed to teach anybody (especially middle and high-school students) the basics of computer programming."));
     parser.addHelpOption();
     parser.addVersionOption();
-    parser.addPositionalArgument("file", QObject::tr("BASIC file in format <name.kbs>"));
+    parser.addPositionalArgument("file", QObject::tr("BASIC file <name.kbs>, or a project folder / project.json"));
     // Run option
     QCommandLineOption setRunOption(QStringList() << "r" << "run", QObject::tr("Run specified file in IDE"));
     parser.addOption(setRunOption);

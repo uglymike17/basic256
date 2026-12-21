@@ -1,0 +1,9 @@
+# {{NAME}}
+# Created {{DATE}} with BASIC-256.
+#
+# This is the project's main file: Run always starts here, whichever tab
+# you are looking at. Put modules in the Modules folder and pictures,
+# sounds and data files in the Assets folder; every path in the project
+# starts at the project folder.
+
+print "Hello from {{NAME}}"

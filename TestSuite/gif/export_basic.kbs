@@ -1,0 +1,37 @@
+# export_basic.kbs - record a rotating shape as an animated GIF
+#
+# GIFBEGIN opens the file, each GIFFRAME adds what the graphics window shows
+# as one frame, and GIFEND writes the file. 60 frames of 4/100 s make a
+# 2.4 second loop. The program then loads the GIF back as a sprite and plays
+# it beside the last drawing, so you can see what was saved.
+
+graphsize 400, 300
+file$ = "export_basic.gif"
+
+gifbegin file$, 4
+for f = 0 to 59
+   clg white
+   a = f * 2 * pi / 60
+   # a square turning about the centre of the left half
+   dim p[8]
+   for k = 0 to 3
+      p[k * 2] = 100 + 70 * cos(a + k * pi / 2)
+      p[k * 2 + 1] = 150 + 70 * sin(a + k * pi / 2)
+   next k
+   color hsv((f * 6) % 360, 100, 90)
+   poly p
+   color black
+   text 10, 10, "frame " + (f + 1) + " of 60"
+   gifframe
+next f
+gifend
+print file$ + " written: 60 frames"
+
+# play it back as a sprite on the right
+spritedim 1
+spriteload 0, file$
+print "loaded back: " + spriteframes(0) + " frames, " + spritew(0) + " x " + spriteh(0)
+spriteplace 0, 300, 150, .5
+spriteshow 0
+spriteplay 0
+pause 5

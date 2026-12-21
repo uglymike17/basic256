@@ -21,15 +21,17 @@
 #include <QRegion>
 #include <QTransform>
 
+#include "AnimatedImage.h"
 #include "GraphicsBuffer.h"
 
 
 SpriteLayer::SpriteLayer(GraphicsBuffer *graphics)
-	: graphics(graphics), sprites(NULL), nsprites(0) {
+	: graphics(graphics), sprites(NULL), nsprites(0), anyAnimating(false) {
 }
 
 void SpriteLayer::startRun() {
 	nsprites = 0;
+	anyAnimating = false;
 }
 
 // SPRITEDIM
@@ -44,6 +46,8 @@ void SpriteLayer::dim(int n) {
 			n--;
 			sprites[n].image = NULL;
 			sprites[n].transformed_image = NULL;
+			sprites[n].anim = NULL;
+			sprites[n].shown_frame = 0;
 			sprites[n].visible = false;
 			sprites[n].x = 0;
 			sprites[n].y = 0;
@@ -68,8 +72,9 @@ void SpriteLayer::place(int n, double x, double y, double s, double r, double o)
 			sprites[n].transformed_image = NULL;
 		}
 		if(s!=1 || r!=0){
-			QTransform transform = QTransform().translate(sprites[n].image->width()/2, sprites[n].image->height()/2).rotateRadians(r).scale(s,s);;
-			sprites[n].transformed_image = new QImage(sprites[n].image->transformed(transform).convertToFormat(QImage::Format_ARGB32_Premultiplied));
+			sprites[n].s = s;
+			sprites[n].r = r;
+			makeTransformed(n);
 			img_w=sprites[n].transformed_image->width();
 			img_h=sprites[n].transformed_image->height();
 			sprites[n].position.setRect(x-(img_w/2),y-(img_h/2),img_w,img_h);
@@ -105,30 +110,18 @@ void SpriteLayer::place(int n, double x, double y, double s, double r, double o)
 	sprites[n].o = o;
 }
 
-void SpriteLayer::clear() {
-	// cleanup sprites - release images and deallocate the space
-	graphics->spritesimage->fill(Qt::transparent);
-
-	int i;
-	if (nsprites>0) {
-		for(i=0; i<nsprites; i++) {
-			if (sprites[i].image) {
-				delete sprites[i].image;
-				sprites[i].image = NULL;
-			}
-			if (sprites[i].transformed_image) {
-				delete sprites[i].transformed_image;
-				sprites[i].transformed_image = NULL;
-			}
-		}
-		delete[] sprites;
-		sprites = NULL;
-		nsprites = 0;
-		graphics->draw_sprites_flag = false;
+// the scaled and rotated copy of the picture showing, from its s and r
+void SpriteLayer::makeTransformed(int n) {
+	if (sprites[n].transformed_image) {
+		delete sprites[n].transformed_image;
+		sprites[n].transformed_image = NULL;
 	}
+	QTransform transform = QTransform().translate(sprites[n].image->width()/2, sprites[n].image->height()/2).rotateRadians(sprites[n].r).scale(sprites[n].s,sprites[n].s);;
+	sprites[n].transformed_image = new QImage(sprites[n].image->transformed(transform).convertToFormat(QImage::Format_ARGB32_Premultiplied));
 }
 
-void SpriteLayer::prepareForNewContent(int n) {
+// release a sprite's pictures and frames
+void SpriteLayer::freeContent(int n) {
 	if (sprites[n].image) {
 		delete sprites[n].image;
 		sprites[n].image = NULL;
@@ -137,6 +130,32 @@ void SpriteLayer::prepareForNewContent(int n) {
 		delete sprites[n].transformed_image;
 		sprites[n].transformed_image = NULL;
 	}
+	if (sprites[n].anim) {
+		delete sprites[n].anim;
+		sprites[n].anim = NULL;
+	}
+	sprites[n].shown_frame = 0;
+}
+
+void SpriteLayer::clear() {
+	// cleanup sprites - release images and deallocate the space
+	graphics->spritesimage->fill(Qt::transparent);
+
+	int i;
+	if (nsprites>0) {
+		for(i=0; i<nsprites; i++) {
+			freeContent(i);
+		}
+		delete[] sprites;
+		sprites = NULL;
+		nsprites = 0;
+		graphics->draw_sprites_flag = false;
+	}
+	anyAnimating = false;
+}
+
+void SpriteLayer::prepareForNewContent(int n) {
+	freeContent(n);
 	sprites[n].x=0;
 	sprites[n].y=0;
 	sprites[n].r=0;	// rotate
@@ -146,6 +165,48 @@ void SpriteLayer::prepareForNewContent(int n) {
 	sprites[n].changed=true;
 	sprites[n].position.setRect(0,0,0,0);
 	//last_position and was_printed remains the same in case we need to clear last position
+	refreshAnimating();
+}
+
+// SPRITELOAD of a picture with several frames: the sprite owns them from now
+// on, and its image is the frame showing (frame 0 to start with)
+void SpriteLayer::setAnimation(int n, AnimatedImage *a) {
+	if (sprites[n].anim && sprites[n].anim != a) delete sprites[n].anim;
+	sprites[n].anim = a;
+	sprites[n].shown_frame = a->currentFrame();
+	refreshAnimating();
+}
+
+AnimatedImage *SpriteLayer::animation(int n) {
+	if (!sprites[n].anim && sprites[n].image) {
+		// a picture made by SPRITEPOLY, SPRITETEXT or SPRITESLICE, or a file
+		// with one frame: play it as a one-frame animation
+		AnimatedImage *a = new AnimatedImage();
+		a->setSingleFrame(*sprites[n].image);
+		sprites[n].anim = a;
+		sprites[n].shown_frame = 0;
+	}
+	return sprites[n].anim;
+}
+
+void SpriteLayer::showCurrentFrame(int n) {
+	AnimatedImage *a = sprites[n].anim;
+	if (!a || !sprites[n].image) return;
+	const int f = a->currentFrame();
+	if (f == sprites[n].shown_frame) return;
+	sprites[n].shown_frame = f;
+	// a shallow copy: the frame's pixels are shared, not duplicated
+	*sprites[n].image = a->frame(f);
+	if (sprites[n].transformed_image) makeTransformed(n);
+	sprites[n].changed = true;
+}
+
+void SpriteLayer::refreshAnimating() {
+	bool any = false;
+	for (int n = 0; n < nsprites && !any; n++) {
+		if (sprites[n].anim && sprites[n].visible && sprites[n].anim->isAnimating()) any = true;
+	}
+	anyAnimating = any;
 }
 
 bool SpriteLayer::collide(int n1, int n2, bool deep) {
@@ -249,6 +310,15 @@ void SpriteLayer::updateScreen(){
 	if(nsprites<=0){
 		graphics->draw_sprites_flag = false;
 		return;
+	}
+
+	if (anyAnimating) {
+		// bring every animation to the frame its clock says; one that has
+		// run out of loops leaves the screen still from now on
+		for (int n = 0; n < nsprites; n++) {
+			if (sprites[n].anim) showCurrentFrame(n);
+		}
+		refreshAnimating();
 	}
 
 	QPainter *sprite_painter;

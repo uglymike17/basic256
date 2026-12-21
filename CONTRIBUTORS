@@ -18,3 +18,12 @@ Damir Shayhutdinov	Russian
 Sergey Irupin		Russian
 Javier González		Spanish
 
+
+
+Third-party code
+----------------
+msf_gif 2.4		Miles Fogle, https://github.com/notnullnotvoid/msf_gif
+			the animated GIF encoder behind GIFBEGIN, GIFFRAME, GIFEND
+			and IMGSAVE of a .gif file; dual-licensed MIT or public
+			domain (Unlicense), used here under either. Its licence
+			text is in third_party/msf_gif/LICENSE.

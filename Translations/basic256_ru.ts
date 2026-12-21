@@ -152,6 +152,65 @@
     </message>
 </context>
 <context>
+    <name>Error</name>
+    <message>
+        <source>Image format not supported by this installation</source>
+        <translation>Формат изображения не поддерживается этой установкой</translation>
+    </message>
+    <message>
+        <source>Animated image is too large to load (its frames need more than 256 MB)</source>
+        <translation>Анимированное изображение слишком велико для загрузки (его кадрам нужно больше 256 МБ)</translation>
+    </message>
+    <message>
+        <source>Sprite frame number out of range</source>
+        <translation>Номер кадра спрайта вне допустимого диапазона</translation>
+    </message>
+    <message>
+        <source>SPRITEPLAY loops must be -1 or more and its mode 0, 1 or 2</source>
+        <translation>В SPRITEPLAY число повторов должно быть -1 или больше, а режим — 0, 1 или 2</translation>
+    </message>
+    <message>
+        <source>Sprite speed must be greater than zero</source>
+        <translation>Скорость спрайта должна быть больше нуля</translation>
+    </message>
+    <message>
+        <source>No GIF recording is open (GIFBEGIN starts one)</source>
+        <translation>Нет открытой записи GIF (GIFBEGIN начинает запись)</translation>
+    </message>
+    <message>
+        <source>A GIF recording is already open (GIFEND finishes it)</source>
+        <translation>Запись GIF уже открыта (GIFEND завершает её)</translation>
+    </message>
+    <message>
+        <source>GIF delay must be from 1 to 65535 hundredths of a second</source>
+        <translation>Задержка GIF должна быть от 1 до 65535 сотых долей секунды</translation>
+    </message>
+    <message>
+        <source>GIF loops must be from 0 to 65535</source>
+        <translation>Число повторов GIF должно быть от 0 до 65535</translation>
+    </message>
+    <message>
+        <source>Unable to create the GIF file</source>
+        <translation>Не удаётся создать файл GIF</translation>
+    </message>
+    <message>
+        <source>Unable to write the GIF file</source>
+        <translation>Не удаётся записать файл GIF</translation>
+    </message>
+    <message>
+        <source>Graphics size changed during GIF recording</source>
+        <translation>Размер графики изменился во время записи GIF</translation>
+    </message>
+    <message>
+        <source>A GIF recording can hold at most 3000 frames</source>
+        <translation>Запись GIF может содержать не более 3000 кадров</translation>
+    </message>
+    <message>
+        <source>GIF recording has no frames (GIFFRAME adds one)</source>
+        <translation>В записи GIF нет кадров (GIFFRAME добавляет кадр)</translation>
+    </message>
+</context>
+<context>
     <name>FindWin</name>
     <message>
         <source>BASIC-256 Find</source>
@@ -732,6 +791,14 @@
         <source>RETURN value type is not the same as FUNCTION on line </source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>The letter case of the include file name differs from the file on disk; this program will fail on Linux, Raspberry Pi and in the browser</source>
+        <translation>Регистр букв в имени включаемого файла отличается от файла на диске; эта программа не будет работать в Linux, на Raspberry Pi и в браузере</translation>
+    </message>
+    <message>
+        <source>The GIF file %1 could not be written.</source>
+        <translation>Не удалось записать файл GIF %1.</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -746,6 +813,110 @@
     <message>
         <source>Do you want to discard your changes?</source>
         <translation>Вы готовы потерять изменения?</translation>
+    </message>
+    <message>
+        <source>Open Project</source>
+        <translation>Открыть проект</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>ПРЕДУПРЕЖДЕНИЕ</translation>
+    </message>
+    <message>
+        <source>(missing)</source>
+        <translation>(не найден)</translation>
+    </message>
+    <message>
+        <source>BASIC-256 project</source>
+        <translation>Проект BASIC-256</translation>
+    </message>
+    <message>
+        <source>Save Project</source>
+        <translation>Сохранить проект</translation>
+    </message>
+    <message>
+        <source>Some of the project could not be saved:</source>
+        <translation>Часть проекта не удалось сохранить:</translation>
+    </message>
+    <message>
+        <source>Close Project</source>
+        <translation>Закрыть проект</translation>
+    </message>
+    <message>
+        <source>These files of the project &apos;%1&apos; have unsaved changes:</source>
+        <translation>В этих файлах проекта &apos;%1&apos; есть несохранённые изменения:</translation>
+    </message>
+    <message>
+        <source>Set as Project Main File</source>
+        <translation>Сделать главным файлом проекта</translation>
+    </message>
+    <message>
+        <source>project.json has unsaved changes in a tab. Save or close project.json first.</source>
+        <translation>В project.json есть несохранённые изменения во вкладке. Сначала сохраните или закройте project.json.</translation>
+    </message>
+    <message>
+        <source>%1 is now the project&apos;s main file.</source>
+        <translation>%1 теперь главный файл проекта.</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Старт</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; was not found. Choose a new main file?</source>
+        <translation>Главный файл проекта, &apos;%1&apos;, не найден. Выбрать новый главный файл?</translation>
+    </message>
+    <message>
+        <source>Choose the project&apos;s main file</source>
+        <translation>Выберите главный файл проекта</translation>
+    </message>
+    <message>
+        <source>BASIC-256 file </source>
+        <translation>Файлы BASIC-256 </translation>
+    </message>
+    <message>
+        <source>The main file must be a .kbs file inside the project folder.</source>
+        <translation>Главный файл должен быть файлом .kbs внутри папки проекта.</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Проект</translation>
+    </message>
+    <message>
+        <source>project.json has a problem: %1</source>
+        <translation>В project.json есть ошибка: %1</translation>
+    </message>
+    <message>
+        <source>The previous settings stay in use until it is fixed.</source>
+        <translation>До её исправления используются прежние настройки.</translation>
+    </message>
+    <message>
+        <source>Set as Main File</source>
+        <translation>Сделать главным файлом</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Unsaved Changes</source>
+        <translation>Несохранённые изменения</translation>
+    </message>
+    <message>
+        <source>These files have unsaved changes:</source>
+        <translation>В этих файлах есть несохранённые изменения:</translation>
+    </message>
+    <message>
+        <source>%1 could not be saved, so nothing was changed.</source>
+        <translation>Не удалось сохранить %1, поэтому ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Переименовать</translation>
+    </message>
+    <message>
+        <source>project.json still names the old main file, %1. Use Set as Main File to choose it again.</source>
+        <translation>В project.json всё ещё указан старый главный файл, %1. Выберите его снова командой «Сделать главным файлом».</translation>
     </message>
 </context>
 <context>
@@ -1181,6 +1352,10 @@
     <message>
         <source>Check the program while typing and underline its errors</source>
         <translation>Проверять программу при вводе и подчёркивать ошибки</translation>
+    </message>
+    <message>
+        <source>Save project files automatically before Run</source>
+        <translation>Автоматически сохранять файлы проекта перед запуском</translation>
     </message>
 </context>
 <context>
@@ -1736,8 +1911,52 @@ Please check your printer settings.</source>
         <translation>Список разработчиков и переводчиков проекта находится в файле CONTRIBUTORS.</translation>
     </message>
     <message>
+        <source>Animated GIFs are written with msf_gif by Miles Fogle, under the MIT licence or in the public domain.</source>
+        <translation>Анимированные GIF записываются библиотекой msf_gif (автор Miles Fogle), доступной по лицензии MIT или как общественное достояние.</translation>
+    </message>
+    <message>
         <source>This program is free software under the GNU General Public License, either version 3 of the License, or (at your option) any later version. You should have received a copy of the license along with this program; if not, see &lt;a href=&quot;https://www.gnu.org/licenses/&quot;&gt;https://www.gnu.org/licenses/&lt;/a&gt;.</source>
         <translation>Эта программа является свободным программным обеспечением и распространяется на условиях GNU General Public License версии 3 либо (по вашему выбору) любой более поздней версии. Вместе с этой программой вы должны были получить копию лицензии; если это не так, см. &lt;a href=&quot;https://www.gnu.org/licenses/&quot;&gt;https://www.gnu.org/licenses/&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <source>BASIC file &lt;name.kbs&gt;, or a project folder / project.json</source>
+        <translation>Файл BASIC &lt;имя.kbs&gt; или папка проекта / project.json</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Проект</translation>
+    </message>
+    <message>
+        <source>New Pro&amp;ject...</source>
+        <translation>Новый про&amp;ект...</translation>
+    </message>
+    <message>
+        <source>Open Projec&amp;t...</source>
+        <translation>Открыть проек&amp;т...</translation>
+    </message>
+    <message>
+        <source>Re&amp;cent Projects</source>
+        <translation>Недавн&amp;ие проекты</translation>
+    </message>
+    <message>
+        <source>Sa&amp;ve Project</source>
+        <translation>Со&amp;хранить проект</translation>
+    </message>
+    <message>
+        <source>C&amp;lose Project</source>
+        <translation>&amp;Закрыть проект</translation>
+    </message>
+    <message>
+        <source>Set as Project &amp;Main File</source>
+        <translation>Сделать &amp;главным файлом проекта</translation>
+    </message>
+    <message>
+        <source>&amp;Project Window</source>
+        <translation>Окно прое&amp;кта</translation>
+    </message>
+    <message>
+        <source>Run Current &amp;File</source>
+        <translation>Запустить текущий &amp;файл</translation>
     </message>
 </context>
 <context>
@@ -1832,6 +2051,18 @@ Please check your printer settings.</source>
     <message>
         <source>Password:</source>
         <translation>Пароль:</translation>
+    </message>
+    <message>
+        <source>Unable to read the project&apos;s main file &apos;%1&apos;</source>
+        <translation>Не удаётся прочитать главный файл проекта, &apos;%1&apos;</translation>
+    </message>
+    <message>
+        <source>COMPILE ERROR</source>
+        <translation>ОШИБКА КОМПИЛЯЦИИ</translation>
+    </message>
+    <message>
+        <source>Note: unsaved changes in %1 are not used by this run.</source>
+        <translation>Примечание: несохранённые изменения в %1 не используются при этом запуске.</translation>
     </message>
 </context>
 <context>
@@ -2092,6 +2323,10 @@ Please check your printer settings.</source>
         <source>There is no subroutine called %1</source>
         <translation>Нет подпрограммы с именем %1</translation>
     </message>
+    <message>
+        <source>%1 comes from %2: add INCLUDE &quot;%2&quot;</source>
+        <translation>%1 находится в %2: добавьте INCLUDE &quot;%2&quot;</translation>
+    </message>
 </context>
 <context>
     <name>CodeHinter</name>
@@ -2102,6 +2337,548 @@ Please check your printer settings.</source>
     <message>
         <source>Warning:</source>
         <translation>Предупреждение:</translation>
+    </message>
+</context>
+<context>
+    <name>AssetPreview</name>
+    <message>
+        <source>Picture</source>
+        <translation>Изображение</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>Копировать путь</translation>
+    </message>
+    <message>
+        <source>Insert Path at Cursor</source>
+        <translation>Вставить путь в позицию курсора</translation>
+    </message>
+    <message>
+        <source>This picture could not be read: %1</source>
+        <translation>Не удалось прочитать это изображение: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BasicProject</name>
+    <message>
+        <source>&apos;%1&apos; is not a BASIC-256 project (it has no %2).</source>
+        <translation>&apos;%1&apos; не является проектом BASIC-256 (в нём нет %2).</translation>
+    </message>
+    <message>
+        <source>Unable to read %1.</source>
+        <translation>Не удаётся прочитать %1.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid JSON: %1 at character %2.</source>
+        <translation>project.json содержит неверный JSON: %1 в символе %2.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: it must hold a JSON object.</source>
+        <translation>project.json неверен: он должен содержать объект JSON.</translation>
+    </message>
+    <message>
+        <source>project.json is not a BASIC-256 project file: &quot;format&quot; must be &quot;%1&quot;.</source>
+        <translation>project.json не является файлом проекта BASIC-256: &quot;format&quot; должен быть &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: &quot;formatVersion&quot; must be a whole number of 1 or more.</source>
+        <translation>project.json неверен: &quot;formatVersion&quot; должен быть целым числом не меньше 1.</translation>
+    </message>
+    <message>
+        <source>This project was made with a newer version of BASIC-256 (project format %1).</source>
+        <translation>Этот проект создан в более новой версии BASIC-256 (формат проекта %1).</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: &quot;main&quot; must name the program to run.</source>
+        <translation>project.json неверен: &quot;main&quot; должен называть запускаемую программу.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: the main file &apos;%1&apos; must be a path inside the project folder, written with &apos;/&apos;.</source>
+        <translation>project.json неверен: главный файл &apos;%1&apos; должен быть путём внутри папки проекта, записанным через &apos;/&apos;.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; was not found.</source>
+        <translation>Главный файл проекта, &apos;%1&apos;, не найден.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; is not a file.</source>
+        <translation>Главный файл проекта, &apos;%1&apos;, не является файлом.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s main file &apos;%1&apos; does not end in .kbs.</source>
+        <translation>Главный файл проекта, &apos;%1&apos;, не оканчивается на .kbs.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: &quot;folders&quot; must be a JSON object.</source>
+        <translation>project.json неверен: &quot;folders&quot; должен быть объектом JSON.</translation>
+    </message>
+    <message>
+        <source>project.json is not valid: folders.%1 must be a path inside the project folder, written with &apos;/&apos;.</source>
+        <translation>project.json неверен: folders.%1 должен быть путём внутри папки проекта, записанным через &apos;/&apos;.</translation>
+    </message>
+    <message>
+        <source>The project&apos;s minVersion &apos;%1&apos; is not a version number like 2.4.0.</source>
+        <translation>minVersion проекта, &apos;%1&apos;, не является номером версии вроде 2.4.0.</translation>
+    </message>
+    <message>
+        <source>This project needs BASIC-256 %1 or newer; some of it may not work in this version.</source>
+        <translation>Этому проекту нужен BASIC-256 %1 или новее; часть его может не работать в этой версии.</translation>
+    </message>
+    <message>
+        <source>Unable to save %1: %2</source>
+        <translation>Не удаётся сохранить %1: %2</translation>
+    </message>
+    <message>
+        <source>Type a name for the project.</source>
+        <translation>Введите имя проекта.</translation>
+    </message>
+    <message>
+        <source>The name can be at most 64 characters long.</source>
+        <translation>Имя может содержать не более 64 символов.</translation>
+    </message>
+    <message>
+        <source>The name cannot start or end with a space.</source>
+        <translation>Имя не может начинаться или заканчиваться пробелом.</translation>
+    </message>
+    <message>
+        <source>The name can only contain letters, digits, spaces, &apos;-&apos; and &apos;_&apos;.</source>
+        <translation>Имя может содержать только буквы, цифры, пробелы, &apos;-&apos; и &apos;_&apos;.</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is a reserved name on Windows; choose another.</source>
+        <translation>&apos;%1&apos; — зарезервированное имя в Windows; выберите другое.</translation>
+    </message>
+    <message>
+        <source>Choose a location for the project.</source>
+        <translation>Выберите расположение проекта.</translation>
+    </message>
+    <message>
+        <source>There is no project template called &apos;%1&apos;.</source>
+        <translation>Нет шаблона проекта с именем &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>%1 already exists and is not a folder.</source>
+        <translation>%1 уже существует и не является папкой.</translation>
+    </message>
+    <message>
+        <source>The folder %1 already exists and is not empty.</source>
+        <translation>Папка %1 уже существует и не пуста.</translation>
+    </message>
+    <message>
+        <source>Unable to create the folder %1.</source>
+        <translation>Не удаётся создать папку %1.</translation>
+    </message>
+    <message>
+        <source>Unable to read the project template file %1.</source>
+        <translation>Не удаётся прочитать файл шаблона проекта %1.</translation>
+    </message>
+    <message>
+        <source>Unable to write %1.</source>
+        <translation>Не удаётся записать %1.</translation>
+    </message>
+</context>
+<context>
+    <name>NewProjectDialog</name>
+    <message>
+        <source>New Project</source>
+        <translation>Новый проект</translation>
+    </message>
+    <message>
+        <source>Project &amp;name:</source>
+        <translation>&amp;Имя проекта:</translation>
+    </message>
+    <message>
+        <source>&amp;Browse...</source>
+        <translation>&amp;Обзор...</translation>
+    </message>
+    <message>
+        <source>&amp;Location:</source>
+        <translation>&amp;Расположение:</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Пустой</translation>
+    </message>
+    <message>
+        <source>Multi-module</source>
+        <translation>Несколько модулей</translation>
+    </message>
+    <message>
+        <source>Game with assets</source>
+        <translation>Игра с картинкой и звуком</translation>
+    </message>
+    <message>
+        <source>&amp;Template:</source>
+        <translation>&amp;Шаблон:</translation>
+    </message>
+    <message>
+        <source>Will create:</source>
+        <translation>Будет создано:</translation>
+    </message>
+    <message>
+        <source>A main file that prints a greeting, and a Documentation folder for notes.</source>
+        <translation>Главный файл, который выводит приветствие, и папка Documentation для заметок.</translation>
+    </message>
+    <message>
+        <source>A main file that includes a module from the Modules folder and uses its function.</source>
+        <translation>Главный файл, который включает модуль из папки Modules и вызывает его функцию.</translation>
+    </message>
+    <message>
+        <source>A ball you move with the arrow keys, with its picture and sound in the Assets folder.</source>
+        <translation>Мяч, который двигается стрелками, с картинкой и звуком в папке Assets.</translation>
+    </message>
+    <message>
+        <source>Choose a location for the project.</source>
+        <translation>Выберите расположение проекта.</translation>
+    </message>
+    <message>
+        <source>%1 already exists and is not a folder.</source>
+        <translation>%1 уже существует и не является папкой.</translation>
+    </message>
+    <message>
+        <source>The folder %1 already exists and is not empty.</source>
+        <translation>Папка %1 уже существует и не пуста.</translation>
+    </message>
+    <message>
+        <source>Choose where to create the project</source>
+        <translation>Выберите, где создать проект</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectFileOps</name>
+    <message>
+        <source>project.json holds the project&apos;s settings and cannot be renamed, moved or deleted.</source>
+        <translation>project.json хранит настройки проекта, его нельзя переименовать, переместить или удалить.</translation>
+    </message>
+    <message>
+        <source>The project folder itself cannot be renamed, moved or deleted here.</source>
+        <translation>Саму папку проекта здесь нельзя переименовать, переместить или удалить.</translation>
+    </message>
+    <message>
+        <source>%1 is not inside the project folder.</source>
+        <translation>%1 находится вне папки проекта.</translation>
+    </message>
+    <message>
+        <source>Unable to copy %1 to %2.</source>
+        <translation>Не удаётся скопировать %1 в %2.</translation>
+    </message>
+    <message>
+        <source>Unable to create the folder %1.</source>
+        <translation>Не удаётся создать папку %1.</translation>
+    </message>
+    <message>
+        <source>%1 was copied to %2 but could not be removed from where it was.</source>
+        <translation>%1 скопирован в %2, но его не удалось убрать с прежнего места.</translation>
+    </message>
+    <message>
+        <source>Type a name.</source>
+        <translation>Введите имя.</translation>
+    </message>
+    <message>
+        <source>The name can be at most 128 characters long.</source>
+        <translation>Имя может содержать не более 128 символов.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain control characters.</source>
+        <translation>Имя не может содержать управляющие символы.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain any of these characters: %1</source>
+        <translation>Имя не может содержать ни один из этих символов: %1</translation>
+    </message>
+    <message>
+        <source>The name cannot start or end with a space.</source>
+        <translation>Имя не может начинаться или заканчиваться пробелом.</translation>
+    </message>
+    <message>
+        <source>The name cannot start or end with a dot.</source>
+        <translation>Имя не может начинаться или заканчиваться точкой.</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is a reserved name on Windows; choose another.</source>
+        <translation>&apos;%1&apos; — зарезервированное имя в Windows; выберите другое.</translation>
+    </message>
+    <message>
+        <source>There is already a file or folder called &apos;%1&apos; here.</source>
+        <translation>Здесь уже есть файл или папка с именем &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>Unable to write %1.</source>
+        <translation>Не удаётся записать %1.</translation>
+    </message>
+    <message>
+        <source>Unable to replace %1.</source>
+        <translation>Не удаётся заменить %1.</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there.</source>
+        <translation>%1 больше не существует.</translation>
+    </message>
+    <message>
+        <source>A folder cannot be copied into itself.</source>
+        <translation>Папку нельзя скопировать в саму себя.</translation>
+    </message>
+    <message>
+        <source>%1 is not a folder.</source>
+        <translation>%1 не является папкой.</translation>
+    </message>
+    <message>
+        <source>A folder cannot be moved into itself or into one of its own folders.</source>
+        <translation>Папку нельзя переместить в саму себя или в одну из её папок.</translation>
+    </message>
+    <message>
+        <source>Unable to rename %1 to &apos;%2&apos;.</source>
+        <translation>Не удаётся переименовать %1 в &apos;%2&apos;.</translation>
+    </message>
+    <message>
+        <source>%1 could not be moved to the trash.</source>
+        <translation>Не удалось переместить %1 в корзину.</translation>
+    </message>
+    <message>
+        <source>Unable to delete %1.</source>
+        <translation>Не удаётся удалить %1.</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectTreeModel</name>
+    <message>
+        <source>Main file %1 Run starts here</source>
+        <translation>Главный файл %1 запуск начинается здесь</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectWin</name>
+    <message>
+        <source>No project is open. A project keeps a program&apos;s files, modules, pictures and sounds together in one folder.</source>
+        <translation>Проект не открыт. Проект хранит файлы, модули, картинки и звуки программы вместе в одной папке.</translation>
+    </message>
+    <message>
+        <source>New Project...</source>
+        <translation>Новый проект...</translation>
+    </message>
+    <message>
+        <source>Open Project...</source>
+        <translation>Открыть проект...</translation>
+    </message>
+    <message>
+        <source>New Project</source>
+        <translation>Новый проект</translation>
+    </message>
+    <message>
+        <source>Open Project</source>
+        <translation>Открыть проект</translation>
+    </message>
+    <message>
+        <source>Project files</source>
+        <translation>Файлы проекта</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Открыть</translation>
+    </message>
+    <message>
+        <source>Open with System Application</source>
+        <translation>Открыть в системном приложении</translation>
+    </message>
+    <message>
+        <source>Show in Explorer</source>
+        <translation>Показать в проводнике</translation>
+    </message>
+    <message>
+        <source>Show in Finder</source>
+        <translation>Показать в Finder</translation>
+    </message>
+    <message>
+        <source>Show in File Manager</source>
+        <translation>Показать в файловом менеджере</translation>
+    </message>
+    <message>
+        <source>Insert Path at Cursor</source>
+        <translation>Вставить путь в позицию курсора</translation>
+    </message>
+    <message>
+        <source>Copy Relative Path</source>
+        <translation>Копировать относительный путь</translation>
+    </message>
+    <message>
+        <source>Set as Main File</source>
+        <translation>Сделать главным файлом</translation>
+    </message>
+    <message>
+        <source>New Module...</source>
+        <translation>Новый модуль...</translation>
+    </message>
+    <message>
+        <source>New Folder...</source>
+        <translation>Новая папка...</translation>
+    </message>
+    <message>
+        <source>Add Existing Files...</source>
+        <translation>Добавить существующие файлы...</translation>
+    </message>
+    <message>
+        <source>Rename...</source>
+        <translation>Переименовать...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Проект</translation>
+    </message>
+    <message>
+        <source>%1 could not be played: %2</source>
+        <translation>Не удалось воспроизвести %1: %2</translation>
+    </message>
+    <message>
+        <source>Playing %1. Double-click it again to stop.</source>
+        <translation>Воспроизводится %1. Дважды щёлкните ещё раз, чтобы остановить.</translation>
+    </message>
+    <message>
+        <source>There is already a file or folder called &apos;%1&apos; here.</source>
+        <translation>Здесь уже есть файл или папка с именем &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>New Module</source>
+        <translation>Новый модуль</translation>
+    </message>
+    <message>
+        <source>Name of the new module:</source>
+        <translation>Имя нового модуля:</translation>
+    </message>
+    <message>
+        <source>module of %1</source>
+        <translation>модуль проекта %1</translation>
+    </message>
+    <message>
+        <source>Include it from another file with:</source>
+        <translation>Подключите его из другого файла так:</translation>
+    </message>
+    <message>
+        <source>New Folder</source>
+        <translation>Новая папка</translation>
+    </message>
+    <message>
+        <source>Name of the new folder:</source>
+        <translation>Имя новой папки:</translation>
+    </message>
+    <message>
+        <source>the project folder</source>
+        <translation>папке проекта</translation>
+    </message>
+    <message>
+        <source>Name in use</source>
+        <translation>Имя занято</translation>
+    </message>
+    <message>
+        <source>There is already a folder called &apos;%1&apos; in %2.</source>
+        <translation>В %2 уже есть папка с именем &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>There is already a file called &apos;%1&apos; in %2.</source>
+        <translation>В %2 уже есть файл с именем &apos;%1&apos;.</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Заменить</translation>
+    </message>
+    <message>
+        <source>Keep Both</source>
+        <translation>Оставить оба</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Пропустить</translation>
+    </message>
+    <message>
+        <source>Apply to all</source>
+        <translation>Применить ко всем</translation>
+    </message>
+    <message>
+        <source>Add Files</source>
+        <translation>Добавить файлы</translation>
+    </message>
+    <message>
+        <source>The folder &apos;%1&apos; is too big to add to a project: a folder may hold at most %2 files and %3 MB.</source>
+        <translation>Папка &apos;%1&apos; слишком велика для проекта: в папке может быть не более %2 файлов и %3 МБ.</translation>
+    </message>
+    <message>
+        <source>These are already in the project:</source>
+        <translation>Они уже есть в проекте:</translation>
+    </message>
+    <message>
+        <source>To move a file inside the project, drag it onto a folder in the Project window.</source>
+        <translation>Чтобы переместить файл внутри проекта, перетащите его на папку в окне «Проект».</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>Переместить</translation>
+    </message>
+    <message>
+        <source>Add Existing Files</source>
+        <translation>Добавить существующие файлы</translation>
+    </message>
+    <message>
+        <source>Rename Folder</source>
+        <translation>Переименовать папку</translation>
+    </message>
+    <message>
+        <source>Rename File</source>
+        <translation>Переименовать файл</translation>
+    </message>
+    <message>
+        <source>New name:</source>
+        <translation>Новое имя:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; does not end in .kbs. It will no longer be treated as a program. Rename it anyway?</source>
+        <translation>&apos;%1&apos; не оканчивается на .kbs и больше не будет считаться программой. Всё равно переименовать?</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Переименовать</translation>
+    </message>
+    <message>
+        <source>Move the empty folder &apos;%1&apos; to the trash?</source>
+        <translation>Переместить пустую папку &apos;%1&apos; в корзину?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move the folder &apos;%1&apos; and its %n file(s) to the trash?</source>
+        <translation>
+            <numerusform>Переместить папку &apos;%1&apos; и %n файл в ней в корзину?</numerusform>
+            <numerusform>Переместить папку &apos;%1&apos; и %n файла в ней в корзину?</numerusform>
+            <numerusform>Переместить папку &apos;%1&apos; и %n файлов в ней в корзину?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move &apos;%1&apos; to the trash?</source>
+        <translation>Переместить &apos;%1&apos; в корзину?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move these %n items to the trash?</source>
+        <translation>
+            <numerusform>Переместить в корзину %n элемент?</numerusform>
+            <numerusform>Переместить в корзину %n элемента?</numerusform>
+            <numerusform>Переместить в корзину %n элементов?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The project will have no main file until you choose a new one.</source>
+        <translation>У проекта не будет главного файла, пока вы не выберете новый.</translation>
+    </message>
+    <message>
+        <source>The trash is not available here. Delete permanently? This cannot be undone.</source>
+        <translation>Корзина здесь недоступна. Удалить навсегда? Это нельзя отменить.</translation>
+    </message>
+    <message>
+        <source>Delete Permanently</source>
+        <translation>Удалить навсегда</translation>
+    </message>
+    <message>
+        <source>project.json holds the project&apos;s settings, so it cannot be renamed or deleted.</source>
+        <translation>project.json хранит настройки проекта, поэтому его нельзя переименовать или удалить.</translation>
     </message>
 </context>
 </TS>

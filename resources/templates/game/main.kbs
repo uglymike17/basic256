@@ -1,0 +1,40 @@
+# {{NAME}}
+# Created {{DATE}} with BASIC-256.
+#
+# Move the ball with the arrow keys. When it hits the edge of the window
+# it bounces back with a sound. Press Esc to stop.
+#
+# Every path in a project starts at the project folder: the picture and
+# the sound are in Assets/ and the helper function in Modules/.
+
+include "edges.kbs"
+
+graphsize 400, 300
+fastgraphics
+
+spritedim 1
+spriteload 0, "Assets/ball.png"
+x = graphwidth / 2
+y = graphheight / 2
+speed = 4
+half = 16          # half the ball's size: the ball stays inside the window
+
+while not keypressed(16777216)          # Esc
+	nx = x
+	ny = y
+	if keypressed(16777234) then nx = nx - speed     # left
+	if keypressed(16777236) then nx = nx + speed     # right
+	if keypressed(16777235) then ny = ny - speed     # up
+	if keypressed(16777237) then ny = ny + speed     # down
+
+	x = ed_bounce(nx, half, graphwidth - half)
+	y = ed_bounce(ny, half, graphheight - half)
+	if x <> nx or y <> ny then soundplay "Assets/bounce.wav"
+
+	color darkblue
+	rect 0, 0, graphwidth, graphheight
+	spriteplace 0, x, y
+	spriteshow 0
+	refresh
+	pause 0.02
+end while

@@ -1,0 +1,27 @@
+# export_fastgraphics.kbs - the same recording with FASTGRAPHICS
+#
+# After FASTGRAPHICS the window only changes at REFRESH, but GIFFRAME takes
+# what the program has drawn so far: here every frame is recorded before the
+# REFRESH that shows it, and the GIF still has all 60 of them.
+
+fastgraphics
+graphsize 400, 300
+file$ = "export_fastgraphics.gif"
+
+gifbegin file$, 4
+for f = 0 to 59
+   clg black
+   a = f * 2 * pi / 60
+   for r = 1 to 12
+      color hsv((r * 30 + f * 6) % 360, 100, 100)
+      circle 200 + 110 * cos(a + r * pi / 6), 150 + 110 * sin(a + r * pi / 6), 6 + r
+   next r
+   gifframe
+   refresh
+next f
+gifend
+print file$ + " written: 60 frames"
+
+spritedim 1
+spriteload 0, file$
+print "loaded back: " + spriteframes(0) + " frames, " + spritew(0) + " x " + spriteh(0)

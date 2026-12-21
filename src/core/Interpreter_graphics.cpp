@@ -22,6 +22,7 @@
 // makes after every opcode still run when this returns.
 
 #include "InterpreterPrivate.h"
+#include "AnimatedImage.h"
 
 // QImage::mirrored() is deprecated in favour of flipped(), which only
 // exists from Qt 6.9 on, so older Qt builds keep mirrored()
@@ -555,8 +556,11 @@ void Interpreter::execGraphicsOp(int opcode) {
 			}
 
 			if(i.isNull()) {
-				error->q(ERROR_IMAGEFILE);
+				// the file is there but this Qt has no reader for its kind
+				// (the gif plugin missing from a package, say)
+				error->q(QFileInfo(file).exists() && AnimatedImage::formatMissing(file) ? ERROR_IMAGEFORMAT : ERROR_IMAGEFILE);
 			} else {
+				// a GIF draws its first frame - animation is for sprites
 
 
 				if (rotate != 0 || scale != 1) {
@@ -842,6 +846,11 @@ void Interpreter::execGraphicsOp(int opcode) {
 				width = GSIZE_INITIAL_WIDTH;
 			}
 			if(drawingOnScreen || drawto.isEmpty()){
+				// a GIF recording keeps the size it started with
+				if (gif.isRecording() && QSize(width, height) != gif.size()) {
+					error->q(ERROR_GIFSIZE);
+					break;
+				}
 				//change graph size if current graph is on screen (it may be printing also)
 				if(drawingOnScreen) painter->end();
 				mymutex->lock();
@@ -962,10 +971,19 @@ void Interpreter::execGraphicsOp(int opcode) {
 			QString type = stack->popQString();
 			QString file = stack->popQString();
 			if (!fileSecurity.allowPath(file, tr("save an image to"))) break;
-			
+			// IMGSAVE file without a type: a .gif file is a GIF, anything
+			// else a PNG, as it has always been
+			if (type.isEmpty()) {
+				type = file.endsWith(".gif", Qt::CaseInsensitive) ? IMAGETYPE_GIF : IMAGETYPE_PNG;
+			}
+
 			QStringList validtypes;
 			validtypes << IMAGETYPE_BMP << IMAGETYPE_JPG << IMAGETYPE_JPEG << IMAGETYPE_PNG ;
-			if (validtypes.contains(type, Qt::CaseInsensitive)) {
+			if (type.compare(IMAGETYPE_GIF, Qt::CaseInsensitive) == 0) {
+				// Qt reads GIFs but cannot write them: msf_gif does, as one frame
+				QImage *picture = (drawingOnScreen || drawto.isEmpty()) ? graphics->image : images[drawto];
+				if (!GifRecorder::saveStill(*picture, file)) error->q(ERROR_GIFWRITE);
+			} else if (validtypes.contains(type, Qt::CaseInsensitive)) {
 				if(drawingOnScreen || drawto.isEmpty()){
 					graphics->image->save(file, type.toUpper().toUtf8().data());
 				}else{
@@ -1204,7 +1222,7 @@ void Interpreter::execGraphicsOp(int opcode) {
 			}
 			stack->pushQString(id);
 			if(images[id]->isNull())
-				error->q(ERROR_IMAGEFILE);
+				error->q(QFileInfo(s).exists() && AnimatedImage::formatMissing(s) ? ERROR_IMAGEFORMAT : ERROR_IMAGEFILE);
 		}
 		break;
 

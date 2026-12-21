@@ -1,0 +1,5 @@
+include "common.kbs"
+
+function a_hello()
+	return "a sees " + common_value()
+end function

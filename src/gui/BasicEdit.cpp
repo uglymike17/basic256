@@ -47,6 +47,7 @@
 #include "CodeCompleter.h"
 #include "CodeHinter.h"
 #include "ProgramDiagnostics.h"
+#include "BasicProject.h"
 
 extern int guiState;
 
@@ -97,11 +98,10 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
     }
 
     // what the program defines, for completion and hints; INCLUDEs are
-    // looked for in the folder of the saved file
+    // looked for in the folder of the saved file -- or, for a file of the
+    // active project, from the project root, as a run of the project does
     symbols = new ProgramSymbols(document(), this);
-    symbols->setFolderProvider([this]() {
-        return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
-    });
+    symbols->setFolderProvider([this]() { return includeFolder(); });
 
     // the completion list, only where the program can be edited
     if (guiState != GUISTATEAPP) {
@@ -117,9 +117,8 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
         diagnostics = new ProgramDiagnostics(document(), symbols, this);
         // the parser's tables belong to a running or paused program
         diagnostics->setCompileAllowed([this]() { return runState == RUNSTATESTOP; });
-        diagnostics->setFolderProvider([this]() {
-            return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
-        });
+        diagnostics->setFolderProvider([this]() { return includeFolder(); });
+        diagnostics->setSourceProvider([this]() { return filename; });
         // a line is not marked while it is being typed - "circle 10," is
         // not finished yet - only once the cursor has left it
         connect(this, &QPlainTextEdit::cursorPositionChanged, this, [this]() {
@@ -138,6 +137,12 @@ BasicEdit::BasicEdit(const QString & defaulttitle) {
     }
 }
 
+
+QString BasicEdit::includeFolder() const {
+    const BasicProject *project = BasicProject::active();
+    if (project && !filename.isEmpty() && project->contains(filename)) return project->root();
+    return filename.isEmpty() ? path : QFileInfo(filename).absolutePath();
+}
 
 bool BasicEdit::hideDiagnostic(int line) const {
     return editingLine >= 0 && line - 1 == editingLine && textCursor().blockNumber() == editingLine;
@@ -320,7 +325,10 @@ void BasicEdit::saveFile(bool overwrite) {
 	}
 	if (filename == "") {
         emit(setCurrentEditorTab(this)); //activate editor window
-        QString chosen = QFileDialog::getSaveFileName(this, tr("Save file as"), title+".kbs", tr("BASIC-256 File ") + "(*.kbs);;" + tr("Any File ")  + "(*.*)");
+        QString start = title + ".kbs";
+        const QString dir = defaultSaveDir ? defaultSaveDir() : QString();
+        if (!dir.isEmpty()) start = dir + "/" + start;
+        QString chosen = QFileDialog::getSaveFileName(this, tr("Save file as"), start, tr("BASIC-256 File ") + "(*.kbs);;" + tr("Any File ")  + "(*.*)");
 		if (isInExamples(chosen)) {
 			warnExamplesReadOnly();
 			return;
@@ -387,6 +395,7 @@ void BasicEdit::writeFile() {
 	QDir::setCurrent(fi.absolutePath());
 	emit(addFileToRecentList(filename));
 	emit(watchFile(filename));
+	emit(fileWritten(filename));
 }
 #endif
 
@@ -416,11 +425,16 @@ BasicEdit::saveAsProgram() {
     saveFile(false);
 #else
     // Start where the program came from, its name filled in. An untitled
-    // program starts in the working directory, and so does an example,
-    // because the Examples folder is not written to.
+    // program starts in defaultSaveDir() when that gives a folder (an open
+    // project's Modules), otherwise in the working directory -- and so does
+    // an example, because the Examples folder is not written to.
     QString start = ".";
     if (isInExamples(filename)) start = QFileInfo(filename).fileName();
     else if (filename != "") start = filename;
+    else if (defaultSaveDir) {
+        const QString dir = defaultSaveDir();
+        if (!dir.isEmpty()) start = dir;
+    }
     QString tempfilename = QFileDialog::getSaveFileName(this, tr("Save file as"), start, tr("BASIC-256 File ")+ "(*.kbs);;" + tr("Any File ")+ "(*.*)");
     if (isInExamples(tempfilename)) {
         warnExamplesReadOnly();
@@ -1281,6 +1295,27 @@ void BasicEdit::fileChangedOnDiskSlot(QString fn){
     }
 }
 
+bool BasicEdit::reloadFromDisk(){
+    //reload changed file from disk but keep undo history to allow reversing this action
+    QFile f(filename);
+    if(!f.open(QIODevice::ReadOnly)) return false;
+    QByteArray ba = f.readAll();
+    f.close();
+    QTextCursor cursor = this->textCursor();
+    cursor.beginEditBlock();
+    cursor.select(QTextCursor::Document);
+    cursor.insertText(QString::fromUtf8(ba.data()));
+    cursor.movePosition(QTextCursor::Start);
+    setTextCursor(cursor);
+    cursor.endEditBlock();
+    document()->setModified(false);
+    updateTitle();
+    // A file replaced (rather than rewritten in place) is dropped by
+    // QFileSystemWatcher -- make sure we are still watching it.
+    emit(watchFile(filename));
+    return true;
+}
+
 void BasicEdit::handleFileChangedOnDisk(){
     fileChangedOnDiskFlag=false; // handled below; dialog is now dispatched
     QFileInfo check_file(filename);
@@ -1325,24 +1360,7 @@ void BasicEdit::handleFileChangedOnDisk(){
         msgBox->setDefaultButton(QMessageBox::No);
         QObject::connect(msgBox, &QMessageBox::finished, this, [this](int result){
             if (result != QMessageBox::Yes) return;
-            //reload changed file from disk but keep undo history to allow reversing this action
-            QFile f(filename);
-            if(f.open(QIODevice::ReadOnly)){
-                QByteArray ba = f.readAll();
-                f.close();
-                QTextCursor cursor = this->textCursor();
-                cursor.beginEditBlock();
-                cursor.select(QTextCursor::Document);
-                cursor.insertText(QString::fromUtf8(ba.data()));
-                cursor.movePosition(QTextCursor::Start);
-                setTextCursor(cursor);
-                cursor.endEditBlock();
-                document()->setModified(false);
-                updateTitle();
-                // A file replaced (rather than rewritten in place) is dropped by
-                // QFileSystemWatcher -- make sure we are still watching it.
-                emit(watchFile(filename));
-            }else{
+            if (!reloadFromDisk()) {
                 QMessageBox *err = new QMessageBox(this);
                 err->setAttribute(Qt::WA_DeleteOnClose);
                 err->setIcon(QMessageBox::Critical);

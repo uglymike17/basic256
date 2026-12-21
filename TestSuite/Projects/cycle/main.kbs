@@ -1,0 +1,6 @@
+# Project fixture "cycle": a.kbs includes b.kbs, which includes a.kbs and
+# main.kbs again. Include-once turns the cycle into nothing at all, where a
+# single-file program would stop with "too many nested INCLUDEs".
+include "a.kbs"
+print a_value() + b_value()
+print "PROJECT_TEST_PASSED"

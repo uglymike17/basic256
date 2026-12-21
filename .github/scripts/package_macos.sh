@@ -16,6 +16,14 @@ if ! command -v macdeployqt >/dev/null 2>&1; then
 fi
 macdeployqt "${APP_BUNDLE}" -always-overwrite
 
+# IMGLOAD and SPRITELOAD read GIFs through Qt's gif plugin. The CI TestSuite
+# runs the build against Qt's own plugins, so only this check notices a
+# bundle that macdeployqt left without it.
+if [ ! -f "${APP_BUNDLE}/Contents/PlugIns/imageformats/libqgif.dylib" ]; then
+    echo "ERROR: Contents/PlugIns/imageformats/libqgif.dylib is missing from ${APP_BUNDLE}" >&2
+    exit 1
+fi
+
 # # 2. Bundle the translation (.qm) files into the standard macOS location
 # mkdir -p "${APP_BUNDLE}/Contents/Resources/Translations"
 # cp Translations/*.qm "${APP_BUNDLE}/Contents/Resources/Translations/"

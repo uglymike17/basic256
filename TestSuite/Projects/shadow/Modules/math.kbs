@@ -1,0 +1,4 @@
+# Not the bundled module library's math.kbs: this one belongs to the project
+function project_math()
+	return "PROJECT_MATH"
+end function

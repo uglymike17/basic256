@@ -1,0 +1,6 @@
+# Project fixture "error_in_module": a runtime error in a module is reported
+# with the module's path relative to the project root.
+include "bad.kbs"
+print "before"
+call bad_divide()
+print "not reached"

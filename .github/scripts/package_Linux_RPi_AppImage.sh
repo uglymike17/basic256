@@ -294,6 +294,12 @@ if [ ! -f squashfs-root/usr/bin/Modules/math.kbs ]; then
     exit 1
 fi
 echo "==> Examples/ and Modules/math.kbs verified in ${ARTIFACT_NAME}.AppImage"
+# GIF pictures (IMGLOAD, SPRITELOAD) need Qt's gif plugin; the CI TestSuite
+# runs the unpackaged build, so only this notices an AppImage without it
+if [ ! -f squashfs-root/usr/plugins/imageformats/libqgif.so ]; then
+    echo "ERROR: usr/plugins/imageformats/libqgif.so (GIF pictures) missing in ${ARTIFACT_NAME}.AppImage" >&2
+    exit 1
+fi
 if [ ! -f squashfs-root/usr/plugins/platformthemes/libqgtk3.so ]; then
     echo "ERROR: usr/plugins/platformthemes/libqgtk3.so missing in ${ARTIFACT_NAME}.AppImage" >&2
     exit 1

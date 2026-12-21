@@ -25,6 +25,7 @@
 #include <QtWidgets/QMainWindow>
 #include <QKeyEvent>
 #include <QList>
+#include <functional>
 #include <QMimeData>
 
 #include <QMimeDatabase>
@@ -68,6 +69,11 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         QString filename;
         QString path;
         QAction *action;
+        // Where Save and Save As start for a program that has never been
+        // saved; when unset or "" they start in the current folder, as they
+        // always have. MainWindow points it at the open project's Modules
+        // folder, so BasicEdit itself needs to know nothing about projects.
+        std::function<QString()> defaultSaveDir;
         // labels, functions, subroutines and variables the program defines
         // (and the files it includes), kept up to date as it is edited
         ProgramSymbols *programSymbols() const { return symbols; }
@@ -101,6 +107,11 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         void updateTitle();
         void setEditorRunState(int);
         void fileChangedOnDiskSlot(QString);
+        // Read the file again into the editor, as one undoable change, and
+        // mark it unmodified; false if it could not be read. The answer
+        // "Yes" to "the file has changed, reload it?" and MainWindow, which
+        // has just rewritten project.json itself, both use it.
+        bool reloadFromDisk();
 
 
 	signals:
@@ -116,6 +127,9 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
         // long before the user answers it and the write actually happens.
         void unwatchFile(QString);
         void watchFile(QString);
+        // the editor has just written its text to this file (Save, Save As,
+        // Save All)
+        void fileWritten(QString);
 
 
 	protected:
@@ -131,6 +145,8 @@ class BasicEdit : public QPlainTextEdit, public ViewWidgetIFace
 		// cursor leaves it; -1 = none
 		int editingLine = -1;
 		bool hideDiagnostic(int line) const;
+		// the folder this program's INCLUDEs are found from
+		QString includeFolder() const;
 		// the breakpoint is one bit of the block's user state, which the
 		// syntax highlighter shares (EditSyntaxHighlighter::BlockState)
 		static bool hasBreakPoint(const QTextBlock &block);

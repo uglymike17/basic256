@@ -34,6 +34,7 @@
 #include "basicParse.tab.h"
 #include "../src/core/CompileErrors.h"
 #include "../src/core/WordCodes.h"
+#include "../src/core/IncludeResolver.h"
 
 // Fix for MSVC unresolved external symbol strcasecmp
 #ifdef _MSC_VER
@@ -61,6 +62,7 @@ extern void addIntOp(int, int);
 extern void addOp(int);
 extern void addString(char*);
 extern void addStringOp(int, char*);
+extern void newParseWarning(int);
 
 
 extern int yyparse();
@@ -370,6 +372,10 @@ getcolor [Gg][Ee][Tt][Cc][Oo][Ll][Oo][Rr]
 getpenwidth [Gg][Ee][Tt][Pp][Ee][Nn][Ww][Ii][Dd][Tt][Hh]
 getsetting [Gg][Ee][Tt][Ss][Ee][Tt][Tt][Ii][Nn][Gg]
 getslice [Gg][Ee][Tt][Ss][Ll][Ii][Cc][Ee]
+gifbegin [Gg][Ii][Ff][Bb][Ee][Gg][Ii][Nn]
+gifend [Gg][Ii][Ff][Ee][Nn][Dd]
+gifframe [Gg][Ii][Ff][Ff][Rr][Aa][Mm][Ee]
+gifrecording [Gg][Ii][Ff][Rr][Ee][Cc][Oo][Rr][Dd][Ii][Nn][Gg]
 global [Gg][Ll][Oo][Bb][Aa][Ll]
 gosub [Gg][Oo][Ss][Uu][Bb]
 goto [Gg][Oo][Tt][Oo]
@@ -401,6 +407,7 @@ imagesetpixel [Ii][Mm][Aa][Gg][Ee][Ss][Ee][Tt][Pp][Ii][Xx][Ee][Ll]
 imagesmooth [Ii][Mm][Aa][Gg][Ee][Ss][Mm][Oo][Oo][Tt][Hh]
 imagetransformed [Ii][Mm][Aa][Gg][Ee][Tt][Rr][Aa][Nn][Ss][Ff][Oo][Rr][Mm][Ee][Dd]
 imagetype_bmp [Ii][Mm][Aa][Gg][Ee][Tt][Yy][Pp][Ee][_][Bb][Mm][Pp]
+imagetype_gif [Ii][Mm][Aa][Gg][Ee][Tt][Yy][Pp][Ee][_][Gg][Ii][Ff]
 imagetype_jpg [Ii][Mm][Aa][Gg][Ee][Tt][Yy][Pp][Ee][_][Jj][Pp][Gg]
 imagetype_png [Ii][Mm][Aa][Gg][Ee][Tt][Yy][Pp][Ee][_][Pp][Nn][Gg]
 imagewidth [Ii][Mm][Aa][Gg][Ee][Ww][Ii][Dd][Tt][Hh]
@@ -562,17 +569,23 @@ soundwait [Ss][Oo][Uu][Nn][Dd][Ww][Aa][Ii][Tt]
 soundwaveform [Ss][Oo][Uu][Nn][Dd][Ww][Aa][Vv][Ee][Ff][Oo][Rr][Mm]
 spritecollide [Ss][Pp][Rr][Ii][Tt][Ee][Cc][Oo][Ll][Ll][Ii][Dd][Ee]
 spritedim [Ss][Pp][Rr][Ii][Tt][Ee][Dd][Ii][Mm]
+spriteframe [Ss][Pp][Rr][Ii][Tt][Ee][Ff][Rr][Aa][Mm][Ee]
+spriteframes [Ss][Pp][Rr][Ii][Tt][Ee][Ff][Rr][Aa][Mm][Ee][Ss]
 spriteh [Ss][Pp][Rr][Ii][Tt][Ee][Hh]
 spritehide [Ss][Pp][Rr][Ii][Tt][Ee][Hh][Ii][Dd][Ee]
 spriteload [Ss][Pp][Rr][Ii][Tt][Ee][Ll][Oo][Aa][Dd]
 spritemove [Ss][Pp][Rr][Ii][Tt][Ee][Mm][Oo][Vv][Ee]
 spriteo [Ss][Pp][Rr][Ii][Tt][Ee][Oo]
+spriteplay [Ss][Pp][Rr][Ii][Tt][Ee][Pp][Ll][Aa][Yy]
+spriteplaying [Ss][Pp][Rr][Ii][Tt][Ee][Pp][Ll][Aa][Yy][Ii][Nn][Gg]
 spriteplace [Ss][Pp][Rr][Ii][Tt][Ee][Pp][Ll][Aa][Cc][Ee]
 spritepoly [Ss][Pp][Rr][Ii][Tt][Ee][Pp][Oo][Ll][Yy]
 spriter [Ss][Pp][Rr][Ii][Tt][Ee][Rr]
 sprites [Ss][Pp][Rr][Ii][Tt][Ee][Ss]
 spriteshow [Ss][Pp][Rr][Ii][Tt][Ee][Ss][Hh][Oo][Ww]
 spriteslice [Ss][Pp][Rr][Ii][Tt][Ee][Ss][Ll][Ii][Cc][Ee]
+spritespeed [Ss][Pp][Rr][Ii][Tt][Ee][Ss][Pp][Ee][Ee][Dd]
+spritestop [Ss][Pp][Rr][Ii][Tt][Ee][Ss][Tt][Oo][Pp]
 spritetext [Ss][Pp][Rr][Ii][Tt][Ee][Tt][Ee][Xx][Tt]
 spritev [Ss][Pp][Rr][Ii][Tt][Ee][Vv]
 spritew [Ss][Pp][Rr][Ii][Tt][Ee][Ww]
@@ -896,6 +909,7 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {getpenwidth}				{ count(); return B256GETPENWIDTH; }
 {getsetting}				{ count(); return B256GETSETTING; }
 {getslice}					{ count(); return B256GETSLICE; }
+{gifrecording}				{ count(); return B256GIFRECORDING; }
 {graphheight}				{ count(); return B256GRAPHHEIGHT; }
 {graphwidth}				{ count(); return B256GRAPHWIDTH; }
 {gray}						{ count(); return B256GREY; }
@@ -908,6 +922,7 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {imagenew}					{ count(); return B256IMAGENEW; }
 {imagepixel}					{ count(); return B256IMAGEPIXEL; }
 {imagetype_bmp}				{ count(); return B256IMAGETYPE_BMP; }
+{imagetype_gif}				{ count(); return B256IMAGETYPE_GIF; }
 {imagetype_jpg}				{ count(); return B256IMAGETYPE_JPG; }
 {imagetype_png}				{ count(); return B256IMAGETYPE_PNG; }
 {imagewidth}					{ count(); return B256IMAGEWIDTH; }
@@ -991,8 +1006,10 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {soundsamplerate}			{ count(); return B256SOUNDSAMPLERATE; }
 {soundstate}				{ count(); return B256SOUNDSTATE; }
 {spritecollide}				{ count(); return B256SPRITECOLLIDE; }
+{spriteframes}				{ count(); return B256SPRITEFRAMES; }
 {spriteh}					{ count(); return B256SPRITEH; }
 {spriteo}					{ count(); return B256SPRITEO; }
+{spriteplaying}				{ count(); return B256SPRITEPLAYING; }
 {spriter}					{ count(); return B256SPRITER; }
 {sprites}					{ count(); return B256SPRITES; }
 {spritev}					{ count(); return B256SPRITEV; }
@@ -1134,6 +1151,11 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {framerate}					{ count(); return B256FRAMERATE; }
 {foreach}						{ count(); return B256FOREACH; }
 {function}					{ count(); return B256FUNCTION; }
+{gifbegin}					{ count(); return B256GIFBEGIN; }
+{gifend}					{ count(); return B256GIFEND; }
+{gifend}":"					{ count(); unputcolon(); return B256GIFEND; }
+{gifframe}					{ count(); return B256GIFFRAME; }
+{gifframe}":"				{ count(); unputcolon(); return B256GIFFRAME; }
 {global}					{ count(); return B256GLOBAL; }
 {gosub}						{ count(); return B256GOSUB; }
 {goto}						{ count(); return B256GOTO; }
@@ -1247,13 +1269,18 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 {sound}						{ count(); return B256SOUND; }
 {sort}						{ count(); return B256SORT; }
 {spritedim}					{ count(); return B256SPRITEDIM; }
+ /* both a statement (SPRITEFRAME n, f) and a function (SPRITEFRAME(n)) */
+{spriteframe}				{ count(); return B256SPRITEFRAME; }
 {spritehide}				{ count(); return B256SPRITEHIDE; }
 {spriteload}				{ count(); return B256SPRITELOAD; }
 {spritemove}				{ count(); return B256SPRITEMOVE; }
 {spriteplace}				{ count(); return B256SPRITEPLACE; }
+{spriteplay}				{ count(); return B256SPRITEPLAY; }
 {spritepoly}				{ count(); return B256SPRITEPOLY; }
 {spriteshow}				{ count(); return B256SPRITESHOW; }
 {spriteslice}				{ count(); return B256SPRITESLICE; }
+{spritespeed}				{ count(); return B256SPRITESPEED; }
+{spritestop}				{ count(); return B256SPRITESTOP; }
 {spritetext}				{ count(); return B256SPRITETEXT; }
 {stamp}						{ count(); return B256STAMP; }
 {step}						{ count(); return B256STEP; }
@@ -1498,48 +1525,41 @@ zfill [Zz][Ff][Ii][Ll][Ll]
 
 	include_stack[numincludes] = YY_CURRENT_BUFFER;
 
-	yyin = fopen( filename, "r" );
-	if (!yyin) {
-		// check in the executable folder
-		char str[512];
-		int pathlen = snprintf(str, sizeof(str), "%s/%s", include_exec_path, filename);
-		if (pathlen >= 0 && (size_t) pathlen < sizeof(str)) {
-			yyin = fopen( str, "r" );
+	// Where the file is looked for -- the program's folder and the bundled
+	// module library, or in a project its root and modules folder -- is
+	// IncludeResolver's business (src/core/IncludeResolver.cpp). It hands back
+	// the name to store for file numbering and messages: as written for a
+	// single-file program, relative to the root in a project.
+	{
+		char *includekey = NULL;
+		int includeskip = 0;
+		int includecasewarn = 0;
+		// not straight into yyin: flex refills the current buffer from yyin, so a
+		// skipped include inside an included file must leave it alone
+		FILE *includefile = basic256_open_include(filename, include_exec_path, &includekey, &includeskip, &includecasewarn);
+		// raised here, while linenumber and filenumber still point at the INCLUDE line
+		if (includecasewarn) newParseWarning(COMPWARNING_INCLUDECASE);
+		if (includeskip) {
+			// already included in this compile (project include-once): nothing to
+			// read. The rest of the line has been eaten by this rule, so lexing
+			// just carries on with the newline after the INCLUDE.
+			free(includekey);
+			free(filename);
+			filename=NULL;
+			BEGIN(INITIAL);
+			break;
 		}
-		//fprintf(stderr, "real include %s\n", str);
-	}
-	if (!yyin) {
-		// check in the bundled module library, which ships next to the
-		// executable (see the packaging scripts and BASIC256.nsi). This lets a
-		// program pull in a shipped module by bare name -- e.g. include "math.kbs"
-		// -- from anywhere, not only when it sits beside the module file.
-		char str[512];
-		int pathlen = snprintf(str, sizeof(str), "%s/Modules/%s", include_exec_path, filename);
-		if (pathlen >= 0 && (size_t) pathlen < sizeof(str)) {
-			yyin = fopen( str, "r" );
-		}
-	}
-#ifdef __EMSCRIPTEN__
-	if (!yyin) {
-		// Browser build: there is no executable folder to be next to. Modules/
-		// is baked into the virtual filesystem at a fixed /Modules by the
-		// --embed-file link option (CMakeLists.txt, EMSCRIPTEN block), so look
-		// there by absolute path rather than trusting what applicationDirPath()
-		// reports under Emscripten. Keeps "include \"math.kbs\"" meaning the
-		// same thing in the browser as it does on the desktop.
-		char str[512];
-		int pathlen = snprintf(str, sizeof(str), "/Modules/%s", filename);
-		if (pathlen >= 0 && (size_t) pathlen < sizeof(str)) {
-			yyin = fopen( str, "r" );
-		}
-	}
-#endif
-	if ( ! yyin ) {
+		if ( ! includefile ) {
+			free(includekey);
 			BEGIN(INITIAL);
 			free(filename);
 			filename=NULL;
 			errorcode = COMPERR_INCLUDEFILE;
 			return -1;
+		}
+		yyin = includefile;
+		free(filename);
+		filename = includekey;
 	}
 
 	include_linenumber[numincludes] = linenumber;	// save last level's line number

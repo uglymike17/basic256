@@ -535,6 +535,48 @@ QString Error::getErrorMessage(char **symtable) {
 		case ERROR_RECORDSERIALIZE:
 			errormessage = tr("Records cannot be serialized yet");
 			break;
+		case ERROR_IMAGEFORMAT:
+			errormessage = tr("Image format not supported by this installation");
+			break;
+		case ERROR_IMAGETOOLARGE:
+			errormessage = tr("Animated image is too large to load (its frames need more than 256 MB)");
+			break;
+		case ERROR_SPRITEFRAME:
+			errormessage = tr("Sprite frame number out of range");
+			break;
+		case ERROR_SPRITEPLAY:
+			errormessage = tr("SPRITEPLAY loops must be -1 or more and its mode 0, 1 or 2");
+			break;
+		case ERROR_SPRITESPEED:
+			errormessage = tr("Sprite speed must be greater than zero");
+			break;
+		case ERROR_GIFNOTRECORDING:
+			errormessage = tr("No GIF recording is open (GIFBEGIN starts one)");
+			break;
+		case ERROR_GIFRECORDING:
+			errormessage = tr("A GIF recording is already open (GIFEND finishes it)");
+			break;
+		case ERROR_GIFDELAY:
+			errormessage = tr("GIF delay must be from 1 to 65535 hundredths of a second");
+			break;
+		case ERROR_GIFLOOPS:
+			errormessage = tr("GIF loops must be from 0 to 65535");
+			break;
+		case ERROR_GIFOPEN:
+			errormessage = tr("Unable to create the GIF file");
+			break;
+		case ERROR_GIFWRITE:
+			errormessage = tr("Unable to write the GIF file");
+			break;
+		case ERROR_GIFSIZE:
+			errormessage = tr("Graphics size changed during GIF recording");
+			break;
+		case ERROR_GIFFRAMES:
+			errormessage = tr("A GIF recording can hold at most 3000 frames");
+			break;
+		case ERROR_GIFNOFRAMES:
+			errormessage = tr("GIF recording has no frames (GIFFRAME adds one)");
+			break;
 
 
 
