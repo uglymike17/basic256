@@ -2,6 +2,102 @@
  "schema": 1,
  "language": "it",
  "keywords": {
+  "&": {
+   "summary": "AND bit a bit: i bit a 1 in entrambi gli interi. Se da una parte c'è una stringa, unisce le due in un'unica stringa.",
+   "formats": [
+    "&"
+   ]
+  },
+  "&=": {
+   "summary": "AND bit a bit in una variabile: a &= b equivale a a = a & b.",
+   "formats": [
+    "&="
+   ]
+  },
+  "*=": {
+   "summary": "Moltiplica una variabile: a *= b equivale a a = a * b.",
+   "formats": [
+    "*="
+   ]
+  },
+  "++": {
+   "summary": "Aggiunge 1 a una variabile numerica: ++a dà il nuovo valore, a++ quello che aveva prima.",
+   "formats": [
+    "++"
+   ]
+  },
+  "+=": {
+   "summary": "Aggiunge a una variabile, o accoda una stringa: a += b equivale a a = a + b.",
+   "formats": [
+    "+="
+   ]
+  },
+  "--": {
+   "summary": "Toglie 1 a una variabile numerica: --a dà il nuovo valore, a-- quello che aveva prima.",
+   "formats": [
+    "--"
+   ]
+  },
+  "-=": {
+   "summary": "Sottrae da una variabile: a -= b equivale a a = a - b.",
+   "formats": [
+    "-="
+   ]
+  },
+  "/=": {
+   "summary": "Divide una variabile: a /= b equivale a a = a / b.",
+   "formats": [
+    "/="
+   ]
+  },
+  ";": {
+   "summary": "Unisce due valori in un'unica stringa, trasformando i numeri in testo.",
+   "formats": [
+    ";"
+   ]
+  },
+  ";=": {
+   "summary": "Accoda a una variabile come stringa: a ;= b equivale a a = a ; b.",
+   "formats": [
+    ";="
+   ]
+  },
+  "<<": {
+   "summary": "Spostamento a sinistra: a << n sposta i bit dell'intero a di n posizioni a sinistra.",
+   "formats": [
+    "<<"
+   ]
+  },
+  "<=": {
+   "summary": "Minore o uguale: vero quando il valore a sinistra non è maggiore di quello a destra.",
+   "formats": [
+    "<="
+   ]
+  },
+  "<>": {
+   "summary": "Diverso: vero quando i due valori sono differenti.",
+   "formats": [
+    "<>"
+   ]
+  },
+  ">=": {
+   "summary": "Maggiore o uguale: vero quando il valore a sinistra non è minore di quello a destra.",
+   "formats": [
+    ">="
+   ]
+  },
+  ">>": {
+   "summary": "Spostamento a destra: a >> n sposta i bit dell'intero a di n posizioni a destra.",
+   "formats": [
+    ">>"
+   ]
+  },
+  "\\": {
+   "summary": "Divisione intera: a \\ b è quante volte intere b sta in a.",
+   "formats": [
+    "\\"
+   ]
+  },
   "abs": {
    "summary": "Restituisce il valore assoluto di una espressione_numerica.",
    "formats": [
@@ -21,6 +117,12 @@
    "formats": [
     "alert messaggio",
     "alert ( messaggio )"
+   ]
+  },
+  "and": {
+   "summary": "AND logico: vero quando entrambe le condizioni sono vere.",
+   "formats": [
+    "and"
    ]
   },
   "arc": {
@@ -61,6 +163,12 @@
    "formats": [
     "asc ( espressione_stringa )",
     "restituisce espressione_intera"
+   ]
+  },
+  "ascending": {
+   "summary": "Opzione di SORT: dal più piccolo al più grande. È l'ordine predefinito.",
+   "formats": [
+    "ascending"
    ]
   },
   "asin": {
@@ -284,6 +392,13 @@
     "restituisce espressione_intera"
    ]
   },
+  "cross": {
+   "summary": "Restituisce il prodotto vettoriale di due vettori contenuti in array.",
+   "formats": [
+    "vettoreA cross vettoreB",
+    "restituisce un array quando entrambi i vettori hanno tre elementi, e una espressione_decimale o espressione_intera quando entrambi ne hanno due."
+   ]
+  },
   "currentdir": {
    "summary": "Restituisce il percorso completo della directory corrente di BASIC-256.",
    "formats": [
@@ -468,6 +583,12 @@
     "restituisce espressione_decimale"
    ]
   },
+  "descending": {
+   "summary": "Opzione di SORT: dal più grande al più piccolo.",
+   "formats": [
+    "descending"
+   ]
+  },
   "dim": {
    "summary": "Crea un nuovo array unidimensionale di lunghezza intero, oppure un array bidimensionale accessibile per riga e colonna.",
    "formats": [
@@ -502,6 +623,13 @@
    "formats": [
     "do",
     "until espressione_booleana"
+   ]
+  },
+  "dot": {
+   "summary": "Restituisce il prodotto scalare di due vettori — i due array moltiplicati elemento per elemento e sommati.",
+   "formats": [
+    "vettoreA dot vettoreB",
+    "restituisce espressione_decimale o espressione_intera, a seconda del tipo degli elementi."
    ]
   },
   "editvisible": {
@@ -1440,6 +1568,14 @@
     "end function"
    ]
   },
+  "getarraybase": {
+   "summary": "Restituisce la base degli array attualmente in vigore — 0 o 1 — come impostata dall'istruzione ArrayBase.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )",
+    "restituisce espressione_intera"
+   ]
+  },
   "getbrushcolor": {
    "summary": "Restituisce il valore ARGB del colore corrente del pennello di disegno (l'ultimo impostato con l'istruzione color).",
    "formats": [
@@ -1625,6 +1761,12 @@
     "end if"
    ]
   },
+  "ignorecase": {
+   "summary": "Opzione di SORT: confronta le stringhe senza distinguere tra maiuscole e minuscole.",
+   "formats": [
+    "ignorecase"
+   ]
+  },
   "imageautocrop": {
    "summary": "Toglie un bordo uniforme da un'immagine in memoria, riducendola al più piccolo rettangolo che contiene il contenuto interessante.",
    "formats": [
@@ -1801,6 +1943,12 @@
     "in"
    ]
   },
+  "include": {
+   "summary": "Inserisce nel programma un file sorgente esterno al momento della compilazione (quando si preme il pulsante Esegui).",
+   "formats": [
+    "include \"nome_file\""
+   ]
+  },
   "input": {
    "summary": "Aspetta che l'utente scriva una riga di testo nella finestra di testo.",
    "formats": [
@@ -1828,6 +1976,24 @@
     "input string variabile_array \\ [indice ]",
     "input string messaggio, variabile_array \\ [indice_riga, indice_colonna ]",
     "input string variabile_array \\ [indice_riga, indice_colonna ]"
+   ]
+  },
+  "input float": {
+   "summary": "Come INPUT, ma memorizza sempre ciò che viene scritto come numero decimale.",
+   "formats": [
+    "input float"
+   ]
+  },
+  "input int": {
+   "summary": "Come INPUT, ma memorizza sempre ciò che viene scritto come numero intero.",
+   "formats": [
+    "input int"
+   ]
+  },
+  "input string": {
+   "summary": "Come INPUT, ma memorizza sempre ciò che viene scritto come stringa, anche se sembra un numero.",
+   "formats": [
+    "input string"
    ]
   },
   "instr": {
@@ -1932,6 +2098,12 @@
     "restituisce espressione_intera"
    ]
   },
+  "let": {
+   "summary": "Parola facoltativa davanti a un'assegnazione: let a = 99 fa lo stesso di a = 99.",
+   "formats": [
+    "let"
+   ]
+  },
   "line": {
    "summary": "Disegna una linea dal punto (posizione_x1, posizione_y1) al punto (posizione_x2, posizione_y2) con il colore corrente della penna.",
    "formats": [
@@ -1995,6 +2167,36 @@
     "map lista_variabili"
    ]
   },
+  "mat add": {
+   "summary": "Somma due matrici elemento per elemento, o aggiunge un numero a ogni elemento.",
+   "formats": [
+    "mat add"
+   ]
+  },
+  "mat inv": {
+   "summary": "Mette l'inversa di una matrice quadrata nell'array di destinazione.",
+   "formats": [
+    "mat inv"
+   ]
+  },
+  "mat mul": {
+   "summary": "Moltiplica due matrici (il prodotto tra matrici), o ogni elemento per un numero.",
+   "formats": [
+    "mat mul"
+   ]
+  },
+  "mat sub": {
+   "summary": "Sottrae una matrice da un'altra elemento per elemento, o un numero da ogni elemento.",
+   "formats": [
+    "mat sub"
+   ]
+  },
+  "mat trn": {
+   "summary": "Mette la trasposta di una matrice nell'array di destinazione: le righe diventano colonne.",
+   "formats": [
+    "mat trn"
+   ]
+  },
   "maximize": {
    "summary": "Ingrandisce o ripristina, da dentro un programma, la finestra principale di BASIC-256 — quella che contiene le finestre di scrittura, Output testo e Output grafica.",
    "formats": [
@@ -2037,6 +2239,12 @@
    "formats": [
     "mkdir espressione_stringa",
     "mkdir ( espressione_stringa )"
+   ]
+  },
+  "mod": {
+   "summary": "Modulo: a mod b è il resto della divisione intera di a per b, come a % b.",
+   "formats": [
+    "mod"
    ]
   },
   "month": {
@@ -2192,6 +2400,12 @@
     "restituisce espressione_decimale."
    ]
   },
+  "not": {
+   "summary": "NOT logico: vero quando la condizione è falsa.",
+   "formats": [
+    "not"
+   ]
+  },
   "offerror": {
    "summary": "Rimuove l'ultima routine di gestione degli errori definita con l'istruzione OnError.",
    "formats": [
@@ -2218,6 +2432,18 @@
     "openb(numero_file_aperto, nome_file)"
    ]
   },
+  "openb": {
+   "summary": "Apre un file in lettura e scrittura in modalità binaria sicura, quella da usare con Readbyte e Writebyte.",
+   "formats": [
+    "openb"
+   ]
+  },
+  "openfiledialog": {
+   "summary": "Mostra la finestra di dialogo del sistema per scegliere un file esistente e ne restituisce il nome, o \"\" se non ne è stato scelto nessuno.",
+   "formats": [
+    "openfiledialog"
+   ]
+  },
   "openserial": {
    "summary": "Questa istruzione apre una porta seriale del computer per input e output.",
    "formats": [
@@ -2227,6 +2453,12 @@
     "openserial numero_file_aperto, nome_porta, velocità, bit_dati, bit_stop",
     "openserial numero_file_aperto, nome_porta, velocità, bit_dati, bit_stop, parità",
     "openserial numero_file_aperto, nome_porta, velocità, bit_dati, bit_stop, parità, controllo_flusso"
+   ]
+  },
+  "or": {
+   "summary": "OR logico: vero quando almeno una delle condizioni è vera.",
+   "formats": [
+    "or"
    ]
   },
   "orange": {
@@ -2491,6 +2723,19 @@
     "refresh"
    ]
   },
+  "regexminimal": {
+   "summary": "Fa sì che le espressioni regolari corrispondano al minimo possibile (true) o al massimo possibile (false, il predefinito) per il resto del programma.",
+   "formats": [
+    "regexminimal"
+   ]
+  },
+  "rem": {
+   "summary": "Commento di riga.",
+   "formats": [
+    "rem commento",
+    "# commento"
+   ]
+  },
   "replace": {
    "summary": "Restituisce una nuova stringa in cui tutte le occorrenze di da nella stringa pagliaio sono sostituite da a.",
    "formats": [
@@ -2560,6 +2805,12 @@
    "formats": [
     "rtrim ( espressione_stringa )",
     "restituisce espressione_stringa"
+   ]
+  },
+  "savefiledialog": {
+   "summary": "Mostra la finestra di dialogo del sistema per scegliere il nome del file in cui salvare e lo restituisce, o \"\" se non ne è stato scelto nessuno.",
+   "formats": [
+    "savefiledialog"
    ]
   },
   "say": {
@@ -3571,6 +3822,12 @@
     "writeline ( numero_file_aperto, espressione_stringa )"
    ]
   },
+  "xor": {
+   "summary": "OR esclusivo logico: vero quando esattamente una delle due condizioni è vera.",
+   "formats": [
+    "xor"
+   ]
+  },
   "year": {
    "summary": "Restituisce l'anno a 4 cifre dell'orologio di sistema.",
    "formats": [
@@ -3590,6 +3847,18 @@
    "formats": [
     "zfill ( espressione_stringa, espressione_lunghezza)",
     "restituisce espressione_stringa"
+   ]
+  },
+  "|": {
+   "summary": "OR bit a bit: i bit a 1 in almeno uno dei due interi.",
+   "formats": [
+    "|"
+   ]
+  },
+  "~": {
+   "summary": "NOT bit a bit: inverte ogni bit di un intero.",
+   "formats": [
+    "~"
    ]
   }
  }

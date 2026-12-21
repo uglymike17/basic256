@@ -2,6 +2,102 @@
  "schema": 1,
  "language": "fr",
  "keywords": {
+  "&": {
+   "summary": "ET bit à bit : les bits à 1 dans les deux entiers. Avec une chaîne d'un côté ou de l'autre, il réunit les deux en une seule chaîne.",
+   "formats": [
+    "&"
+   ]
+  },
+  "&=": {
+   "summary": "ET bit à bit dans une variable : a &= b revient à a = a & b.",
+   "formats": [
+    "&="
+   ]
+  },
+  "*=": {
+   "summary": "Multiplie une variable : a *= b revient à a = a * b.",
+   "formats": [
+    "*="
+   ]
+  },
+  "++": {
+   "summary": "Ajoute 1 à une variable numérique : ++a donne la nouvelle valeur, a++ celle d'avant.",
+   "formats": [
+    "++"
+   ]
+  },
+  "+=": {
+   "summary": "Ajoute à une variable, ou ajoute une chaîne à la fin : a += b revient à a = a + b.",
+   "formats": [
+    "+="
+   ]
+  },
+  "--": {
+   "summary": "Retire 1 à une variable numérique : --a donne la nouvelle valeur, a-- celle d'avant.",
+   "formats": [
+    "--"
+   ]
+  },
+  "-=": {
+   "summary": "Soustrait d'une variable : a -= b revient à a = a - b.",
+   "formats": [
+    "-="
+   ]
+  },
+  "/=": {
+   "summary": "Divise une variable : a /= b revient à a = a / b.",
+   "formats": [
+    "/="
+   ]
+  },
+  ";": {
+   "summary": "Réunit deux valeurs en une seule chaîne, en transformant les nombres en texte.",
+   "formats": [
+    ";"
+   ]
+  },
+  ";=": {
+   "summary": "Ajoute à une variable sous forme de chaîne : a ;= b revient à a = a ; b.",
+   "formats": [
+    ";="
+   ]
+  },
+  "<<": {
+   "summary": "Décalage à gauche : a << n déplace les bits de l'entier a de n positions vers la gauche.",
+   "formats": [
+    "<<"
+   ]
+  },
+  "<=": {
+   "summary": "Inférieur ou égal : vrai quand la valeur de gauche n'est pas plus grande que celle de droite.",
+   "formats": [
+    "<="
+   ]
+  },
+  "<>": {
+   "summary": "Différent : vrai quand les deux valeurs sont différentes.",
+   "formats": [
+    "<>"
+   ]
+  },
+  ">=": {
+   "summary": "Supérieur ou égal : vrai quand la valeur de gauche n'est pas plus petite que celle de droite.",
+   "formats": [
+    ">="
+   ]
+  },
+  ">>": {
+   "summary": "Décalage à droite : a >> n déplace les bits de l'entier a de n positions vers la droite.",
+   "formats": [
+    ">>"
+   ]
+  },
+  "\\": {
+   "summary": "Division entière : a \\ b est le nombre de fois entières que b entre dans a.",
+   "formats": [
+    "\\"
+   ]
+  },
   "abs": {
    "summary": "Retourne la valeur absolue d’une expression numérique.",
    "formats": [
@@ -19,6 +115,12 @@
    "formats": [
     "alert message",
     "alert ( message )"
+   ]
+  },
+  "and": {
+   "summary": "ET logique : vrai quand les deux conditions sont vraies.",
+   "formats": [
+    "and"
    ]
   },
   "arc": {
@@ -57,6 +159,12 @@
    "summary": "Convertit le premier caractère d’une chaîne en sa valeur ASCII (= un nombre entier).",
    "formats": [
     "asc ( expression )"
+   ]
+  },
+  "ascending": {
+   "summary": "Option de SORT : du plus petit au plus grand. C'est l'ordre par défaut.",
+   "formats": [
+    "ascending"
    ]
   },
   "asin": {
@@ -264,6 +372,13 @@
     "countx ( Chainedecaracteres , regex )"
    ]
   },
+  "cross": {
+   "summary": "Retourne le produit vectoriel de deux vecteurs contenus dans des tableaux.",
+   "formats": [
+    "vecteurA cross vecteurB",
+    "retourne un tableau quand les deux vecteurs ont trois éléments, et une expression_décimale ou une expression_entière quand ils en ont deux."
+   ]
+  },
   "currentdir": {
    "summary": "Retourne le chemin complet du répertoire courant.",
    "formats": [
@@ -409,6 +524,12 @@
     "degrees ( expression )"
    ]
   },
+  "descending": {
+   "summary": "Option de SORT : du plus grand au plus petit.",
+   "formats": [
+    "descending"
+   ]
+  },
   "dim": {
    "summary": "Retourne un nouveau tableau à 1 dimension de longueur integer ou à 2 dimensions qui peut être adressé par row et column.",
    "formats": [
@@ -430,6 +551,13 @@
    "formats": [
     "do",
     "until expression_booléenne"
+   ]
+  },
+  "dot": {
+   "summary": "Retourne le produit scalaire de deux vecteurs — les deux tableaux multipliés élément par élément, puis additionnés.",
+   "formats": [
+    "vecteurA dot vecteurB",
+    "retourne une expression_décimale ou une expression_entière selon le type des éléments."
    ]
   },
   "editvisible": {
@@ -1358,6 +1486,14 @@
     "end function"
    ]
   },
+  "getarraybase": {
+   "summary": "Retourne la base de tableau actuellement en vigueur — 0 ou 1 — telle que fixée par l’instruction ArrayBase.",
+   "formats": [
+    "getarraybase",
+    "getarraybase ( )",
+    "retourne une expression_entière"
+   ]
+  },
   "getbrushcolor": {
    "summary": "Retourne la valeur ARGB (aplha red green blue) du pinceau de dessin actuel.",
    "formats": [
@@ -1531,6 +1667,12 @@
     "end if"
    ]
   },
+  "ignorecase": {
+   "summary": "Option de SORT : compare les chaînes sans tenir compte des majuscules et des minuscules.",
+   "formats": [
+    "ignorecase"
+   ]
+  },
   "imageautocrop": {
    "summary": "Supprime une bordure uniforme autour d’une image en mémoire, en la réduisant au plus petit rectangle qui contient le contenu utile.",
    "formats": [
@@ -1696,6 +1838,12 @@
     "in"
    ]
   },
+  "include": {
+   "summary": "Insère dans le programme un fichier source externe au moment de la compilation (quand on appuie sur le bouton Exécuter).",
+   "formats": [
+    "include \"nom_fichier\""
+   ]
+  },
   "input": {
    "summary": "Attend que l’utilisateur tape une ligne de texte au clavier dans la fenêtre d’affichage texte de l’environnement.",
    "formats": [
@@ -1703,6 +1851,24 @@
     "input expression, variablenumerique",
     "input variablechainedecaracteres",
     "input variablenumerique"
+   ]
+  },
+  "input float": {
+   "summary": "Comme INPUT, mais range toujours ce qui est tapé comme nombre décimal.",
+   "formats": [
+    "input float"
+   ]
+  },
+  "input int": {
+   "summary": "Comme INPUT, mais range toujours ce qui est tapé comme entier.",
+   "formats": [
+    "input int"
+   ]
+  },
+  "input string": {
+   "summary": "Comme INPUT, mais range toujours ce qui est tapé comme chaîne, même si cela ressemble à un nombre.",
+   "formats": [
+    "input string"
    ]
   },
   "instr": {
@@ -1792,6 +1958,12 @@
     "length( string )"
    ]
   },
+  "let": {
+   "summary": "Mot facultatif devant une affectation : let a = 99 fait la même chose que a = 99.",
+   "formats": [
+    "let"
+   ]
+  },
   "line": {
    "summary": "Trace une ligne reliant les points x0,y0 et x1, y1.",
    "formats": [
@@ -1852,6 +2024,36 @@
     "map liste_de_variables"
    ]
   },
+  "mat add": {
+   "summary": "Additionne deux matrices élément par élément, ou ajoute un nombre à chaque élément.",
+   "formats": [
+    "mat add"
+   ]
+  },
+  "mat inv": {
+   "summary": "Place l'inverse d'une matrice carrée dans le tableau de destination.",
+   "formats": [
+    "mat inv"
+   ]
+  },
+  "mat mul": {
+   "summary": "Multiplie deux matrices (le produit matriciel), ou chaque élément par un nombre.",
+   "formats": [
+    "mat mul"
+   ]
+  },
+  "mat sub": {
+   "summary": "Soustrait une matrice d'une autre élément par élément, ou un nombre de chaque élément.",
+   "formats": [
+    "mat sub"
+   ]
+  },
+  "mat trn": {
+   "summary": "Place la transposée d'une matrice dans le tableau de destination : les lignes deviennent des colonnes.",
+   "formats": [
+    "mat trn"
+   ]
+  },
   "maximize": {
    "summary": "Agrandit ou restaure, depuis un programme, la fenêtre principale de BASIC-256 — celle qui contient les fenêtres d’édition, de sortie texte et de sortie graphique.",
    "formats": [
@@ -1891,6 +2093,12 @@
    "formats": [
     "mkdir expression_chaîne",
     "mkdir ( expression_chaîne )"
+   ]
+  },
+  "mod": {
+   "summary": "Modulo : a mod b est le reste de la division entière de a par b, comme a % b.",
+   "formats": [
+    "mod"
    ]
   },
   "month": {
@@ -2038,6 +2246,12 @@
     "retourne une expression_décimale."
    ]
   },
+  "not": {
+   "summary": "NON logique : vrai quand la condition est fausse.",
+   "formats": [
+    "not"
+   ]
+  },
   "offerror": {
    "summary": "Arrête le gestionnaire d’erreur mis en place par “Onerror” et restaure la gestion des erreurs par défaut.",
    "formats": [
@@ -2063,6 +2277,18 @@
     "openb(numerofichier, nomfichier)"
    ]
   },
+  "openb": {
+   "summary": "Ouvre un fichier en lecture et en écriture en mode binaire sûr, celui à utiliser avec Readbyte et Writebyte.",
+   "formats": [
+    "openb"
+   ]
+  },
+  "openfiledialog": {
+   "summary": "Affiche la boîte de dialogue du système pour choisir un fichier existant et retourne son nom, ou \"\" si aucun n'a été choisi.",
+   "formats": [
+    "openfiledialog"
+   ]
+  },
   "openserial": {
    "summary": "Cette instruction ouvre un port série de votre ordinateur en entrée et en sortie.",
    "formats": [
@@ -2072,6 +2298,12 @@
     "openserial numéro_fichier, nom_port, débit_bauds, bits_données, bits_arrêt",
     "openserial numéro_fichier, nom_port, débit_bauds, bits_données, bits_arrêt, parité",
     "openserial numéro_fichier, nom_port, débit_bauds, bits_données, bits_arrêt, parité, contrôle_flux"
+   ]
+  },
+  "or": {
+   "summary": "OU logique : vrai quand au moins une des conditions est vraie.",
+   "formats": [
+    "or"
    ]
   },
   "orange": {
@@ -2313,6 +2545,19 @@
     "refresh"
    ]
   },
+  "regexminimal": {
+   "summary": "Fait correspondre les expressions régulières au plus court (true) ou au plus long (false, par défaut) pour le reste du programme.",
+   "formats": [
+    "regexminimal"
+   ]
+  },
+  "rem": {
+   "summary": "Ligne de commentaire pour aider à comprendre le code.",
+   "formats": [
+    "rem commentaire",
+    "# commentaire"
+   ]
+  },
   "replace": {
    "summary": "Retourne une nouvelle chaîne de caractères où toutes les occurrences de fromstring ont été remplacées par tostring dans la chaîne originale haystack.",
    "formats": [
@@ -2373,6 +2618,12 @@
    "formats": [
     "rtrim ( expression_chaîne )",
     "retourne une expression_chaîne"
+   ]
+  },
+  "savefiledialog": {
+   "summary": "Affiche la boîte de dialogue du système pour choisir un nom de fichier où enregistrer et le retourne, ou \"\" si aucun n'a été choisi.",
+   "formats": [
+    "savefiledialog"
    ]
   },
   "say": {
@@ -3336,6 +3587,12 @@
     "writeline ( numerofichier, chainedecaracteres )"
    ]
   },
+  "xor": {
+   "summary": "OU exclusif logique : vrai quand exactement une des deux conditions est vraie.",
+   "formats": [
+    "xor"
+   ]
+  },
   "year": {
    "summary": "Renvoie l’année en cours de l’horloge système sur 4 chiffres.",
    "formats": [
@@ -3354,6 +3611,18 @@
    "formats": [
     "zfill ( expression_chaîne, expression_longueur)",
     "retourne une expression_chaîne"
+   ]
+  },
+  "|": {
+   "summary": "OU bit à bit : les bits à 1 dans l'un ou l'autre entier.",
+   "formats": [
+    "|"
+   ]
+  },
+  "~": {
+   "summary": "NON bit à bit : inverse chaque bit d'un entier.",
+   "formats": [
+    "~"
    ]
   }
  }
