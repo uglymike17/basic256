@@ -344,6 +344,13 @@ if(BASIC256_ENABLE_TCP)
     target_compile_definitions(basic256core PUBLIC BASIC256_ENABLE_TCP)
 endif()
 
+# Where a system-wide install keeps the bundled module library, for INCLUDE to
+# search after the executable's own folder (see IncludeResolver.cpp)
+if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN)
+    target_compile_definitions(basic256core PRIVATE
+        BASIC256_DATADIR="${CMAKE_INSTALL_FULL_DATADIR}/basic256")
+endif()
+
 if(PLATFORM_INCLUDE_DIRS)
     target_include_directories(basic256core PRIVATE ${PLATFORM_INCLUDE_DIRS})
 endif()
@@ -533,6 +540,10 @@ target_include_directories(basic256 PRIVATE
 # `cmake --install` -- don't re-add it.
 if(UNIX AND NOT APPLE)
     install(TARGETS basic256 DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()
+# The module library is part of the language, so an installed basic256 needs it
+if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN)
+    install(DIRECTORY Modules DESTINATION ${CMAKE_INSTALL_DATADIR}/basic256)
 endif()
 
 # Bundled module library: copy Modules/ next to the built executable so that a
