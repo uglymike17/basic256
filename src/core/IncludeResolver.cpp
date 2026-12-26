@@ -122,6 +122,30 @@ extern "C" void basic256_include_begin(const char *sourceFileUtf8) {
 	s_included.insert(normalised(BasicProject::canonical(source)));
 }
 
+QStringList bundledIncludeFolders(const QString &execPath) {
+	QStringList folders;
+	// The bundled module library ships next to the executable (see the
+	// packaging scripts and BASIC256.nsi). This lets a program pull in a
+	// shipped module by bare name -- e.g. include "math.kbs" -- from anywhere,
+	// not only when it sits beside the module file.
+	if (!execPath.isEmpty()) folders << execPath << execPath + QStringLiteral("/Modules");
+#ifdef BASIC256_DATADIR
+	// A system-wide install keeps it in the data directory instead; the path
+	// is set by CMakeLists.txt.
+	folders << QStringLiteral(BASIC256_DATADIR "/Modules");
+#endif
+#ifdef __EMSCRIPTEN__
+	// Browser build: there is no executable folder to be next to. Modules/
+	// is baked into the virtual filesystem at a fixed /Modules by the
+	// --embed-file link option (CMakeLists.txt, EMSCRIPTEN block), so look
+	// there by absolute path rather than trusting what applicationDirPath()
+	// reports under Emscripten. Keeps "include \"math.kbs\"" meaning the
+	// same thing in the browser as it does on the desktop.
+	folders << QStringLiteral("/Modules");
+#endif
+	return folders;
+}
+
 // The search single-file programs have always had, in the same order and with
 // the name stored exactly as written. Kept separate from the project search
 // below so that it plainly cannot change.
@@ -131,22 +155,14 @@ static FILE *openLegacy(const char *nameUtf8, const char *execPathUtf8, char **k
 
 	// 1. relative to the current folder (the program's own, set by the caller)
 	FILE *f = openFile(name);
-	// 2. the executable's folder
-	if (!f && !exec.isEmpty()) f = openFile(exec + QLatin1Char('/') + name);
-	// 3. the bundled module library, which ships next to the executable (see
-	// the packaging scripts and BASIC256.nsi). This lets a program pull in a
-	// shipped module by bare name -- e.g. include "math.kbs" -- from anywhere,
-	// not only when it sits beside the module file.
-	if (!f && !exec.isEmpty()) f = openFile(exec + QStringLiteral("/Modules/") + name);
-#ifdef __EMSCRIPTEN__
-	// 4. Browser build: there is no executable folder to be next to. Modules/
-	// is baked into the virtual filesystem at a fixed /Modules by the
-	// --embed-file link option (CMakeLists.txt, EMSCRIPTEN block), so look
-	// there by absolute path rather than trusting what applicationDirPath()
-	// reports under Emscripten. Keeps "include \"math.kbs\"" meaning the
-	// same thing in the browser as it does on the desktop.
-	if (!f) f = openFile(QStringLiteral("/Modules/") + name);
-#endif
+	// 2. the executable's folder and the bundled module library
+	if (!f) {
+		const QStringList folders = bundledIncludeFolders(exec);
+		for (const QString &folder : folders) {
+			f = openFile(folder + QLatin1Char('/') + name);
+			if (f) break;
+		}
+	}
 	if (f) {
 		// byte for byte what the program wrote, as the lexer stored it before
 		const size_t n = strlen(nameUtf8) + 1;
@@ -178,10 +194,7 @@ extern "C" FILE *basic256_open_include(const char *nameUtf8, const char *execPat
 		bases << QString();
 	} else {
 		bases << s_root << s_modules;
-		if (!exec.isEmpty()) bases << exec << exec + QStringLiteral("/Modules");
-#ifdef __EMSCRIPTEN__
-		bases << QStringLiteral("/Modules");
-#endif
+		bases << bundledIncludeFolders(exec);
 	}
 
 	for (const QString &base : bases) {
