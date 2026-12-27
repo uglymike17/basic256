@@ -22,6 +22,7 @@
 
 #include "BasicProject.h"
 #include "CodeTokenizer.h"
+#include "IncludeResolver.h"
 #include "LanguageMetadata.h"
 #include "ProgramSymbols.h"
 
@@ -416,11 +417,8 @@ QString ProgramSymbols::resolveInclude(const QString &name, const QString &progr
 		const BasicProject *project = BasicProject::active();
 		if (project && BasicProject::samePath(programFolder, project->root()))
 			candidates << QDir(project->folder(QStringLiteral("modules"))).filePath(name);
-		const QString exe = QCoreApplication::applicationDirPath();
-		candidates << QDir(exe).filePath(name) << QDir(exe).filePath(QStringLiteral("Modules/") + name);
-#ifdef __EMSCRIPTEN__
-		candidates << QStringLiteral("/Modules/") + name;
-#endif
+		const QStringList folders = bundledIncludeFolders(QCoreApplication::applicationDirPath());
+		for (const QString &folder : folders) candidates << QDir(folder).filePath(name);
 	}
 	for (const QString &c : candidates) {
 		QFileInfo fi(c);

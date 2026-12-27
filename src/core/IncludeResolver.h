@@ -23,7 +23,7 @@
 // Two modes, chosen per compile by basic256_include_begin():
 //   legacy  - no project, or the file being compiled is not inside the active
 //             project: exactly the search single-file programs have always
-//             had (the current folder, the executable's folder, its Modules/).
+//             had (the current folder, then bundledIncludeFolders()).
 //   project - the file is inside BasicProject::active(): names are relative to
 //             the project root, then its modules folder, then the bundled
 //             library; each file is included once.
@@ -50,6 +50,13 @@ FILE *basic256_open_include(const char *nameUtf8, const char *execPathUtf8,
 
 #ifdef __cplusplus
 }
+
+#include <QStringList>
+
+// The folders searched for an INCLUDE after the program's own, in order: the
+// executable's folder and the places the bundled module library may be. Also
+// used by the editor, so that it finds the same files as a run.
+QStringList bundledIncludeFolders(const QString &execPath);
 #endif
 
 #endif	// __INCLUDERESOLVER_H
