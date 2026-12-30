@@ -278,17 +278,15 @@ bool SpriteLayer::collide(int n1, int n2, bool deep) {
 	delete sprite_painter;
 
 	//check collision comparing only alpha channel
-	const uchar* scanbits = scan->bits();
+	//(by pixel, not by byte: where the alpha byte is depends on the machine's byte order)
 	bool flag=false;
-#if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
-	const int max = scan->sizeInBytes();
-#else
-	const int max = scan->byteCount();
-#endif
-	for(int f=3;f<max;f+=4){
-		if(scanbits[f]){
-			flag=true;
-			break;
+	for(int y=0;y<scan->height() && !flag;y++){
+		const QRgb* line = reinterpret_cast<const QRgb*>(scan->constScanLine(y));
+		for(int x=0;x<scan->width();x++){
+			if(qAlpha(line[x])){
+				flag=true;
+				break;
+			}
 		}
 	}
 

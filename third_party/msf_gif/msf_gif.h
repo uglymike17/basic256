@@ -243,6 +243,12 @@ static inline int msf_bit_log(int i) {
 static inline int msf_imin(int a, int b) { return a < b? a : b; }
 static inline int msf_imax(int a, int b) { return b < a? a : b; }
 
+//gif files are little-endian, whatever the byte order of the machine
+static inline void msf_put_u16(char * dst, int value) {
+    dst[0] = (char) (value & 0xFF);
+    dst[1] = (char) (value >> 8 & 0xFF);
+}
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /// Frame Cooking                                                                                                    ///
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -464,9 +470,9 @@ static MsfGifBuffer * msf_compress_frame(void * allocContext, int width, int hei
     if (hasTransparentPixels && handle->framesSubmitted > 0) {
         handle->listTail->data[3] = 0x09; //set the previous frame's disposal to background, so transparency is possible
     }
-    memcpy(&headerBytes[4], &centiSeconds, 2);
-    memcpy(&headerBytes[13], &width, 2);
-    memcpy(&headerBytes[15], &height, 2);
+    msf_put_u16(&headerBytes[4], centiSeconds);
+    msf_put_u16(&headerBytes[13], width);
+    msf_put_u16(&headerBytes[15], height);
     headerBytes[17] |= tableBits - 1;
     memcpy(writeHead, headerBytes, 18);
     writeHead += 18;
@@ -598,8 +604,8 @@ int msf_gif_begin(MsfGifState * handle, int width, int height) { MsfTimeFunc
 
     //NOTE: because __attribute__((__packed__)) is annoyingly compiler-specific, we do this unreadable weirdness
     char headerBytes[33] = "GIF89a\0\0\0\0\x70\0\0" "\x21\xFF\x0BNETSCAPE2.0\x03\x01\0\0\0";
-    memcpy(&headerBytes[6], &width, 2);
-    memcpy(&headerBytes[8], &height, 2);
+    msf_put_u16(&headerBytes[6], width);
+    msf_put_u16(&headerBytes[8], height);
     memcpy(handle->listHead->data, headerBytes, 32);
     return 1;
 }
